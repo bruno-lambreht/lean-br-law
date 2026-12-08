@@ -14,9 +14,14 @@ from brlaw.config import (
     LLM_API_KEY,
     LLM_APP_NAME,
     LLM_BASE_URL,
+    LLM_DISABLE_THINKING_PASS1,
+    LLM_DISABLE_THINKING_PASS2,
     LLM_MAX_CONCURRENCY,
+    LLM_MAX_TOKENS,
     LLM_MODEL_PASS1,
     LLM_MODEL_PASS2,
+    LLM_PASS2_API_KEY,
+    LLM_PASS2_BASE_URL,
     LLM_SITE_URL,
     LLM_TIMEOUT_SECONDS,
     MAX_HTTP_RETRIES,
@@ -27,6 +32,7 @@ logger = logging.getLogger(__name__)
 
 RETRYABLE_LLM_STATUS_CODES = frozenset({408, 429, 500, 502, 503, 504})
 JSON_FENCE_RE = re.compile(r"```(?:json)?\s*(\{.*\})\s*```", re.DOTALL)
+THINK_BLOCK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -34,9 +40,14 @@ class LLMClientConfig:
     base_url: str = LLM_BASE_URL
     api_key: str = LLM_API_KEY
     model_pass1: str = LLM_MODEL_PASS1
+    pass2_base_url: str = LLM_PASS2_BASE_URL
+    pass2_api_key: str = LLM_PASS2_API_KEY
     model_pass2: str = LLM_MODEL_PASS2
     max_concurrency: int = LLM_MAX_CONCURRENCY
     timeout_seconds: float = LLM_TIMEOUT_SECONDS
+    max_tokens: int = LLM_MAX_TOKENS
+    disable_thinking: bool = LLM_DISABLE_THINKING_PASS1
+    disable_thinking_pass2: bool = LLM_DISABLE_THINKING_PASS2
     temperature: float = DEFAULT_LLM_TEMPERATURE
     site_url: str = LLM_SITE_URL
     app_name: str = LLM_APP_NAME
@@ -44,10 +55,32 @@ class LLMClientConfig:
     def is_openrouter(self) -> bool:
         return "openrouter.ai" in self.base_url.lower()
 
+    def is_nvidia_nim(self) -> bool:
+        return "nvidia.com" in self.base_url.lower()
+
+    def for_pass2(self) -> LLMClientConfig:
+        """Return a client configuration pointed at the independent Pass-2 provider."""
+        return LLMClientConfig(
+            base_url=self.pass2_base_url or self.base_url,
+            api_key=self.pass2_api_key or self.api_key,
+            model_pass1=self.model_pass1,
+            pass2_base_url=self.pass2_base_url or self.base_url,
+            pass2_api_key=self.pass2_api_key or self.api_key,
+            model_pass2=self.model_pass2,
+            max_concurrency=self.max_concurrency,
+            timeout_seconds=self.timeout_seconds,
+            max_tokens=self.max_tokens,
+            disable_thinking=self.disable_thinking_pass2,
+            disable_thinking_pass2=self.disable_thinking_pass2,
+            temperature=self.temperature,
+            site_url=self.site_url,
+            app_name=self.app_name,
+        )
+
 
 def extract_json_object(raw_text: str) -> dict[str, Any]:
-    """Parse a JSON object strictly, stripping Markdown code fences or leading prose if needed."""
-    stripped = raw_text.strip()
+    """Parse a JSON object strictly, stripping <think> tags, Markdown fences, or leading prose if needed."""
+    stripped = THINK_BLOCK_RE.sub("", raw_text).strip()
     if not stripped:
         raise ValueError("Empty LLM response content")
 
@@ -118,12 +151,18 @@ class OpenAICompatLLMClient:
         payload: dict[str, Any] = {
             "model": model,
             "temperature": self.config.temperature,
+            "max_tokens": self.config.max_tokens,
             "response_format": {"type": "json_object"},
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
         }
+        if self.config.disable_thinking:
+            if self.config.is_nvidia_nim():
+                payload["chat_template_kwargs"] = {"enable_thinking": False}
+            elif self.config.is_openrouter():
+                payload["reasoning"] = {"effort": "none"}
 
         async with self._semaphore:
             last_error: Exception | None = None
@@ -146,7 +185,9 @@ class OpenAICompatLLMClient:
                         continue
                     response.raise_for_status()
                     data = response.json()
-                    content = data["choices"][0]["message"]["content"]
+                    content = data["choices"][0]["message"].get("content")
+                    if not content:
+                        raise ValueError("Empty LLM response content")
                     return extract_json_object(str(content))
                 except httpx.HTTPStatusError as exc:
                     last_error = exc
@@ -174,10 +215,11 @@ class OpenAICompatLLMClient:
                     last_error = exc
                     backoff = RETRY_BACKOFF_BASE_SECONDS * attempt
                     logger.warning(
-                        "LLM call/parse error (model=%s) [attempt %d/%d]: %s — retrying in %.1fs",
+                        "LLM call/parse error (model=%s) [attempt %d/%d]: %s: %s — retrying in %.1fs",
                         model,
                         attempt,
                         MAX_HTTP_RETRIES,
+                        type(exc).__name__,
                         exc,
                         backoff,
                     )

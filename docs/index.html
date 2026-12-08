@@ -6,7 +6,7 @@
   <title>Verificação formal das leis federais brasileiras em Lean 4 | lean-br-law</title>
   <meta
     name="description"
-    content="Formalizamos 30 leis federais estruturantes do Brasil em Lean 4 (32.179 dispositivos, 1.088 normas Hohfeldianas em BrLaw.Rules), provamos 3.414 remissões, 105 falhas estruturais, a Brecha de Gödel na CF/88 (ClausulasPetreas/) e rejeitamos 24 mutações adversariais."
+    content="Formalizamos 30 leis federais estruturantes do Brasil em Lean 4 (32.179 dispositivos, 2.731 normas Hohfeldianas em BrLaw.Rules), provamos 3.414 remissões, 105 falhas estruturais, 16 achados da Fase 3 por leitura dupla LLM, a Brecha de Gödel na CF/88 e 24 mutações adversariais."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -73,7 +73,7 @@
             Convertemos a Constituição Federal, os grandes códigos e 22 leis federais estruturantes do Brasil em valores verificáveis no provador de teoremas Lean 4 — provando remissões quebradas, definições conflitantes entre leis e defeitos em projetos de lei que tramitam hoje na Câmara dos Deputados.
           </p>
           <div class="hero-actions">
-            <a class="btn-primary" href="#explorador">Explorar as <span id="cta-faults-total">179</span> falhas</a>
+            <a class="btn-primary" href="#explorador">Explorar as <span id="cta-faults-total">195</span> falhas</a>
             <a class="btn-secondary" href="https://github.com/bruno-lambreht/lean-br-law" target="_blank" rel="noopener">Ver provas no GitHub</a>
           </div>
         </header>
@@ -92,7 +92,7 @@
           <div class="kpi-item">
             <div class="kpi-value is-fault" id="kpi-faults-proved">105</div>
             <div class="kpi-label">Falhas provadas no kernel Lean</div>
-            <div class="kpi-sub" id="kpi-faults-sub">179 totais (74 mecânicas, definições ou STF)</div>
+            <div class="kpi-sub" id="kpi-faults-sub">195 totais (74 mecânicas/STF · 16 leitura dupla LLM)</div>
           </div>
           <div class="kpi-item">
             <div class="kpi-value" id="kpi-pl-count">20</div>
@@ -120,10 +120,10 @@
             Inspirado na formalização do direito americano feita pela <a href="https://lexifina.com/blog/logical-errors-in-us-law" target="_blank" rel="noopener">Lexifina (<code>lean-us-law</code>)</a>, o projeto <code>lean-br-law</code> aplica verificação formal sobre os textos oficiais compilados do Portal da Legislação do Planalto. Partimos de <span class="mono" id="inline-acts">30</span> diplomas estruturantes — Constituição de 1988 (incluindo ADCT), Código Civil, Código Penal, CPC, CPP, CTN, CLT, CDC, ECA, CTB, LRF, LGPD, Nova Lei de Licitações, Lei 8.112/1990 e outros 16 atos — totalizando <span class="mono" id="inline-articles">9.626</span> artigos e <span class="mono" id="inline-provisions">32.179</span> dispositivos conforme a Lei Complementar nº 95/1998.
           </p>
           <p>
-            Cada artigo, parágrafo, inciso, alínea e item torna-se um valor tipado em Lean <span class="mono" id="inline-lean-ver">4.36.0</span> com seu estado de vigência (<code>vigente</code>, <code>revogado</code>, <code>vetado</code>, <code>renumerado</code>). Sem nenhum <code>sorry</code>, <code>native_decide</code>, <code>unsafe</code> ou axioma customizado, o compilador prova <span class="mono" id="inline-refs">3.414</span> remissões íntegras (<code>Ref.ok</code>), certifica <span class="mono" id="inline-proved">105</span> falhas estruturais (<code>Fault.ok</code> + <code>Evidence.proves</code>), verifica <span class="mono" id="inline-rules-norms">1.088</span> normas Hohfeldianas em <code>BrLaw.Rules</code> (<span class="mono" id="inline-rules-arts">831</span> artigos), formaliza a Brecha de Gödel na CF/88 em <code>ClausulasPetreas/</code> e rejeita <span class="mono" id="inline-mut-rate">24/24</span> mutações adversariais injetadas contra o próprio kernel.
+            Cada artigo, parágrafo, inciso, alínea e item torna-se um valor tipado em Lean <span class="mono" id="inline-lean-ver">4.36.0</span> com seu estado de vigência (<code>vigente</code>, <code>revogado</code>, <code>vetado</code>, <code>renumerado</code>). Sem nenhum <code>sorry</code>, <code>native_decide</code>, <code>unsafe</code> ou axioma customizado, o compilador prova <span class="mono" id="inline-refs">3.414</span> remissões íntegras (<code>Ref.ok</code>), certifica <span class="mono" id="inline-proved">105</span> falhas estruturais (<code>Fault.ok</code> + <code>Evidence.proves</code>), verifica <span class="mono" id="inline-rules-norms">2.731</span> normas Hohfeldianas em <code>BrLaw.Rules</code> (<span class="mono" id="inline-rules-arts">896</span> artigos nos 30 diplomas), formaliza a Brecha de Gödel na CF/88 em <code>ClausulasPetreas/</code> e rejeita <span class="mono" id="inline-mut-rate">24/24</span> mutações adversariais injetadas contra o próprio kernel.
           </p>
           <p>
-            O repositório compila ao longo de <span class="mono" id="inline-lean-files">148</span> arquivos Lean com <span class="mono" id="inline-theorems">213</span> teoremas e provas de índice auditados individualmente via <code>#print axioms</code>. O pipeline da Fase 3 (leitura dupla semântica por LLM via OpenRouter ou Ollama + triagem determinística <code>screen_logic.py</code>) e a expansão em lote do catálogo do Senado (<span class="mono" id="inline-catalog-total">8.251</span> normas via <code>--expand-senado N</code>) e do espelho <code>lexifina/brazil-law</code> já estão prontos para execução local.
+            A <strong>Fase 3 (leitura dupla semântica por LLM)</strong> já está ativa sobre o corpus com dois modelos distintos (NVIDIA NIM <code>nemotron-3.5-super-vl-120b</code> no Pass 1 + <code>nemotron-3-ultra-550b</code> adversarial no Pass 2 + triagem determinística <code>screen_logic.py</code>): nos primeiros 86 artigos de maior densidade normativa dos 30 diplomas, 157 candidatos foram filtrados para 41 na 2ª leitura e <strong>16 defeitos literais inéditos</strong> aprovados no texto oficial — incluindo <code>"20% (vinco por cento)"</code> na CLT, <code>"§§ lo"</code> na Lei dos Crimes Hediondos, <code>"ode cujus"</code> na CF/88 (EC 132/2023) e o <code>CPC art. 1.037 § 6º</code> remetendo ao revogado <code>§ 5º</code>.
           </p>
         </section>
 
@@ -172,7 +172,7 @@
               <tr>
                 <td><strong>Camada de Regras (Hohfeld)</strong></td>
                 <td><code>UsLaw/Rules/*.lean</code> (<code>Coverage.ok &amp;&amp; complete</code>)</td>
-                <td><code>BrLaw/Rules/*.lean</code> (29 módulos, 831 artigos, 1.088 normas provadas)</td>
+                <td><code>BrLaw/Rules/*.lean</code> (30 módulos, 896 artigos, 2.731 normas provadas)</td>
                 <td><span class="tag is-ok"><span class="dot"></span>Equivalente</span></td>
               </tr>
               <tr>
@@ -202,8 +202,8 @@
               <tr>
                 <td><strong>Leitura dupla LLM (<code>screen_logic</code>)</strong></td>
                 <td>Pass 1 + Pass 2 + <code>tools/screen_logic.py</code></td>
-                <td><code>src/brlaw/semantic/</code> (OpenRouter/Ollama + <code>screen_logic.py</code>) — ativável via <code>--phase3-llm</code></td>
-                <td><span class="tag is-warn"><span class="dot"></span>Pronto (.env)</span></td>
+                <td>Ativo (NIM 120B → Ultra 550B + <code>screen_logic.py</code>): 86 arts → 157 cand. → 41 Pass 2 → <strong>16 verificados</strong></td>
+                <td><span class="tag is-ok"><span class="dot"></span>Ativo (ao vivo)</span></td>
               </tr>
               <tr>
                 <td><strong>Amplitude do corpus</strong></td>
@@ -430,18 +430,35 @@
 
           <div class="case-entry is-warn">
             <div class="case-head">
-              <span class="case-law">Órgãos extintos no texto vigente (TFR e BNH)</span>
-              <span class="case-id">dl-1941-3689:624 · lei-1965-4737:16 · lei-1964-4595:4</span>
+              <span class="case-law">CLT &amp; Crimes Hediondos · Fase 3 (Leitura Dupla LLM)</span>
+              <span class="case-id">dl-1943-5452:592/p-2 · lei-1990-8072:1/IV</span>
             </div>
             <p class="case-summary">
-              O CPP (art. 624) e o Código Eleitoral (arts. 16 e 25) ainda atribuem competências ao extinto Tribunal Federal de Recursos (substituído pelo STJ em 1988). A CLT (art. 549) e a Lei 4.595 (art. 4º) ainda citam o Banco Nacional da Habitação (extinto em 1986).
+              Confirmado na 2ª leitura adversarial e verificado literalmente no texto do Planalto: o art. 592 § 2º da CLT grafa <em>“20% (vinco por cento)”</em> (além de <em>“auisténcia”</em>, <em>“bibiotecas”</em> e <em>“profissicinal”</em>), e o art. 1º IV da Lei dos Crimes Hediondos cita <em>“§§ lo”</em> (letra L no lugar do algarismo 1).
             </p>
             <blockquote class="case-quote">
-              “II - pelo Tribunal Federal de Recursos, Tribunais de Justiça ou de Alçada, nos demais casos.”
+              CLT art. 592 § 2º: “até 20% (vinco por cento) dos recursos...” · Lei 8.072 art. 1º IV: “(art. 159, caput, e §§ lo, 2o e 3o)”
             </blockquote>
             <div class="case-foot">
-              <span class="tag is-warn"><span class="dot"></span>Mecânico: orgaoExtinto (6 casos)</span>
-              <a href="https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm" target="_blank" rel="noopener">Texto oficial</a>
+              <span class="tag is-warn"><span class="dot"></span>Fase 3: leituraDupla (NIM 120B → 550B)</span>
+              <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm" target="_blank" rel="noopener">Texto oficial</a>
+            </div>
+          </div>
+
+          <div class="case-entry is-fault">
+            <div class="case-head">
+              <span class="case-law">CPC Art. 1.037 § 6º &amp; CF/88 Art. 155 · Fase 3 (Leitura Dupla)</span>
+              <span class="case-id">lei-2015-13105:1037/p-6 · cf-1988:155/p-1/II</span>
+            </div>
+            <p class="case-summary">
+              O § 6º do art. 1.037 do CPC vigente continua remetendo à <em>“hipótese do § 5º”</em>, revogado pela Lei nº 13.256/2016; na CF/88 (EC 132/2023), o art. 155 § 1º II grafa <em>“domiciliado ode cujus”</em>; e na LDA (art. 98-A § 4º), a cláusula final omite o marco de <em>“cancelamento”</em> previsto no início do próprio parágrafo.
+            </p>
+            <blockquote class="case-quote">
+              CPC art. 1.037 § 6º: “Ocorrendo a hipótese do § 5º [REVOGADO em 2016], é permitido a outro relator...”
+            </blockquote>
+            <div class="case-foot">
+              <span class="tag is-fault"><span class="dot"></span>Fase 3: leituraDupla verificada</span>
+              <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm" target="_blank" rel="noopener">Texto oficial</a>
             </div>
           </div>
         </div>
@@ -545,6 +562,7 @@
             <select id="filter-proof" class="control-select" aria-label="Filtrar por base de verificação">
               <option value="all">Todas as bases</option>
               <option value="lean">Somente provadas em Lean 4</option>
+              <option value="second_read">Somente Fase 3 (leitura dupla LLM)</option>
               <option value="mech">Somente mecânicas / def / STF</option>
             </select>
           </div>
@@ -722,7 +740,7 @@ theorem pl6986_revisado_passa_limpo :
         <div class="figure-block" aria-label="Suíte de testes mecânicos">
           <div class="tabs-bar" role="tablist" aria-label="Abas de testes mecânicos">
             <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="overview">Integridade</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="rules">Regras Lean (<span id="tab-rules-badge">1.088</span>)</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="rules">Regras Lean (<span id="tab-rules-badge">2.731</span>)</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="mutations">Mutações Lean (<span id="tab-mut-badge">24/24</span>)</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="broken-rates">Taxa de quebra</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="cycles">Ciclos SCC (<span id="tab-cyc-badge">25</span>)</button>

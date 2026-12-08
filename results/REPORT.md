@@ -7,15 +7,15 @@
 - **Dispositivos totais modelados em Lean 4:** 32179
 - **Remissões íntegras provadas em Lean (`Ref.ok`):** 3414
 - **Remissões externas fora do escopo (ignoradas):** 261
-- **Falhas detectadas:** 179 (**105 provadas no kernel Lean 4**; 74 mecânicas/definições/STF/LLM)
-- **Camada de Regras Hohfeldianas (`BrLaw.Rules`):** 1088 normas verificadas (`Coverage.ok && Coverage.complete`) em 831 artigos
+- **Falhas detectadas:** 195 (**105 provadas no kernel Lean 4**; 90 mecânicas/definições/STF/LLM)
+- **Camada de Regras Hohfeldianas (`BrLaw.Rules`):** 2731 normas verificadas (`Coverage.ok && Coverage.complete`) em 896 artigos
 
 ## Falhas por Família (`Family`)
 | Família | Quantidade |
 |---|---:|
-| `referencia` | 99 |
+| `referencia` | 101 |
 | `obsolescencia` | 71 |
-| `redacao` | 4 |
+| `redacao` | 18 |
 | `numeracao` | 3 |
 | `logica` | 2 |
 
@@ -24,21 +24,23 @@
 |---|---:|
 | `remissaoInativa` | 67 |
 | `moedaExtinta` | 52 |
-| `remissaoErrada` | 16 |
+| `remissaoErrada` | 18 |
 | `remissaoInexistente` | 16 |
+| `palavraFaltante` | 12 |
 | `prazoVencido` | 11 |
 | `orgaoExtinto` | 6 |
 | `pontuacao` | 3 |
 | `inconstitucionalSTFNoTexto` | 2 |
 | `designacaoDuplicada` | 2 |
+| `valorDivergente` | 2 |
 | `palavraRepetida` | 1 |
 | `saltoNumeracao` | 1 |
 | `definicaoConflitante` | 1 |
 | `definicaoCircular` | 1 |
 
 ## Proveniência — De onde vieram os erros
-- **Quebraram em reforma/emenda posterior (`reforma`):** 101
-- **Presentes na redação originária (`original`):** 76
+- **Quebraram em reforma/emenda posterior (`reforma`):** 113
+- **Presentes na redação originária (`original`):** 80
 - **Atingidos por controle de constitucionalidade (`stf`):** 2
 
 ## Auditoria de Definições Legais
@@ -49,15 +51,15 @@
 ## Por Ato Normativo
 | Ato | Artigos | Subdivisões | Revogados | Vetados | Falhas | Provadas (Lean) |
 |---|---:|---:|---:|---:|---:|---:|
-| CF/88 (`cf-1988`) | 428 | 2979 | 10 | 0 | 19 | 11 |
+| CF/88 (`cf-1988`) | 428 | 2979 | 10 | 0 | 20 | 11 |
 | CC (`lei-2002-10406`) | 2083 | 1774 | 65 | 1 | 4 | 2 |
 | CP (`dl-1940-2848`) | 434 | 933 | 27 | 4 | 7 | 2 |
-| CPC (`lei-2015-13105`) | 1074 | 2852 | 1 | 3 | 2 | 2 |
+| CPC (`lei-2015-13105`) | 1074 | 2852 | 1 | 3 | 3 | 2 |
 | CPP (`dl-1941-3689`) | 846 | 1288 | 35 | 0 | 25 | 16 |
 | CTN (`lei-1966-5172`) | 245 | 573 | 22 | 1 | 12 | 12 |
-| CLT (`dl-1943-5452`) | 1025 | 1919 | 182 | 2 | 33 | 9 |
-| CDC (`lei-1990-8078`) | 130 | 342 | 0 | 12 | 1 | 1 |
-| Lei 4.595/1964 (`lei-1964-4595`) | 65 | 203 | 13 | 0 | 7 | 6 |
+| CLT (`dl-1943-5452`) | 1025 | 1919 | 182 | 2 | 38 | 9 |
+| CDC (`lei-1990-8078`) | 130 | 342 | 0 | 12 | 2 | 1 |
+| Lei 4.595/1964 (`lei-1964-4595`) | 65 | 203 | 13 | 0 | 8 | 6 |
 | Lei 13.506/2017 (`lei-2017-13506`) | 72 | 215 | 9 | 0 | 6 | 6 |
 | LINDB (`dl-1942-4657`) | 30 | 59 | 0 | 1 | 0 | 0 |
 | ECA (`lei-1990-8069`) | 329 | 921 | 2 | 0 | 15 | 2 |
@@ -73,12 +75,12 @@
 | Lei de Drogas (`lei-2006-11343`) | 100 | 296 | 0 | 16 | 0 | 0 |
 | Marco Civil (`lei-2014-12965`) | 37 | 168 | 5 | 0 | 0 | 0 |
 | LGPD (`lei-2018-13709`) | 80 | 375 | 1 | 6 | 1 | 1 |
-| Lei 14.133/2021 (`lei-2021-14133`) | 196 | 1240 | 0 | 2 | 2 | 1 |
+| Lei 14.133/2021 (`lei-2021-14133`) | 196 | 1240 | 0 | 2 | 3 | 1 |
 | LEP (7.210/1984) (`lei-1984-7210`) | 219 | 507 | 2 | 1 | 0 | 0 |
 | LRP (6.015/1973) (`lei-1973-6015`) | 321 | 628 | 10 | 0 | 5 | 1 |
-| Código Eleitoral (`lei-1965-4737`) | 388 | 923 | 20 | 0 | 5 | 2 |
-| Lei 8.072/1990 (`lei-1990-8072`) | 13 | 39 | 0 | 2 | 2 | 2 |
-| LDA (9.610/1998) (`lei-1998-9610`) | 124 | 259 | 2 | 1 | 0 | 0 |
+| Código Eleitoral (`lei-1965-4737`) | 388 | 923 | 20 | 0 | 8 | 2 |
+| Lei 8.072/1990 (`lei-1990-8072`) | 13 | 39 | 0 | 2 | 3 | 2 |
+| LDA (9.610/1998) (`lei-1998-9610`) | 124 | 259 | 2 | 1 | 2 | 0 |
 
 ## Mudanças v1 → v2/Fase 3 (Paridade com `lexifina/lean-us-law`)
 - **Parênteses (`pontuacao`):** removidas anotações editoriais mal-fechadas do Planalto e listas inline `1)`/`1º)`; mantidos apenas desbalanceamentos reais do texto normativo.

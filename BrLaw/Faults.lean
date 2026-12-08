@@ -21,3 +21,4 @@ import BrLaw.Faults.LeiLicitacoes
 import BrLaw.Faults.LeiRegistrosPublicos
 import BrLaw.Faults.CodigoEleitoral
 import BrLaw.Faults.CrimesHediondos
+import BrLaw.Faults.DireitosAutorais

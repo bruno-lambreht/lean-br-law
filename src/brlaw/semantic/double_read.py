@@ -4,6 +4,8 @@ import asyncio
 import hashlib
 import json
 import logging
+import re
+from collections import defaultdict
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -20,17 +22,30 @@ PASS1_CHECKPOINT_NAME = "pass1_readings.jsonl"
 PASS2_CHECKPOINT_NAME = "pass2_confirmations.jsonl"
 CANDIDATE_ID_HASH_LEN = 12
 MAX_ARTICLE_PROMPT_CHARS = 12_000
+PROGRESS_LOG_EVERY = 20
+
+HIGH_SIGNAL_CUE_RE = re.compile(
+    r"\b(?:vedad[oa]s?|proibid[oa]s?|obrigat[óo]ri[oa]s?|salvo|exceto|ressalvad[oa]s?|"
+    r"prazo|dias|meses|anos|horas|por\s+cento|%|fra[çc][ãa]o|metade|ter[çc]o|quinto|"
+    r"considera-se|entende-se|define-se|multa|pena|prescri[çc][ãa]o|decad[êe]ncia|"
+    r"nulo|nulidade|vedam-se|incompat[íi]vel|cumulativ)\b|\d+",
+    re.IGNORECASE,
+)
 
 ALLOWED_NORM_KINDS = frozenset(
     {
         "dever",
         "proibicao",
         "permissao",
+        "competencia",
         "poder",
         "direito",
         "isencao",
         "definicao",
+        "sancao",
         "penalidade",
+        "vigencia",
+        "revogacao",
         "efeito",
         "procedimento",
         "finalidade",
@@ -53,44 +68,53 @@ ALLOWED_SEMANTIC_FAULT_KINDS = frozenset(
     }
 )
 
-PASS1_SYSTEM_PROMPT = """Você é um jurista formal especialista em legislação federal brasileira (LC 95/1998).
+PASS1_SYSTEM_PROMPT = """Você é um jurista formal especialista em legislação federal brasileira (LC 95/1998), seguindo estritamente o rigor da auditoria Lexifina.
 Analise o texto oficial de um artigo vigente e produza um JSON estrito com duas chaves:
-1. "norms": lista de normas jurídicas (Hohfeld) declaradas no artigo e suas subdivisões vigentes.
+1. "norms": lista concisa (máximo 8 por artigo) das principais normas jurídicas (Hohfeld) declaradas no artigo e subdivisões vigentes.
    Cada item deve ter:
-   - "sub_path": string ("" para caput, ou exatamente o caminho exibido entre colchetes, ex: "p-1", "I", "p-2/II/a")
-   - "kind": um dentre ["dever","proibicao","permissao","poder","direito","isencao","definicao","penalidade","efeito","procedimento","finalidade","outro"]
+   - "sub_path": string ("" para caput, ou exatamente o caminho entre colchetes, ex: "p-1", "I", "p-2/II/a")
+   - "kind": um dentre ["dever","proibicao","permissao","competencia","direito","isencao","definicao","sancao","vigencia","revogacao","procedimento","finalidade","outro"]
    - "sujeito": string curta com o destinatário/sujeito da norma
    - "condicao": string curta com a condição de incidência (ou "" se incondicional)
    - "citacao": trecho LITERAL curto (20 a 140 chars) copiado EXATAMENTE do texto fornecido
-2. "candidates": lista de POSSÍVEIS erros lógicos, semânticos ou redacionais REAIS (retorne [] na grande maioria dos artigos!).
-   Sinalize APENAS defeitos literais inequívocos no texto oficial:
-   - "valorDivergente" (números conflitantes no mesmo dispositivo, ex: prazos/percentuais/frações incompatíveis)
-   - "contradicao" (regras conflitantes que obrigam e proíbem a mesma conduta sem exceção)
-   - "condicaoImpossivel" (condição vazia ou logicamente impossível de satisfazer)
-   - "definicaoCircular" (definição que se apoia circularmente no termo definido)
-   - "definicaoConflitante" (duas definições incompatíveis do mesmo termo)
-   - "regraInvertida" (regra redigida com sinal/operador invertido, ex: "não" omitido ou trocado)
-   - "palavraFaltante" (palavra claramente faltante que quebra a sintaxe normativa)
-   - "remissaoErrada" (citação interna que aponta para dispositivo tematicamente errado)
-   - "autorreferencia" (dispositivo que remete circularmente a si mesmo sem conteúdo)
+2. "candidates": lista de POSSÍVEIS erros lógicos, semânticos ou redacionais REAIS (retorne [] na imensa maioria dos artigos — exija padrão altíssimo!).
+   IGNORE COMPLETAMENTE:
+   - remissões a artigos externos ou revogados/vetados (já verificados por outro motor formal);
+   - moedas antigas (cruzeiros/cruzados), notas editoriais do Planalto entre parênteses ("Incluído pela Lei...", "Redação dada pela...");
+   - escolhas políticas do legislador, lacunas regulamentares ("nos termos da lei") ou divergências doutrinárias.
+   Sinalize APENAS defeitos literais objetivos e verificáveis DENTRO DO TEXTO FORNECIDO:
+   - "valorDivergente" (números/prazos/percentuais/frações/extenso literalmente incompatíveis no mesmo artigo)
+   - "contradicao" (duas regras no mesmo artigo que obrigam e proíbem a mesma conduta sem ressalva/exceção)
+   - "condicaoImpossivel" (condição vazia ou matematicamente/logicamente impossível de satisfazer)
+   - "definicaoCircular" (definição que se apoia circularmente no próprio termo definido)
+   - "definicaoConflitante" (duas definições incompatíveis do mesmo termo no mesmo artigo)
+   - "regraInvertida" (regra redigida com operador/palavra trocada ou negação invertida que inverte literalmente o sentido)
+   - "palavraFaltante" (palavra obviamente perdida que torna a frase gramaticalmente quebrada ou sem sentido)
+   - "palavraRepetida" (palavra duplicada por deslize tipográfico no texto legal)
+   - "remissaoErrada" (referência interna impossível ou sem antecedente, ex: "no inciso anterior" no inciso I, ou "no parágrafo seguinte" sem parágrafo seguinte)
+   - "autorreferencia" (dispositivo que remete circularmente a si mesmo sem conteúdo normativo)
    Cada candidato deve ter:
    - "sub_path": string exata do dispositivo
    - "kind": um dos tipos acima
-   - "words": trecho LITERAL copiado EXATAMENTE do texto fornecido que evidencia o erro
+   - "words": trecho LITERAL (20 a 220 chars) copiado CARACTERE POR CARACTERE do texto fornecido que evidencia o erro
    - "reason": explicação técnica objetiva em português (máximo 2 frases)
 
-NÃO invente texto, NÃO reporte divergências doutrinárias ou escolhas políticas do legislador. Retorne APENAS JSON válido."""
+NÃO invente texto. Retorne APENAS JSON válido."""
 
-PASS2_SYSTEM_PROMPT = """Você é um auditor jurídico independente e cético (segunda leitura adversarial, padrão Lexifina).
+PASS2_SYSTEM_PROMPT = """Você é um auditor jurídico independente e extremamente cético (segunda leitura adversarial, padrão Lexifina).
 Você recebe o texto oficial integral de um artigo brasileiro vigente e UMA alegação pontual de erro lógico/semântico.
-Seu trabalho é TENTAR REFUTAR a alegação:
-- Rejeite ("confirmed": false) se o texto fizer sentido numa leitura jurídica razoável, se houver exceção em outro parágrafo/inciso do mesmo artigo, se for escolha normativa legítima ou se a citação estiver distorcida.
-- Confirme ("confirmed": true) SOMENTE se as palavras literais da lei realmente não puderem ser válidas simultaneamente ou contiverem defeito lógico/redacional objetivo e verificável.
+Seu trabalho é TENTAR REFUTAR a alegação — presuma que o texto está CORRETO até prova literal em contrário:
+- Rejeite ("confirmed": false) se:
+  (a) o texto fizer sentido numa leitura jurídica sistemática razoável;
+  (b) houver exceção, ressalva ou distinção de hipóteses entre caput, parágrafos e incisos;
+  (c) for escolha política do legislador, remissão a outra lei não fornecida, moeda antiga, ou nota editorial "(Redação dada pela Lei...)";
+  (d) a citação literal não demonstrar erro real no texto oficial.
+- Confirme ("confirmed": true) SOMENTE se as palavras literais do artigo realmente contiverem contradição lógica direta, números incompatíveis, condição vazia/impossível, definição circular, referência interna sem antecedente ou deslize redacional inequívoco.
 
 Responda APENAS com JSON válido:
 {
   "confirmed": true ou false,
-  "words": "trecho LITERAL exato copiado do texto oficial fornecido",
+  "words": "trecho LITERAL exato (20 a 220 chars) copiado caractere por caractere do texto oficial fornecido",
   "reason": "justificativa objetiva da confirmação ou refutação (máximo 2 frases)"
 }"""
 
@@ -145,7 +169,7 @@ def _candidate_id(act_id: str, art_num: str, sub_path: str, kind: str, words: st
 
 
 def format_article_for_llm(doc: ActDocument, article: Article) -> str:
-    """Format an active article and all its live subdivisions with explicit LC 95/98 path markers."""
+    """Format an active article with explicit LC 95/98 path markers and status stubs for inactive subs."""
     lines = [
         f"ATO: {doc.title} ({doc.act_id})",
         f"ARTIGO: {article.num}",
@@ -154,6 +178,8 @@ def format_article_for_llm(doc: ActDocument, article: Article) -> str:
     for sub in article.subdivisions:
         if sub.status == Status.VIGENTE:
             lines.append(f"[{sub.path}] {sub.text}")
+        else:
+            lines.append(f"[{sub.path}] ({sub.status.value.upper()} — não vigente; não apontar como falta de numeração)")
     joined = "\n".join(lines)
     if len(joined) > MAX_ARTICLE_PROMPT_CHARS:
         return joined[:MAX_ARTICLE_PROMPT_CHARS] + "\n[...truncado por limite de contexto]"
@@ -199,8 +225,8 @@ def _parse_pass1_response(
     for item in raw.get("norms") or []:
         if not isinstance(item, dict):
             continue
-        sub_path = str(item.get("sub_path") or "").strip()
-        if sub_path == "caput":
+        sub_path = str(item.get("sub_path") or "").strip().strip("[]")
+        if sub_path.lower() in {"caput", "art", ""}:
             sub_path = ""
         if sub_path not in valid_paths:
             continue
@@ -224,8 +250,8 @@ def _parse_pass1_response(
     for item in raw.get("candidates") or []:
         if not isinstance(item, dict):
             continue
-        sub_path = str(item.get("sub_path") or "").strip()
-        if sub_path == "caput":
+        sub_path = str(item.get("sub_path") or "").strip().strip("[]")
+        if sub_path.lower() in {"caput", "art", ""}:
             sub_path = ""
         if sub_path not in valid_paths:
             continue
@@ -257,6 +283,41 @@ def _parse_pass1_response(
         norms=norms,
         candidates=candidates,
     )
+
+
+def _article_signal_score(article: Article) -> int:
+    """Rank live articles by normative complexity so bounded runs audit the richest provisions first."""
+    live_subs = [s for s in article.subdivisions if s.status == Status.VIGENTE]
+    combined = " ".join([article.text] + [s.text for s in live_subs])
+    cues = len(HIGH_SIGNAL_CUE_RE.findall(combined))
+    # Cap length bonus so ultra-long enumerations do not monopolize priority over compact dense rules.
+    length_bonus = min(len(combined) // 250, 12)
+    return len(live_subs) * 3 + min(cues, 25) * 2 + length_bonus
+
+
+def prioritize_articles_round_robin(
+    corpus: dict[str, ActDocument],
+    done_keys: set[tuple[str, str]],
+) -> list[tuple[ActDocument, Article]]:
+    """Interleave highest-signal unread articles round-robin across all acts for broad corpus coverage."""
+    buckets: list[list[tuple[ActDocument, Article]]] = []
+    for doc in corpus.values():
+        act_items = [
+            (doc, art)
+            for art in doc.articles
+            if art.status == Status.VIGENTE and (doc.act_id, art.num) not in done_keys
+        ]
+        act_items.sort(key=lambda pair: _article_signal_score(pair[1]), reverse=True)
+        if act_items:
+            buckets.append(act_items)
+
+    ordered: list[tuple[ActDocument, Article]] = []
+    max_len = max((len(b) for b in buckets), default=0)
+    for idx in range(max_len):
+        for bucket in buckets:
+            if idx < len(bucket):
+                ordered.append(bucket[idx])
+    return ordered
 
 
 async def run_phase3_double_reading(
@@ -295,15 +356,8 @@ async def run_phase3_double_reading(
         done_p2_ids.add(conf.candidate_id)
         confirmations.append(conf)
 
-    # Select live articles not yet processed in Pass 1
-    pending_articles: list[tuple[ActDocument, Article]] = []
-    for doc in corpus.values():
-        for article in doc.articles:
-            if article.status != Status.VIGENTE:
-                continue
-            if (doc.act_id, article.num) in done_p1_keys:
-                continue
-            pending_articles.append((doc, article))
+    # Select highest-signal unread live articles balanced across all statutes
+    pending_articles = prioritize_articles_round_robin(corpus, done_p1_keys)
     if limit_articles is not None:
         pending_articles = pending_articles[:limit_articles]
 
@@ -315,13 +369,20 @@ async def run_phase3_double_reading(
 
     p1_lock = asyncio.Lock()
     p2_lock = asyncio.Lock()
+    p1_completed = 0
 
-    async def _execute_with_client(active_client: OpenAICompatLLMClient) -> None:
+    async def _execute_with_clients(
+        client_p1: OpenAICompatLLMClient,
+        client_p2: OpenAICompatLLMClient,
+    ) -> None:
+        nonlocal p1_completed
+
         # 1. Pass 1: initial screening + Hohfeldian rule extraction
         async def _run_one_p1(doc: ActDocument, article: Article) -> Pass1ArticleReading | None:
+            nonlocal p1_completed
             user_prompt = format_article_for_llm(doc, article)
             try:
-                raw = await active_client.chat_json(
+                raw = await client_p1.chat_json(
                     model=cfg.model_pass1,
                     system_prompt=PASS1_SYSTEM_PROMPT,
                     user_prompt=user_prompt,
@@ -333,6 +394,11 @@ async def run_phase3_double_reading(
                 return None
             reading = _parse_pass1_response(doc.act_id, article, cfg.model_pass1, raw)
             await _append_jsonl(pass1_path, asdict(reading), p1_lock)
+            p1_completed += 1
+            if p1_completed % PROGRESS_LOG_EVERY == 0 or p1_completed == len(pending_articles):
+                logger.info(
+                    "Pass 1 progress: %d/%d articles completed", p1_completed, len(pending_articles)
+                )
             return reading
 
         if pending_articles:
@@ -370,7 +436,7 @@ async def run_phase3_double_reading(
                 f"- Alegação: {cand.reason}\n"
             )
             try:
-                raw = await active_client.chat_json(
+                raw = await client_p2.chat_json(
                     model=cfg.model_pass2,
                     system_prompt=PASS2_SYSTEM_PROMPT,
                     user_prompt=user_prompt,
@@ -413,10 +479,20 @@ async def run_phase3_double_reading(
                     confirmations.append(conf)
 
     if client is not None:
-        await _execute_with_client(client)
+        await _execute_with_clients(client, client)
     else:
-        async with OpenAICompatLLMClient(cfg) as owned_client:
-            await _execute_with_client(owned_client)
+        cfg_p2 = cfg.for_pass2()
+        same_endpoint = (
+            cfg_p2.base_url == cfg.base_url
+            and cfg_p2.api_key == cfg.api_key
+            and cfg_p2.disable_thinking == cfg.disable_thinking
+        )
+        if same_endpoint:
+            async with OpenAICompatLLMClient(cfg) as owned_client:
+                await _execute_with_clients(owned_client, owned_client)
+        else:
+            async with OpenAICompatLLMClient(cfg) as c1, OpenAICompatLLMClient(cfg_p2) as c2:
+                await _execute_with_clients(c1, c2)
 
     confirmed_count = sum(1 for c in confirmations if c.confirmed)
     logger.info(

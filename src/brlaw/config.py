@@ -31,6 +31,9 @@ DEFAULT_LLM_MODEL_PASS1 = "qwen2.5:14b"
 DEFAULT_LLM_MODEL_PASS2 = "qwen2.5:14b"
 DEFAULT_LLM_MAX_CONCURRENCY = 2
 DEFAULT_LLM_TIMEOUT_SECONDS = 120.0
+DEFAULT_LLM_MAX_TOKENS = 4096
+DEFAULT_LLM_DISABLE_THINKING_PASS1 = True
+DEFAULT_LLM_DISABLE_THINKING_PASS2 = False
 DEFAULT_LLM_TEMPERATURE = 0.0
 MAX_HTTP_RETRIES = 4
 RETRY_BACKOFF_BASE_SECONDS = 1.5
@@ -77,13 +80,26 @@ LEAN_EVAL_TIMEOUT_SECONDS = _parse_env_float(
     "LEAN_EVAL_TIMEOUT_SECONDS", DEFAULT_LEAN_EVAL_TIMEOUT_SECONDS
 )
 
-# Phase 3 semantic double-reading (OpenRouter, Ollama, vLLM, or any OpenAI-compatible endpoint)
+# Phase 3 semantic double-reading (NVIDIA NIM, OpenRouter, Ollama, or any OpenAI-compatible endpoint)
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", DEFAULT_LLM_BASE_URL).strip().rstrip("/")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "").strip()
 LLM_MODEL_PASS1 = os.getenv("LLM_MODEL_PASS1", DEFAULT_LLM_MODEL_PASS1).strip()
+LLM_PASS2_BASE_URL = os.getenv("LLM_PASS2_BASE_URL", "").strip().rstrip("/") or LLM_BASE_URL
+LLM_PASS2_API_KEY = os.getenv("LLM_PASS2_API_KEY", "").strip() or LLM_API_KEY
 LLM_MODEL_PASS2 = os.getenv("LLM_MODEL_PASS2", DEFAULT_LLM_MODEL_PASS2).strip()
 LLM_MAX_CONCURRENCY = _parse_env_int("LLM_MAX_CONCURRENCY", DEFAULT_LLM_MAX_CONCURRENCY)
 LLM_TIMEOUT_SECONDS = _parse_env_float("LLM_TIMEOUT_SECONDS", DEFAULT_LLM_TIMEOUT_SECONDS)
+LLM_MAX_TOKENS = _parse_env_int("LLM_MAX_TOKENS", DEFAULT_LLM_MAX_TOKENS)
+LLM_DISABLE_THINKING_PASS1 = os.getenv("LLM_DISABLE_THINKING_PASS1", "true").strip().lower() in {
+    "1",
+    "true",
+    "yes",
+}
+LLM_DISABLE_THINKING_PASS2 = os.getenv("LLM_DISABLE_THINKING_PASS2", "false").strip().lower() in {
+    "1",
+    "true",
+    "yes",
+}
 LLM_SITE_URL = os.getenv("LLM_SITE_URL", "https://github.com/bruno-lambreht/lean-br-law").strip()
 LLM_APP_NAME = os.getenv("LLM_APP_NAME", "lean-br-law").strip()
 

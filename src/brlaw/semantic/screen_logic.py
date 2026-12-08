@@ -11,6 +11,7 @@ import aiofiles
 
 from brlaw.config import BUILD_SEMANTIC_DIR
 from brlaw.models import ActDocument, Article, FaultKind, FaultRecord, Status
+from brlaw.parser.lc95 import PARENTHETICAL_NOTE_RE
 from brlaw.parser.references import clip_quote, stable_fault_id
 from brlaw.semantic.double_read import Pass2Confirmation
 
@@ -18,6 +19,19 @@ logger = logging.getLogger(__name__)
 
 LOGIC_SCREEN_FILE = "logic_screen.jsonl"
 MIN_VERIFIED_QUOTE_CHARS = 12
+REPEATED_WORD_RE = re.compile(r"\b([a-zà-ÿ]{2,})\s+\1\b", re.IGNORECASE)
+ARTIFACT_REASON_RE = re.compile(
+    r"(?:estrutura\s+do\s+json|chave\s+['\"]sujeito['\"]|"
+    r"t[íi]tulo\s+d[eo]\s+(?:se[çc][ãa]o|cap[íi]tulo|t[íi]tulo|art\.?)|"
+    r"ementa\s+do\s+art\.?|rubrico\s+do\s+art\.?|res[íi]duo\s+editorial|"
+    r"nota\s+(?:de\s+inclus[ãa]o|de\s+renumera[çc][ãa]o|editorial)|"
+    r"inclu[íi]do\s+dada|red[aã]o\s+dada|espa[çc]o\s+entre\s+['\"]lei['\"]|"
+    r"sem\s+o\s+indicador\s+ordinal|s[íi]mbolo\s+de\s+grau|"
+    r"incisos\s+s[ãa]o\s+subdivis[õo]es\s+do\s+artigo,\s+n[ãa]o\s+do\s+caput|"
+    r"sem\s+espa[çc]o\s+ap[óo]s\s+o\s+par[êe]ntese|"
+    r"possui\s+apenas\s+caput,\s+sem\s+par[áa]grafos)",
+    re.IGNORECASE,
+)
 
 
 @dataclass
@@ -93,6 +107,8 @@ async def screen_confirmed_candidates(
         "dropped_inactive": 0,
         "dropped_quote_mismatch": 0,
         "dropped_invalid_kind": 0,
+        "dropped_editorial_or_artifact": 0,
+        "dropped_unverified_repeat": 0,
     }
 
     for conf in confirmations:
@@ -197,6 +213,45 @@ async def screen_confirmed_candidates(
                     drop_reason="quote_not_in_official_text",
                     quote_found_in_unit=False,
                     quote_found_in_article=False,
+                    unit_status=unit_status.value,
+                )
+            )
+            continue
+
+        # Deterministic precision guards: reject Planalto editorial-note-only complaints,
+        # parser section-title artifacts, and mislabeled repeated-word claims without a real duplicate.
+        stripped_quote = normalize_for_quote_match(PARENTHETICAL_NOTE_RE.sub(" ", conf.words))
+        if ARTIFACT_REASON_RE.search(conf.reason) or len(stripped_quote) < MIN_VERIFIED_QUOTE_CHARS:
+            stats["dropped_editorial_or_artifact"] += 1
+            records.append(
+                LogicScreeningRecord(
+                    candidate_id=conf.candidate_id,
+                    act_id=conf.act_id,
+                    art_num=conf.art_num,
+                    sub_path=conf.sub_path,
+                    kind=conf.kind,
+                    accepted=False,
+                    drop_reason="editorial_note_or_artifact",
+                    quote_found_in_unit=in_unit,
+                    quote_found_in_article=in_article,
+                    unit_status=unit_status.value,
+                )
+            )
+            continue
+
+        if fault_kind == FaultKind.PALAVRA_REPETIDA and not REPEATED_WORD_RE.search(stripped_quote):
+            stats["dropped_unverified_repeat"] += 1
+            records.append(
+                LogicScreeningRecord(
+                    candidate_id=conf.candidate_id,
+                    act_id=conf.act_id,
+                    art_num=conf.art_num,
+                    sub_path=conf.sub_path,
+                    kind=conf.kind,
+                    accepted=False,
+                    drop_reason="no_repeated_word_in_quote",
+                    quote_found_in_unit=in_unit,
+                    quote_found_in_article=in_article,
                     unit_status=unit_status.value,
                 )
             )

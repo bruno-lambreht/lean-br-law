@@ -13,34 +13,37 @@
     "external_out_of_mvp_skipped": 261
   },
   "faults": {
-    "total": 179,
+    "total": 195,
     "proved_in_lean": 105,
-    "mechanical_or_recorded": 74,
+    "mechanical_or_recorded": 90,
     "by_kind": {
       "remissaoInativa": 67,
       "moedaExtinta": 52,
-      "remissaoErrada": 16,
+      "remissaoErrada": 18,
       "remissaoInexistente": 16,
+      "palavraFaltante": 12,
       "prazoVencido": 11,
       "orgaoExtinto": 6,
       "pontuacao": 3,
       "inconstitucionalSTFNoTexto": 2,
       "designacaoDuplicada": 2,
+      "valorDivergente": 2,
       "palavraRepetida": 1,
       "saltoNumeracao": 1,
       "definicaoConflitante": 1,
       "definicaoCircular": 1
     },
     "by_family": {
-      "referencia": 99,
+      "referencia": 101,
       "obsolescencia": 71,
-      "redacao": 4,
+      "redacao": 18,
       "numeracao": 3,
       "logica": 2
     },
     "by_basis": {
       "proved_in_lean": 105,
       "mechanical": 70,
+      "second_read": 16,
       "stf_note": 2,
       "definition_check": 2
     },
@@ -48,6 +51,7 @@
       "mecanico": 71,
       "inativo": 67,
       "nivelErrado": 16,
+      "leituraDupla": 16,
       "ausente": 13,
       "foraDoIndice": 3,
       "parenteses": 3,
@@ -65,7 +69,7 @@
       "subdivisions": 2979,
       "revoked_articles": 10,
       "vetoed_articles": 0,
-      "faults": 19,
+      "faults": 20,
       "proved_faults": 11
     },
     {
@@ -95,7 +99,7 @@
       "subdivisions": 2852,
       "revoked_articles": 1,
       "vetoed_articles": 3,
-      "faults": 2,
+      "faults": 3,
       "proved_faults": 2
     },
     {
@@ -125,7 +129,7 @@
       "subdivisions": 1919,
       "revoked_articles": 182,
       "vetoed_articles": 2,
-      "faults": 33,
+      "faults": 38,
       "proved_faults": 9
     },
     {
@@ -135,7 +139,7 @@
       "subdivisions": 342,
       "revoked_articles": 0,
       "vetoed_articles": 12,
-      "faults": 1,
+      "faults": 2,
       "proved_faults": 1
     },
     {
@@ -145,7 +149,7 @@
       "subdivisions": 203,
       "revoked_articles": 13,
       "vetoed_articles": 0,
-      "faults": 7,
+      "faults": 8,
       "proved_faults": 6
     },
     {
@@ -305,7 +309,7 @@
       "subdivisions": 1240,
       "revoked_articles": 0,
       "vetoed_articles": 2,
-      "faults": 2,
+      "faults": 3,
       "proved_faults": 1
     },
     {
@@ -335,7 +339,7 @@
       "subdivisions": 923,
       "revoked_articles": 20,
       "vetoed_articles": 0,
-      "faults": 5,
+      "faults": 8,
       "proved_faults": 2
     },
     {
@@ -345,7 +349,7 @@
       "subdivisions": 39,
       "revoked_articles": 0,
       "vetoed_articles": 2,
-      "faults": 2,
+      "faults": 3,
       "proved_faults": 2
     },
     {
@@ -355,14 +359,14 @@
       "subdivisions": 259,
       "revoked_articles": 2,
       "vetoed_articles": 1,
-      "faults": 0,
+      "faults": 2,
       "proved_faults": 0
     }
   ],
   "provenance": {
     "by_category": {
-      "original": 76,
-      "reforma": 101,
+      "original": 80,
+      "reforma": 113,
       "stf": 2
     },
     "proved_by_category": {
@@ -384,6 +388,10 @@
         "faults": 6
       },
       {
+        "law": "Lei nº 6.386, de 9.12.1976",
+        "faults": 6
+      },
+      {
         "law": "Emenda Constitucional nº 126, de 2022",
         "faults": 4
       },
@@ -396,6 +404,10 @@
         "faults": 4
       },
       {
+        "law": "Emenda Constitucional nº 132, de 2023",
+        "faults": 3
+      },
+      {
         "law": "Lei nº 11.719, de 2008",
         "faults": 3
       },
@@ -406,10 +418,6 @@
       {
         "law": "Lei Complementar nº 131, de 2009",
         "faults": 3
-      },
-      {
-        "law": "Emenda Constitucional nº 132, de 2023",
-        "faults": 2
       },
       {
         "law": "Lei nº 9.714, de 1998",
@@ -425,10 +433,6 @@
       },
       {
         "law": "Lei Complementar nº 227, de 2026",
-        "faults": 2
-      },
-      {
-        "law": "Lei nº 14.229, de 2021",
         "faults": 2
       }
     ],
@@ -560,12 +564,16 @@
         "faults": 30
       },
       {
+        "decade": "1950s",
+        "faults": 1
+      },
+      {
         "decade": "1960s",
-        "faults": 14
+        "faults": 17
       },
       {
         "decade": "1970s",
-        "faults": 6
+        "faults": 10
       },
       {
         "decade": "1980s",
@@ -573,7 +581,7 @@
       },
       {
         "decade": "1990s",
-        "faults": 30
+        "faults": 32
       },
       {
         "decade": "2000s",
@@ -581,11 +589,11 @@
       },
       {
         "decade": "2010s",
-        "faults": 22
+        "faults": 25
       },
       {
         "decade": "2020s",
-        "faults": 31
+        "faults": 33
       }
     ]
   },
@@ -991,6 +999,14 @@
     },
     "broken_ref_rates": [
       {
+        "act_id": "lei-1990-8072",
+        "short_name": "Lei 8.072/1990",
+        "valid_refs": 15,
+        "broken_refs": 3,
+        "total_refs": 18,
+        "broken_rate_pct": 16.67
+      },
+      {
         "act_id": "lei-1964-4595",
         "short_name": "Lei 4.595/1964",
         "valid_refs": 35,
@@ -1005,14 +1021,6 @@
         "broken_refs": 12,
         "total_refs": 98,
         "broken_rate_pct": 12.24
-      },
-      {
-        "act_id": "lei-1990-8072",
-        "short_name": "Lei 8.072/1990",
-        "valid_refs": 15,
-        "broken_refs": 2,
-        "total_refs": 17,
-        "broken_rate_pct": 11.76
       },
       {
         "act_id": "lei-1997-9503",
@@ -1127,20 +1135,20 @@
         "broken_rate_pct": 1.15
       },
       {
+        "act_id": "lei-2015-13105",
+        "short_name": "CPC",
+        "valid_refs": 281,
+        "broken_refs": 3,
+        "total_refs": 284,
+        "broken_rate_pct": 1.06
+      },
+      {
         "act_id": "lei-2021-14133",
         "short_name": "Lei 14.133/2021",
         "valid_refs": 121,
         "broken_refs": 1,
         "total_refs": 122,
         "broken_rate_pct": 0.82
-      },
-      {
-        "act_id": "lei-2015-13105",
-        "short_name": "CPC",
-        "valid_refs": 281,
-        "broken_refs": 2,
-        "total_refs": 283,
-        "broken_rate_pct": 0.71
       },
       {
         "act_id": "lei-2005-11101",
@@ -1449,31 +1457,49 @@
       ]
     },
     "integrity": {
-      "fault_sites_valid": 179,
-      "fault_sites_total": 179,
+      "fault_sites_valid": 195,
+      "fault_sites_total": 195,
       "parens_exact_match": 3,
       "parens_total": 3,
       "struck_revoked_stubs_preserved": 118
     }
   },
   "rules": {
-    "rule_modules": 29,
-    "covered_articles": 831,
-    "total_norms": 1088,
+    "rule_modules": 30,
+    "covered_articles": 896,
+    "total_norms": 2731,
     "by_kind": {
-      "sancao": 477,
-      "proibicao": 201,
-      "direito": 146,
-      "definicao": 130,
-      "dever": 64,
-      "competencia": 50,
-      "isencao": 20
+      "sancao": 550,
+      "procedimento": 520,
+      "definicao": 371,
+      "proibicao": 347,
+      "competencia": 310,
+      "direito": 209,
+      "dever": 194,
+      "permissao": 100,
+      "isencao": 76,
+      "outro": 36,
+      "revogacao": 15,
+      "vigencia": 2,
+      "finalidade": 1
     }
   },
   "phase3": {
-    "enabled": false,
-    "pass1_articles_read": 0,
-    "pass2_confirmed": 0,
-    "screened_accepted": 0
+    "enabled": true,
+    "pass1_articles_read": 86,
+    "pass2_total_checked": 157,
+    "pass2_confirmed": 41,
+    "screened_accepted": 16,
+    "screening_stats": {
+      "confirmed_in": 41,
+      "accepted": 16,
+      "dropped_unconfirmed": 116,
+      "dropped_missing_site": 0,
+      "dropped_inactive": 0,
+      "dropped_quote_mismatch": 2,
+      "dropped_invalid_kind": 0,
+      "dropped_editorial_or_artifact": 21,
+      "dropped_unverified_repeat": 2
+    }
   }
 }

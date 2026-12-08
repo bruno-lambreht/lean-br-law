@@ -31,11 +31,11 @@
     saltoNumeracao: { name: "Salto de numeração", family: "numeracao", style: "is-fault" },
     definicaoConflitante: { name: "Definição conflitante", family: "logica", style: "is-warn" },
     definicaoCircular: { name: "Definição circular", family: "logica", style: "is-warn" },
-    regraConflitante: { name: "Regra conflitante (2ª leitura)", family: "logica", style: "is-fault" },
-    numeroConflitante: { name: "Números conflitantes (2ª leitura)", family: "logica", style: "is-fault" },
-    condicaoVazia: { name: "Condição vazia (2ª leitura)", family: "logica", style: "is-fault" },
-    substituicao: { name: "Substituição / deslize textual", family: "redacao", style: "is-warn" },
-    palavraFaltante: { name: "Palavra faltante", family: "redacao", style: "is-warn" },
+    contradicao: { name: "Regras conflitantes (2ª leitura)", family: "logica", style: "is-fault" },
+    condicaoImpossivel: { name: "Condição vazia / impossível (2ª leitura)", family: "logica", style: "is-fault" },
+    regraInvertida: { name: "Regra invertida / substituição (2ª leitura)", family: "logica", style: "is-fault" },
+    lacuna: { name: "Lacuna normativa (2ª leitura)", family: "logica", style: "is-warn" },
+    palavraFaltante: { name: "Palavra faltante (2ª leitura)", family: "redacao", style: "is-warn" },
   };
 
   const RULE_KIND_META = {
@@ -168,9 +168,13 @@
   );
   setText("kpi-refs", fmt.format(refs.valid_live_proved));
   setText("kpi-faults-proved", fmt.format(faults.proved_in_lean));
+  const secondReadCount = faults.by_basis?.second_read || 0;
+  const nonLeanNonLlm = Math.max(0, faults.mechanical_or_recorded - secondReadCount);
   setText(
     "kpi-faults-sub",
-    `${fmt.format(faults.total)} totais (${fmt.format(faults.mechanical_or_recorded)} mecânicas, definições ou STF)`
+    secondReadCount > 0
+      ? `${fmt.format(faults.total)} totais (${fmt.format(nonLeanNonLlm)} mecânicas/STF · ${fmt.format(secondReadCount)} Fase 3 LLM)`
+      : `${fmt.format(faults.total)} totais (${fmt.format(faults.mechanical_or_recorded)} mecânicas, definições ou STF)`
   );
   setText("kpi-pl-count", fmt.format(data.plLint.length));
   setText("kpi-pl-sub", `${plWithLean} com falha provada pelo kernel Lean 4`);
@@ -628,7 +632,8 @@
         if (family !== "all" && f.family !== family) return false;
         if (kind !== "all" && f.kind !== kind) return false;
         if (proof === "lean" && !f.proved_in_lean) return false;
-        if (proof === "mech" && f.proved_in_lean) return false;
+        if (proof === "second_read" && f.basis !== "second_read") return false;
+        if (proof === "mech" && (f.proved_in_lean || f.basis === "second_read")) return false;
         if (q) {
           const hay = normalizeSearch(
             `${ACT_LABELS[f.act_id] || f.act_id} ${f.art_num} ${f.sub_path} ${f.note} ${f.words} ${f.origin_law || ""}`
@@ -667,6 +672,8 @@
             ? `<span class="tag is-fault"><span class="dot"></span>Lean (${escapeHtml(f.evidence_kind)})</span>`
             : f.evidence_kind === "inconstitucionalSTF"
             ? `<span class="tag is-fault"><span class="dot"></span>STF</span>`
+            : f.evidence_kind === "leituraDupla"
+            ? `<span class="tag is-warn"><span class="dot"></span>Fase 3 (leitura dupla)</span>`
             : `<span class="tag is-warn"><span class="dot"></span>${escapeHtml(f.evidence_kind)}</span>`;
 
           const leanLink = f.lean_file
