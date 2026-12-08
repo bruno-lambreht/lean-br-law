@@ -94,7 +94,7 @@ def art_74 : Art := { id := "dl-1941-3689:74", status := .vigente, subs := [("p-
 def art_75 : Art := { id := "dl-1941-3689:75", status := .vigente, subs := [("p-unico", .vigente)] }
 def art_76 : Art := { id := "dl-1941-3689:76", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente)] }
 def art_77 : Art := { id := "dl-1941-3689:77", status := .vigente, subs := [("I", .vigente), ("II", .vigente)] }
-def art_78 : Art := { id := "dl-1941-3689:78", status := .vigente, subs := [("I", .vigente), ("I/a", .vigente), ("I/b", .vigente), ("I/c", .vigente), ("III", .vigente), ("IV", .vigente)] }
+def art_78 : Art := { id := "dl-1941-3689:78", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("II/a", .vigente), ("II/b", .vigente), ("II/c", .vigente), ("III", .vigente), ("IV", .vigente)] }
 def art_79 : Art := { id := "dl-1941-3689:79", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-2", .vigente)] }
 def art_80 : Art := { id := "dl-1941-3689:80", status := .vigente, subs := [] }
 def art_81 : Art := { id := "dl-1941-3689:81", status := .vigente, subs := [("p-unico", .vigente)] }
@@ -251,7 +251,7 @@ def art_222_A : Art := { id := "dl-1941-3689:222-A", status := .vigente, subs :=
 def art_223 : Art := { id := "dl-1941-3689:223", status := .vigente, subs := [("p-unico", .vigente)] }
 def art_224 : Art := { id := "dl-1941-3689:224", status := .vigente, subs := [] }
 def art_225 : Art := { id := "dl-1941-3689:225", status := .vigente, subs := [] }
-def art_226 : Art := { id := "dl-1941-3689:226", status := .vigente, subs := [("I", .vigente), ("III", .vigente), ("IV", .vigente), ("p-unico", .vigente)] }
+def art_226 : Art := { id := "dl-1941-3689:226", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("p-unico", .vigente)] }
 def art_227 : Art := { id := "dl-1941-3689:227", status := .vigente, subs := [] }
 def art_228 : Art := { id := "dl-1941-3689:228", status := .vigente, subs := [] }
 def art_229 : Art := { id := "dl-1941-3689:229", status := .vigente, subs := [("p-unico", .vigente)] }
@@ -279,7 +279,7 @@ def art_250 : Art := { id := "dl-1941-3689:250", status := .vigente, subs := [("
 def art_251 : Art := { id := "dl-1941-3689:251", status := .vigente, subs := [] }
 def art_252 : Art := { id := "dl-1941-3689:252", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente)] }
 def art_253 : Art := { id := "dl-1941-3689:253", status := .vigente, subs := [] }
-def art_254 : Art := { id := "dl-1941-3689:254", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente)] }
+def art_254 : Art := { id := "dl-1941-3689:254", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente)] }
 def art_255 : Art := { id := "dl-1941-3689:255", status := .vigente, subs := [] }
 def art_256 : Art := { id := "dl-1941-3689:256", status := .vigente, subs := [] }
 def art_257 : Art := { id := "dl-1941-3689:257", status := .vigente, subs := [("I", .vigente), ("II", .vigente)] }
@@ -386,7 +386,7 @@ def art_350_B : Art := { id := "dl-1941-3689:350-B", status := .vigente, subs :=
 def art_351 : Art := { id := "dl-1941-3689:351", status := .vigente, subs := [] }
 def art_352 : Art := { id := "dl-1941-3689:352", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("VII", .vigente)] }
 def art_353 : Art := { id := "dl-1941-3689:353", status := .vigente, subs := [] }
-def art_354 : Art := { id := "dl-1941-3689:354", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("IV", .vigente)] }
+def art_354 : Art := { id := "dl-1941-3689:354", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente)] }
 def art_355 : Art := { id := "dl-1941-3689:355", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
 def art_356 : Art := { id := "dl-1941-3689:356", status := .vigente, subs := [] }
 def art_357 : Art := { id := "dl-1941-3689:357", status := .vigente, subs := [("I", .vigente), ("II", .vigente)] }
@@ -697,7 +697,7 @@ def art_653 : Art := { id := "dl-1941-3689:653", status := .vigente, subs := [("
 def art_654 : Art := { id := "dl-1941-3689:654", status := .vigente, subs := [("p-1", .vigente), ("p-1/a", .vigente), ("p-1/b", .vigente), ("p-1/c", .vigente), ("p-2", .vigente)] }
 def art_655 : Art := { id := "dl-1941-3689:655", status := .vigente, subs := [] }
 def art_656 : Art := { id := "dl-1941-3689:656", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_657 : Art := { id := "dl-1941-3689:657", status := .vigente, subs := [("I", .vigente), ("III", .vigente), ("p-unico", .vigente)] }
+def art_657 : Art := { id := "dl-1941-3689:657", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("p-unico", .vigente)] }
 def art_658 : Art := { id := "dl-1941-3689:658", status := .vigente, subs := [] }
 def art_659 : Art := { id := "dl-1941-3689:659", status := .vigente, subs := [] }
 def art_660 : Art := { id := "dl-1941-3689:660", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente)] }
@@ -716,7 +716,7 @@ def art_672 : Art := { id := "dl-1941-3689:672", status := .vigente, subs := [("
 def art_673 : Art := { id := "dl-1941-3689:673", status := .vigente, subs := [] }
 def art_674 : Art := { id := "dl-1941-3689:674", status := .vigente, subs := [("p-unico", .vigente)] }
 def art_675 : Art := { id := "dl-1941-3689:675", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
-def art_676 : Art := { id := "dl-1941-3689:676", status := .vigente, subs := [("I", .vigente), ("III", .vigente), ("p-unico", .vigente)] }
+def art_676 : Art := { id := "dl-1941-3689:676", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("p-unico", .vigente)] }
 def art_677 : Art := { id := "dl-1941-3689:677", status := .vigente, subs := [] }
 def art_678 : Art := { id := "dl-1941-3689:678", status := .vigente, subs := [] }
 def art_679 : Art := { id := "dl-1941-3689:679", status := .vigente, subs := [] }

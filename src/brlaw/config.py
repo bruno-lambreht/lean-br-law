@@ -1,12 +1,16 @@
 from __future__ import annotations
 
+import logging
 import os
+import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 load_dotenv()
+
+logger = logging.getLogger(__name__)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_RAW_DIR = REPO_ROOT / "data" / "raw"
@@ -19,6 +23,7 @@ LEAN_FAULTS_DIR = REPO_ROOT / "BrLaw" / "Faults"
 DEFAULT_HTTP_TIMEOUT_SECONDS = 30.0
 DEFAULT_HTTP_MAX_CONCURRENCY = 2
 DEFAULT_PLANALTO_CRAWL_DELAY_SECONDS = 0.8
+DEFAULT_LEAN_EVAL_TIMEOUT_SECONDS = 60.0
 MAX_HTTP_RETRIES = 4
 RETRY_BACKOFF_BASE_SECONDS = 1.5
 MAX_ARTS_PER_INDEX_PART = 80
@@ -26,11 +31,58 @@ MAX_QUOTE_LENGTH_CHARS = 240
 MIN_EXPIRED_YEAR = 1988
 MAX_EXPIRED_YEAR = 2024
 
-HTTP_TIMEOUT_SECONDS = float(os.getenv("HTTP_TIMEOUT_SECONDS", str(DEFAULT_HTTP_TIMEOUT_SECONDS)))
-HTTP_MAX_CONCURRENCY = int(os.getenv("HTTP_MAX_CONCURRENCY", str(DEFAULT_HTTP_MAX_CONCURRENCY)))
-PLANALTO_CRAWL_DELAY_SECONDS = float(
-    os.getenv("PLANALTO_CRAWL_DELAY_SECONDS", str(DEFAULT_PLANALTO_CRAWL_DELAY_SECONDS))
+
+def _parse_env_float(name: str, default: float) -> float:
+    raw = os.getenv(name)
+    if raw is None or not raw.strip():
+        return default
+    try:
+        value = float(raw)
+        if value <= 0:
+            raise ValueError("must be > 0")
+        return value
+    except ValueError as exc:
+        logger.warning("Invalid float env var %s=%r (%s); falling back to %s", name, raw, exc, default)
+        return default
+
+
+def _parse_env_int(name: str, default: int) -> int:
+    raw = os.getenv(name)
+    if raw is None or not raw.strip():
+        return default
+    try:
+        value = int(raw)
+        if value <= 0:
+            raise ValueError("must be > 0")
+        return value
+    except ValueError as exc:
+        logger.warning("Invalid int env var %s=%r (%s); falling back to %s", name, raw, exc, default)
+        return default
+
+
+HTTP_TIMEOUT_SECONDS = _parse_env_float("HTTP_TIMEOUT_SECONDS", DEFAULT_HTTP_TIMEOUT_SECONDS)
+HTTP_MAX_CONCURRENCY = _parse_env_int("HTTP_MAX_CONCURRENCY", DEFAULT_HTTP_MAX_CONCURRENCY)
+PLANALTO_CRAWL_DELAY_SECONDS = _parse_env_float(
+    "PLANALTO_CRAWL_DELAY_SECONDS", DEFAULT_PLANALTO_CRAWL_DELAY_SECONDS
 )
+LEAN_EVAL_TIMEOUT_SECONDS = _parse_env_float(
+    "LEAN_EVAL_TIMEOUT_SECONDS", DEFAULT_LEAN_EVAL_TIMEOUT_SECONDS
+)
+
+
+def get_lake_executable() -> str:
+    """Resolve Lean 4 `lake` binary across Windows, macOS, and Linux."""
+    env_override = os.getenv("LEAN_LAKE_BIN", "").strip()
+    if env_override:
+        return env_override
+    for candidate in (
+        Path.home() / ".elan" / "bin" / "lake.exe",
+        Path.home() / ".elan" / "bin" / "lake",
+    ):
+        if candidate.exists():
+            return str(candidate)
+    return shutil.which("lake") or "lake"
+
 
 PLANALTO_REQUEST_HEADERS: dict[str, str] = {
     "User-Agent": (
@@ -52,8 +104,12 @@ class ActSpec:
     planalto_url: str
     aliases: tuple[str, ...]
     law_number_patterns: tuple[str, ...]
+    enactment_year: int = 0
 
 
+# Architectural note: Negative lookaheads on historical charters/codes (e.g. "Constituição de 1967",
+# "Código Civil de 1916", "Código de Processo Civil de 1973", "Código Penal Militar") prevent
+# cross-reference resolution from misbinding historical mentions to the modern in-force statutes.
 MVP_ACTS: tuple[ActSpec, ...] = (
     ActSpec(
         act_id="cf-1988",
@@ -62,7 +118,11 @@ MVP_ACTS: tuple[ActSpec, ...] = (
         title="Constituição da República Federativa do Brasil de 1988",
         planalto_url="https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
         aliases=("constituição federal", "constituição da república", "constituição", "cf/88", "cf/1988", "crfb"),
-        law_number_patterns=(r"constitui[çc][ãa]o(?:\s+federal|\s+da\s+rep[úu]blica)?",),
+        law_number_patterns=(
+            r"constitui[çc][ãa]o(?:\s+federal|\s+da\s+rep[úu]blica)?"
+            r"(?!\s+(?:estadual|d[oe]\s+estado|anterior|de\s+(?:18\d\d|19[0-7]\d|198[0-7])))",
+        ),
+        enactment_year=1988,
     ),
     ActSpec(
         act_id="lei-2002-10406",
@@ -71,7 +131,11 @@ MVP_ACTS: tuple[ActSpec, ...] = (
         title="Código Civil (Lei nº 10.406, de 10 de janeiro de 2002)",
         planalto_url="https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
         aliases=("código civil", "lei nº 10.406", "lei 10.406"),
-        law_number_patterns=(r"c[óo]digo\s+civil", r"lei\s+(?:n[ºo°\.]*\s*)?10\.?406(?:/2002|\s*,?\s*de\s+[\w\s]*2002)?"),
+        law_number_patterns=(
+            r"c[óo]digo\s+civil(?!\s+(?:anterior|de\s+1916|\(lei\s+n[ºo°\.]*\s*3\.?071))",
+            r"lei\s+(?:n[ºo°\.,]*\s*)?10\.?406(?:/2002|\s*,?\s*de\s+[\w\s]*2002)?",
+        ),
+        enactment_year=2002,
     ),
     ActSpec(
         act_id="dl-1940-2848",
@@ -81,9 +145,10 @@ MVP_ACTS: tuple[ActSpec, ...] = (
         planalto_url="https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
         aliases=("código penal", "decreto-lei nº 2.848", "decreto-lei 2.848"),
         law_number_patterns=(
-            r"c[óo]digo\s+penal",
-            r"decreto-lei\s+(?:n[ºo°\.]*\s*)?2\.?848(?:/1940|\s*,?\s*de\s+[\w\s]*1940)?",
+            r"c[óo]digo\s+penal(?!\s+militar)",
+            r"decreto-lei\s+(?:n[ºo°\.,]*\s*)?2\.?848(?:/1940|\s*,?\s*de\s+[\w\s]*1940)?",
         ),
+        enactment_year=1940,
     ),
     ActSpec(
         act_id="lei-2015-13105",
@@ -93,9 +158,10 @@ MVP_ACTS: tuple[ActSpec, ...] = (
         planalto_url="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
         aliases=("código de processo civil", "lei nº 13.105", "lei 13.105"),
         law_number_patterns=(
-            r"c[óo]digo\s+de\s+processo\s+civil",
-            r"lei\s+(?:n[ºo°\.]*\s*)?13\.?105(?:/2015|\s*,?\s*de\s+[\w\s]*2015)?",
+            r"c[óo]digo\s+de\s+processo\s+civil(?!\s+(?:anterior|de\s+(?:1939|1973)|\(lei\s+n[ºo°\.]*\s*5\.?869))",
+            r"lei\s+(?:n[ºo°\.,]*\s*)?13\.?105(?:/2015|\s*,?\s*de\s+[\w\s]*2015)?",
         ),
+        enactment_year=2015,
     ),
     ActSpec(
         act_id="dl-1941-3689",
@@ -105,9 +171,10 @@ MVP_ACTS: tuple[ActSpec, ...] = (
         planalto_url="https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm",
         aliases=("código de processo penal", "decreto-lei nº 3.689", "decreto-lei 3.689"),
         law_number_patterns=(
-            r"c[óo]digo\s+de\s+processo\s+penal",
-            r"decreto-lei\s+(?:n[ºo°\.]*\s*)?3\.?689(?:/1941|\s*,?\s*de\s+[\w\s]*1941)?",
+            r"c[óo]digo\s+de\s+processo\s+penal(?!\s+militar)",
+            r"decreto-lei\s+(?:n[ºo°\.,]*\s*)?3\.?689(?:/1941|\s*,?\s*de\s+[\w\s]*1941)?",
         ),
+        enactment_year=1941,
     ),
     ActSpec(
         act_id="lei-1966-5172",
@@ -118,8 +185,9 @@ MVP_ACTS: tuple[ActSpec, ...] = (
         aliases=("código tributário nacional", "lei nº 5.172", "lei 5.172"),
         law_number_patterns=(
             r"c[óo]digo\s+tribut[áa]rio\s+nacional",
-            r"lei\s+(?:n[ºo°\.]*\s*)?5\.?172(?:/1966|\s*,?\s*de\s+[\w\s]*1966)?",
+            r"lei\s+(?:n[ºo°\.,]*\s*)?5\.?172(?:/1966|\s*,?\s*de\s+[\w\s]*1966)?",
         ),
+        enactment_year=1966,
     ),
     ActSpec(
         act_id="dl-1943-5452",
@@ -131,8 +199,9 @@ MVP_ACTS: tuple[ActSpec, ...] = (
         law_number_patterns=(
             r"consolida[çc][ãa]o\s+das\s+leis\s+do\s+trabalho",
             r"\bclt\b",
-            r"decreto-lei\s+(?:n[ºo°\.]*\s*)?5\.?452(?:/1943|\s*,?\s*de\s+[\w\s]*1943)?",
+            r"decreto-lei\s+(?:n[ºo°\.,]*\s*)?5\.?452(?:/1943|\s*,?\s*de\s+[\w\s]*1943)?",
         ),
+        enactment_year=1943,
     ),
     ActSpec(
         act_id="lei-1990-8078",
@@ -143,8 +212,9 @@ MVP_ACTS: tuple[ActSpec, ...] = (
         aliases=("código de defesa do consumidor", "lei nº 8.078", "lei 8.078"),
         law_number_patterns=(
             r"c[óo]digo\s+de\s+defesa\s+do\s+consumidor",
-            r"lei\s+(?:n[ºo°\.]*\s*)?8\.?078(?:/1990|\s*,?\s*de\s+[\w\s]*1990)?",
+            r"lei\s+(?:n[ºo°\.,]*\s*)?8\.?078(?:/1990|\s*,?\s*de\s+[\w\s]*1990)?",
         ),
+        enactment_year=1990,
     ),
     ActSpec(
         act_id="lei-1964-4595",
@@ -153,7 +223,8 @@ MVP_ACTS: tuple[ActSpec, ...] = (
         title="Lei do Sistema Financeiro Nacional (Lei nº 4.595, de 31 de dezembro de 1964)",
         planalto_url="https://www.planalto.gov.br/ccivil_03/leis/l4595compilado.htm",
         aliases=("lei nº 4.595", "lei 4.595"),
-        law_number_patterns=(r"lei\s+(?:n[ºo°\.]*\s*)?4\.?595(?:/1964|\s*,?\s*de\s+[\w\s]*1964)?",),
+        law_number_patterns=(r"lei\s+(?:n[ºo°\.,]*\s*)?4\.?595(?:/1964|\s*,?\s*de\s+[\w\s]*1964)?",),
+        enactment_year=1964,
     ),
     ActSpec(
         act_id="lei-2017-13506",
@@ -162,7 +233,8 @@ MVP_ACTS: tuple[ActSpec, ...] = (
         title="Processo Administrativo Sancionador BC/CVM (Lei nº 13.506, de 13 de novembro de 2017)",
         planalto_url="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13506.htm",
         aliases=("lei nº 13.506", "lei 13.506"),
-        law_number_patterns=(r"lei\s+(?:n[ºo°\.]*\s*)?13\.?506(?:/2017|\s*,?\s*de\s+[\w\s]*2017)?",),
+        law_number_patterns=(r"lei\s+(?:n[ºo°\.,]*\s*)?13\.?506(?:/2017|\s*,?\s*de\s+[\w\s]*2017)?",),
+        enactment_year=2017,
     ),
 )
 
@@ -177,8 +249,9 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         law_number_patterns=(
             r"lei\s+de\s+introdu[çc][ãa]o\s+[àa]s\s+normas\s+do\s+direito\s+brasileiro",
             r"\blindb\b",
-            r"decreto-lei\s+(?:n[ºo°\.]*\s*)?4\.?657(?:/1942|\s*,?\s*de\s+[\w\s]*1942)?",
+            r"decreto-lei\s+(?:n[ºo°\.,]*\s*)?4\.?657(?:/1942|\s*,?\s*de\s+[\w\s]*1942)?",
         ),
+        enactment_year=1942,
     ),
     ActSpec(
         act_id="lei-1990-8069",
@@ -192,6 +265,7 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
             r"\beca\b",
             r"lei\s+(?:n[ºo°\.,]*\s*)?8\.?069(?:/1990|\s*,?\s*de\s+[\w\s]*1990)?",
         ),
+        enactment_year=1990,
     ),
     ActSpec(
         act_id="lei-1990-8112",
@@ -200,7 +274,8 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         title="Regime Jurídico dos Servidores Públicos Civis da União (Lei nº 8.112/1990)",
         planalto_url="https://www.planalto.gov.br/ccivil_03/leis/l8112compilado.htm",
         aliases=("lei 8.112", "lei nº 8.112"),
-        law_number_patterns=(r"lei\s+(?:n[ºo°\.]*\s*)?8\.?112(?:/1990|\s*,?\s*de\s+[\w\s]*1990)?",),
+        law_number_patterns=(r"lei\s+(?:n[ºo°\.,]*\s*)?8\.?112(?:/1990|\s*,?\s*de\s+[\w\s]*1990)?",),
+        enactment_year=1990,
     ),
     ActSpec(
         act_id="lei-1992-8429",
@@ -211,8 +286,9 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         aliases=("lei de improbidade administrativa", "lei 8.429"),
         law_number_patterns=(
             r"lei\s+de\s+improbidade\s+administrativa",
-            r"lei\s+(?:n[ºo°\.]*\s*)?8\.?429(?:/1992|\s*,?\s*de\s+[\w\s]*1992)?",
+            r"lei\s+(?:n[ºo°\.,]*\s*)?8\.?429(?:/1992|\s*,?\s*de\s+[\w\s]*1992)?",
         ),
+        enactment_year=1992,
     ),
     ActSpec(
         act_id="lei-1995-9099",
@@ -221,7 +297,8 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         title="Juizados Especiais Cíveis e Criminais (Lei nº 9.099/1995)",
         planalto_url="https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
         aliases=("lei 9.099", "juizados especiais"),
-        law_number_patterns=(r"lei\s+(?:n[ºo°\.]*\s*)?9\.?099(?:/1995|\s*,?\s*de\s+[\w\s]*1995)?",),
+        law_number_patterns=(r"lei\s+(?:n[ºo°\.,]*\s*)?9\.?099(?:/1995|\s*,?\s*de\s+[\w\s]*1995)?",),
+        enactment_year=1995,
     ),
     ActSpec(
         act_id="lei-1997-9503",
@@ -232,8 +309,9 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         aliases=("ctb", "código de trânsito brasileiro"),
         law_number_patterns=(
             r"c[óo]digo\s+de\s+tr[âa]nsito\s+brasileiro",
-            r"lei\s+(?:n[ºo°\.]*\s*)?9\.?503(?:/1997|\s*,?\s*de\s+[\w\s]*1997)?",
+            r"lei\s+(?:n[ºo°\.,]*\s*)?9\.?503(?:/1997|\s*,?\s*de\s+[\w\s]*1997)?",
         ),
+        enactment_year=1997,
     ),
     ActSpec(
         act_id="lei-1999-9784",
@@ -242,7 +320,8 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         title="Processo Administrativo Federal (Lei nº 9.784/1999)",
         planalto_url="https://www.planalto.gov.br/ccivil_03/leis/l9784.htm",
         aliases=("lei 9.784",),
-        law_number_patterns=(r"lei\s+(?:n[ºo°\.]*\s*)?9\.?784(?:/1999|\s*,?\s*de\s+[\w\s]*1999)?",),
+        law_number_patterns=(r"lei\s+(?:n[ºo°\.,]*\s*)?9\.?784(?:/1999|\s*,?\s*de\s+[\w\s]*1999)?",),
+        enactment_year=1999,
     ),
     ActSpec(
         act_id="lc-2000-101",
@@ -253,8 +332,9 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         aliases=("lrf", "lei de responsabilidade fiscal"),
         law_number_patterns=(
             r"lei\s+de\s+responsabilidade\s+fiscal",
-            r"lei\s+complementar\s+(?:n[ºo°\.]*\s*)?101(?:/2000|\s*,?\s*de\s+[\w\s]*2000)?",
+            r"lei\s+complementar\s+(?:n[ºo°\.,]*\s*)?101(?:/2000|\s*,?\s*de\s+[\w\s]*2000)?",
         ),
+        enactment_year=2000,
     ),
     ActSpec(
         act_id="lei-2003-10741",
@@ -265,8 +345,9 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         aliases=("estatuto do idoso", "estatuto da pessoa idosa"),
         law_number_patterns=(
             r"estatuto\s+d[ao]\s+(?:pessoa\s+)?idos[oa]",
-            r"lei\s+(?:n[ºo°\.]*\s*)?10\.?741(?:/2003|\s*,?\s*de\s+[\w\s]*2003)?",
+            r"lei\s+(?:n[ºo°\.,]*\s*)?10\.?741(?:/2003|\s*,?\s*de\s+[\w\s]*2003)?",
         ),
+        enactment_year=2003,
     ),
     ActSpec(
         act_id="lei-2005-11101",
@@ -275,7 +356,8 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         title="Lei de Recuperação Judicial e Falências (Lei nº 11.101/2005)",
         planalto_url="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm",
         aliases=("lei de falências", "lei 11.101"),
-        law_number_patterns=(r"lei\s+(?:n[ºo°\.]*\s*)?11\.?101(?:/2005|\s*,?\s*de\s+[\w\s]*2005)?",),
+        law_number_patterns=(r"lei\s+(?:n[ºo°\.,]*\s*)?11\.?101(?:/2005|\s*,?\s*de\s+[\w\s]*2005)?",),
+        enactment_year=2005,
     ),
     ActSpec(
         act_id="lei-2006-11340",
@@ -286,8 +368,9 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         aliases=("lei maria da penha", "lei 11.340"),
         law_number_patterns=(
             r"lei\s+maria\s+da\s+penha",
-            r"lei\s+(?:n[ºo°\.]*\s*)?11\.?340(?:/2006|\s*,?\s*de\s+[\w\s]*2006)?",
+            r"lei\s+(?:n[ºo°\.,]*\s*)?11\.?340(?:/2006|\s*,?\s*de\s+[\w\s]*2006)?",
         ),
+        enactment_year=2006,
     ),
     ActSpec(
         act_id="lei-2006-11343",
@@ -296,7 +379,8 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         title="Lei de Drogas / SISNAD (Lei nº 11.343/2006)",
         planalto_url="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm",
         aliases=("lei de drogas", "lei 11.343"),
-        law_number_patterns=(r"lei\s+(?:n[ºo°\.]*\s*)?11\.?343(?:/2006|\s*,?\s*de\s+[\w\s]*2006)?",),
+        law_number_patterns=(r"lei\s+(?:n[ºo°\.,]*\s*)?11\.?343(?:/2006|\s*,?\s*de\s+[\w\s]*2006)?",),
+        enactment_year=2006,
     ),
     ActSpec(
         act_id="lei-2014-12965",
@@ -307,8 +391,9 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         aliases=("marco civil da internet", "lei 12.965"),
         law_number_patterns=(
             r"marco\s+civil\s+da\s+internet",
-            r"lei\s+(?:n[ºo°\.]*\s*)?12\.?965(?:/2014|\s*,?\s*de\s+[\w\s]*2014)?",
+            r"lei\s+(?:n[ºo°\.,]*\s*)?12\.?965(?:/2014|\s*,?\s*de\s+[\w\s]*2014)?",
         ),
+        enactment_year=2014,
     ),
     ActSpec(
         act_id="lei-2018-13709",
@@ -320,8 +405,9 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         law_number_patterns=(
             r"\blgpd\b",
             r"lei\s+geral\s+de\s+prote[çc][ãa]o\s+de\s+dados",
-            r"lei\s+(?:n[ºo°\.]*\s*)?13\.?709(?:/2018|\s*,?\s*de\s+[\w\s]*2018)?",
+            r"lei\s+(?:n[ºo°\.,]*\s*)?13\.?709(?:/2018|\s*,?\s*de\s+[\w\s]*2018)?",
         ),
+        enactment_year=2018,
     ),
     ActSpec(
         act_id="lei-2021-14133",
@@ -330,7 +416,8 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         title="Lei de Licitações e Contratos Administrativos (Lei nº 14.133/2021)",
         planalto_url="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
         aliases=("lei de licitações", "lei 14.133"),
-        law_number_patterns=(r"lei\s+(?:n[ºo°\.]*\s*)?14\.?133(?:/2021|\s*,?\s*de\s+[\w\s]*2021)?",),
+        law_number_patterns=(r"lei\s+(?:n[ºo°\.,]*\s*)?14\.?133(?:/2021|\s*,?\s*de\s+[\w\s]*2021)?",),
+        enactment_year=2021,
     ),
     ActSpec(
         act_id="lei-1984-7210",
@@ -341,8 +428,9 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         aliases=("lep", "lei de execução penal"),
         law_number_patterns=(
             r"lei\s+de\s+execu[çc][ãa]o\s+penal",
-            r"lei\s+(?:n[ºo°\.]*\s*)?7\.?210(?:/1984|\s*,?\s*de\s+[\w\s]*1984)?",
+            r"lei\s+(?:n[ºo°\.,]*\s*)?7\.?210(?:/1984|\s*,?\s*de\s+[\w\s]*1984)?",
         ),
+        enactment_year=1984,
     ),
     ActSpec(
         act_id="lei-1973-6015",
@@ -353,8 +441,9 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         aliases=("lei de registros públicos", "lei 6.015"),
         law_number_patterns=(
             r"lei\s+de\s+registros\s+p[úu]blicos",
-            r"lei\s+(?:n[ºo°\.]*\s*)?6\.?015(?:/1973|\s*,?\s*de\s+[\w\s]*1973)?",
+            r"lei\s+(?:n[ºo°\.,]*\s*)?6\.?015(?:/1973|\s*,?\s*de\s+[\w\s]*1973)?",
         ),
+        enactment_year=1973,
     ),
     ActSpec(
         act_id="lei-1965-4737",
@@ -365,8 +454,9 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         aliases=("código eleitoral", "lei 4.737"),
         law_number_patterns=(
             r"c[óo]digo\s+eleitoral",
-            r"lei\s+(?:n[ºo°\.]*\s*)?4\.?737(?:/1965|\s*,?\s*de\s+[\w\s]*1965)?",
+            r"lei\s+(?:n[ºo°\.,]*\s*)?4\.?737(?:/1965|\s*,?\s*de\s+[\w\s]*1965)?",
         ),
+        enactment_year=1965,
     ),
     ActSpec(
         act_id="lei-1990-8072",
@@ -377,8 +467,9 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         aliases=("lei dos crimes hediondos", "lei 8.072"),
         law_number_patterns=(
             r"lei\s+d[eo]s?\s+crimes\s+hediondos",
-            r"lei\s+(?:n[ºo°\.]*\s*)?8\.?072(?:/1990|\s*,?\s*de\s+[\w\s]*1990)?",
+            r"lei\s+(?:n[ºo°\.,]*\s*)?8\.?072(?:/1990|\s*,?\s*de\s+[\w\s]*1990)?",
         ),
+        enactment_year=1990,
     ),
     ActSpec(
         act_id="lei-1998-9610",
@@ -389,8 +480,9 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
         aliases=("lei de direitos autorais", "lei 9.610"),
         law_number_patterns=(
             r"lei\s+de\s+direitos\s+autorais",
-            r"lei\s+(?:n[ºo°\.]*\s*)?9\.?610(?:/1998|\s*,?\s*de\s+[\w\s]*1998)?",
+            r"lei\s+(?:n[ºo°\.,]*\s*)?9\.?610(?:/1998|\s*,?\s*de\s+[\w\s]*1998)?",
         ),
+        enactment_year=1998,
     ),
 )
 

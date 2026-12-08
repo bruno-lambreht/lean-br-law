@@ -39,6 +39,8 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.Lei4595.art_33, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.Lei4595.art_33, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.Lei4595.art_34, path := "p-4/III", idx := some 20 }, dst := { art := BrLaw.Acts.Lei4595.art_10, path := "V", idx := some 9 } },
   { src := { art := BrLaw.Acts.Lei4595.art_34, path := "p-4/IV", idx := some 21 }, dst := { art := BrLaw.Acts.Lei4595.art_4, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.Lei4595.art_37, path := "", idx := none }, dst := { art := BrLaw.Acts.Lei4595.art_17, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.Lei4595.art_37, path := "", idx := none }, dst := { art := BrLaw.Acts.Lei4595.art_18, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Lei4595.art_49, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.Cf1988.art_73, path := "p-1/II", idx := some 2 } },
   { src := { art := BrLaw.Acts.Lei4595.art_49, path := "p-5", idx := some 4 }, dst := { art := BrLaw.Acts.Cf1988.art_75, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Lei4595.art_60, path := "", idx := none }, dst := { art := BrLaw.Acts.Lei4595.art_19, path := "", idx := none } },

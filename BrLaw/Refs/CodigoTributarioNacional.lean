@@ -2,6 +2,7 @@ import BrLaw.Kernel.Basic
 import BrLaw.Acts.Cf1988
 import BrLaw.Acts.Lrf
 import BrLaw.Acts.CodigoTributarioNacional
+import BrLaw.Acts.CodigoProcessoCivil
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 800000
@@ -11,6 +12,9 @@ open BrLaw
 
 def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_7, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_18, path := "p-3", idx := some 2 } },
+  { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_9, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_21, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_9, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_26, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_9, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_65, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_9, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.Cf1988.art_195, path := "V", idx := some 7 } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_12, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_9, path := "IV/a", idx := some 4 } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_13, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_9, path := "IV/a", idx := some 4 } },
@@ -32,9 +36,14 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_83, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_46, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_85, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_29, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_85, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_43, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_91, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_86, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_91, path := "p-1/b", idx := some 4 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_90, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_92, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_159, path := "I", idx := some 0 } },
+  { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_97, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_21, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_97, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_26, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_97, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_65, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_97, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_21, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_97, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_26, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_97, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_65, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_103, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_100, path := "I", idx := some 0 } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_103, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_100, path := "II", idx := some 1 } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_103, path := "III", idx := some 2 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_100, path := "IV", idx := some 3 } },
@@ -48,6 +57,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_142, path := "p-7", idx := some 10 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_142, path := "p-5", idx := some 4 } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_142, path := "p-9", idx := some 12 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_113_A, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_142, path := "p-10", idx := some 13 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_142, path := "p-5", idx := some 4 } },
+  { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_142, path := "p-10/I/f", idx := some 20 }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_927, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_142, path := "p-10/II/c", idx := some 24 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_142, path := "p-5", idx := some 4 } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_142, path := "p-10/II/d", idx := some 25 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_142, path := "p-5", idx := some 4 } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_145, path := "III", idx := some 2 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_149, path := "", idx := none } },
@@ -56,6 +66,8 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_155_A, path := "p-4", idx := some 3 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_155_A, path := "p-3", idx := some 2 } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_156, path := "VII", idx := some 6 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_150, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_156, path := "VIII", idx := some 7 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_164, path := "p-2", idx := some 4 } },
+  { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_156, path := "p-unico", idx := some 13 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_144, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_156, path := "p-unico", idx := some 13 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_149, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_162, path := "p-3", idx := some 4 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_150, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_165, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_162, path := "p-4", idx := some 5 } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_168, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_165, path := "", idx := none } },
@@ -66,6 +78,9 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_178, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_104, path := "III", idx := some 2 } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_179, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_155, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_182, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_155, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_191_A, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_151, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_191_A, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_205, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_191_A, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_206, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_194_A, path := "p-3", idx := some 5 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_194_A, path := "p-2", idx := some 4 } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_196, path := "p-3", idx := some 6 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_196, path := "p-2", idx := some 1 } },
   { src := { art := BrLaw.Acts.CodigoTributarioNacional.art_196, path := "p-4", idx := some 7 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_196, path := "p-3", idx := some 6 } },

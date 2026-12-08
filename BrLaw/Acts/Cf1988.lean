@@ -18,7 +18,7 @@ def art_8 : Art := { id := "cf-1988:8", status := .vigente, subs := [("I", .vige
 def art_9 : Art := { id := "cf-1988:9", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
 def art_10 : Art := { id := "cf-1988:10", status := .vigente, subs := [] }
 def art_11 : Art := { id := "cf-1988:11", status := .vigente, subs := [] }
-def art_12 : Art := { id := "cf-1988:12", status := .vigente, subs := [("I", .vigente), ("I/a", .vigente), ("I/b", .vigente), ("I/c", .vigente), ("II", .vigente), ("II/a", .vigente), ("II/b", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-3/III", .vigente), ("p-3/IV", .vigente), ("p-3/V", .vigente), ("p-3/VI", .vigente), ("p-3/VII", .vigente), ("p-4", .vigente), ("p-4/I", .vigente), ("p-4/II", .vigente), ("p-4/II/a", .vigente), ("p-4/II/b", .vigente), ("p-5", .vigente)] }
+def art_12 : Art := { id := "cf-1988:12", status := .vigente, subs := [("I", .vigente), ("I/a", .vigente), ("I/b", .vigente), ("I/c", .vigente), ("II", .vigente), ("II/a", .vigente), ("II/b", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-3/III", .vigente), ("p-3/IV", .vigente), ("p-3/V", .vigente), ("p-3/VI", .vigente), ("p-3/VII", .vigente), ("p-4", .vigente), ("p-4/I", .vigente), ("p-4/II", .vigente), ("p-4/II/a", .revogado), ("p-4/II/b", .revogado), ("p-5", .vigente)] }
 def art_13 : Art := { id := "cf-1988:13", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
 def art_14 : Art := { id := "cf-1988:14", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/II/a", .vigente), ("p-1/II/b", .vigente), ("p-1/II/c", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-3/III", .vigente), ("p-3/IV", .vigente), ("p-3/V", .vigente), ("p-3/VI", .vigente), ("p-3/VI/a", .vigente), ("p-3/VI/b", .vigente), ("p-3/VI/c", .vigente), ("p-3/VI/d", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-8/I", .vigente), ("p-8/II", .vigente), ("p-9", .vigente), ("p-10", .vigente), ("p-11", .vigente), ("p-12", .vigente), ("p-13", .vigente)] }
 def art_15 : Art := { id := "cf-1988:15", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("III-A", .vigente), ("IV", .vigente), ("V", .vigente)] }
@@ -99,7 +99,7 @@ def art_88 : Art := { id := "cf-1988:88", status := .vigente, subs := [] }
 def art_89 : Art := { id := "cf-1988:89", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("VII", .vigente)] }
 def art_90 : Art := { id := "cf-1988:90", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-2", .vigente)] }
 def art_91 : Art := { id := "cf-1988:91", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("VII", .vigente), ("VIII", .vigente), ("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-1/IV", .vigente), ("p-2", .vigente)] }
-def art_92 : Art := { id := "cf-1988:92", status := .vigente, subs := [("I", .vigente), ("I", .vigente), ("II", .vigente), ("II-A", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("VII", .vigente), ("p-1", .vigente), ("p-2", .vigente)] }
+def art_92 : Art := { id := "cf-1988:92", status := .vigente, subs := [("I", .vigente), ("I-A", .vigente), ("II", .vigente), ("II-A", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("VII", .vigente), ("p-1", .vigente), ("p-2", .vigente)] }
 def art_93 : Art := { id := "cf-1988:93", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("II/a", .vigente), ("II/b", .vigente), ("II/c", .vigente), ("II/d", .vigente), ("II/e", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("VII", .vigente), ("VIII", .vigente), ("VIII-A", .vigente), ("VIII-B", .vigente), ("IX", .vigente), ("X", .vigente), ("XI", .vigente), ("XII", .vigente), ("XIII", .vigente), ("XIV", .vigente), ("XV", .vigente)] }
 def art_94 : Art := { id := "cf-1988:94", status := .vigente, subs := [("p-unico", .vigente)] }
 def art_95 : Art := { id := "cf-1988:95", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("p-unico", .vigente), ("p-unico/I", .vigente), ("p-unico/II", .vigente), ("p-unico/III", .vigente), ("p-unico/IV", .vigente), ("p-unico/V", .vigente)] }
@@ -118,9 +118,9 @@ def art_105 : Art := { id := "cf-1988:105", status := .vigente, subs := [("I", .
 def art_106 : Art := { id := "cf-1988:106", status := .vigente, subs := [("I", .vigente), ("II", .vigente)] }
 def art_107 : Art := { id := "cf-1988:107", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
 def art_108 : Art := { id := "cf-1988:108", status := .vigente, subs := [("I", .vigente), ("I/a", .vigente), ("I/b", .vigente), ("I/c", .vigente), ("I/d", .vigente), ("I/e", .vigente), ("II", .vigente)] }
-def art_109 : Art := { id := "cf-1988:109", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("V", .vigente), ("VI", .vigente), ("VII", .vigente), ("VIII", .vigente), ("IX", .vigente), ("X", .vigente), ("XI", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente)] }
+def art_109 : Art := { id := "cf-1988:109", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("V-A", .vigente), ("VI", .vigente), ("VII", .vigente), ("VIII", .vigente), ("IX", .vigente), ("X", .vigente), ("XI", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente)] }
 def art_110 : Art := { id := "cf-1988:110", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_111 : Art := { id := "cf-1988:111", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente)] }
+def art_111 : Art := { id := "cf-1988:111", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("p-1", .revogado), ("p-2", .revogado), ("p-3", .revogado)] }
 def art_111_A : Art := { id := "cf-1988:111-A", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
 def art_112 : Art := { id := "cf-1988:112", status := .vigente, subs := [] }
 def art_113 : Art := { id := "cf-1988:113", status := .vigente, subs := [] }
@@ -285,156 +285,156 @@ def art_247 : Art := { id := "cf-1988:247", status := .vigente, subs := [("p-uni
 def art_248 : Art := { id := "cf-1988:248", status := .vigente, subs := [] }
 def art_249 : Art := { id := "cf-1988:249", status := .vigente, subs := [] }
 def art_250 : Art := { id := "cf-1988:250", status := .vigente, subs := [] }
-def art_adct_1 : Art := { id := "cf-1988:adct:1", status := .vigente, subs := [] }
-def art_adct_2 : Art := { id := "cf-1988:adct:2", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
-def art_adct_3 : Art := { id := "cf-1988:adct:3", status := .vigente, subs := [] }
-def art_adct_4 : Art := { id := "cf-1988:adct:4", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
-def art_adct_5 : Art := { id := "cf-1988:adct:5", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente)] }
-def art_adct_6 : Art := { id := "cf-1988:adct:6", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
-def art_adct_7 : Art := { id := "cf-1988:adct:7", status := .vigente, subs := [] }
-def art_adct_8 : Art := { id := "cf-1988:adct:8", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente)] }
-def art_adct_9 : Art := { id := "cf-1988:adct:9", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_10 : Art := { id := "cf-1988:adct:10", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("II/a", .vigente), ("II/b", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_adct_11 : Art := { id := "cf-1988:adct:11", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_12 : Art := { id := "cf-1988:adct:12", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente)] }
-def art_adct_13 : Art := { id := "cf-1988:adct:13", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-3/III", .vigente), ("p-3/IV", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente)] }
-def art_adct_14 : Art := { id := "cf-1988:adct:14", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
-def art_adct_15 : Art := { id := "cf-1988:adct:15", status := .vigente, subs := [] }
-def art_adct_16 : Art := { id := "cf-1988:adct:16", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_adct_17 : Art := { id := "cf-1988:adct:17", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
-def art_adct_18 : Art := { id := "cf-1988:adct:18", status := .vigente, subs := [] }
-def art_adct_18_A : Art := { id := "cf-1988:adct:18-A", status := .vigente, subs := [] }
-def art_adct_19 : Art := { id := "cf-1988:adct:19", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_adct_20 : Art := { id := "cf-1988:adct:20", status := .vigente, subs := [] }
-def art_adct_21 : Art := { id := "cf-1988:adct:21", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_22 : Art := { id := "cf-1988:adct:22", status := .vigente, subs := [] }
-def art_adct_23 : Art := { id := "cf-1988:adct:23", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_24 : Art := { id := "cf-1988:adct:24", status := .vigente, subs := [] }
-def art_adct_25 : Art := { id := "cf-1988:adct:25", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-2", .vigente)] }
-def art_adct_26 : Art := { id := "cf-1988:adct:26", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
-def art_adct_27 : Art := { id := "cf-1988:adct:27", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-9", .vigente), ("p-10", .vigente), ("p-11", .vigente)] }
-def art_adct_28 : Art := { id := "cf-1988:adct:28", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_29 : Art := { id := "cf-1988:adct:29", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente)] }
-def art_adct_30 : Art := { id := "cf-1988:adct:30", status := .vigente, subs := [] }
-def art_adct_31 : Art := { id := "cf-1988:adct:31", status := .vigente, subs := [] }
-def art_adct_32 : Art := { id := "cf-1988:adct:32", status := .vigente, subs := [] }
-def art_adct_33 : Art := { id := "cf-1988:adct:33", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_34 : Art := { id := "cf-1988:adct:34", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-2/III", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-9", .vigente), ("p-10", .vigente), ("p-10/I", .vigente), ("p-10/II", .vigente), ("p-10/III", .vigente), ("p-11", .vigente), ("p-12", .vigente)] }
-def art_adct_35 : Art := { id := "cf-1988:adct:35", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-1/IV", .vigente), ("p-1/V", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-2/III", .vigente)] }
-def art_adct_36 : Art := { id := "cf-1988:adct:36", status := .vigente, subs := [] }
-def art_adct_37 : Art := { id := "cf-1988:adct:37", status := .vigente, subs := [] }
-def art_adct_38 : Art := { id := "cf-1988:adct:38", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-2/III", .vigente)] }
-def art_adct_39 : Art := { id := "cf-1988:adct:39", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_40 : Art := { id := "cf-1988:adct:40", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_41 : Art := { id := "cf-1988:adct:41", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_adct_42 : Art := { id := "cf-1988:adct:42", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-unico", .vigente)] }
-def art_adct_43 : Art := { id := "cf-1988:adct:43", status := .vigente, subs := [] }
-def art_adct_44 : Art := { id := "cf-1988:adct:44", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_adct_45 : Art := { id := "cf-1988:adct:45", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_46 : Art := { id := "cf-1988:adct:46", status := .vigente, subs := [("p-unico", .vigente), ("p-unico/I", .vigente), ("p-unico/II", .vigente), ("p-unico/III", .vigente), ("p-unico/IV", .vigente)] }
-def art_adct_47 : Art := { id := "cf-1988:adct:47", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-3/III", .vigente), ("p-3/IV", .vigente), ("p-3/V", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente)] }
-def art_adct_48 : Art := { id := "cf-1988:adct:48", status := .vigente, subs := [] }
-def art_adct_49 : Art := { id := "cf-1988:adct:49", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
-def art_adct_50 : Art := { id := "cf-1988:adct:50", status := .vigente, subs := [] }
-def art_adct_51 : Art := { id := "cf-1988:adct:51", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_adct_52 : Art := { id := "cf-1988:adct:52", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-unico", .vigente)] }
-def art_adct_53 : Art := { id := "cf-1988:adct:53", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("p-unico", .vigente)] }
-def art_adct_54 : Art := { id := "cf-1988:adct:54", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_adct_54_A : Art := { id := "cf-1988:adct:54-A", status := .vigente, subs := [] }
-def art_adct_55 : Art := { id := "cf-1988:adct:55", status := .vigente, subs := [] }
-def art_adct_56 : Art := { id := "cf-1988:adct:56", status := .vigente, subs := [] }
-def art_adct_57 : Art := { id := "cf-1988:adct:57", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
-def art_adct_58 : Art := { id := "cf-1988:adct:58", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_59 : Art := { id := "cf-1988:adct:59", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_60 : Art := { id := "cf-1988:adct:60", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-1/IV", .vigente), ("p-1/V", .vigente), ("p-1/VI", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-2/III", .vigente), ("p-2/IV", .vigente)] }
-def art_adct_60_A : Art := { id := "cf-1988:adct:60-A", status := .vigente, subs := [] }
-def art_adct_61 : Art := { id := "cf-1988:adct:61", status := .vigente, subs := [] }
-def art_adct_62 : Art := { id := "cf-1988:adct:62", status := .vigente, subs := [] }
-def art_adct_63 : Art := { id := "cf-1988:adct:63", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_64 : Art := { id := "cf-1988:adct:64", status := .vigente, subs := [] }
-def art_adct_65 : Art := { id := "cf-1988:adct:65", status := .vigente, subs := [] }
-def art_adct_66 : Art := { id := "cf-1988:adct:66", status := .vigente, subs := [] }
-def art_adct_67 : Art := { id := "cf-1988:adct:67", status := .vigente, subs := [] }
-def art_adct_68 : Art := { id := "cf-1988:adct:68", status := .vigente, subs := [] }
-def art_adct_69 : Art := { id := "cf-1988:adct:69", status := .vigente, subs := [] }
-def art_adct_70 : Art := { id := "cf-1988:adct:70", status := .vigente, subs := [] }
-def art_adct_71 : Art := { id := "cf-1988:adct:71", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_adct_72 : Art := { id := "cf-1988:adct:72", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente)] }
-def art_adct_73 : Art := { id := "cf-1988:adct:73", status := .vigente, subs := [] }
-def art_adct_74 : Art := { id := "cf-1988:adct:74", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
-def art_adct_75 : Art := { id := "cf-1988:adct:75", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_adct_76 : Art := { id := "cf-1988:adct:76", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente)] }
-def art_adct_76_A : Art := { id := "cf-1988:adct:76-A", status := .vigente, subs := [("p-unico", .vigente), ("p-unico/I", .vigente), ("p-unico/II", .vigente), ("p-unico/III", .vigente), ("p-unico/IV", .vigente), ("p-unico/V", .vigente)] }
-def art_adct_76_B : Art := { id := "cf-1988:adct:76-B", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-1/IV", .vigente), ("p-2", .vigente)] }
-def art_adct_77 : Art := { id := "cf-1988:adct:77", status := .vigente, subs := [("I", .vigente), ("I/a", .vigente), ("I/b", .vigente), ("II", .vigente), ("III", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
-def art_adct_78 : Art := { id := "cf-1988:adct:78", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
-def art_adct_79 : Art := { id := "cf-1988:adct:79", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_80 : Art := { id := "cf-1988:adct:80", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("p-1", .vigente), ("p-2", .vigente)] }
-def art_adct_81 : Art := { id := "cf-1988:adct:81", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_adct_82 : Art := { id := "cf-1988:adct:82", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
-def art_adct_83 : Art := { id := "cf-1988:adct:83", status := .vigente, subs := [] }
-def art_adct_84 : Art := { id := "cf-1988:adct:84", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-2/III", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .revogado)] }
-def art_adct_85 : Art := { id := "cf-1988:adct:85", status := .vigente, subs := [("I", .vigente), ("I/a", .vigente), ("I/b", .vigente), ("I/c", .vigente), ("II", .vigente), ("II/a", .vigente), ("II/b", .vigente), ("III", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_adct_86 : Art := { id := "cf-1988:adct:86", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_adct_87 : Art := { id := "cf-1988:adct:87", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-unico", .vigente)] }
-def art_adct_88 : Art := { id := "cf-1988:adct:88", status := .vigente, subs := [("I", .vigente), ("II", .vigente)] }
-def art_adct_89 : Art := { id := "cf-1988:adct:89", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
-def art_adct_90 : Art := { id := "cf-1988:adct:90", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
-def art_adct_91 : Art := { id := "cf-1988:adct:91", status := .revogado, subs := [] }
-def art_adct_92 : Art := { id := "cf-1988:adct:92", status := .vigente, subs := [] }
-def art_adct_92_A : Art := { id := "cf-1988:adct:92-A", status := .vigente, subs := [] }
-def art_adct_92_B : Art := { id := "cf-1988:adct:92-B", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente)] }
-def art_adct_93 : Art := { id := "cf-1988:adct:93", status := .vigente, subs := [] }
-def art_adct_94 : Art := { id := "cf-1988:adct:94", status := .vigente, subs := [] }
-def art_adct_95 : Art := { id := "cf-1988:adct:95", status := .vigente, subs := [] }
-def art_adct_96 : Art := { id := "cf-1988:adct:96", status := .vigente, subs := [] }
-def art_adct_97 : Art := { id := "cf-1988:adct:97", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/I/a", .vigente), ("p-2/I/b", .vigente), ("p-2/II", .vigente), ("p-2/II/a", .vigente), ("p-2/II/b", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-8/I", .vigente), ("p-8/II", .vigente), ("p-8/III", .vigente), ("p-9", .vigente), ("p-9/I", .vigente), ("p-9/II", .vigente), ("p-9/III", .vigente), ("p-9/IV", .vigente), ("p-9/V", .vigente), ("p-9/VI", .vigente), ("p-9/VII", .vigente), ("p-9/VIII", .vigente), ("p-9/IX", .vigente), ("p-10", .vigente), ("p-10/I", .vigente), ("p-10/II", .vigente), ("p-10/III", .vigente), ("p-10/IV", .vigente), ("p-10/IV/a", .vigente), ("p-10/IV/b", .vigente), ("p-10/V", .vigente), ("p-11", .vigente), ("p-12", .vigente), ("p-12/I", .vigente), ("p-12/II", .vigente), ("p-13", .vigente), ("p-14", .vigente), ("p-15", .vigente), ("p-16", .vigente), ("p-16-A", .vigente), ("p-17", .vigente), ("p-18", .vigente)] }
-def art_adct_98 : Art := { id := "cf-1988:adct:98", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
-def art_adct_99 : Art := { id := "cf-1988:adct:99", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente)] }
-def art_adct_100 : Art := { id := "cf-1988:adct:100", status := .vigente, subs := [] }
-def art_adct_101 : Art := { id := "cf-1988:adct:101", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-2/II/a", .vigente), ("p-2/II/b", .vigente), ("p-2/III", .vigente), ("p-2/IV", .vigente), ("p-3", .vigente), ("p-4", .revogado), ("p-4/I", .revogado), ("p-4/II", .revogado), ("p-4/III", .revogado), ("p-4/IV", .revogado), ("p-5", .vigente), ("p-6", .vigente)] }
-def art_adct_102 : Art := { id := "cf-1988:adct:102", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
-def art_adct_103 : Art := { id := "cf-1988:adct:103", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_104 : Art := { id := "cf-1988:adct:104", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("p-unico", .vigente)] }
-def art_adct_105 : Art := { id := "cf-1988:adct:105", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_adct_106 : Art := { id := "cf-1988:adct:106", status := .revogado, subs := [] }
-def art_adct_107 : Art := { id := "cf-1988:adct:107", status := .revogado, subs := [] }
-def art_adct_107_A : Art := { id := "cf-1988:adct:107-A", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-8/I", .vigente), ("p-8/II", .vigente), ("p-8/III", .vigente), ("p-8/IV", .vigente), ("p-8/V", .vigente)] }
-def art_adct_108 : Art := { id := "cf-1988:adct:108", status := .revogado, subs := [] }
-def art_adct_109 : Art := { id := "cf-1988:adct:109", status := .revogado, subs := [] }
-def art_adct_110 : Art := { id := "cf-1988:adct:110", status := .revogado, subs := [] }
-def art_adct_111 : Art := { id := "cf-1988:adct:111", status := .vigente, subs := [] }
-def art_adct_111_A : Art := { id := "cf-1988:adct:111-A", status := .vigente, subs := [] }
-def art_adct_112 : Art := { id := "cf-1988:adct:112", status := .revogado, subs := [] }
-def art_adct_113 : Art := { id := "cf-1988:adct:113", status := .vigente, subs := [] }
-def art_adct_114 : Art := { id := "cf-1988:adct:114", status := .revogado, subs := [] }
-def art_adct_115 : Art := { id := "cf-1988:adct:115", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_adct_116 : Art := { id := "cf-1988:adct:116", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-3/III", .vigente), ("p-3/IV", .vigente), ("p-3/V", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-9", .vigente), ("p-10", .vigente), ("p-11", .vigente), ("p-12", .vigente), ("p-12/I", .vigente), ("p-12/II", .vigente), ("p-12/III", .vigente), ("p-12/IV", .vigente), ("p-12/V", .vigente), ("p-12/VI", .vigente), ("p-12/VI/a", .vigente), ("p-12/VI/b", .vigente), ("p-12/VI/c", .vigente), ("p-12/VI/d", .vigente), ("p-12/VI/e", .vigente), ("p-12/VI/f", .vigente), ("p-12/VI/g", .vigente), ("p-12/VII", .vigente), ("p-12/VIII", .vigente)] }
-def art_adct_116_A : Art := { id := "cf-1988:adct:116-A", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_117 : Art := { id := "cf-1988:adct:117", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente)] }
-def art_adct_118 : Art := { id := "cf-1988:adct:118", status := .vigente, subs := [] }
-def art_adct_119 : Art := { id := "cf-1988:adct:119", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_120 : Art := { id := "cf-1988:adct:120", status := .vigente, subs := [("p-unico", .vigente), ("p-unico/I", .vigente), ("p-unico/I/a", .vigente), ("p-unico/I/b", .vigente), ("p-unico/I/c", .vigente), ("p-unico/II", .vigente), ("p-unico/III", .vigente), ("p-unico/III/a", .vigente), ("p-unico/III/b", .vigente)] }
-def art_adct_121 : Art := { id := "cf-1988:adct:121", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_122 : Art := { id := "cf-1988:adct:122", status := .vigente, subs := [] }
-def art_adct_123 : Art := { id := "cf-1988:adct:123", status := .vigente, subs := [] }
-def art_adct_124 : Art := { id := "cf-1988:adct:124", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_125 : Art := { id := "cf-1988:adct:125", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-4", .vigente)] }
-def art_adct_126 : Art := { id := "cf-1988:adct:126", status := .vigente, subs := [("I", .vigente), ("I/a", .vigente), ("I/b", .vigente), ("II", .vigente), ("III", .vigente), ("III/a", .vigente), ("III/b", .vigente)] }
-def art_adct_127 : Art := { id := "cf-1988:adct:127", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_adct_128 : Art := { id := "cf-1988:adct:128", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_adct_129 : Art := { id := "cf-1988:adct:129", status := .vigente, subs := [] }
-def art_adct_130 : Art := { id := "cf-1988:adct:130", status := .vigente, subs := [("I", .vigente), ("I/a", .vigente), ("I/b", .vigente), ("I/c", .vigente), ("II", .vigente), ("II/a", .vigente), ("II/b", .vigente), ("III", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-3/III", .vigente), ("p-3/IV", .vigente), ("p-3/V", .vigente), ("p-3/V/a", .vigente), ("p-3/V/b", .vigente), ("p-3/V/c", .vigente), ("p-3/V/d", .vigente), ("p-3/V/e", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-6/I", .vigente), ("p-6/II", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-9", .vigente), ("p-10", .vigente)] }
-def art_adct_131 : Art := { id := "cf-1988:adct:131", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/I/a", .vigente), ("p-2/I/b", .vigente), ("p-2/II", .vigente), ("p-2/II/a", .vigente), ("p-2/II/b", .vigente), ("p-2/III", .vigente), ("p-2/III/a", .vigente), ("p-2/III/b", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-5/I", .vigente), ("p-5/I/a", .vigente), ("p-5/I/b", .vigente), ("p-5/I/c", .vigente), ("p-5/II", .vigente), ("p-5/III", .vigente), ("p-6", .vigente)] }
-def art_adct_132 : Art := { id := "cf-1988:adct:132", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_adct_133 : Art := { id := "cf-1988:adct:133", status := .vigente, subs := [] }
-def art_adct_134 : Art := { id := "cf-1988:adct:134", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-6/I", .vigente), ("p-6/II", .vigente), ("p-6/III", .vigente)] }
-def art_adct_135 : Art := { id := "cf-1988:adct:135", status := .vigente, subs := [] }
-def art_adct_136 : Art := { id := "cf-1988:adct:136", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("p-unico", .vigente)] }
-def art_adct_137 : Art := { id := "cf-1988:adct:137", status := .vigente, subs := [] }
-def art_adct_138 : Art := { id := "cf-1988:adct:138", status := .vigente, subs := [] }
-def art_adct_139 : Art := { id := "cf-1988:adct:139", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente)] }
-def art_adct_140 : Art := { id := "cf-1988:adct:140", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
+def art_adct_colon_1 : Art := { id := "cf-1988:adct:1", status := .vigente, subs := [] }
+def art_adct_colon_2 : Art := { id := "cf-1988:adct:2", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
+def art_adct_colon_3 : Art := { id := "cf-1988:adct:3", status := .vigente, subs := [] }
+def art_adct_colon_4 : Art := { id := "cf-1988:adct:4", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
+def art_adct_colon_5 : Art := { id := "cf-1988:adct:5", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente)] }
+def art_adct_colon_6 : Art := { id := "cf-1988:adct:6", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
+def art_adct_colon_7 : Art := { id := "cf-1988:adct:7", status := .vigente, subs := [] }
+def art_adct_colon_8 : Art := { id := "cf-1988:adct:8", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente)] }
+def art_adct_colon_9 : Art := { id := "cf-1988:adct:9", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_10 : Art := { id := "cf-1988:adct:10", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("II/a", .vigente), ("II/b", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
+def art_adct_colon_11 : Art := { id := "cf-1988:adct:11", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_12 : Art := { id := "cf-1988:adct:12", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente)] }
+def art_adct_colon_13 : Art := { id := "cf-1988:adct:13", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-3/III", .vigente), ("p-3/IV", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente)] }
+def art_adct_colon_14 : Art := { id := "cf-1988:adct:14", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
+def art_adct_colon_15 : Art := { id := "cf-1988:adct:15", status := .vigente, subs := [] }
+def art_adct_colon_16 : Art := { id := "cf-1988:adct:16", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
+def art_adct_colon_17 : Art := { id := "cf-1988:adct:17", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
+def art_adct_colon_18 : Art := { id := "cf-1988:adct:18", status := .vigente, subs := [] }
+def art_adct_colon_18_A : Art := { id := "cf-1988:adct:18-A", status := .vigente, subs := [] }
+def art_adct_colon_19 : Art := { id := "cf-1988:adct:19", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
+def art_adct_colon_20 : Art := { id := "cf-1988:adct:20", status := .vigente, subs := [] }
+def art_adct_colon_21 : Art := { id := "cf-1988:adct:21", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_22 : Art := { id := "cf-1988:adct:22", status := .vigente, subs := [] }
+def art_adct_colon_23 : Art := { id := "cf-1988:adct:23", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_24 : Art := { id := "cf-1988:adct:24", status := .vigente, subs := [] }
+def art_adct_colon_25 : Art := { id := "cf-1988:adct:25", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-2", .vigente)] }
+def art_adct_colon_26 : Art := { id := "cf-1988:adct:26", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
+def art_adct_colon_27 : Art := { id := "cf-1988:adct:27", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-9", .vigente), ("p-10", .vigente), ("p-11", .vigente)] }
+def art_adct_colon_28 : Art := { id := "cf-1988:adct:28", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_29 : Art := { id := "cf-1988:adct:29", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente)] }
+def art_adct_colon_30 : Art := { id := "cf-1988:adct:30", status := .vigente, subs := [] }
+def art_adct_colon_31 : Art := { id := "cf-1988:adct:31", status := .vigente, subs := [] }
+def art_adct_colon_32 : Art := { id := "cf-1988:adct:32", status := .vigente, subs := [] }
+def art_adct_colon_33 : Art := { id := "cf-1988:adct:33", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_34 : Art := { id := "cf-1988:adct:34", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-2/III", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-9", .vigente), ("p-10", .vigente), ("p-10/I", .vigente), ("p-10/II", .vigente), ("p-10/III", .vigente), ("p-11", .vigente), ("p-12", .vigente)] }
+def art_adct_colon_35 : Art := { id := "cf-1988:adct:35", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-1/IV", .vigente), ("p-1/V", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-2/III", .vigente)] }
+def art_adct_colon_36 : Art := { id := "cf-1988:adct:36", status := .vigente, subs := [] }
+def art_adct_colon_37 : Art := { id := "cf-1988:adct:37", status := .vigente, subs := [] }
+def art_adct_colon_38 : Art := { id := "cf-1988:adct:38", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-2/III", .vigente)] }
+def art_adct_colon_39 : Art := { id := "cf-1988:adct:39", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_40 : Art := { id := "cf-1988:adct:40", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_41 : Art := { id := "cf-1988:adct:41", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
+def art_adct_colon_42 : Art := { id := "cf-1988:adct:42", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-unico", .vigente)] }
+def art_adct_colon_43 : Art := { id := "cf-1988:adct:43", status := .vigente, subs := [] }
+def art_adct_colon_44 : Art := { id := "cf-1988:adct:44", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
+def art_adct_colon_45 : Art := { id := "cf-1988:adct:45", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_46 : Art := { id := "cf-1988:adct:46", status := .vigente, subs := [("p-unico", .vigente), ("p-unico/I", .vigente), ("p-unico/II", .vigente), ("p-unico/III", .vigente), ("p-unico/IV", .vigente)] }
+def art_adct_colon_47 : Art := { id := "cf-1988:adct:47", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-3/III", .vigente), ("p-3/IV", .vigente), ("p-3/V", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente)] }
+def art_adct_colon_48 : Art := { id := "cf-1988:adct:48", status := .vigente, subs := [] }
+def art_adct_colon_49 : Art := { id := "cf-1988:adct:49", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
+def art_adct_colon_50 : Art := { id := "cf-1988:adct:50", status := .vigente, subs := [] }
+def art_adct_colon_51 : Art := { id := "cf-1988:adct:51", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
+def art_adct_colon_52 : Art := { id := "cf-1988:adct:52", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-unico", .vigente)] }
+def art_adct_colon_53 : Art := { id := "cf-1988:adct:53", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("p-unico", .vigente)] }
+def art_adct_colon_54 : Art := { id := "cf-1988:adct:54", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
+def art_adct_colon_54_A : Art := { id := "cf-1988:adct:54-A", status := .vigente, subs := [] }
+def art_adct_colon_55 : Art := { id := "cf-1988:adct:55", status := .vigente, subs := [] }
+def art_adct_colon_56 : Art := { id := "cf-1988:adct:56", status := .vigente, subs := [] }
+def art_adct_colon_57 : Art := { id := "cf-1988:adct:57", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
+def art_adct_colon_58 : Art := { id := "cf-1988:adct:58", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_59 : Art := { id := "cf-1988:adct:59", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_60 : Art := { id := "cf-1988:adct:60", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-1/IV", .vigente), ("p-1/V", .vigente), ("p-1/VI", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-2/III", .vigente), ("p-2/IV", .vigente)] }
+def art_adct_colon_60_A : Art := { id := "cf-1988:adct:60-A", status := .vigente, subs := [] }
+def art_adct_colon_61 : Art := { id := "cf-1988:adct:61", status := .vigente, subs := [] }
+def art_adct_colon_62 : Art := { id := "cf-1988:adct:62", status := .vigente, subs := [] }
+def art_adct_colon_63 : Art := { id := "cf-1988:adct:63", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_64 : Art := { id := "cf-1988:adct:64", status := .vigente, subs := [] }
+def art_adct_colon_65 : Art := { id := "cf-1988:adct:65", status := .vigente, subs := [] }
+def art_adct_colon_66 : Art := { id := "cf-1988:adct:66", status := .vigente, subs := [] }
+def art_adct_colon_67 : Art := { id := "cf-1988:adct:67", status := .vigente, subs := [] }
+def art_adct_colon_68 : Art := { id := "cf-1988:adct:68", status := .vigente, subs := [] }
+def art_adct_colon_69 : Art := { id := "cf-1988:adct:69", status := .vigente, subs := [] }
+def art_adct_colon_70 : Art := { id := "cf-1988:adct:70", status := .vigente, subs := [] }
+def art_adct_colon_71 : Art := { id := "cf-1988:adct:71", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
+def art_adct_colon_72 : Art := { id := "cf-1988:adct:72", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente)] }
+def art_adct_colon_73 : Art := { id := "cf-1988:adct:73", status := .vigente, subs := [] }
+def art_adct_colon_74 : Art := { id := "cf-1988:adct:74", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
+def art_adct_colon_75 : Art := { id := "cf-1988:adct:75", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
+def art_adct_colon_76 : Art := { id := "cf-1988:adct:76", status := .vigente, subs := [("p-1", .revogado), ("p-2", .vigente), ("p-3", .revogado), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente)] }
+def art_adct_colon_76_A : Art := { id := "cf-1988:adct:76-A", status := .vigente, subs := [("p-unico", .vigente), ("p-unico/I", .vigente), ("p-unico/II", .vigente), ("p-unico/III", .vigente), ("p-unico/IV", .vigente), ("p-unico/V", .vigente)] }
+def art_adct_colon_76_B : Art := { id := "cf-1988:adct:76-B", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-1/IV", .vigente), ("p-2", .vigente)] }
+def art_adct_colon_77 : Art := { id := "cf-1988:adct:77", status := .vigente, subs := [("I", .vigente), ("I/a", .vigente), ("I/b", .vigente), ("II", .vigente), ("III", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
+def art_adct_colon_78 : Art := { id := "cf-1988:adct:78", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
+def art_adct_colon_79 : Art := { id := "cf-1988:adct:79", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_80 : Art := { id := "cf-1988:adct:80", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("p-1", .vigente), ("p-2", .vigente)] }
+def art_adct_colon_81 : Art := { id := "cf-1988:adct:81", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
+def art_adct_colon_82 : Art := { id := "cf-1988:adct:82", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
+def art_adct_colon_83 : Art := { id := "cf-1988:adct:83", status := .vigente, subs := [] }
+def art_adct_colon_84 : Art := { id := "cf-1988:adct:84", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-2/III", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .revogado)] }
+def art_adct_colon_85 : Art := { id := "cf-1988:adct:85", status := .vigente, subs := [("I", .vigente), ("I/a", .vigente), ("I/b", .vigente), ("I/c", .vigente), ("II", .vigente), ("II/a", .vigente), ("II/b", .vigente), ("III", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
+def art_adct_colon_86 : Art := { id := "cf-1988:adct:86", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
+def art_adct_colon_87 : Art := { id := "cf-1988:adct:87", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-unico", .vigente)] }
+def art_adct_colon_88 : Art := { id := "cf-1988:adct:88", status := .vigente, subs := [("I", .vigente), ("II", .vigente)] }
+def art_adct_colon_89 : Art := { id := "cf-1988:adct:89", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
+def art_adct_colon_90 : Art := { id := "cf-1988:adct:90", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
+def art_adct_colon_91 : Art := { id := "cf-1988:adct:91", status := .revogado, subs := [] }
+def art_adct_colon_92 : Art := { id := "cf-1988:adct:92", status := .vigente, subs := [] }
+def art_adct_colon_92_A : Art := { id := "cf-1988:adct:92-A", status := .vigente, subs := [] }
+def art_adct_colon_92_B : Art := { id := "cf-1988:adct:92-B", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente)] }
+def art_adct_colon_93 : Art := { id := "cf-1988:adct:93", status := .vigente, subs := [] }
+def art_adct_colon_94 : Art := { id := "cf-1988:adct:94", status := .vigente, subs := [] }
+def art_adct_colon_95 : Art := { id := "cf-1988:adct:95", status := .vigente, subs := [] }
+def art_adct_colon_96 : Art := { id := "cf-1988:adct:96", status := .vigente, subs := [] }
+def art_adct_colon_97 : Art := { id := "cf-1988:adct:97", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/I/a", .vigente), ("p-2/I/b", .vigente), ("p-2/II", .vigente), ("p-2/II/a", .vigente), ("p-2/II/b", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-8/I", .vigente), ("p-8/II", .vigente), ("p-8/III", .vigente), ("p-9", .vigente), ("p-9/I", .vigente), ("p-9/II", .vigente), ("p-9/III", .vigente), ("p-9/IV", .vigente), ("p-9/V", .vigente), ("p-9/VI", .vigente), ("p-9/VII", .vigente), ("p-9/VIII", .vigente), ("p-9/IX", .vigente), ("p-10", .vigente), ("p-10/I", .vigente), ("p-10/II", .vigente), ("p-10/III", .vigente), ("p-10/IV", .vigente), ("p-10/IV/a", .vigente), ("p-10/IV/b", .vigente), ("p-10/V", .vigente), ("p-11", .vigente), ("p-12", .vigente), ("p-12/I", .vigente), ("p-12/II", .vigente), ("p-13", .vigente), ("p-14", .vigente), ("p-15", .vigente), ("p-16", .vigente), ("p-16-A", .vigente), ("p-17", .vigente), ("p-18", .vigente)] }
+def art_adct_colon_98 : Art := { id := "cf-1988:adct:98", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
+def art_adct_colon_99 : Art := { id := "cf-1988:adct:99", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente)] }
+def art_adct_colon_100 : Art := { id := "cf-1988:adct:100", status := .vigente, subs := [] }
+def art_adct_colon_101 : Art := { id := "cf-1988:adct:101", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-2/II/a", .vigente), ("p-2/II/b", .vigente), ("p-2/III", .vigente), ("p-2/IV", .vigente), ("p-3", .vigente), ("p-4", .revogado), ("p-4/I", .revogado), ("p-4/II", .revogado), ("p-4/III", .revogado), ("p-4/IV", .revogado), ("p-5", .vigente), ("p-6", .vigente)] }
+def art_adct_colon_102 : Art := { id := "cf-1988:adct:102", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
+def art_adct_colon_103 : Art := { id := "cf-1988:adct:103", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_104 : Art := { id := "cf-1988:adct:104", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("p-unico", .vigente)] }
+def art_adct_colon_105 : Art := { id := "cf-1988:adct:105", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
+def art_adct_colon_106 : Art := { id := "cf-1988:adct:106", status := .revogado, subs := [] }
+def art_adct_colon_107 : Art := { id := "cf-1988:adct:107", status := .revogado, subs := [] }
+def art_adct_colon_107_A : Art := { id := "cf-1988:adct:107-A", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-8/I", .vigente), ("p-8/II", .vigente), ("p-8/III", .vigente), ("p-8/IV", .vigente), ("p-8/V", .vigente)] }
+def art_adct_colon_108 : Art := { id := "cf-1988:adct:108", status := .revogado, subs := [] }
+def art_adct_colon_109 : Art := { id := "cf-1988:adct:109", status := .revogado, subs := [] }
+def art_adct_colon_110 : Art := { id := "cf-1988:adct:110", status := .revogado, subs := [] }
+def art_adct_colon_111 : Art := { id := "cf-1988:adct:111", status := .vigente, subs := [] }
+def art_adct_colon_111_A : Art := { id := "cf-1988:adct:111-A", status := .vigente, subs := [] }
+def art_adct_colon_112 : Art := { id := "cf-1988:adct:112", status := .revogado, subs := [] }
+def art_adct_colon_113 : Art := { id := "cf-1988:adct:113", status := .vigente, subs := [] }
+def art_adct_colon_114 : Art := { id := "cf-1988:adct:114", status := .revogado, subs := [] }
+def art_adct_colon_115 : Art := { id := "cf-1988:adct:115", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
+def art_adct_colon_116 : Art := { id := "cf-1988:adct:116", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-3/III", .vigente), ("p-3/IV", .vigente), ("p-3/V", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-9", .vigente), ("p-10", .vigente), ("p-11", .vigente), ("p-12", .vigente), ("p-12/I", .vigente), ("p-12/II", .vigente), ("p-12/III", .vigente), ("p-12/IV", .vigente), ("p-12/V", .vigente), ("p-12/VI", .vigente), ("p-12/VI/a", .vigente), ("p-12/VI/b", .vigente), ("p-12/VI/c", .vigente), ("p-12/VI/d", .vigente), ("p-12/VI/e", .vigente), ("p-12/VI/f", .vigente), ("p-12/VI/g", .vigente), ("p-12/VII", .vigente), ("p-12/VIII", .vigente)] }
+def art_adct_colon_116_A : Art := { id := "cf-1988:adct:116-A", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_117 : Art := { id := "cf-1988:adct:117", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente)] }
+def art_adct_colon_118 : Art := { id := "cf-1988:adct:118", status := .vigente, subs := [] }
+def art_adct_colon_119 : Art := { id := "cf-1988:adct:119", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_120 : Art := { id := "cf-1988:adct:120", status := .vigente, subs := [("p-unico", .vigente), ("p-unico/I", .vigente), ("p-unico/I/a", .vigente), ("p-unico/I/b", .vigente), ("p-unico/I/c", .vigente), ("p-unico/II", .vigente), ("p-unico/III", .vigente), ("p-unico/III/a", .vigente), ("p-unico/III/b", .vigente)] }
+def art_adct_colon_121 : Art := { id := "cf-1988:adct:121", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_122 : Art := { id := "cf-1988:adct:122", status := .vigente, subs := [] }
+def art_adct_colon_123 : Art := { id := "cf-1988:adct:123", status := .vigente, subs := [] }
+def art_adct_colon_124 : Art := { id := "cf-1988:adct:124", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_125 : Art := { id := "cf-1988:adct:125", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-4", .vigente)] }
+def art_adct_colon_126 : Art := { id := "cf-1988:adct:126", status := .vigente, subs := [("I", .vigente), ("I/a", .vigente), ("I/b", .vigente), ("II", .vigente), ("III", .vigente), ("III/a", .vigente), ("III/b", .vigente)] }
+def art_adct_colon_127 : Art := { id := "cf-1988:adct:127", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_adct_colon_128 : Art := { id := "cf-1988:adct:128", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
+def art_adct_colon_129 : Art := { id := "cf-1988:adct:129", status := .vigente, subs := [] }
+def art_adct_colon_130 : Art := { id := "cf-1988:adct:130", status := .vigente, subs := [("I", .vigente), ("I/a", .vigente), ("I/b", .vigente), ("I/c", .vigente), ("II", .vigente), ("II/a", .vigente), ("II/b", .vigente), ("III", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-3/III", .vigente), ("p-3/IV", .vigente), ("p-3/V", .vigente), ("p-3/V/a", .vigente), ("p-3/V/b", .vigente), ("p-3/V/c", .vigente), ("p-3/V/d", .vigente), ("p-3/V/e", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-6/I", .vigente), ("p-6/II", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-9", .vigente), ("p-10", .vigente)] }
+def art_adct_colon_131 : Art := { id := "cf-1988:adct:131", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/I/a", .vigente), ("p-2/I/b", .vigente), ("p-2/II", .vigente), ("p-2/II/a", .vigente), ("p-2/II/b", .vigente), ("p-2/III", .vigente), ("p-2/III/a", .vigente), ("p-2/III/b", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-5/I", .vigente), ("p-5/I/a", .vigente), ("p-5/I/b", .vigente), ("p-5/I/c", .vigente), ("p-5/II", .vigente), ("p-5/III", .vigente), ("p-6", .vigente)] }
+def art_adct_colon_132 : Art := { id := "cf-1988:adct:132", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
+def art_adct_colon_133 : Art := { id := "cf-1988:adct:133", status := .vigente, subs := [] }
+def art_adct_colon_134 : Art := { id := "cf-1988:adct:134", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-6/I", .vigente), ("p-6/II", .vigente), ("p-6/III", .vigente)] }
+def art_adct_colon_135 : Art := { id := "cf-1988:adct:135", status := .vigente, subs := [] }
+def art_adct_colon_136 : Art := { id := "cf-1988:adct:136", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("p-unico", .vigente)] }
+def art_adct_colon_137 : Art := { id := "cf-1988:adct:137", status := .vigente, subs := [] }
+def art_adct_colon_138 : Art := { id := "cf-1988:adct:138", status := .vigente, subs := [] }
+def art_adct_colon_139 : Art := { id := "cf-1988:adct:139", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente)] }
+def art_adct_colon_140 : Art := { id := "cf-1988:adct:140", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
 
 def part_0 : IndexPart where
   pfx := "cf-1988:"
@@ -464,7 +464,7 @@ def part_3 : IndexPart where
   pfx := "cf-1988:"
   prev := "cf-1988:62"
   next := "cf-1988:adct:132"
-  arts := [art_63, art_64, art_65, art_66, art_67, art_68, art_69, art_7, art_70, art_71, art_72, art_73, art_74, art_75, art_76, art_77, art_78, art_79, art_8, art_80, art_81, art_82, art_83, art_84, art_85, art_86, art_87, art_88, art_89, art_9, art_90, art_91, art_92, art_93, art_94, art_95, art_96, art_97, art_98, art_99, art_adct_1, art_adct_10, art_adct_100, art_adct_101, art_adct_102, art_adct_103, art_adct_104, art_adct_105, art_adct_106, art_adct_107, art_adct_107_A, art_adct_108, art_adct_109, art_adct_11, art_adct_110, art_adct_111, art_adct_111_A, art_adct_112, art_adct_113, art_adct_114, art_adct_115, art_adct_116, art_adct_116_A, art_adct_117, art_adct_118, art_adct_119, art_adct_12, art_adct_120, art_adct_121, art_adct_122, art_adct_123, art_adct_124, art_adct_125, art_adct_126, art_adct_127, art_adct_128, art_adct_129, art_adct_13, art_adct_130, art_adct_131]
+  arts := [art_63, art_64, art_65, art_66, art_67, art_68, art_69, art_7, art_70, art_71, art_72, art_73, art_74, art_75, art_76, art_77, art_78, art_79, art_8, art_80, art_81, art_82, art_83, art_84, art_85, art_86, art_87, art_88, art_89, art_9, art_90, art_91, art_92, art_93, art_94, art_95, art_96, art_97, art_98, art_99, art_adct_colon_1, art_adct_colon_10, art_adct_colon_100, art_adct_colon_101, art_adct_colon_102, art_adct_colon_103, art_adct_colon_104, art_adct_colon_105, art_adct_colon_106, art_adct_colon_107, art_adct_colon_107_A, art_adct_colon_108, art_adct_colon_109, art_adct_colon_11, art_adct_colon_110, art_adct_colon_111, art_adct_colon_111_A, art_adct_colon_112, art_adct_colon_113, art_adct_colon_114, art_adct_colon_115, art_adct_colon_116, art_adct_colon_116_A, art_adct_colon_117, art_adct_colon_118, art_adct_colon_119, art_adct_colon_12, art_adct_colon_120, art_adct_colon_121, art_adct_colon_122, art_adct_colon_123, art_adct_colon_124, art_adct_colon_125, art_adct_colon_126, art_adct_colon_127, art_adct_colon_128, art_adct_colon_129, art_adct_colon_13, art_adct_colon_130, art_adct_colon_131]
   groups := [{ key := "63", nums := ["63"] }, { key := "64", nums := ["64"] }, { key := "65", nums := ["65"] }, { key := "66", nums := ["66"] }, { key := "67", nums := ["67"] }, { key := "68", nums := ["68"] }, { key := "69", nums := ["69"] }, { key := "7", nums := ["7"] }, { key := "70", nums := ["70"] }, { key := "71", nums := ["71"] }, { key := "72", nums := ["72"] }, { key := "73", nums := ["73"] }, { key := "74", nums := ["74"] }, { key := "75", nums := ["75"] }, { key := "76", nums := ["76"] }, { key := "77", nums := ["77"] }, { key := "78", nums := ["78"] }, { key := "79", nums := ["79"] }, { key := "8", nums := ["8"] }, { key := "80", nums := ["80"] }, { key := "81", nums := ["81"] }, { key := "82", nums := ["82"] }, { key := "83", nums := ["83"] }, { key := "84", nums := ["84"] }, { key := "85", nums := ["85"] }, { key := "86", nums := ["86"] }, { key := "87", nums := ["87"] }, { key := "88", nums := ["88"] }, { key := "89", nums := ["89"] }, { key := "9", nums := ["9"] }, { key := "90", nums := ["90"] }, { key := "91", nums := ["91"] }, { key := "92", nums := ["92"] }, { key := "93", nums := ["93"] }, { key := "94", nums := ["94"] }, { key := "95", nums := ["95"] }, { key := "96", nums := ["96"] }, { key := "97", nums := ["97"] }, { key := "98", nums := ["98"] }, { key := "99", nums := ["99"] }, { key := "adct:1", nums := ["adct:1"] }, { key := "adct:10", nums := ["adct:10"] }, { key := "adct:100", nums := ["adct:100"] }, { key := "adct:101", nums := ["adct:101"] }, { key := "adct:102", nums := ["adct:102"] }, { key := "adct:103", nums := ["adct:103"] }, { key := "adct:104", nums := ["adct:104"] }, { key := "adct:105", nums := ["adct:105"] }, { key := "adct:106", nums := ["adct:106"] }, { key := "adct:107", nums := ["adct:107", "adct:107-A"] }, { key := "adct:108", nums := ["adct:108"] }, { key := "adct:109", nums := ["adct:109"] }, { key := "adct:11", nums := ["adct:11"] }, { key := "adct:110", nums := ["adct:110"] }, { key := "adct:111", nums := ["adct:111", "adct:111-A"] }, { key := "adct:112", nums := ["adct:112"] }, { key := "adct:113", nums := ["adct:113"] }, { key := "adct:114", nums := ["adct:114"] }, { key := "adct:115", nums := ["adct:115"] }, { key := "adct:116", nums := ["adct:116", "adct:116-A"] }, { key := "adct:117", nums := ["adct:117"] }, { key := "adct:118", nums := ["adct:118"] }, { key := "adct:119", nums := ["adct:119"] }, { key := "adct:12", nums := ["adct:12"] }, { key := "adct:120", nums := ["adct:120"] }, { key := "adct:121", nums := ["adct:121"] }, { key := "adct:122", nums := ["adct:122"] }, { key := "adct:123", nums := ["adct:123"] }, { key := "adct:124", nums := ["adct:124"] }, { key := "adct:125", nums := ["adct:125"] }, { key := "adct:126", nums := ["adct:126"] }, { key := "adct:127", nums := ["adct:127"] }, { key := "adct:128", nums := ["adct:128"] }, { key := "adct:129", nums := ["adct:129"] }, { key := "adct:13", nums := ["adct:13"] }, { key := "adct:130", nums := ["adct:130"] }, { key := "adct:131", nums := ["adct:131"] }]
   ok := by decide
 
@@ -472,7 +472,7 @@ def part_4 : IndexPart where
   pfx := "cf-1988:"
   prev := "cf-1988:adct:131"
   next := "cf-1988:adct:76"
-  arts := [art_adct_132, art_adct_133, art_adct_134, art_adct_135, art_adct_136, art_adct_137, art_adct_138, art_adct_139, art_adct_14, art_adct_140, art_adct_15, art_adct_16, art_adct_17, art_adct_18, art_adct_18_A, art_adct_19, art_adct_2, art_adct_20, art_adct_21, art_adct_22, art_adct_23, art_adct_24, art_adct_25, art_adct_26, art_adct_27, art_adct_28, art_adct_29, art_adct_3, art_adct_30, art_adct_31, art_adct_32, art_adct_33, art_adct_34, art_adct_35, art_adct_36, art_adct_37, art_adct_38, art_adct_39, art_adct_4, art_adct_40, art_adct_41, art_adct_42, art_adct_43, art_adct_44, art_adct_45, art_adct_46, art_adct_47, art_adct_48, art_adct_49, art_adct_5, art_adct_50, art_adct_51, art_adct_52, art_adct_53, art_adct_54, art_adct_54_A, art_adct_55, art_adct_56, art_adct_57, art_adct_58, art_adct_59, art_adct_6, art_adct_60, art_adct_60_A, art_adct_61, art_adct_62, art_adct_63, art_adct_64, art_adct_65, art_adct_66, art_adct_67, art_adct_68, art_adct_69, art_adct_7, art_adct_70, art_adct_71, art_adct_72, art_adct_73, art_adct_74, art_adct_75]
+  arts := [art_adct_colon_132, art_adct_colon_133, art_adct_colon_134, art_adct_colon_135, art_adct_colon_136, art_adct_colon_137, art_adct_colon_138, art_adct_colon_139, art_adct_colon_14, art_adct_colon_140, art_adct_colon_15, art_adct_colon_16, art_adct_colon_17, art_adct_colon_18, art_adct_colon_18_A, art_adct_colon_19, art_adct_colon_2, art_adct_colon_20, art_adct_colon_21, art_adct_colon_22, art_adct_colon_23, art_adct_colon_24, art_adct_colon_25, art_adct_colon_26, art_adct_colon_27, art_adct_colon_28, art_adct_colon_29, art_adct_colon_3, art_adct_colon_30, art_adct_colon_31, art_adct_colon_32, art_adct_colon_33, art_adct_colon_34, art_adct_colon_35, art_adct_colon_36, art_adct_colon_37, art_adct_colon_38, art_adct_colon_39, art_adct_colon_4, art_adct_colon_40, art_adct_colon_41, art_adct_colon_42, art_adct_colon_43, art_adct_colon_44, art_adct_colon_45, art_adct_colon_46, art_adct_colon_47, art_adct_colon_48, art_adct_colon_49, art_adct_colon_5, art_adct_colon_50, art_adct_colon_51, art_adct_colon_52, art_adct_colon_53, art_adct_colon_54, art_adct_colon_54_A, art_adct_colon_55, art_adct_colon_56, art_adct_colon_57, art_adct_colon_58, art_adct_colon_59, art_adct_colon_6, art_adct_colon_60, art_adct_colon_60_A, art_adct_colon_61, art_adct_colon_62, art_adct_colon_63, art_adct_colon_64, art_adct_colon_65, art_adct_colon_66, art_adct_colon_67, art_adct_colon_68, art_adct_colon_69, art_adct_colon_7, art_adct_colon_70, art_adct_colon_71, art_adct_colon_72, art_adct_colon_73, art_adct_colon_74, art_adct_colon_75]
   groups := [{ key := "adct:132", nums := ["adct:132"] }, { key := "adct:133", nums := ["adct:133"] }, { key := "adct:134", nums := ["adct:134"] }, { key := "adct:135", nums := ["adct:135"] }, { key := "adct:136", nums := ["adct:136"] }, { key := "adct:137", nums := ["adct:137"] }, { key := "adct:138", nums := ["adct:138"] }, { key := "adct:139", nums := ["adct:139"] }, { key := "adct:14", nums := ["adct:14"] }, { key := "adct:140", nums := ["adct:140"] }, { key := "adct:15", nums := ["adct:15"] }, { key := "adct:16", nums := ["adct:16"] }, { key := "adct:17", nums := ["adct:17"] }, { key := "adct:18", nums := ["adct:18", "adct:18-A"] }, { key := "adct:19", nums := ["adct:19"] }, { key := "adct:2", nums := ["adct:2"] }, { key := "adct:20", nums := ["adct:20"] }, { key := "adct:21", nums := ["adct:21"] }, { key := "adct:22", nums := ["adct:22"] }, { key := "adct:23", nums := ["adct:23"] }, { key := "adct:24", nums := ["adct:24"] }, { key := "adct:25", nums := ["adct:25"] }, { key := "adct:26", nums := ["adct:26"] }, { key := "adct:27", nums := ["adct:27"] }, { key := "adct:28", nums := ["adct:28"] }, { key := "adct:29", nums := ["adct:29"] }, { key := "adct:3", nums := ["adct:3"] }, { key := "adct:30", nums := ["adct:30"] }, { key := "adct:31", nums := ["adct:31"] }, { key := "adct:32", nums := ["adct:32"] }, { key := "adct:33", nums := ["adct:33"] }, { key := "adct:34", nums := ["adct:34"] }, { key := "adct:35", nums := ["adct:35"] }, { key := "adct:36", nums := ["adct:36"] }, { key := "adct:37", nums := ["adct:37"] }, { key := "adct:38", nums := ["adct:38"] }, { key := "adct:39", nums := ["adct:39"] }, { key := "adct:4", nums := ["adct:4"] }, { key := "adct:40", nums := ["adct:40"] }, { key := "adct:41", nums := ["adct:41"] }, { key := "adct:42", nums := ["adct:42"] }, { key := "adct:43", nums := ["adct:43"] }, { key := "adct:44", nums := ["adct:44"] }, { key := "adct:45", nums := ["adct:45"] }, { key := "adct:46", nums := ["adct:46"] }, { key := "adct:47", nums := ["adct:47"] }, { key := "adct:48", nums := ["adct:48"] }, { key := "adct:49", nums := ["adct:49"] }, { key := "adct:5", nums := ["adct:5"] }, { key := "adct:50", nums := ["adct:50"] }, { key := "adct:51", nums := ["adct:51"] }, { key := "adct:52", nums := ["adct:52"] }, { key := "adct:53", nums := ["adct:53"] }, { key := "adct:54", nums := ["adct:54", "adct:54-A"] }, { key := "adct:55", nums := ["adct:55"] }, { key := "adct:56", nums := ["adct:56"] }, { key := "adct:57", nums := ["adct:57"] }, { key := "adct:58", nums := ["adct:58"] }, { key := "adct:59", nums := ["adct:59"] }, { key := "adct:6", nums := ["adct:6"] }, { key := "adct:60", nums := ["adct:60", "adct:60-A"] }, { key := "adct:61", nums := ["adct:61"] }, { key := "adct:62", nums := ["adct:62"] }, { key := "adct:63", nums := ["adct:63"] }, { key := "adct:64", nums := ["adct:64"] }, { key := "adct:65", nums := ["adct:65"] }, { key := "adct:66", nums := ["adct:66"] }, { key := "adct:67", nums := ["adct:67"] }, { key := "adct:68", nums := ["adct:68"] }, { key := "adct:69", nums := ["adct:69"] }, { key := "adct:7", nums := ["adct:7"] }, { key := "adct:70", nums := ["adct:70"] }, { key := "adct:71", nums := ["adct:71"] }, { key := "adct:72", nums := ["adct:72"] }, { key := "adct:73", nums := ["adct:73"] }, { key := "adct:74", nums := ["adct:74"] }, { key := "adct:75", nums := ["adct:75"] }]
   ok := by decide
 
@@ -480,7 +480,7 @@ def part_5 : IndexPart where
   pfx := "cf-1988:"
   prev := "cf-1988:adct:75"
   next := ""
-  arts := [art_adct_76, art_adct_76_A, art_adct_76_B, art_adct_77, art_adct_78, art_adct_79, art_adct_8, art_adct_80, art_adct_81, art_adct_82, art_adct_83, art_adct_84, art_adct_85, art_adct_86, art_adct_87, art_adct_88, art_adct_89, art_adct_9, art_adct_90, art_adct_91, art_adct_92, art_adct_92_A, art_adct_92_B, art_adct_93, art_adct_94, art_adct_95, art_adct_96, art_adct_97, art_adct_98, art_adct_99]
+  arts := [art_adct_colon_76, art_adct_colon_76_A, art_adct_colon_76_B, art_adct_colon_77, art_adct_colon_78, art_adct_colon_79, art_adct_colon_8, art_adct_colon_80, art_adct_colon_81, art_adct_colon_82, art_adct_colon_83, art_adct_colon_84, art_adct_colon_85, art_adct_colon_86, art_adct_colon_87, art_adct_colon_88, art_adct_colon_89, art_adct_colon_9, art_adct_colon_90, art_adct_colon_91, art_adct_colon_92, art_adct_colon_92_A, art_adct_colon_92_B, art_adct_colon_93, art_adct_colon_94, art_adct_colon_95, art_adct_colon_96, art_adct_colon_97, art_adct_colon_98, art_adct_colon_99]
   groups := [{ key := "adct:76", nums := ["adct:76", "adct:76-A", "adct:76-B"] }, { key := "adct:77", nums := ["adct:77"] }, { key := "adct:78", nums := ["adct:78"] }, { key := "adct:79", nums := ["adct:79"] }, { key := "adct:8", nums := ["adct:8"] }, { key := "adct:80", nums := ["adct:80"] }, { key := "adct:81", nums := ["adct:81"] }, { key := "adct:82", nums := ["adct:82"] }, { key := "adct:83", nums := ["adct:83"] }, { key := "adct:84", nums := ["adct:84"] }, { key := "adct:85", nums := ["adct:85"] }, { key := "adct:86", nums := ["adct:86"] }, { key := "adct:87", nums := ["adct:87"] }, { key := "adct:88", nums := ["adct:88"] }, { key := "adct:89", nums := ["adct:89"] }, { key := "adct:9", nums := ["adct:9"] }, { key := "adct:90", nums := ["adct:90"] }, { key := "adct:91", nums := ["adct:91"] }, { key := "adct:92", nums := ["adct:92", "adct:92-A", "adct:92-B"] }, { key := "adct:93", nums := ["adct:93"] }, { key := "adct:94", nums := ["adct:94"] }, { key := "adct:95", nums := ["adct:95"] }, { key := "adct:96", nums := ["adct:96"] }, { key := "adct:97", nums := ["adct:97"] }, { key := "adct:98", nums := ["adct:98"] }, { key := "adct:99", nums := ["adct:99"] }]
   ok := by decide
 

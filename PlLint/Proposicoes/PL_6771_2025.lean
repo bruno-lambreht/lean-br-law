@@ -10,8 +10,7 @@ open BrLaw PlLint
 def artsVigentes : List Art := [BrLaw.Acts.CodigoProcessoPenal.art_185, BrLaw.Acts.CodigoProcessoPenal.art_217]
 
 def refsVigentes : List RefSpec := [
-  { srcArtId := "dl-1941-3689:185", srcPath := "p-2/III", dstArtId := "dl-1941-3689:217", dstPath := "" },
-  { srcArtId := "dl-1941-3689:185", srcPath := "p-9", dstArtId := "dl-1941-3689:185", dstPath := "p-8" }
+  { srcArtId := "dl-1941-3689:185", srcPath := "p-2/III", dstArtId := "dl-1941-3689:217", dstPath := "" }
 ]
 
 def emendas : List Emenda := [
@@ -19,6 +18,6 @@ def emendas : List Emenda := [
 ]
 
 def findings : List LintFinding := lintProposicao artsVigentes refsVigentes emendas
-theorem lint_count_verified : findings.length = 0 := by decide
+theorem lint_findings_verified : findings = [] := by decide
 
 end PlLint.Proposicoes.PL_6771_2025

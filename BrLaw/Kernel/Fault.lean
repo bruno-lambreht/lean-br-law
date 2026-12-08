@@ -1,12 +1,14 @@
 import BrLaw.Kernel.Basic
 import BrLaw.Kernel.Index
+import BrLaw.Kernel.Chars
 
 /-!
-# Taxonomia de falhas e evidencias verificaveis
+# Taxonomia de falhas, evidencias verificaveis e teoremas de correcao
 
 Classifica falhas da legislacao federal brasileira em cinco familias (`referencia`,
-`numeracao`, `redacao`, `logica`, `obsolescencia`) e separa o tipo da falha do seu
-grau de evidencia (`provado` pelo kernel Lean vs `mecanico`/`leituraDupla`/`STF`).
+`numeracao`, `redacao`, `logica`, `obsolescencia`), garante compatibilidade entre
+`FaultKind` e `Evidence`, exige consistencia `Fault.counted` para provas de parenteses
+e conecta `Evidence.check` a propriedades semanticas reais via teoremas do kernel.
 -/
 
 namespace BrLaw
@@ -24,6 +26,7 @@ inductive FaultKind where
   | remissaoInexistente
   | remissaoInativa
   | remissaoErrada
+  | autorreferencia
   -- numeracao
   | designacaoDuplicada
   | saltoNumeracao
@@ -47,7 +50,7 @@ inductive FaultKind where
   deriving DecidableEq, Repr, Inhabited
 
 def FaultKind.family : FaultKind → Family
-  | .remissaoInexistente | .remissaoInativa | .remissaoErrada => .referencia
+  | .remissaoInexistente | .remissaoInativa | .remissaoErrada | .autorreferencia => .referencia
   | .designacaoDuplicada | .saltoNumeracao => .numeracao
   | .valorDivergente | .palavraFaltante | .palavraRepetida | .pontuacao => .redacao
   | .contradicao | .lacuna | .condicaoImpossivel | .definicaoCircular
@@ -73,23 +76,23 @@ inductive Evidence where
   | ausente (a : Art) (path : String)
   /-- A subdivisao ou artigo citado existe, mas nao esta vigente (revogado, vetado, inconstitucional, etc.). -/
   | inativo (a : Art) (path : String)
-  /-- O artigo citado nao existe no indice verificado do ato alvo. -/
+  /-- O artigo citado nao existe no indice verificado do ato alvo (`x.pfx == ato ++ ":"`). -/
   | foraDoIndice (num : String) (ato : String) (idx : Index) (i n : Nat)
-  /-- Duas ou mais subdivisoes compartilham a mesma designacao no artigo. -/
+  /-- Duas ou mais subdivisoes vigentes compartilham a mesma designacao no artigo. -/
   | duplicado (a : Art) (path : String)
-  /-- O texto nomeia um nivel hierarquico inexistente, mas o identificador existe em outro nivel. -/
+  /-- O texto nomeia um nivel hierarquico inexistente, mas o identificador existe em outro nivel nao vazio. -/
   | nivelErrado (a : Art) (dito certo : String)
-  /-- Salto de numeracao: o artigo possui `antes` e `depois`, mas omite `pulado`. -/
+  /-- Salto de numeracao: o artigo possui `antes` e `depois` distintos e nao vazios, mas omite `pulado`. -/
   | salto (a : Art) (antes pulado depois : String)
-  /-- Parenteses desbalanceados nos caracteres exatos da disposicao. -/
+  /-- Parenteses desbalanceados nos caracteres exatos da disposicao (`words == String.ofList chars`). -/
   | parenteses (chars : List Char)
-  /-- Registro mecanico deterministico com explicacao curta (ex.: moeda extinta, prazo vencido, contagem divergente). -/
+  /-- Registro mecanico deterministico com explicacao curta. -/
   | mecanico (detalhe : String)
   /-- Nota oficial do compilador ou Diario Oficial. -/
   | notaOficial (nota : String)
   /-- Erro semantico confirmado por duas leituras independentes sobre o texto oficial. -/
   | leituraDupla (citacao motivo : String)
-  /-- Definicao conflitante do mesmo termo em outro dispositivo valido. -/
+  /-- Definicao conflitante do mesmo termo em outro dispositivo vigente. -/
   | sobreposicao (outro : Loc) (termo motivo : String)
   /-- Dispositivo declarado inconstitucional pelo STF mas ainda marcado como vigente no texto oficial. -/
   | inconstitucionalSTF (l : Loc) (processo decisao : String)
@@ -97,18 +100,38 @@ inductive Evidence where
 
 /-- Checagem verificada pelo kernel do Lean 4 para cada forma de evidencia. -/
 def Evidence.check : Evidence → Bool
-  | .ausente a p => !a.has p
+  | .ausente a p => p != "" && !a.has p
   | .inativo a p => a.has p && !a.live p
-  | .foraDoIndice m _ x i n => x.lacks m i n
-  | .duplicado a p => decide (a.count p ≥ 2)
-  | .nivelErrado a dito certo => !a.has dito && a.has certo
-  | .salto a antes pulado depois => a.has antes && !a.has pulado && a.has depois
+  | .foraDoIndice m ato x i n => x.pfx == ato ++ ":" && x.lacks m i n
+  | .duplicado a p => p != "" && decide (a.countLive p ≥ 2)
+  | .nivelErrado a dito certo => dito != "" && certo != "" && !a.has dito && a.has certo
+  | .salto a antes pulado depois =>
+      antes != "" && pulado != "" && depois != "" && antes != depois &&
+      a.has antes && !a.has pulado && a.has depois
   | .parenteses cs => parensUnbalanced cs none 0
   | .mecanico d => d != ""
   | .notaOficial n => n != ""
   | .leituraDupla q m => q != "" && m != ""
-  | .sobreposicao o t _ => o.valid && t != ""
+  | .sobreposicao o t m => o.vigente && t != "" && m != ""
   | .inconstitucionalSTF l proc dec => l.vigente && proc != "" && dec != ""
+
+/-- Compatibilidade estrita entre o tipo de falha declarado e o construtor de evidencia. -/
+def Evidence.compatibleWith (k : FaultKind) : Evidence → Bool
+  | .ausente _ _ => k == .remissaoInexistente
+  | .inativo _ _ => k == .remissaoInativa
+  | .foraDoIndice _ _ _ _ _ => k == .remissaoInexistente
+  | .duplicado _ _ => k == .designacaoDuplicada
+  | .nivelErrado _ _ _ => k == .remissaoErrada
+  | .salto _ _ _ _ => k == .saltoNumeracao
+  | .parenteses _ => k == .pontuacao
+  | .inconstitucionalSTF _ _ _ => k == .inconstitucionalSTFNoTexto
+  | .sobreposicao _ _ _ => k == .definicaoConflitante
+  | .mecanico _ =>
+      k == .moedaExtinta || k == .prazoVencido || k == .orgaoExtinto ||
+      k == .palavraRepetida || k == .valorDivergente || k == .autorreferencia ||
+      k == .definicaoCircular || k == .remissaoErrada
+  | .notaOficial _ => true
+  | .leituraDupla _ _ => true
 
 /-- Indica se a evidencia constitui prova estrutural completa no kernel Lean. -/
 def Evidence.proves : Evidence → Bool
@@ -124,11 +147,38 @@ structure Fault where
   note : String := ""
   deriving Repr, Inhabited
 
-def Fault.ok (f : Fault) : Bool := f.site.valid && f.evidence.check
-
-def Fault.counted (f : Fault) : Prop :=
+/-- Garante que os caracteres auditados em `.parenteses cs` correspondem literalmente a `f.words`. -/
+def Fault.countedBool (f : Fault) : Bool :=
   match f.evidence with
-  | .parenteses cs => f.words = String.ofList cs
-  | _ => True
+  | .parenteses cs => f.words == String.ofList cs
+  | _ => true
+
+def Fault.ok (f : Fault) : Bool :=
+  f.site.valid &&
+  f.words != "" &&
+  f.evidence.compatibleWith f.kind &&
+  f.evidence.check &&
+  f.countedBool
+
+theorem Evidence.ausente_sound {a : Art} {p : String}
+    (h : Evidence.check (.ausente a p) = true) : p ≠ "" ∧ a.has p = false := by
+  simp [Evidence.check] at h
+  exact h
+
+theorem Evidence.inativo_sound {a : Art} {p : String}
+    (h : Evidence.check (.inativo a p) = true) : a.has p = true ∧ a.live p = false := by
+  simp [Evidence.check] at h
+  exact h
+
+theorem Evidence.duplicado_sound {a : Art} {p : String}
+    (h : Evidence.check (.duplicado a p) = true) : p ≠ "" ∧ a.countLive p ≥ 2 := by
+  simp [Evidence.check] at h
+  exact h
+
+theorem Evidence.foraDoIndice_window_sound {num ato : String} {x : Index} {i n : Nat}
+    (h : Evidence.check (.foraDoIndice num ato x i n) = true) :
+    x.pfx = ato ++ ":" ∧ ∀ p ∈ (x.parts.drop i).take n, ∀ a ∈ p.arts, a.id ≠ x.pfx ++ num := by
+  simp only [Evidence.check, Bool.and_eq_true, beq_iff_eq] at h
+  exact ⟨h.1, Index.lacks_window_sound h.2⟩
 
 end BrLaw

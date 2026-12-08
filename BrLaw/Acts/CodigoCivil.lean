@@ -214,7 +214,7 @@ def art_202 : Art := { id := "lei-2002-10406:202", status := .vigente, subs := [
 def art_203 : Art := { id := "lei-2002-10406:203", status := .vigente, subs := [] }
 def art_204 : Art := { id := "lei-2002-10406:204", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
 def art_205 : Art := { id := "lei-2002-10406:205", status := .vigente, subs := [] }
-def art_206 : Art := { id := "lei-2002-10406:206", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-1/IV", .vigente), ("p-1/V", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-3/III", .vigente), ("p-3/IV", .vigente), ("p-3/V", .vigente), ("p-3/VI", .vigente), ("p-3/VII", .vigente), ("p-3/VII/a", .vigente), ("p-3/VII/b", .vigente), ("p-3/VII/c", .vigente), ("p-3/VIII", .vigente), ("p-3/IX", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-5/I", .vigente), ("p-5/II", .vigente), ("p-5/III", .vigente)] }
+def art_206 : Art := { id := "lei-2002-10406:206", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .revogado), ("p-1/III", .vigente), ("p-1/IV", .vigente), ("p-1/V", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-3/III", .vigente), ("p-3/IV", .vigente), ("p-3/V", .vigente), ("p-3/VI", .vigente), ("p-3/VII", .vigente), ("p-3/VII/a", .vigente), ("p-3/VII/b", .vigente), ("p-3/VII/c", .vigente), ("p-3/VIII", .vigente), ("p-3/IX", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-5/I", .vigente), ("p-5/II", .vigente), ("p-5/III", .vigente)] }
 def art_206_A : Art := { id := "lei-2002-10406:206-A", status := .vigente, subs := [] }
 def art_207 : Art := { id := "lei-2002-10406:207", status := .vigente, subs := [] }
 def art_208 : Art := { id := "lei-2002-10406:208", status := .vigente, subs := [] }
@@ -767,52 +767,52 @@ def art_753 : Art := { id := "lei-2002-10406:753", status := .vigente, subs := [
 def art_754 : Art := { id := "lei-2002-10406:754", status := .vigente, subs := [("p-unico", .vigente)] }
 def art_755 : Art := { id := "lei-2002-10406:755", status := .vigente, subs := [] }
 def art_756 : Art := { id := "lei-2002-10406:756", status := .vigente, subs := [] }
-def art_757 : Art := { id := "lei-2002-10406:757", status := .vigente, subs := [] }
-def art_758 : Art := { id := "lei-2002-10406:758", status := .vigente, subs := [] }
-def art_759 : Art := { id := "lei-2002-10406:759", status := .vigente, subs := [] }
-def art_760 : Art := { id := "lei-2002-10406:760", status := .vigente, subs := [] }
-def art_761 : Art := { id := "lei-2002-10406:761", status := .vigente, subs := [] }
-def art_762 : Art := { id := "lei-2002-10406:762", status := .vigente, subs := [] }
-def art_763 : Art := { id := "lei-2002-10406:763", status := .vigente, subs := [] }
-def art_764 : Art := { id := "lei-2002-10406:764", status := .vigente, subs := [] }
-def art_765 : Art := { id := "lei-2002-10406:765", status := .vigente, subs := [] }
-def art_766 : Art := { id := "lei-2002-10406:766", status := .vigente, subs := [] }
-def art_767 : Art := { id := "lei-2002-10406:767", status := .vigente, subs := [] }
-def art_768 : Art := { id := "lei-2002-10406:768", status := .vigente, subs := [] }
-def art_769 : Art := { id := "lei-2002-10406:769", status := .vigente, subs := [] }
-def art_770 : Art := { id := "lei-2002-10406:770", status := .vigente, subs := [] }
-def art_771 : Art := { id := "lei-2002-10406:771", status := .vigente, subs := [] }
-def art_772 : Art := { id := "lei-2002-10406:772", status := .vigente, subs := [] }
-def art_773 : Art := { id := "lei-2002-10406:773", status := .vigente, subs := [] }
-def art_774 : Art := { id := "lei-2002-10406:774", status := .vigente, subs := [] }
-def art_775 : Art := { id := "lei-2002-10406:775", status := .vigente, subs := [] }
-def art_776 : Art := { id := "lei-2002-10406:776", status := .vigente, subs := [] }
-def art_777 : Art := { id := "lei-2002-10406:777", status := .vigente, subs := [] }
-def art_778 : Art := { id := "lei-2002-10406:778", status := .vigente, subs := [] }
-def art_779 : Art := { id := "lei-2002-10406:779", status := .vigente, subs := [] }
-def art_780 : Art := { id := "lei-2002-10406:780", status := .vigente, subs := [] }
-def art_781 : Art := { id := "lei-2002-10406:781", status := .vigente, subs := [] }
-def art_782 : Art := { id := "lei-2002-10406:782", status := .vigente, subs := [] }
-def art_783 : Art := { id := "lei-2002-10406:783", status := .vigente, subs := [] }
-def art_784 : Art := { id := "lei-2002-10406:784", status := .vigente, subs := [] }
-def art_785 : Art := { id := "lei-2002-10406:785", status := .vigente, subs := [] }
-def art_786 : Art := { id := "lei-2002-10406:786", status := .vigente, subs := [] }
-def art_787 : Art := { id := "lei-2002-10406:787", status := .vigente, subs := [] }
-def art_788 : Art := { id := "lei-2002-10406:788", status := .vigente, subs := [] }
-def art_789 : Art := { id := "lei-2002-10406:789", status := .vigente, subs := [] }
-def art_790 : Art := { id := "lei-2002-10406:790", status := .vigente, subs := [] }
-def art_791 : Art := { id := "lei-2002-10406:791", status := .vigente, subs := [] }
-def art_792 : Art := { id := "lei-2002-10406:792", status := .vigente, subs := [] }
-def art_793 : Art := { id := "lei-2002-10406:793", status := .vigente, subs := [] }
-def art_794 : Art := { id := "lei-2002-10406:794", status := .vigente, subs := [] }
-def art_795 : Art := { id := "lei-2002-10406:795", status := .vigente, subs := [] }
-def art_796 : Art := { id := "lei-2002-10406:796", status := .vigente, subs := [] }
-def art_797 : Art := { id := "lei-2002-10406:797", status := .vigente, subs := [] }
-def art_798 : Art := { id := "lei-2002-10406:798", status := .vigente, subs := [] }
-def art_799 : Art := { id := "lei-2002-10406:799", status := .vigente, subs := [] }
-def art_800 : Art := { id := "lei-2002-10406:800", status := .vigente, subs := [] }
-def art_801 : Art := { id := "lei-2002-10406:801", status := .vigente, subs := [] }
-def art_802 : Art := { id := "lei-2002-10406:802", status := .vigente, subs := [] }
+def art_757 : Art := { id := "lei-2002-10406:757", status := .revogado, subs := [] }
+def art_758 : Art := { id := "lei-2002-10406:758", status := .revogado, subs := [] }
+def art_759 : Art := { id := "lei-2002-10406:759", status := .revogado, subs := [] }
+def art_760 : Art := { id := "lei-2002-10406:760", status := .revogado, subs := [] }
+def art_761 : Art := { id := "lei-2002-10406:761", status := .revogado, subs := [] }
+def art_762 : Art := { id := "lei-2002-10406:762", status := .revogado, subs := [] }
+def art_763 : Art := { id := "lei-2002-10406:763", status := .revogado, subs := [] }
+def art_764 : Art := { id := "lei-2002-10406:764", status := .revogado, subs := [] }
+def art_765 : Art := { id := "lei-2002-10406:765", status := .revogado, subs := [] }
+def art_766 : Art := { id := "lei-2002-10406:766", status := .revogado, subs := [] }
+def art_767 : Art := { id := "lei-2002-10406:767", status := .revogado, subs := [] }
+def art_768 : Art := { id := "lei-2002-10406:768", status := .revogado, subs := [] }
+def art_769 : Art := { id := "lei-2002-10406:769", status := .revogado, subs := [] }
+def art_770 : Art := { id := "lei-2002-10406:770", status := .revogado, subs := [] }
+def art_771 : Art := { id := "lei-2002-10406:771", status := .revogado, subs := [] }
+def art_772 : Art := { id := "lei-2002-10406:772", status := .revogado, subs := [] }
+def art_773 : Art := { id := "lei-2002-10406:773", status := .revogado, subs := [] }
+def art_774 : Art := { id := "lei-2002-10406:774", status := .revogado, subs := [] }
+def art_775 : Art := { id := "lei-2002-10406:775", status := .revogado, subs := [] }
+def art_776 : Art := { id := "lei-2002-10406:776", status := .revogado, subs := [] }
+def art_777 : Art := { id := "lei-2002-10406:777", status := .revogado, subs := [] }
+def art_778 : Art := { id := "lei-2002-10406:778", status := .revogado, subs := [] }
+def art_779 : Art := { id := "lei-2002-10406:779", status := .revogado, subs := [] }
+def art_780 : Art := { id := "lei-2002-10406:780", status := .revogado, subs := [] }
+def art_781 : Art := { id := "lei-2002-10406:781", status := .revogado, subs := [] }
+def art_782 : Art := { id := "lei-2002-10406:782", status := .revogado, subs := [] }
+def art_783 : Art := { id := "lei-2002-10406:783", status := .revogado, subs := [] }
+def art_784 : Art := { id := "lei-2002-10406:784", status := .revogado, subs := [] }
+def art_785 : Art := { id := "lei-2002-10406:785", status := .revogado, subs := [] }
+def art_786 : Art := { id := "lei-2002-10406:786", status := .revogado, subs := [] }
+def art_787 : Art := { id := "lei-2002-10406:787", status := .revogado, subs := [] }
+def art_788 : Art := { id := "lei-2002-10406:788", status := .revogado, subs := [] }
+def art_789 : Art := { id := "lei-2002-10406:789", status := .revogado, subs := [] }
+def art_790 : Art := { id := "lei-2002-10406:790", status := .revogado, subs := [] }
+def art_791 : Art := { id := "lei-2002-10406:791", status := .revogado, subs := [] }
+def art_792 : Art := { id := "lei-2002-10406:792", status := .revogado, subs := [] }
+def art_793 : Art := { id := "lei-2002-10406:793", status := .revogado, subs := [] }
+def art_794 : Art := { id := "lei-2002-10406:794", status := .revogado, subs := [] }
+def art_795 : Art := { id := "lei-2002-10406:795", status := .revogado, subs := [] }
+def art_796 : Art := { id := "lei-2002-10406:796", status := .revogado, subs := [] }
+def art_797 : Art := { id := "lei-2002-10406:797", status := .revogado, subs := [] }
+def art_798 : Art := { id := "lei-2002-10406:798", status := .revogado, subs := [] }
+def art_799 : Art := { id := "lei-2002-10406:799", status := .revogado, subs := [] }
+def art_800 : Art := { id := "lei-2002-10406:800", status := .revogado, subs := [] }
+def art_801 : Art := { id := "lei-2002-10406:801", status := .revogado, subs := [] }
+def art_802 : Art := { id := "lei-2002-10406:802", status := .revogado, subs := [] }
 def art_803 : Art := { id := "lei-2002-10406:803", status := .vigente, subs := [] }
 def art_804 : Art := { id := "lei-2002-10406:804", status := .vigente, subs := [] }
 def art_805 : Art := { id := "lei-2002-10406:805", status := .vigente, subs := [] }
@@ -1089,7 +1089,7 @@ def art_1072 : Art := { id := "lei-2002-10406:1072", status := .vigente, subs :=
 def art_1073 : Art := { id := "lei-2002-10406:1073", status := .vigente, subs := [("I", .vigente), ("II", .vigente)] }
 def art_1074 : Art := { id := "lei-2002-10406:1074", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
 def art_1075 : Art := { id := "lei-2002-10406:1075", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_1076 : Art := { id := "lei-2002-10406:1076", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente)] }
+def art_1076 : Art := { id := "lei-2002-10406:1076", status := .vigente, subs := [("I", .revogado), ("II", .vigente), ("III", .vigente)] }
 def art_1077 : Art := { id := "lei-2002-10406:1077", status := .vigente, subs := [] }
 def art_1078 : Art := { id := "lei-2002-10406:1078", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
 def art_1079 : Art := { id := "lei-2002-10406:1079", status := .vigente, subs := [] }

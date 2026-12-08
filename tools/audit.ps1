@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $repoRoot
@@ -7,7 +7,7 @@ $leanFiles = Get-ChildItem -Path @("BrLaw", "PlLint") -Filter "*.lean" -Recurse 
 $rootFiles = Get-ChildItem -Path @("BrLaw.lean", "PlLint.lean") -ErrorAction SilentlyContinue
 $allFiles = @($leanFiles) + @($rootFiles)
 
-$forbiddenPattern = '\bsorry\b|native_decide|^\s*axiom\s|implemented_by|@\[extern'
+$forbiddenPattern = '\bsorry\b|sorryAx|\badmit\b|native_decide|Lean\.ofReduceBool|Lean\.trustCompiler|debug\.skipKernelTC|^\s*(?:(?:private|protected|noncomputable|unsafe)\s+)*axiom\s|^\s*unsafe\s+|^\s*opaque\s+|implemented_by|@\[extern|@\[csimp'
 $violations = @()
 
 foreach ($file in $allFiles) {
@@ -23,36 +23,92 @@ if ($violations.Count -gt 0) {
     exit 1
 }
 
-Write-Host "OK: zero sorry, native_decide, axiom, implemented_by or extern across $($allFiles.Count) Lean files."
+Write-Host "OK: zero forbidden constructs across $($allFiles.Count) Lean files."
 
-$axiomCheck = @"
-import BrLaw.Kernel.Basic
-import BrLaw.Acts.Lei4595
-import BrLaw.Refs.Lei4595
-import BrLaw.Faults.Lei4595
-import PlLint.DemoPl
-#print axioms BrLaw.Art.live_has
-#print axioms BrLaw.Loc.valid_has
-#print axioms BrLaw.Loc.vigente_live
-#print axioms BrLaw.Ref.ok_sound
-#print axioms BrLaw.Ref.all_sound
-#print axioms BrLaw.Refs.Lei4595.refs_0_ok
-#print axioms BrLaw.Faults.Lei4595.faults_0_ok
-#print axioms PlLint.DemoLei4595.plOriginal_detecta_duas_falhas
-#print axioms PlLint.DemoLei4595.plRevisado_passa_limpo
-"@
+$imports = New-Object System.Collections.Generic.List[string]
+$prints = New-Object System.Collections.Generic.List[string]
 
-$tmpFile = Join-Path $env:TEMP "brlaw_axiom_audit.lean"
-[System.IO.File]::WriteAllText($tmpFile, $axiomCheck, (New-Object System.Text.UTF8Encoding $false))
+foreach ($file in $leanFiles) {
+    $rel = $file.FullName.Substring($repoRoot.Length + 1)
+    $mod = ($rel -replace '\\', '.') -replace '\.lean$', ''
+    $lines = Get-Content -Path $file.FullName -Encoding UTF8
+    $curNs = ""
+    $foundAny = $false
+    foreach ($line in $lines) {
+        if ($line -match '^\s*namespace\s+([A-Za-z0-9_\.]+)') {
+            if ($curNs -eq "") {
+                $curNs = $Matches[1]
+            } else {
+                $curNs = "$curNs.$($Matches[1])"
+            }
+        } elseif ($line -match '^\s*end\s+([A-Za-z0-9_\.]+)') {
+            $ended = $Matches[1]
+            if ($curNs -eq $ended) {
+                $curNs = ""
+            } elseif ($curNs.EndsWith(".$ended")) {
+                $curNs = $curNs.Substring(0, $curNs.Length - $ended.Length - 1)
+            }
+        } elseif ($line -match '^\s*theorem\s+([A-Za-z0-9_]+)') {
+            $thmName = $Matches[1]
+            $fullName = if ($curNs -ne "") { "$curNs.$thmName" } else { $thmName }
+            $prints.Add("#print axioms $fullName")
+            $foundAny = $true
+        } elseif ($line -match '^\s*def\s+(index)\s*:\s*Index\b') {
+            $fullName = if ($curNs -ne "") { "$curNs.index" } else { "index" }
+            $prints.Add("#print axioms $fullName")
+            $foundAny = $true
+        }
+    }
+    if ($foundAny) {
+        $imports.Add("import $mod")
+    }
+}
+
+$auditSource = ($imports -join "`n") + "`n" + ($prints -join "`n") + "`n"
+$tmpFile = Join-Path $env:TEMP "brlaw_full_axiom_audit.lean"
+[System.IO.File]::WriteAllText($tmpFile, $auditSource, (New-Object System.Text.UTF8Encoding $false))
 
 $lakeExe = Join-Path $env:USERPROFILE ".elan\bin\lake.exe"
 if (-not (Test-Path $lakeExe)) {
     $lakeExe = "lake"
 }
 
-& $lakeExe env lean $tmpFile
+$output = & $lakeExe env lean $tmpFile 2>&1
 if ($LASTEXITCODE -ne 0) {
+    $output | ForEach-Object { Write-Host $_ }
     exit $LASTEXITCODE
 }
 
-Write-Host "OK: kernel axiom audit completed."
+$allowedAxioms = @("propext", "Classical.choice", "Quot.sound")
+$badLines = @()
+$checkedCount = 0
+
+foreach ($rawLine in $output) {
+    $line = [string]$rawLine
+    if ($line -match "depends on axioms:\s*\[([^\]]*)\]") {
+        $checkedCount++
+        $axioms = $Matches[1].Split(",") | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" }
+        foreach ($ax in $axioms) {
+            if ($allowedAxioms -notcontains $ax) {
+                $badLines += $line
+            }
+        }
+    } elseif ($line -match "does not depend on any axioms") {
+        $checkedCount++
+    } elseif ($line -match "error:") {
+        $badLines += $line
+    }
+}
+
+if ($checkedCount -eq 0) {
+    Write-Error "FAIL: axiom audit checked 0 declarations."
+    exit 1
+}
+
+if ($badLines.Count -gt 0) {
+    Write-Error "FAIL: disallowed axioms or errors detected:"
+    $badLines | ForEach-Object { Write-Host $_ }
+    exit 1
+}
+
+Write-Host "OK: audited ALL $checkedCount Lean theorems and index proofs — 100% clean (only standard axioms)."

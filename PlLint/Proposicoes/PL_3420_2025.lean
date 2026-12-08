@@ -18,10 +18,10 @@ def refsVigentes : List RefSpec := [
 
 def emendas : List Emenda := [
   .acrescentarSubdivisao "dl-1943-5452:473" "XIII",
-  .verificarCitacaoNoPL "Art. 2:art. 34" "lei-1990-8069:34" ""
+  .verificarCitacaoNoPL "Art. 2:art. 34, § 2º" "lei-1990-8069:34" "p-2"
 ]
 
 def findings : List LintFinding := lintProposicao artsVigentes refsVigentes emendas
-theorem lint_count_verified : findings.length = 0 := by decide
+theorem lint_findings_verified : findings = [] := by decide
 
 end PlLint.Proposicoes.PL_3420_2025

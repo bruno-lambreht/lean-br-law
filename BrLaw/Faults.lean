@@ -16,9 +16,6 @@ import BrLaw.Faults.CodigoTransito
 import BrLaw.Faults.Lrf
 import BrLaw.Faults.EstatutoIdoso
 import BrLaw.Faults.LeiFalencias
-import BrLaw.Faults.MariaDaPenha
-import BrLaw.Faults.LeiDrogas
-import BrLaw.Faults.MarcoCivilInternet
 import BrLaw.Faults.Lgpd
 import BrLaw.Faults.LeiLicitacoes
 import BrLaw.Faults.LeiRegistrosPublicos

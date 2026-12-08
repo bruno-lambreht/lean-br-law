@@ -116,10 +116,10 @@ def art_106 : Art := { id := "lei-2003-10741:106", status := .vigente, subs := [
 def art_107 : Art := { id := "lei-2003-10741:107", status := .vigente, subs := [] }
 def art_108 : Art := { id := "lei-2003-10741:108", status := .vigente, subs := [] }
 def art_109 : Art := { id := "lei-2003-10741:109", status := .vigente, subs := [] }
-def art_110 : Art := { id := "lei-2003-10741:110", status := .vigente, subs := [("II", .vigente), ("II/h", .vigente), ("p-4", .vigente), ("p-3", .vigente), ("p-3/III", .vigente), ("p-3", .vigente), ("p-3/IV", .vigente), ("p-1", .vigente), ("p-1/I", .vigente), ("p-1", .vigente), ("p-1/III", .vigente)] }
-def art_111 : Art := { id := "lei-2003-10741:111", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_112 : Art := { id := "lei-2003-10741:112", status := .vigente, subs := [("p-4", .vigente), ("p-4/II", .vigente)] }
-def art_113 : Art := { id := "lei-2003-10741:113", status := .vigente, subs := [("III", .vigente)] }
+def art_110 : Art := { id := "lei-2003-10741:110", status := .vigente, subs := [] }
+def art_111 : Art := { id := "lei-2003-10741:111", status := .vigente, subs := [] }
+def art_112 : Art := { id := "lei-2003-10741:112", status := .vigente, subs := [] }
+def art_113 : Art := { id := "lei-2003-10741:113", status := .vigente, subs := [] }
 def art_114 : Art := { id := "lei-2003-10741:114", status := .vigente, subs := [] }
 def art_115 : Art := { id := "lei-2003-10741:115", status := .vigente, subs := [] }
 def art_116 : Art := { id := "lei-2003-10741:116", status := .vigente, subs := [] }

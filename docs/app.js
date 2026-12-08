@@ -5,53 +5,32 @@
   }
 
   const fmt = new Intl.NumberFormat("pt-BR");
+  const repoUrl = data.meta?.repoUrl || "https://github.com/bruno-lambreht/lean-br-law";
+
+  const FAMILY_META = {
+    referencia: { title: "Referência", desc: "remissões quebradas, inativas ou em nível errado" },
+    obsolescencia: { title: "Obsolescência", desc: "moedas, prazos vencidos, órgãos extintos e STF" },
+    redacao: { title: "Redação", desc: "parênteses desbalanceados, duplicação verbal e valores" },
+    numeracao: { title: "Numeração", desc: "designações duplicadas ou saltos na sequência" },
+    logica: { title: "Lógica", desc: "definições conflitantes entre leis e circularidade" },
+  };
 
   const KIND_LABELS = {
-    remissaoInativa: {
-      name: "Remissão a norma inativa",
-      desc: "Aponta para artigo ou subdivisão revogada ou vetada",
-      style: "is-fault",
-    },
-    remissaoErrada: {
-      name: "Remissão com nível errado",
-      desc: "Cita parágrafo único inexistente após renumeração (§ 1º)",
-      style: "is-fault",
-    },
-    remissaoInexistente: {
-      name: "Remissão a alvo ausente",
-      desc: "Artigo ou subdivisão ausente no índice verificado",
-      style: "is-fault",
-    },
-    pontuacao: {
-      name: "Parênteses desbalanceados",
-      desc: "Falha literal provada nos caracteres do texto oficial",
-      style: "is-fault",
-    },
-    saltoNumeracao: {
-      name: "Salto de numeração",
-      desc: "Sequência pula identificador sem registro de revogação",
-      style: "is-fault",
-    },
-    designacaoDuplicada: {
-      name: "Designação duplicada",
-      desc: "Duas subdivisões compartilham o mesmo número",
-      style: "is-fault",
-    },
-    moedaExtinta: {
-      name: "Moeda ou indexador extinto",
-      desc: "Norma vigente ainda expressa valor em cruzeiros/cruzados/UFIR",
-      style: "is-mech",
-    },
-    prazoVencido: {
-      name: "Prazo vencido vigente",
-      desc: "Data-limite já passada redigida como comando ativo",
-      style: "is-mech",
-    },
-    inconstitucionalSTFNoTexto: {
-      name: "Inconstitucional (STF) no texto",
-      desc: "Dispositivo mantido como vigente apesar de ADI/ADPF",
-      style: "is-fault",
-    },
+    remissaoInativa: { name: "Remissão a norma inativa", family: "referencia", style: "is-fault" },
+    remissaoErrada: { name: "Remissão com nível errado", family: "referencia", style: "is-fault" },
+    remissaoInexistente: { name: "Remissão a alvo ausente", family: "referencia", style: "is-fault" },
+    autorreferencia: { name: "Autorreferência literal", family: "referencia", style: "is-warn" },
+    moedaExtinta: { name: "Moeda ou indexador extinto", family: "obsolescencia", style: "is-warn" },
+    prazoVencido: { name: "Prazo vencido vigente", family: "obsolescencia", style: "is-warn" },
+    orgaoExtinto: { name: "Órgão ou ente extinto", family: "obsolescencia", style: "is-warn" },
+    inconstitucionalSTFNoTexto: { name: "Inconstitucional (STF) no texto", family: "obsolescencia", style: "is-fault" },
+    pontuacao: { name: "Parênteses desbalanceados", family: "redacao", style: "is-fault" },
+    palavraRepetida: { name: "Palavra repetida", family: "redacao", style: "is-warn" },
+    valorDivergente: { name: "Algarismo vs. extenso", family: "redacao", style: "is-warn" },
+    designacaoDuplicada: { name: "Designação duplicada", family: "numeracao", style: "is-fault" },
+    saltoNumeracao: { name: "Salto de numeração", family: "numeracao", style: "is-fault" },
+    definicaoConflitante: { name: "Definição conflitante", family: "logica", style: "is-warn" },
+    definicaoCircular: { name: "Definição circular", family: "logica", style: "is-warn" },
   };
 
   const ACT_LABELS = {};
@@ -61,23 +40,106 @@
 
   const setText = (id, text) => {
     const el = document.getElementById(id);
-    if (el) {
-      el.textContent = text;
-    }
+    if (el) el.textContent = text;
   };
 
   const escapeHtml = (str) =>
-    String(str)
+    String(str ?? "")
       .replaceAll("&", "&amp;")
       .replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;")
       .replaceAll('"', "&quot;");
 
-  // 1. Populate headline KPIs
+  const safeUrl = (url) => {
+    try {
+      const parsed = new URL(String(url));
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        return parsed.href;
+      }
+    } catch {
+      return "#";
+    }
+    return "#";
+  };
+
+  const normalizeSearch = (str) =>
+    String(str ?? "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+
+  // 0. Theme toggle & mobile menu & copy button
+  const themeBtn = document.getElementById("theme-toggle");
+  const applyTheme = (theme) => {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (themeBtn) themeBtn.textContent = theme === "dark" ? "Claro" : "Escuro";
+  };
+  const savedTheme = localStorage.getItem("lean-br-law-theme");
+  const preferredDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(savedTheme || (preferredDark ? "dark" : "light"));
+
+  themeBtn?.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    localStorage.setItem("lean-br-law-theme", next);
+    applyTheme(next);
+  });
+
+  const mobileBtn = document.getElementById("mobile-nav-btn");
+  const primaryNav = document.getElementById("primary-nav");
+  mobileBtn?.addEventListener("click", () => {
+    const open = primaryNav?.classList.toggle("is-open");
+    mobileBtn.setAttribute("aria-expanded", String(Boolean(open)));
+  });
+  primaryNav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      primaryNav.classList.remove("is-open");
+      mobileBtn?.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  const copyBtn = document.getElementById("copy-repro-btn");
+  copyBtn?.addEventListener("click", async () => {
+    const text = document.getElementById("repro-commands")?.textContent || "";
+    try {
+      await navigator.clipboard.writeText(text);
+      copyBtn.textContent = "Copiado";
+      setTimeout(() => {
+        copyBtn.textContent = "Copiar comandos";
+      }, 1800);
+    } catch {
+      copyBtn.textContent = "Selecione manualmente";
+    }
+  });
+
+  // 0b. Sticky TOC scroll-spy
+  const tocLinks = Array.from(document.querySelectorAll(".toc-list a"));
+  const observedSections = tocLinks
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+  if ("IntersectionObserver" in window && observedSections.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            tocLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === id));
+          }
+        }
+      },
+      { rootMargin: "-12% 0px -75% 0px" }
+    );
+    observedSections.forEach((sec) => io.observe(sec));
+  }
+
+  // 1. Headline KPIs & inline counters
   const corpus = data.summary.corpus;
   const refs = data.summary.references;
   const faults = data.summary.faults;
+  const muts = data.mutations || { total: 0, rejected: 0, cases: [] };
+  const plWithLean = data.plLint.filter((r) => r.lean_findings.length > 0).length;
 
+  setText("meta-date", data.meta.publishedDate || "2026-12-08");
+  setText("cta-faults-total", fmt.format(faults.total));
   setText("kpi-provisions", fmt.format(corpus.provisions_total));
   setText(
     "kpi-provisions-sub",
@@ -87,49 +149,154 @@
   setText("kpi-faults-proved", fmt.format(faults.proved_in_lean));
   setText(
     "kpi-faults-sub",
-    `${fmt.format(faults.total)} falhas totais (${faults.mechanical_or_recorded} mecânicas ou STF)`
+    `${fmt.format(faults.total)} totais (${fmt.format(faults.mechanical_or_recorded)} mecânicas, definições ou STF)`
   );
   setText("kpi-pl-count", fmt.format(data.plLint.length));
-  const plWithLeanErrors = data.plLint.filter((r) => r.lean_findings.length > 0).length;
-  setText("kpi-pl-sub", `${plWithLeanErrors} com colisão provada pelo kernel Lean 4`);
+  setText("kpi-pl-sub", `${plWithLean} com falha provada pelo kernel Lean 4`);
 
-  // Inline narrative counters
   setText("inline-acts", fmt.format(corpus.acts));
   setText("inline-articles", fmt.format(corpus.articles));
   setText("inline-provisions", fmt.format(corpus.provisions_total));
   setText("inline-refs", fmt.format(refs.valid_live_proved));
   setText("inline-proved", fmt.format(faults.proved_in_lean));
   setText("inline-total-faults", fmt.format(faults.total));
-  setText("inline-lean-files", fmt.format(data.meta.leanFilesCount));
-  setText("inline-lake-jobs", fmt.format(data.meta.lakeBuildJobs));
-  setText("inline-catalog-total", fmt.format(data.meta.catalog.total));
+  setText("inline-lean-ver", data.meta.leanVersion || "4.36.0");
+  setText("inline-lean-files", fmt.format(data.meta.leanFilesCount || 0));
+  setText("inline-theorems", fmt.format(data.meta.leanTheoremsCount || 0));
+  setText("inline-mut-rate", `${muts.rejected}/${muts.total}`);
+  setText("inline-catalog-total", fmt.format(data.meta.catalog?.total || 0));
 
-  // 2. Render breakdown by FaultKind
-  const breakdownEl = document.getElementById("fault-breakdown");
-  if (breakdownEl) {
-    const entries = Object.entries(faults.by_kind);
-    const maxVal = Math.max(...entries.map(([, c]) => c), 1);
-    breakdownEl.innerHTML = entries
-      .map(([kind, count]) => {
-        const meta = KIND_LABELS[kind] || { name: kind, desc: "", style: "is-mech" };
-        const pct = Math.max(2, Math.round((count / maxVal) * 100));
+  // Explorer DOM refs declared early so chart clicks can filter directly
+  const searchInput = document.getElementById("filter-search");
+  const actSelect = document.getElementById("filter-act");
+  const familySelect = document.getElementById("filter-family");
+  const kindSelect = document.getElementById("filter-kind");
+  const proofSelect = document.getElementById("filter-proof");
+  const tableBody = document.getElementById("explorer-body");
+  const countLabel = document.getElementById("explorer-count");
+  const prevBtn = document.getElementById("pager-prev");
+  const nextBtn = document.getElementById("pager-next");
+  const pageInfo = document.getElementById("pager-info");
+
+  let jumpToExplorerFilter = () => {};
+
+  // 2. Render 5-family grouped chart (clickable rows filter Explorer)
+  const famBreakdownEl = document.getElementById("family-breakdown");
+  if (famBreakdownEl) {
+    const byKind = faults.by_kind || {};
+    const maxKind = Math.max(...Object.values(byKind), 1);
+    const grouped = {};
+    for (const [kind, count] of Object.entries(byKind)) {
+      const fam = KIND_LABELS[kind]?.family || "obsolescencia";
+      if (!grouped[fam]) grouped[fam] = [];
+      grouped[fam].push([kind, count]);
+    }
+
+    const familyOrder = Object.keys(FAMILY_META).filter((f) => grouped[f]?.length);
+    famBreakdownEl.innerHTML = familyOrder
+      .map((fam) => {
+        const meta = FAMILY_META[fam];
+        const rows = grouped[fam].sort((a, b) => b[1] - a[1]);
+        const famSum = rows.reduce((acc, [, c]) => acc + c, 0);
+        const rowsHtml = rows
+          .map(([kind, count]) => {
+            const kMeta = KIND_LABELS[kind] || { name: kind, style: "is-warn" };
+            const pct = Math.max(2, Math.round((count / maxKind) * 100));
+            return `
+              <button class="subtype-row" type="button" data-filter-kind="${escapeHtml(kind)}">
+                <span class="subtype-name">${escapeHtml(kMeta.name)}</span>
+                <span class="bar-track" aria-hidden="true"><span class="bar-fill ${kMeta.style}" style="display:block;width:${pct}%"></span></span>
+                <span class="subtype-count">${fmt.format(count)}</span>
+              </button>
+            `;
+          })
+          .join("");
         return `
-          <div class="breakdown-row">
-            <div class="breakdown-name">
-              ${escapeHtml(meta.name)}
-              <span class="breakdown-desc">${escapeHtml(meta.desc)}</span>
+          <div class="family-group">
+            <div class="family-head">
+              <div><span class="family-title">${escapeHtml(meta.title)}</span><span class="family-desc">${escapeHtml(meta.desc)}</span></div>
+              <span class="family-total">${fmt.format(famSum)}</span>
             </div>
-            <div class="bar-track" aria-hidden="true">
-              <div class="bar-fill ${meta.style}" style="width: ${pct}%"></div>
-            </div>
-            <div class="breakdown-count">${fmt.format(count)}</div>
+            ${rowsHtml}
           </div>
         `;
       })
       .join("");
+
+    famBreakdownEl.querySelectorAll("[data-filter-kind]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        jumpToExplorerFilter({ kind: btn.getAttribute("data-filter-kind") || "all" });
+      });
+    });
   }
 
-  // 3. Render per-act horizontal chart (sorted by total faults desc)
+  // 3. Render Provenance ("De onde vieram os erros")
+  const prov = data.summary.provenance;
+  if (prov) {
+    const cats = prov.by_category || { original: 0, reforma: 0, stf: 0 };
+    const pCats = prov.proved_by_category || { original: 0, reforma: 0, stf: 0 };
+    const totalP = Math.max(1, cats.original + cats.reforma + cats.stf);
+    const provedTotal = Math.max(1, pCats.original + pCats.reforma + pCats.stf);
+    const refPct = Math.round((cats.reforma / totalP) * 100);
+    const origPct = Math.round((cats.original / totalP) * 100);
+    const stfPct = Math.max(0, 100 - refPct - origPct);
+    const provedRefPct = Math.round((pCats.reforma / provedTotal) * 100);
+
+    setText(
+      "prov-caption",
+      `${provedRefPct}% das falhas provadas em Lean (${pCats.reforma}/${provedTotal}) surgiram em reformas posteriores`
+    );
+
+    const barEl = document.getElementById("prov-bar");
+    if (barEl) {
+      barEl.innerHTML = `
+        <div class="prop-seg-reforma" style="width:${refPct}%"></div>
+        <div class="prop-seg-original" style="width:${origPct}%"></div>
+        <div class="prop-seg-stf" style="width:${Math.max(cats.stf > 0 ? 1.5 : 0, stfPct)}%"></div>
+      `;
+    }
+    const legEl = document.getElementById("prov-legend");
+    if (legEl) {
+      legEl.innerHTML = `
+        <span class="legend-swatch"><span class="swatch" style="background:var(--fault)"></span>Reforma / emenda posterior: ${fmt.format(cats.reforma)} (${refPct}%)</span>
+        <span class="legend-swatch"><span class="swatch" style="background:var(--warn)"></span>Redação originária: ${fmt.format(cats.original)} (${origPct}%)</span>
+        <span class="legend-swatch"><span class="swatch" style="background:var(--accent)"></span>Controle STF / RSF: ${fmt.format(cats.stf)}</span>
+      `;
+    }
+
+    const lawsBody = document.getElementById("prov-laws-body");
+    if (lawsBody) {
+      lawsBody.innerHTML = (prov.top_origin_laws || [])
+        .slice(0, 10)
+        .map(
+          (r) => `
+            <tr>
+              <td>${escapeHtml(r.law)}</td>
+              <td class="num" style="text-align:right">${fmt.format(r.faults)}</td>
+            </tr>
+          `
+        )
+        .join("");
+    }
+
+    const targetsBody = document.getElementById("prov-targets-body");
+    if (targetsBody) {
+      targetsBody.innerHTML = (prov.top_broken_targets || [])
+        .slice(0, 10)
+        .map(
+          (r) => `
+            <tr>
+              <td class="mono">${escapeHtml(r.target_id)}</td>
+              <td>${escapeHtml(r.origin_law || r.dst_short_name)}</td>
+              <td class="num" style="text-align:right">${fmt.format(r.citing_faults)}</td>
+            </tr>
+          `
+        )
+        .join("");
+    }
+  }
+
+  // 4. Render per-act horizontal chart (clickable rows filter Explorer)
   const actsChartEl = document.getElementById("acts-chart");
   if (actsChartEl) {
     const sortedActs = [...data.summary.per_act].sort((a, b) => b.faults - a.faults || b.articles - a.articles);
@@ -140,21 +307,27 @@
         const mechCount = Math.max(0, row.faults - row.proved_faults);
         const mechPct = (mechCount / maxFaults) * 100;
         return `
-          <div class="act-row">
-            <div class="act-name" title="${escapeHtml(row.short_name)} (${escapeHtml(row.act_id)})">${escapeHtml(row.short_name)}</div>
-            <div class="act-arts">${fmt.format(row.articles)} arts</div>
-            <div class="act-bars" aria-hidden="true">
-              ${row.proved_faults > 0 ? `<div class="act-bar-proved" style="width:${Math.max(1.5, provedPct)}%"></div>` : ""}
-              ${mechCount > 0 ? `<div class="act-bar-mech" style="width:${Math.max(1.5, mechPct)}%"></div>` : ""}
-            </div>
-            <div class="act-counts">${row.faults === 0 ? "0 falhas" : `${row.proved_faults} Lean / ${row.faults}`}</div>
-          </div>
+          <button class="act-row" type="button" data-filter-act="${escapeHtml(row.act_id)}">
+            <span class="act-name" title="${escapeHtml(row.short_name)} (${escapeHtml(row.act_id)})">${escapeHtml(row.short_name)}</span>
+            <span class="act-arts">${fmt.format(row.articles)} arts</span>
+            <span class="act-bars" aria-hidden="true">
+              ${row.proved_faults > 0 ? `<span class="act-bar-proved" style="width:${Math.max(1.5, provedPct)}%"></span>` : ""}
+              ${mechCount > 0 ? `<span class="act-bar-mech" style="width:${Math.max(1.5, mechPct)}%"></span>` : ""}
+            </span>
+            <span class="act-counts">${row.faults === 0 ? "0 falhas" : `${row.proved_faults} Lean / ${row.faults}`}</span>
+          </button>
         `;
       })
       .join("");
+
+    actsChartEl.querySelectorAll("[data-filter-act]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        jumpToExplorerFilter({ act: btn.getAttribute("data-filter-act") || "all" });
+      });
+    });
   }
 
-  // 4. Render Live PlLint table (20 active 2025 bills)
+  // 5. Live PlLint table (20 active 2025 bills)
   const plBody = document.getElementById("pl-table-body");
   if (plBody) {
     const orderedPl = [...data.plLint].sort(
@@ -165,10 +338,10 @@
         const hasLean = row.lean_findings.length > 0;
         const hasWarn = row.drafting_warnings.length > 0;
         const statusHtml = hasLean
-          ? `<span class="status-finding">Falha provada (${row.lean_findings.length})</span>`
+          ? `<span class="tag is-fault"><span class="dot"></span>Falha provada (${row.lean_findings.length})</span>`
           : hasWarn
-          ? `<span class="status-warn">Alerta redação (${row.drafting_warnings.length})</span>`
-          : `<span class="status-clean">Limpo (0)</span>`;
+          ? `<span class="tag is-warn"><span class="dot"></span>Alerta redação (${row.drafting_warnings.length})</span>`
+          : `<span class="tag is-ok"><span class="dot"></span>Limpo (0)</span>`;
 
         const details = [
           ...row.lean_findings.map(
@@ -177,34 +350,183 @@
           ...row.drafting_warnings.map((w) => `<div class="cell-quote">${escapeHtml(w)}</div>`),
         ].join("");
 
+        const shortMod = row.lean_module.replace("PlLint.Proposicoes.", "");
+        const modUrl = `${repoUrl}/blob/main/PlLint/Proposicoes/${encodeURIComponent(shortMod)}.lean`;
+
         return `
           <tr>
             <td style="white-space:nowrap">
-              <a href="${escapeHtml(row.url_inteiro_teor)}" target="_blank" rel="noopener">${escapeHtml(row.label)}</a>
+              <a href="${escapeHtml(safeUrl(row.url_inteiro_teor))}" target="_blank" rel="noopener">${escapeHtml(row.label)}</a>
             </td>
-            <td class="num" style="text-align:right">${row.amendments_count}</td>
+            <td class="num" style="text-align:right">${fmt.format(row.amendments_count)}</td>
             <td style="white-space:nowrap">${statusHtml}</td>
             <td>
               ${details || `<div class="cell-quote">${escapeHtml(row.ementa.slice(0, 150))}${row.ementa.length > 150 ? "..." : ""}</div>`}
             </td>
-            <td style="white-space:nowrap"><code>${escapeHtml(row.lean_module.replace("PlLint.Proposicoes.", ""))}</code></td>
+            <td style="white-space:nowrap">
+              <a href="${escapeHtml(modUrl)}" target="_blank" rel="noopener"><code>${escapeHtml(shortMod)}</code></a>
+            </td>
           </tr>
         `;
       })
       .join("");
   }
 
-  // 5. Interactive Fault Explorer (all 335 faults, filterable & paginated)
-  const searchInput = document.getElementById("filter-search");
-  const actSelect = document.getElementById("filter-act");
-  const kindSelect = document.getElementById("filter-kind");
-  const proofSelect = document.getElementById("filter-proof");
-  const tableBody = document.getElementById("explorer-body");
-  const countLabel = document.getElementById("explorer-count");
-  const prevBtn = document.getElementById("pager-prev");
-  const nextBtn = document.getElementById("pager-next");
-  const pageInfo = document.getElementById("pager-info");
+  // 6. Mechanical Test Suite Tabs
+  const gm = data.summary.graph_metrics;
+  const defs = data.summary.definitions;
+  setText("tab-mut-badge", `${muts.rejected}/${muts.total}`);
+  setText("tab-cyc-badge", fmt.format(gm?.graph?.scc_cycles_count || 0));
+  setText("tab-def-badge", fmt.format(defs?.total_definitions_extracted || 0));
 
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const tabPanels = document.querySelectorAll(".tab-panel");
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-tab");
+      tabBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      tabPanels.forEach((p) => p.classList.toggle("is-active", p.id === `tab-${target}`));
+    });
+  });
+
+  // Tab 1: Integrity overview
+  const integrityEl = document.getElementById("integrity-stats");
+  if (integrityEl && gm?.integrity) {
+    const it = gm.integrity;
+    integrityEl.innerHTML = `
+      <div><div class="mini-stat-val">${it.fault_sites_valid}/${it.fault_sites_total}</div><div class="mini-stat-lbl">Sites de falha verificados no IR</div></div>
+      <div><div class="mini-stat-val">${it.parens_exact_match}/${it.parens_total}</div><div class="mini-stat-lbl">Provas literais Fault.countedBool</div></div>
+      <div><div class="mini-stat-val">${fmt.format(it.struck_revoked_stubs_preserved)}</div><div class="mini-stat-lbl">Dispositivos tachados preservados</div></div>
+      <div><div class="mini-stat-val">${fmt.format(data.meta.leanTheoremsCount || 0)}</div><div class="mini-stat-lbl">Teoremas auditados (0 axiomas extras)</div></div>
+    `;
+  }
+
+  // Tab 2: Proof Mutations
+  const mutBody = document.getElementById("mutations-body");
+  if (mutBody) {
+    mutBody.innerHTML = (muts.cases || [])
+      .map(
+        (c) => `
+          <tr>
+            <td class="mono">${escapeHtml(c.case_id)}</td>
+            <td><code>${escapeHtml(c.category)}</code></td>
+            <td>${escapeHtml(c.description)}</td>
+            <td style="white-space:nowrap">
+              ${
+                c.rejected_by_kernel
+                  ? `<span class="tag is-ok"><span class="dot"></span>Rejeitada (exit ${c.exit_code})</span>`
+                  : `<span class="tag is-fault"><span class="dot"></span>Aceita inesperadamente</span>`
+              }
+            </td>
+            <td class="num" style="text-align:right">${fmt.format(c.elapsed_ms)} ms</td>
+          </tr>
+        `
+      )
+      .join("");
+  }
+
+  // Tab 3: Broken-ref rates
+  const brBody = document.getElementById("broken-rates-body");
+  if (brBody && gm?.broken_ref_rates) {
+    brBody.innerHTML = gm.broken_ref_rates
+      .filter((r) => r.total_refs > 0)
+      .map(
+        (r) => `
+          <tr>
+            <td>${escapeHtml(r.short_name)}</td>
+            <td class="num" style="text-align:right">${fmt.format(r.valid_refs)}</td>
+            <td class="num" style="text-align:right">${fmt.format(r.broken_refs)}</td>
+            <td class="num" style="text-align:right">${r.broken_rate_pct.toFixed(2)}%</td>
+          </tr>
+        `
+      )
+      .join("");
+  }
+
+  // Tab 4: Cycles & Hubs
+  const cycBody = document.getElementById("cycles-body");
+  if (cycBody && gm?.graph?.sample_cycles) {
+    cycBody.innerHTML = gm.graph.sample_cycles
+      .slice(0, 15)
+      .map(
+        (c) => `
+          <tr>
+            <td class="num">${c.size}</td>
+            <td class="mono" style="font-size:12px">${escapeHtml(c.nodes.join(" → "))}${c.size > c.nodes.length ? " …" : ""}</td>
+          </tr>
+        `
+      )
+      .join("");
+  }
+  const hubsBody = document.getElementById("hubs-body");
+  if (hubsBody && gm?.graph?.top_hubs) {
+    hubsBody.innerHTML = gm.graph.top_hubs
+      .slice(0, 15)
+      .map(
+        (h) => `
+          <tr>
+            <td>${escapeHtml(h.short_name)} <span class="mono">art. ${escapeHtml(h.art_num)}</span></td>
+            <td class="num" style="text-align:right">${fmt.format(h.in_degree)}</td>
+            <td class="num" style="text-align:right">${fmt.format(h.out_degree)}</td>
+          </tr>
+        `
+      )
+      .join("");
+  }
+
+  // Tab 5: Uncited articles
+  if (gm?.uncited) {
+    setText(
+      "uncited-summary",
+      `${fmt.format(gm.uncited.total_uncited_articles)} de ${fmt.format(gm.uncited.total_vigente_articles)} artigos vigentes (${gm.uncited.uncited_pct}%) não recebem nenhuma remissão explícita dentro do Core-30.`
+    );
+    const uncBody = document.getElementById("uncited-body");
+    if (uncBody) {
+      uncBody.innerHTML = gm.uncited.by_act
+        .map(
+          (r) => `
+            <tr>
+              <td>${escapeHtml(r.short_name)}</td>
+              <td class="num" style="text-align:right">${fmt.format(r.vigente_articles)}</td>
+              <td class="num" style="text-align:right">${fmt.format(r.uncited_articles)}</td>
+              <td class="num" style="text-align:right">${r.uncited_pct.toFixed(1)}%</td>
+            </tr>
+          `
+        )
+        .join("");
+    }
+  }
+
+  // Tab 6: Definitions
+  const defStatsEl = document.getElementById("definitions-stats");
+  if (defStatsEl && defs) {
+    defStatsEl.innerHTML = `
+      <div><div class="mini-stat-val">${fmt.format(defs.total_definitions_extracted)}</div><div class="mini-stat-lbl">Definições explícitas extraídas</div></div>
+      <div><div class="mini-stat-val">${fmt.format(defs.unique_terms)}</div><div class="mini-stat-lbl">Termos normalizados únicos</div></div>
+      <div><div class="mini-stat-val">${fmt.format(defs.conflicting_definitions_flagged)}</div><div class="mini-stat-lbl">Conflitos entre leis (sobreposicao)</div></div>
+      <div><div class="mini-stat-val">${fmt.format(defs.circular_definitions_flagged)}</div><div class="mini-stat-lbl">Definições circulares literais</div></div>
+    `;
+  }
+  const defBody = document.getElementById("definitions-body");
+  if (defBody && defs?.top_multi_defined_terms) {
+    defBody.innerHTML = defs.top_multi_defined_terms
+      .map(
+        (t) => `
+          <tr>
+            <td><strong>${escapeHtml(t.term)}</strong></td>
+            <td class="num" style="text-align:right">${fmt.format(t.count)}</td>
+            <td>${escapeHtml(t.acts.join(", "))}</td>
+          </tr>
+        `
+      )
+      .join("");
+  }
+
+  // 7. Interactive Fault Explorer (diacritic-insensitive + direct Lean proof links)
   if (actSelect && kindSelect && tableBody) {
     for (const row of data.summary.per_act) {
       if (row.faults === 0) continue;
@@ -216,43 +538,49 @@
     for (const [kind, count] of Object.entries(faults.by_kind)) {
       const opt = document.createElement("option");
       opt.value = kind;
-      const label = KIND_LABELS[kind]?.name || kind;
-      opt.textContent = `${label} (${count})`;
+      opt.textContent = `${KIND_LABELS[kind]?.name || kind} (${count})`;
       kindSelect.appendChild(opt);
     }
 
     const PAGE_SIZE = 20;
     let currentPage = 0;
 
-    // Sort high-value legal faults first (inactive refs, wrong-level, STF, missing, then punctuation)
     const KIND_PRIORITY = {
       remissaoInativa: 0,
       remissaoErrada: 1,
-      inconstitucionalSTFNoTexto: 2,
-      remissaoInexistente: 3,
-      designacaoDuplicada: 4,
-      saltoNumeracao: 5,
-      moedaExtinta: 6,
-      prazoVencido: 7,
+      remissaoInexistente: 2,
+      definicaoConflitante: 3,
+      definicaoCircular: 4,
+      inconstitucionalSTFNoTexto: 5,
+      designacaoDuplicada: 6,
+      saltoNumeracao: 7,
       pontuacao: 8,
+      orgaoExtinto: 9,
+      palavraRepetida: 10,
+      prazoVencido: 11,
+      moedaExtinta: 12,
     };
     const sortedFaults = [...data.faults].sort(
-      (a, b) => (KIND_PRIORITY[a.kind] ?? 9) - (KIND_PRIORITY[b.kind] ?? 9)
+      (a, b) => (KIND_PRIORITY[a.kind] ?? 20) - (KIND_PRIORITY[b.kind] ?? 20)
     );
 
     const getFiltered = () => {
-      const q = (searchInput?.value || "").trim().toLowerCase();
+      const q = normalizeSearch((searchInput?.value || "").trim());
       const act = actSelect.value;
+      const family = familySelect?.value || "all";
       const kind = kindSelect.value;
       const proof = proofSelect?.value || "all";
 
       return sortedFaults.filter((f) => {
         if (act !== "all" && f.act_id !== act) return false;
+        if (family !== "all" && f.family !== family) return false;
         if (kind !== "all" && f.kind !== kind) return false;
         if (proof === "lean" && !f.proved_in_lean) return false;
         if (proof === "mech" && f.proved_in_lean) return false;
         if (q) {
-          const hay = `${ACT_LABELS[f.act_id] || f.act_id} ${f.art_num} ${f.sub_path} ${f.note} ${f.words}`.toLowerCase();
+          const hay = normalizeSearch(
+            `${ACT_LABELS[f.act_id] || f.act_id} ${f.art_num} ${f.sub_path} ${f.note} ${f.words} ${f.origin_law || ""}`
+          );
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -269,14 +597,12 @@
       if (countLabel) {
         countLabel.textContent = `Exibindo ${fmt.format(slice.length)} de ${fmt.format(filtered.length)} falhas filtradas`;
       }
-      if (pageInfo) {
-        pageInfo.textContent = `Página ${currentPage + 1} de ${totalPages}`;
-      }
+      if (pageInfo) pageInfo.textContent = `Página ${currentPage + 1} de ${totalPages}`;
       if (prevBtn) prevBtn.disabled = currentPage <= 0;
       if (nextBtn) nextBtn.disabled = currentPage >= totalPages - 1;
 
       if (slice.length === 0) {
-        tableBody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:28px">Nenhuma falha corresponde aos filtros aplicados.</td></tr>`;
+        tableBody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:24px">Nenhuma falha corresponde aos filtros aplicados.</td></tr>`;
         return;
       }
 
@@ -286,13 +612,20 @@
           const loc = `Art. ${f.art_num}${f.sub_path ? ` (${f.sub_path})` : ""}`;
           const kindLabel = KIND_LABELS[f.kind]?.name || f.kind;
           const proofHtml = f.proved_in_lean
-            ? `<span class="proof-tag"><span class="dot"></span>Lean (${escapeHtml(f.evidence_kind)})</span>`
-            : `<span class="proof-tag is-fault"><span class="dot"></span>${escapeHtml(f.evidence_kind)}</span>`;
+            ? `<span class="tag is-fault"><span class="dot"></span>Lean (${escapeHtml(f.evidence_kind)})</span>`
+            : f.evidence_kind === "inconstitucionalSTF"
+            ? `<span class="tag is-fault"><span class="dot"></span>STF</span>`
+            : `<span class="tag is-warn"><span class="dot"></span>${escapeHtml(f.evidence_kind)}</span>`;
+
+          const leanLink = f.lean_file
+            ? `<a href="${escapeHtml(`${repoUrl}/blob/main/${f.lean_file}`)}" target="_blank" rel="noopener">${escapeHtml(f.lean_file.replace("BrLaw/Faults/", ""))} · f_${escapeHtml(f.fault_id)}</a>`
+            : "";
+          const originTag = f.origin_law ? `<span>Origem: ${escapeHtml(f.origin_law)}</span>` : "";
 
           return `
             <tr>
               <td style="white-space:nowrap">
-                <a href="${escapeHtml(f.source_url)}" target="_blank" rel="noopener">${escapeHtml(actLabel)}</a>
+                <a href="${escapeHtml(safeUrl(f.source_url))}" target="_blank" rel="noopener">${escapeHtml(actLabel)}</a>
               </td>
               <td class="mono" style="white-space:nowrap">${escapeHtml(loc)}</td>
               <td style="white-space:nowrap">${escapeHtml(kindLabel)}</td>
@@ -300,6 +633,7 @@
               <td>
                 <div class="cell-note">${escapeHtml(f.note)}</div>
                 <div class="cell-quote">${escapeHtml(f.words)}</div>
+                <div class="cell-links">${leanLink}${originTag}</div>
               </td>
             </tr>
           `;
@@ -312,8 +646,21 @@
       renderTable();
     };
 
+    jumpToExplorerFilter = ({ act, kind }) => {
+      if (act !== undefined) {
+        actSelect.value = act;
+        if (act !== "all" && !Array.from(actSelect.options).some((o) => o.value === act)) {
+          actSelect.value = "all";
+        }
+      }
+      if (kind !== undefined) kindSelect.value = kind;
+      resetAndRender();
+      document.getElementById("explorador")?.scrollIntoView({ behavior: "smooth" });
+    };
+
     searchInput?.addEventListener("input", resetAndRender);
     actSelect.addEventListener("change", resetAndRender);
+    familySelect?.addEventListener("change", resetAndRender);
     kindSelect.addEventListener("change", resetAndRender);
     proofSelect?.addEventListener("change", resetAndRender);
     prevBtn?.addEventListener("click", () => {

@@ -15,12 +15,12 @@ def refsVigentes : List RefSpec := [
 ]
 
 def emendas : List Emenda := [
-  .acrescentarArtigo "dl-1943-5452:163-A" [],
-  .acrescentarSubdivisao "dl-1943-5452:473" "II",
-  .acrescentarArtigo "dl-1943-5452:24-A" []
+  .acrescentarArtigo "dl-1943-5452:163-A" ["p-1", "p-1/I", "p-1/II", "p-1/III", "p-1/IV", "p-2"],
+  .acrescentarSubdivisao "dl-1943-5452:473" "II"
 ]
 
 def findings : List LintFinding := lintProposicao artsVigentes refsVigentes emendas
-theorem lint_count_verified : findings.length = 1 := by decide
+theorem lint_findings_verified :
+    findings.map (fun f => (f.kind, f.site)) = [(.designacaoDuplicada, "dl-1943-5452:473/II")] := by decide
 
 end PlLint.Proposicoes.PL_7194_2025

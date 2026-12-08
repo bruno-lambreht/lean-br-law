@@ -1,42 +1,60 @@
 {
   "corpus": {
     "acts": 30,
-    "articles": 9576,
-    "articles_vigente": 9171,
-    "articles_revogado": 318,
-    "articles_vetado": 87,
-    "subdivisions": 22604,
-    "provisions_total": 32180
+    "articles": 9626,
+    "articles_vigente": 9108,
+    "articles_revogado": 430,
+    "articles_vetado": 88,
+    "subdivisions": 22553,
+    "provisions_total": 32179
   },
   "references": {
-    "valid_live_proved": 2740,
-    "external_out_of_mvp_skipped": 291
+    "valid_live_proved": 3414,
+    "external_out_of_mvp_skipped": 261
   },
   "faults": {
-    "total": 335,
-    "proved_in_lean": 288,
-    "mechanical_or_recorded": 47,
+    "total": 179,
+    "proved_in_lean": 105,
+    "mechanical_or_recorded": 74,
     "by_kind": {
-      "pontuacao": 97,
-      "remissaoInexistente": 80,
-      "remissaoInativa": 45,
-      "saltoNumeracao": 32,
-      "moedaExtinta": 25,
-      "remissaoErrada": 18,
-      "prazoVencido": 17,
-      "designacaoDuplicada": 16,
-      "inconstitucionalSTFNoTexto": 5
+      "remissaoInativa": 67,
+      "moedaExtinta": 52,
+      "remissaoErrada": 16,
+      "remissaoInexistente": 16,
+      "prazoVencido": 11,
+      "orgaoExtinto": 6,
+      "pontuacao": 3,
+      "inconstitucionalSTFNoTexto": 2,
+      "designacaoDuplicada": 2,
+      "palavraRepetida": 1,
+      "saltoNumeracao": 1,
+      "definicaoConflitante": 1,
+      "definicaoCircular": 1
+    },
+    "by_family": {
+      "referencia": 99,
+      "obsolescencia": 71,
+      "redacao": 4,
+      "numeracao": 3,
+      "logica": 2
+    },
+    "by_basis": {
+      "proved_in_lean": 105,
+      "mechanical": 70,
+      "stf_note": 2,
+      "definition_check": 2
     },
     "by_evidence": {
-      "parenteses": 97,
-      "foraDoIndice": 51,
-      "inativo": 45,
-      "mecanico": 42,
-      "salto": 32,
-      "ausente": 29,
-      "nivelErrado": 18,
-      "duplicado": 16,
-      "inconstitucionalSTF": 5
+      "mecanico": 71,
+      "inativo": 67,
+      "nivelErrado": 16,
+      "ausente": 13,
+      "foraDoIndice": 3,
+      "parenteses": 3,
+      "inconstitucionalSTF": 2,
+      "duplicado": 2,
+      "salto": 1,
+      "sobreposicao": 1
     }
   },
   "per_act": [
@@ -44,81 +62,81 @@
       "act_id": "cf-1988",
       "short_name": "CF/88",
       "articles": 428,
-      "subdivisions": 2976,
+      "subdivisions": 2979,
       "revoked_articles": 10,
       "vetoed_articles": 0,
-      "faults": 28,
-      "proved_faults": 16
+      "faults": 19,
+      "proved_faults": 11
     },
     {
       "act_id": "lei-2002-10406",
       "short_name": "CC",
       "articles": 2083,
       "subdivisions": 1774,
-      "revoked_articles": 19,
+      "revoked_articles": 65,
       "vetoed_articles": 1,
-      "faults": 5,
-      "proved_faults": 4
+      "faults": 4,
+      "proved_faults": 2
     },
     {
       "act_id": "dl-1940-2848",
       "short_name": "CP",
-      "articles": 424,
+      "articles": 434,
       "subdivisions": 933,
-      "revoked_articles": 17,
+      "revoked_articles": 27,
       "vetoed_articles": 4,
-      "faults": 21,
-      "proved_faults": 20
+      "faults": 7,
+      "proved_faults": 2
     },
     {
       "act_id": "lei-2015-13105",
       "short_name": "CPC",
-      "articles": 1073,
-      "subdivisions": 2870,
-      "revoked_articles": 0,
+      "articles": 1074,
+      "subdivisions": 2852,
+      "revoked_articles": 1,
       "vetoed_articles": 3,
-      "faults": 5,
-      "proved_faults": 5
+      "faults": 2,
+      "proved_faults": 2
     },
     {
       "act_id": "dl-1941-3689",
       "short_name": "CPP",
       "articles": 846,
-      "subdivisions": 1282,
+      "subdivisions": 1288,
       "revoked_articles": 35,
       "vetoed_articles": 0,
-      "faults": 23,
-      "proved_faults": 23
+      "faults": 25,
+      "proved_faults": 16
     },
     {
       "act_id": "lei-1966-5172",
       "short_name": "CTN",
-      "articles": 229,
-      "subdivisions": 569,
-      "revoked_articles": 3,
+      "articles": 245,
+      "subdivisions": 573,
+      "revoked_articles": 22,
       "vetoed_articles": 1,
-      "faults": 10,
-      "proved_faults": 10
+      "faults": 12,
+      "proved_faults": 12
     },
     {
       "act_id": "dl-1943-5452",
       "short_name": "CLT",
-      "articles": 1012,
-      "subdivisions": 1913,
+      "articles": 1025,
+      "subdivisions": 1919,
       "revoked_articles": 182,
       "vetoed_articles": 2,
-      "faults": 86,
-      "proved_faults": 62
+      "faults": 33,
+      "proved_faults": 9
     },
     {
       "act_id": "lei-1990-8078",
       "short_name": "CDC",
       "articles": 130,
-      "subdivisions": 344,
+      "subdivisions": 342,
       "revoked_articles": 0,
       "vetoed_articles": 12,
-      "faults": 2,
-      "proved_faults": 2
+      "faults": 1,
+      "proved_faults": 1
     },
     {
       "act_id": "lei-1964-4595",
@@ -128,17 +146,17 @@
       "revoked_articles": 13,
       "vetoed_articles": 0,
       "faults": 7,
-      "proved_faults": 7
+      "proved_faults": 6
     },
     {
       "act_id": "lei-2017-13506",
       "short_name": "Lei 13.506/2017",
-      "articles": 63,
-      "subdivisions": 298,
-      "revoked_articles": 0,
+      "articles": 72,
+      "subdivisions": 215,
+      "revoked_articles": 9,
       "vetoed_articles": 0,
-      "faults": 13,
-      "proved_faults": 13
+      "faults": 6,
+      "proved_faults": 6
     },
     {
       "act_id": "dl-1942-4657",
@@ -154,21 +172,21 @@
       "act_id": "lei-1990-8069",
       "short_name": "ECA",
       "articles": 329,
-      "subdivisions": 927,
-      "revoked_articles": 1,
+      "subdivisions": 921,
+      "revoked_articles": 2,
       "vetoed_articles": 0,
-      "faults": 16,
-      "proved_faults": 14
+      "faults": 15,
+      "proved_faults": 2
     },
     {
       "act_id": "lei-1990-8112",
       "short_name": "Lei 8.112/1990",
-      "articles": 259,
+      "articles": 263,
       "subdivisions": 600,
-      "revoked_articles": 10,
+      "revoked_articles": 16,
       "vetoed_articles": 2,
-      "faults": 19,
-      "proved_faults": 17
+      "faults": 2,
+      "proved_faults": 2
     },
     {
       "act_id": "lei-1992-8429",
@@ -184,11 +202,11 @@
       "act_id": "lei-1995-9099",
       "short_name": "Lei 9.099/1995",
       "articles": 99,
-      "subdivisions": 142,
+      "subdivisions": 143,
       "revoked_articles": 0,
       "vetoed_articles": 1,
-      "faults": 3,
-      "proved_faults": 2
+      "faults": 2,
+      "proved_faults": 1
     },
     {
       "act_id": "lei-1997-9503",
@@ -197,8 +215,8 @@
       "subdivisions": 1272,
       "revoked_articles": 3,
       "vetoed_articles": 24,
-      "faults": 13,
-      "proved_faults": 10
+      "faults": 16,
+      "proved_faults": 13
     },
     {
       "act_id": "lei-1999-9784",
@@ -214,77 +232,77 @@
       "act_id": "lc-2000-101",
       "short_name": "LRF (LC 101/2000)",
       "articles": 83,
-      "subdivisions": 454,
+      "subdivisions": 459,
       "revoked_articles": 0,
-      "vetoed_articles": 3,
-      "faults": 13,
-      "proved_faults": 13
+      "vetoed_articles": 4,
+      "faults": 10,
+      "proved_faults": 10
     },
     {
       "act_id": "lei-2003-10741",
       "short_name": "Estatuto do Idoso",
       "articles": 118,
-      "subdivisions": 215,
+      "subdivisions": 200,
       "revoked_articles": 0,
       "vetoed_articles": 1,
-      "faults": 12,
-      "proved_faults": 12
+      "faults": 1,
+      "proved_faults": 1
     },
     {
       "act_id": "lei-2005-11101",
       "short_name": "Lei 11.101/2005",
-      "articles": 260,
-      "subdivisions": 876,
-      "revoked_articles": 0,
+      "articles": 261,
+      "subdivisions": 881,
+      "revoked_articles": 1,
       "vetoed_articles": 1,
-      "faults": 4,
-      "proved_faults": 4
+      "faults": 1,
+      "proved_faults": 1
     },
     {
       "act_id": "lei-2006-11340",
       "short_name": "Lei Maria da Penha",
       "articles": 57,
-      "subdivisions": 148,
+      "subdivisions": 143,
       "revoked_articles": 0,
       "vetoed_articles": 1,
-      "faults": 4,
-      "proved_faults": 4
+      "faults": 0,
+      "proved_faults": 0
     },
     {
       "act_id": "lei-2006-11343",
       "short_name": "Lei de Drogas",
       "articles": 100,
-      "subdivisions": 293,
+      "subdivisions": 296,
       "revoked_articles": 0,
       "vetoed_articles": 16,
-      "faults": 1,
-      "proved_faults": 1
+      "faults": 0,
+      "proved_faults": 0
     },
     {
       "act_id": "lei-2014-12965",
       "short_name": "Marco Civil",
-      "articles": 32,
-      "subdivisions": 109,
-      "revoked_articles": 0,
+      "articles": 37,
+      "subdivisions": 168,
+      "revoked_articles": 5,
       "vetoed_articles": 0,
-      "faults": 1,
-      "proved_faults": 1
+      "faults": 0,
+      "proved_faults": 0
     },
     {
       "act_id": "lei-2018-13709",
       "short_name": "LGPD",
-      "articles": 79,
-      "subdivisions": 376,
-      "revoked_articles": 0,
+      "articles": 80,
+      "subdivisions": 375,
+      "revoked_articles": 1,
       "vetoed_articles": 6,
-      "faults": 2,
-      "proved_faults": 2
+      "faults": 1,
+      "proved_faults": 1
     },
     {
       "act_id": "lei-2021-14133",
       "short_name": "Lei 14.133/2021",
-      "articles": 208,
-      "subdivisions": 1252,
+      "articles": 196,
+      "subdivisions": 1240,
       "revoked_articles": 0,
       "vetoed_articles": 2,
       "faults": 2,
@@ -305,40 +323,1137 @@
       "short_name": "LRP (6.015/1973)",
       "articles": 321,
       "subdivisions": 628,
-      "revoked_articles": 4,
+      "revoked_articles": 10,
       "vetoed_articles": 0,
-      "faults": 18,
-      "proved_faults": 18
+      "faults": 5,
+      "proved_faults": 1
     },
     {
       "act_id": "lei-1965-4737",
       "short_name": "Código Eleitoral",
-      "articles": 382,
-      "subdivisions": 917,
-      "revoked_articles": 15,
+      "articles": 388,
+      "subdivisions": 923,
+      "revoked_articles": 20,
       "vetoed_articles": 0,
-      "faults": 18,
-      "proved_faults": 18
+      "faults": 5,
+      "proved_faults": 2
     },
     {
       "act_id": "lei-1990-8072",
       "short_name": "Lei 8.072/1990",
-      "articles": 19,
-      "subdivisions": 47,
+      "articles": 13,
+      "subdivisions": 39,
       "revoked_articles": 0,
       "vetoed_articles": 2,
-      "faults": 8,
-      "proved_faults": 8
+      "faults": 2,
+      "proved_faults": 2
     },
     {
       "act_id": "lei-1998-9610",
       "short_name": "LDA (9.610/1998)",
-      "articles": 122,
-      "subdivisions": 258,
-      "revoked_articles": 0,
+      "articles": 124,
+      "subdivisions": 259,
+      "revoked_articles": 2,
       "vetoed_articles": 1,
       "faults": 0,
       "proved_faults": 0
     }
-  ]
+  ],
+  "provenance": {
+    "by_category": {
+      "original": 76,
+      "reforma": 101,
+      "stf": 2
+    },
+    "proved_by_category": {
+      "original": 24,
+      "reforma": 81,
+      "stf": 0
+    },
+    "top_origin_laws": [
+      {
+        "law": "Lei nº 7.209, de 11.7.1984",
+        "faults": 6
+      },
+      {
+        "law": "Decreto-lei nº 406, de 1968",
+        "faults": 6
+      },
+      {
+        "law": "Lei nº 13.506, de 2017",
+        "faults": 6
+      },
+      {
+        "law": "Emenda Constitucional nº 126, de 2022",
+        "faults": 4
+      },
+      {
+        "law": "Lei nº 7.855, de 24.10.1989",
+        "faults": 4
+      },
+      {
+        "law": "Lei Complementar nº 179, de 2021",
+        "faults": 4
+      },
+      {
+        "law": "Lei nº 11.719, de 2008",
+        "faults": 3
+      },
+      {
+        "law": "Lei nº 12.403, de 2011",
+        "faults": 3
+      },
+      {
+        "law": "Lei Complementar nº 131, de 2009",
+        "faults": 3
+      },
+      {
+        "law": "Emenda Constitucional nº 132, de 2023",
+        "faults": 2
+      },
+      {
+        "law": "Lei nº 9.714, de 1998",
+        "faults": 2
+      },
+      {
+        "law": "Lei nº 8.658, de 26.5.1993",
+        "faults": 2
+      },
+      {
+        "law": "Lei Complementar nº 143, de 2013",
+        "faults": 2
+      },
+      {
+        "law": "Lei Complementar nº 227, de 2026",
+        "faults": 2
+      },
+      {
+        "law": "Lei nº 14.229, de 2021",
+        "faults": 2
+      }
+    ],
+    "top_broken_targets": [
+      {
+        "target_id": "lei-1966-5172:52",
+        "dst_short_name": "CTN",
+        "kind": "remissaoInativa",
+        "origin_law": "Decreto-lei nº 406, de 1968",
+        "origin_year": 1968,
+        "citing_faults": 4
+      },
+      {
+        "target_id": "lei-1997-9503:66",
+        "dst_short_name": "CTB",
+        "kind": "remissaoInativa",
+        "origin_law": "CTB",
+        "origin_year": 1997,
+        "citing_faults": 4
+      },
+      {
+        "target_id": "lc-2000-101:4/II",
+        "dst_short_name": "LRF (LC 101/2000)",
+        "kind": "remissaoInativa",
+        "origin_law": "LRF (LC 101/2000)",
+        "origin_year": 2000,
+        "citing_faults": 4
+      },
+      {
+        "target_id": "cf-1988:adct:107",
+        "dst_short_name": "CF/88",
+        "kind": "remissaoInativa",
+        "origin_law": "Emenda Constitucional nº 126, de 2022",
+        "origin_year": 2022,
+        "citing_faults": 3
+      },
+      {
+        "target_id": "dl-1941-3689:500",
+        "dst_short_name": "CPP",
+        "kind": "remissaoInativa",
+        "origin_law": "Lei nº 11.719, de 2008",
+        "origin_year": 2008,
+        "citing_faults": 2
+      },
+      {
+        "target_id": "dl-1941-3689:289/p-unico",
+        "dst_short_name": "CPP",
+        "kind": "remissaoErrada",
+        "origin_law": "Lei nº 12.403, de 2011",
+        "origin_year": 2011,
+        "citing_faults": 2
+      },
+      {
+        "target_id": "lei-1966-5172:39",
+        "dst_short_name": "CTN",
+        "kind": "remissaoInativa",
+        "origin_law": "Lei Complementar nº 227, de 2026",
+        "origin_year": 2026,
+        "citing_faults": 2
+      },
+      {
+        "target_id": "lei-1966-5172:57",
+        "dst_short_name": "CTN",
+        "kind": "remissaoInativa",
+        "origin_law": "Decreto-lei nº 406, de 1968",
+        "origin_year": 1968,
+        "citing_faults": 2
+      },
+      {
+        "target_id": "lei-1964-4595:44",
+        "dst_short_name": "Lei 4.595/1964",
+        "kind": "remissaoInativa",
+        "origin_law": "Lei nº 13.506, de 2017",
+        "origin_year": 2017,
+        "citing_faults": 2
+      },
+      {
+        "target_id": "lc-2000-101:48/p-unico",
+        "dst_short_name": "LRF (LC 101/2000)",
+        "kind": "remissaoInativa",
+        "origin_law": "Lei Complementar nº 131, de 2009",
+        "origin_year": 2009,
+        "citing_faults": 2
+      },
+      {
+        "target_id": "cf-1988:28/p-unico",
+        "dst_short_name": "CF/88",
+        "kind": "remissaoErrada",
+        "origin_law": "Emenda Constitucional nº 111, de 2021",
+        "origin_year": 2021,
+        "citing_faults": 1
+      },
+      {
+        "target_id": "cf-1988:169/p-unico",
+        "dst_short_name": "CF/88",
+        "kind": "remissaoErrada",
+        "origin_law": "Emenda Constitucional nº 109, de 2021",
+        "origin_year": 2021,
+        "citing_faults": 1
+      },
+      {
+        "target_id": "cf-1988:233",
+        "dst_short_name": "CF/88",
+        "kind": "remissaoInativa",
+        "origin_law": "Emenda Constitucional nº 28",
+        "origin_year": 2000,
+        "citing_faults": 1
+      },
+      {
+        "target_id": "cf-1988:134/p-unico",
+        "dst_short_name": "CF/88",
+        "kind": "remissaoErrada",
+        "origin_law": "Emenda Constitucional nº 80, de 2014",
+        "origin_year": 2014,
+        "citing_faults": 1
+      },
+      {
+        "target_id": "cf-1988:62/p-unico",
+        "dst_short_name": "CF/88",
+        "kind": "remissaoErrada",
+        "origin_law": "Emenda Constitucional nº 32, de 2001",
+        "origin_year": 2001,
+        "citing_faults": 1
+      }
+    ],
+    "by_decade": [
+      {
+        "decade": "1940s",
+        "faults": 30
+      },
+      {
+        "decade": "1960s",
+        "faults": 14
+      },
+      {
+        "decade": "1970s",
+        "faults": 6
+      },
+      {
+        "decade": "1980s",
+        "faults": 19
+      },
+      {
+        "decade": "1990s",
+        "faults": 30
+      },
+      {
+        "decade": "2000s",
+        "faults": 23
+      },
+      {
+        "decade": "2010s",
+        "faults": 22
+      },
+      {
+        "decade": "2020s",
+        "faults": 31
+      }
+    ]
+  },
+  "definitions": {
+    "total_definitions_extracted": 130,
+    "unique_terms": 128,
+    "multi_defined_terms_count": 2,
+    "conflicting_definitions_flagged": 1,
+    "circular_definitions_flagged": 1,
+    "top_multi_defined_terms": [
+      {
+        "term": "estabelecimento",
+        "term_norm": "estabelecimento",
+        "count": 2,
+        "acts": [
+          "CC",
+          "Lei 11.101/2005"
+        ]
+      },
+      {
+        "term": "também realizada com parte relacionada",
+        "term_norm": "tambem realizada com parte relacionada",
+        "count": 2,
+        "acts": [
+          "Lei 13.506/2017",
+          "Lei 4.595/1964"
+        ]
+      }
+    ]
+  },
+  "graph_metrics": {
+    "graph": {
+      "total_valid_refs": 3414,
+      "cross_act_valid_refs": 298,
+      "intra_act_valid_refs": 3116,
+      "scc_cycles_count": 25,
+      "cross_act_cycles_count": 0,
+      "largest_cycle_size": 32,
+      "sample_cycles": [
+        {
+          "size": 32,
+          "cross_act": false,
+          "nodes": [
+            "cf-1988:100",
+            "cf-1988:142",
+            "cf-1988:144",
+            "cf-1988:156-A",
+            "cf-1988:158",
+            "cf-1988:159",
+            "cf-1988:160",
+            "cf-1988:165",
+            "cf-1988:166",
+            "cf-1988:167"
+          ]
+        },
+        {
+          "size": 26,
+          "cross_act": false,
+          "nodes": [
+            "lei-2005-11101:145",
+            "lei-2005-11101:150",
+            "lei-2005-11101:18",
+            "lei-2005-11101:186",
+            "lei-2005-11101:22",
+            "lei-2005-11101:35",
+            "lei-2005-11101:42",
+            "lei-2005-11101:49",
+            "lei-2005-11101:51",
+            "lei-2005-11101:52"
+          ]
+        },
+        {
+          "size": 3,
+          "cross_act": false,
+          "nodes": [
+            "dl-1941-3689:698",
+            "dl-1941-3689:718",
+            "dl-1941-3689:724"
+          ]
+        },
+        {
+          "size": 3,
+          "cross_act": false,
+          "nodes": [
+            "lei-1992-8429:1",
+            "lei-1992-8429:10",
+            "lei-1992-8429:9"
+          ]
+        },
+        {
+          "size": 3,
+          "cross_act": false,
+          "nodes": [
+            "lei-1997-9503:148-A",
+            "lei-1997-9503:165-B",
+            "lei-1997-9503:165-D"
+          ]
+        },
+        {
+          "size": 3,
+          "cross_act": false,
+          "nodes": [
+            "lei-2018-13709:18",
+            "lei-2018-13709:8",
+            "lei-2018-13709:9"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "cf-1988:150",
+            "cf-1988:155"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "cf-1988:adct:131",
+            "cf-1988:adct:132"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "dl-1943-5452:731",
+            "dl-1943-5452:786"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "lc-2000-101:19",
+            "lc-2000-101:20"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "lei-1964-4595:10",
+            "lei-1964-4595:19"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "lei-1965-4737:108",
+            "lei-1965-4737:109"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "lei-1966-5172:104",
+            "lei-1966-5172:178"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "lei-1990-8112:31",
+            "lei-1990-8112:37"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "lei-1990-8112:76-A",
+            "lei-1990-8112:98"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "lei-1992-8429:14",
+            "lei-1992-8429:22"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "lei-1997-9503:165-A",
+            "lei-1997-9503:277"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "lei-1997-9503:22",
+            "lei-1997-9503:24"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "lei-1997-9503:257",
+            "lei-1997-9503:259"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "lei-1997-9503:271",
+            "lei-1997-9503:328"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "lei-1998-9610:98",
+            "lei-1998-9610:98-A"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "lei-2005-11101:168",
+            "lei-2005-11101:6-A"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "lei-2015-13105:465",
+            "lei-2015-13105:95"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "lei-2015-13105:701",
+            "lei-2015-13105:702"
+          ]
+        },
+        {
+          "size": 2,
+          "cross_act": false,
+          "nodes": [
+            "lei-2021-14133:46",
+            "lei-2021-14133:6"
+          ]
+        }
+      ],
+      "top_hubs": [
+        {
+          "full_id": "cf-1988:195",
+          "short_name": "CF/88",
+          "art_num": "195",
+          "in_degree": 52,
+          "out_degree": 4
+        },
+        {
+          "full_id": "cf-1988:156-A",
+          "short_name": "CF/88",
+          "art_num": "156-A",
+          "in_degree": 40,
+          "out_degree": 2
+        },
+        {
+          "full_id": "lei-2017-13506:2",
+          "short_name": "Lei 13.506/2017",
+          "art_num": "2",
+          "in_degree": 27,
+          "out_degree": 0
+        },
+        {
+          "full_id": "cf-1988:100",
+          "short_name": "CF/88",
+          "art_num": "100",
+          "in_degree": 24,
+          "out_degree": 4
+        },
+        {
+          "full_id": "cf-1988:37",
+          "short_name": "CF/88",
+          "art_num": "37",
+          "in_degree": 22,
+          "out_degree": 6
+        },
+        {
+          "full_id": "lc-2000-101:20",
+          "short_name": "LRF (LC 101/2000)",
+          "art_num": "20",
+          "in_degree": 22,
+          "out_degree": 5
+        },
+        {
+          "full_id": "cf-1988:153",
+          "short_name": "CF/88",
+          "art_num": "153",
+          "in_degree": 21,
+          "out_degree": 0
+        },
+        {
+          "full_id": "cf-1988:158",
+          "short_name": "CF/88",
+          "art_num": "158",
+          "in_degree": 17,
+          "out_degree": 2
+        },
+        {
+          "full_id": "cf-1988:159",
+          "short_name": "CF/88",
+          "art_num": "159",
+          "in_degree": 17,
+          "out_degree": 5
+        },
+        {
+          "full_id": "cf-1988:167",
+          "short_name": "CF/88",
+          "art_num": "167",
+          "in_degree": 16,
+          "out_degree": 11
+        },
+        {
+          "full_id": "cf-1988:155",
+          "short_name": "CF/88",
+          "art_num": "155",
+          "in_degree": 16,
+          "out_degree": 3
+        },
+        {
+          "full_id": "cf-1988:144",
+          "short_name": "CF/88",
+          "art_num": "144",
+          "in_degree": 14,
+          "out_degree": 1
+        },
+        {
+          "full_id": "cf-1988:165",
+          "short_name": "CF/88",
+          "art_num": "165",
+          "in_degree": 14,
+          "out_degree": 5
+        },
+        {
+          "full_id": "lei-1992-8429:1",
+          "short_name": "LIA (8.429/1992)",
+          "art_num": "1",
+          "in_degree": 14,
+          "out_degree": 6
+        },
+        {
+          "full_id": "cf-1988:169",
+          "short_name": "CF/88",
+          "art_num": "169",
+          "in_degree": 13,
+          "out_degree": 0
+        },
+        {
+          "full_id": "cf-1988:239",
+          "short_name": "CF/88",
+          "art_num": "239",
+          "in_degree": 13,
+          "out_degree": 1
+        },
+        {
+          "full_id": "cf-1988:201",
+          "short_name": "CF/88",
+          "art_num": "201",
+          "in_degree": 12,
+          "out_degree": 4
+        },
+        {
+          "full_id": "lei-2005-11101:7",
+          "short_name": "Lei 11.101/2005",
+          "art_num": "7",
+          "in_degree": 12,
+          "out_degree": 2
+        },
+        {
+          "full_id": "cf-1988:40",
+          "short_name": "CF/88",
+          "art_num": "40",
+          "in_degree": 11,
+          "out_degree": 10
+        },
+        {
+          "full_id": "cf-1988:150",
+          "short_name": "CF/88",
+          "art_num": "150",
+          "in_degree": 11,
+          "out_degree": 1
+        }
+      ]
+    },
+    "broken_ref_rates": [
+      {
+        "act_id": "lei-1964-4595",
+        "short_name": "Lei 4.595/1964",
+        "valid_refs": 35,
+        "broken_refs": 6,
+        "total_refs": 41,
+        "broken_rate_pct": 14.63
+      },
+      {
+        "act_id": "lei-1966-5172",
+        "short_name": "CTN",
+        "valid_refs": 86,
+        "broken_refs": 12,
+        "total_refs": 98,
+        "broken_rate_pct": 12.24
+      },
+      {
+        "act_id": "lei-1990-8072",
+        "short_name": "Lei 8.072/1990",
+        "valid_refs": 15,
+        "broken_refs": 2,
+        "total_refs": 17,
+        "broken_rate_pct": 11.76
+      },
+      {
+        "act_id": "lei-1997-9503",
+        "short_name": "CTB",
+        "valid_refs": 177,
+        "broken_refs": 13,
+        "total_refs": 190,
+        "broken_rate_pct": 6.84
+      },
+      {
+        "act_id": "dl-1941-3689",
+        "short_name": "CPP",
+        "valid_refs": 219,
+        "broken_refs": 16,
+        "total_refs": 235,
+        "broken_rate_pct": 6.81
+      },
+      {
+        "act_id": "lei-2017-13506",
+        "short_name": "Lei 13.506/2017",
+        "valid_refs": 85,
+        "broken_refs": 6,
+        "total_refs": 91,
+        "broken_rate_pct": 6.59
+      },
+      {
+        "act_id": "lc-2000-101",
+        "short_name": "LRF (LC 101/2000)",
+        "valid_refs": 164,
+        "broken_refs": 9,
+        "total_refs": 173,
+        "broken_rate_pct": 5.2
+      },
+      {
+        "act_id": "dl-1943-5452",
+        "short_name": "CLT",
+        "valid_refs": 236,
+        "broken_refs": 8,
+        "total_refs": 244,
+        "broken_rate_pct": 3.28
+      },
+      {
+        "act_id": "lei-1995-9099",
+        "short_name": "Lei 9.099/1995",
+        "valid_refs": 33,
+        "broken_refs": 1,
+        "total_refs": 34,
+        "broken_rate_pct": 2.94
+      },
+      {
+        "act_id": "lei-1965-4737",
+        "short_name": "Código Eleitoral",
+        "valid_refs": 78,
+        "broken_refs": 2,
+        "total_refs": 80,
+        "broken_rate_pct": 2.5
+      },
+      {
+        "act_id": "lei-1990-8078",
+        "short_name": "CDC",
+        "valid_refs": 39,
+        "broken_refs": 1,
+        "total_refs": 40,
+        "broken_rate_pct": 2.5
+      },
+      {
+        "act_id": "cf-1988",
+        "short_name": "CF/88",
+        "valid_refs": 594,
+        "broken_refs": 11,
+        "total_refs": 605,
+        "broken_rate_pct": 1.82
+      },
+      {
+        "act_id": "dl-1940-2848",
+        "short_name": "CP",
+        "valid_refs": 121,
+        "broken_refs": 2,
+        "total_refs": 123,
+        "broken_rate_pct": 1.63
+      },
+      {
+        "act_id": "lei-2018-13709",
+        "short_name": "LGPD",
+        "valid_refs": 65,
+        "broken_refs": 1,
+        "total_refs": 66,
+        "broken_rate_pct": 1.52
+      },
+      {
+        "act_id": "lei-1990-8069",
+        "short_name": "ECA",
+        "valid_refs": 162,
+        "broken_refs": 2,
+        "total_refs": 164,
+        "broken_rate_pct": 1.22
+      },
+      {
+        "act_id": "lei-1990-8112",
+        "short_name": "Lei 8.112/1990",
+        "valid_refs": 84,
+        "broken_refs": 1,
+        "total_refs": 85,
+        "broken_rate_pct": 1.18
+      },
+      {
+        "act_id": "lei-2002-10406",
+        "short_name": "CC",
+        "valid_refs": 172,
+        "broken_refs": 2,
+        "total_refs": 174,
+        "broken_rate_pct": 1.15
+      },
+      {
+        "act_id": "lei-2021-14133",
+        "short_name": "Lei 14.133/2021",
+        "valid_refs": 121,
+        "broken_refs": 1,
+        "total_refs": 122,
+        "broken_rate_pct": 0.82
+      },
+      {
+        "act_id": "lei-2015-13105",
+        "short_name": "CPC",
+        "valid_refs": 281,
+        "broken_refs": 2,
+        "total_refs": 283,
+        "broken_rate_pct": 0.71
+      },
+      {
+        "act_id": "lei-2005-11101",
+        "short_name": "Lei 11.101/2005",
+        "valid_refs": 300,
+        "broken_refs": 1,
+        "total_refs": 301,
+        "broken_rate_pct": 0.33
+      },
+      {
+        "act_id": "dl-1942-4657",
+        "short_name": "LINDB",
+        "valid_refs": 0,
+        "broken_refs": 0,
+        "total_refs": 0,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "lei-1992-8429",
+        "short_name": "LIA (8.429/1992)",
+        "valid_refs": 64,
+        "broken_refs": 0,
+        "total_refs": 64,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "lei-1999-9784",
+        "short_name": "Lei 9.784/1999",
+        "valid_refs": 3,
+        "broken_refs": 0,
+        "total_refs": 3,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "lei-2003-10741",
+        "short_name": "Estatuto do Idoso",
+        "valid_refs": 11,
+        "broken_refs": 0,
+        "total_refs": 11,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "lei-2006-11340",
+        "short_name": "Lei Maria da Penha",
+        "valid_refs": 13,
+        "broken_refs": 0,
+        "total_refs": 13,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "lei-2006-11343",
+        "short_name": "Lei de Drogas",
+        "valid_refs": 48,
+        "broken_refs": 0,
+        "total_refs": 48,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "lei-2014-12965",
+        "short_name": "Marco Civil",
+        "valid_refs": 13,
+        "broken_refs": 0,
+        "total_refs": 13,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "lei-1984-7210",
+        "short_name": "LEP (7.210/1984)",
+        "valid_refs": 53,
+        "broken_refs": 0,
+        "total_refs": 53,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "lei-1973-6015",
+        "short_name": "LRP (6.015/1973)",
+        "valid_refs": 103,
+        "broken_refs": 0,
+        "total_refs": 103,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "lei-1998-9610",
+        "short_name": "LDA (9.610/1998)",
+        "valid_refs": 39,
+        "broken_refs": 0,
+        "total_refs": 39,
+        "broken_rate_pct": 0.0
+      }
+    ],
+    "uncited": {
+      "total_vigente_articles": 9108,
+      "total_uncited_articles": 7605,
+      "uncited_pct": 83.5,
+      "by_act": [
+        {
+          "act_id": "dl-1942-4657",
+          "short_name": "LINDB",
+          "vigente_articles": 29,
+          "uncited_articles": 29,
+          "uncited_pct": 100.0
+        },
+        {
+          "act_id": "lei-2003-10741",
+          "short_name": "Estatuto do Idoso",
+          "vigente_articles": 117,
+          "uncited_articles": 113,
+          "uncited_pct": 96.6
+        },
+        {
+          "act_id": "lei-1999-9784",
+          "short_name": "Lei 9.784/1999",
+          "vigente_articles": 79,
+          "uncited_articles": 76,
+          "uncited_pct": 96.2
+        },
+        {
+          "act_id": "lei-2006-11340",
+          "short_name": "Lei Maria da Penha",
+          "vigente_articles": 56,
+          "uncited_articles": 53,
+          "uncited_pct": 94.6
+        },
+        {
+          "act_id": "lei-2002-10406",
+          "short_name": "CC",
+          "vigente_articles": 2017,
+          "uncited_articles": 1870,
+          "uncited_pct": 92.7
+        },
+        {
+          "act_id": "lei-1990-8072",
+          "short_name": "Lei 8.072/1990",
+          "vigente_articles": 11,
+          "uncited_articles": 10,
+          "uncited_pct": 90.9
+        },
+        {
+          "act_id": "lei-1984-7210",
+          "short_name": "LEP (7.210/1984)",
+          "vigente_articles": 216,
+          "uncited_articles": 195,
+          "uncited_pct": 90.3
+        },
+        {
+          "act_id": "lei-1998-9610",
+          "short_name": "LDA (9.610/1998)",
+          "vigente_articles": 121,
+          "uncited_articles": 106,
+          "uncited_pct": 87.6
+        },
+        {
+          "act_id": "lei-1990-8078",
+          "short_name": "CDC",
+          "vigente_articles": 118,
+          "uncited_articles": 103,
+          "uncited_pct": 87.3
+        },
+        {
+          "act_id": "lei-1965-4737",
+          "short_name": "Código Eleitoral",
+          "vigente_articles": 368,
+          "uncited_articles": 314,
+          "uncited_pct": 85.3
+        },
+        {
+          "act_id": "lei-1966-5172",
+          "short_name": "CTN",
+          "vigente_articles": 222,
+          "uncited_articles": 188,
+          "uncited_pct": 84.7
+        },
+        {
+          "act_id": "lei-1973-6015",
+          "short_name": "LRP (6.015/1973)",
+          "vigente_articles": 311,
+          "uncited_articles": 263,
+          "uncited_pct": 84.6
+        },
+        {
+          "act_id": "dl-1941-3689",
+          "short_name": "CPP",
+          "vigente_articles": 811,
+          "uncited_articles": 685,
+          "uncited_pct": 84.5
+        },
+        {
+          "act_id": "lei-2014-12965",
+          "short_name": "Marco Civil",
+          "vigente_articles": 32,
+          "uncited_articles": 27,
+          "uncited_pct": 84.4
+        },
+        {
+          "act_id": "lei-2015-13105",
+          "short_name": "CPC",
+          "vigente_articles": 1070,
+          "uncited_articles": 898,
+          "uncited_pct": 83.9
+        },
+        {
+          "act_id": "dl-1943-5452",
+          "short_name": "CLT",
+          "vigente_articles": 841,
+          "uncited_articles": 703,
+          "uncited_pct": 83.6
+        },
+        {
+          "act_id": "lei-2021-14133",
+          "short_name": "Lei 14.133/2021",
+          "vigente_articles": 194,
+          "uncited_articles": 158,
+          "uncited_pct": 81.4
+        },
+        {
+          "act_id": "dl-1940-2848",
+          "short_name": "CP",
+          "vigente_articles": 403,
+          "uncited_articles": 327,
+          "uncited_pct": 81.1
+        },
+        {
+          "act_id": "lei-2006-11343",
+          "short_name": "Lei de Drogas",
+          "vigente_articles": 84,
+          "uncited_articles": 68,
+          "uncited_pct": 81.0
+        },
+        {
+          "act_id": "lei-1990-8069",
+          "short_name": "ECA",
+          "vigente_articles": 327,
+          "uncited_articles": 263,
+          "uncited_pct": 80.4
+        },
+        {
+          "act_id": "lei-1990-8112",
+          "short_name": "Lei 8.112/1990",
+          "vigente_articles": 245,
+          "uncited_articles": 192,
+          "uncited_pct": 78.4
+        },
+        {
+          "act_id": "lei-1997-9503",
+          "short_name": "CTB",
+          "vigente_articles": 364,
+          "uncited_articles": 278,
+          "uncited_pct": 76.4
+        },
+        {
+          "act_id": "lei-1964-4595",
+          "short_name": "Lei 4.595/1964",
+          "vigente_articles": 52,
+          "uncited_articles": 39,
+          "uncited_pct": 75.0
+        },
+        {
+          "act_id": "lei-1995-9099",
+          "short_name": "Lei 9.099/1995",
+          "vigente_articles": 98,
+          "uncited_articles": 73,
+          "uncited_pct": 74.5
+        },
+        {
+          "act_id": "lei-1992-8429",
+          "short_name": "LIA (8.429/1992)",
+          "vigente_articles": 30,
+          "uncited_articles": 22,
+          "uncited_pct": 73.3
+        },
+        {
+          "act_id": "lei-2005-11101",
+          "short_name": "Lei 11.101/2005",
+          "vigente_articles": 259,
+          "uncited_articles": 164,
+          "uncited_pct": 63.3
+        },
+        {
+          "act_id": "cf-1988",
+          "short_name": "CF/88",
+          "vigente_articles": 418,
+          "uncited_articles": 263,
+          "uncited_pct": 62.9
+        },
+        {
+          "act_id": "lc-2000-101",
+          "short_name": "LRF (LC 101/2000)",
+          "vigente_articles": 79,
+          "uncited_articles": 47,
+          "uncited_pct": 59.5
+        },
+        {
+          "act_id": "lei-2017-13506",
+          "short_name": "Lei 13.506/2017",
+          "vigente_articles": 63,
+          "uncited_articles": 37,
+          "uncited_pct": 58.7
+        },
+        {
+          "act_id": "lei-2018-13709",
+          "short_name": "LGPD",
+          "vigente_articles": 73,
+          "uncited_articles": 41,
+          "uncited_pct": 56.2
+        }
+      ]
+    },
+    "integrity": {
+      "fault_sites_valid": 179,
+      "fault_sites_total": 179,
+      "parens_exact_match": 3,
+      "parens_total": 3,
+      "struck_revoked_stubs_preserved": 118
+    }
+  }
 }

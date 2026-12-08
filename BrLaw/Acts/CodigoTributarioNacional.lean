@@ -60,6 +60,17 @@ def art_48 : Art := { id := "lei-1966-5172:48", status := .vigente, subs := [] }
 def art_49 : Art := { id := "lei-1966-5172:49", status := .vigente, subs := [("p-unico", .vigente)] }
 def art_50 : Art := { id := "lei-1966-5172:50", status := .vigente, subs := [] }
 def art_51 : Art := { id := "lei-1966-5172:51", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("p-unico", .vigente)] }
+def art_52 : Art := { id := "lei-1966-5172:52", status := .revogado, subs := [] }
+def art_53 : Art := { id := "lei-1966-5172:53", status := .revogado, subs := [] }
+def art_54 : Art := { id := "lei-1966-5172:54", status := .revogado, subs := [] }
+def art_55 : Art := { id := "lei-1966-5172:55", status := .revogado, subs := [] }
+def art_56 : Art := { id := "lei-1966-5172:56", status := .revogado, subs := [] }
+def art_57 : Art := { id := "lei-1966-5172:57", status := .revogado, subs := [] }
+def art_58 : Art := { id := "lei-1966-5172:58", status := .revogado, subs := [] }
+def art_59 : Art := { id := "lei-1966-5172:59", status := .revogado, subs := [] }
+def art_60 : Art := { id := "lei-1966-5172:60", status := .revogado, subs := [] }
+def art_61 : Art := { id := "lei-1966-5172:61", status := .revogado, subs := [] }
+def art_62 : Art := { id := "lei-1966-5172:62", status := .revogado, subs := [] }
 def art_63 : Art := { id := "lei-1966-5172:63", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("p-unico", .vigente)] }
 def art_64 : Art := { id := "lei-1966-5172:64", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("IV/a", .vigente), ("IV/b", .vigente), ("IV/c", .vigente)] }
 def art_65 : Art := { id := "lei-1966-5172:65", status := .vigente, subs := [] }
@@ -68,6 +79,9 @@ def art_67 : Art := { id := "lei-1966-5172:67", status := .vigente, subs := [] }
 def art_68 : Art := { id := "lei-1966-5172:68", status := .vigente, subs := [("I", .vigente), ("II", .vigente)] }
 def art_69 : Art := { id := "lei-1966-5172:69", status := .vigente, subs := [] }
 def art_70 : Art := { id := "lei-1966-5172:70", status := .vigente, subs := [] }
+def art_71 : Art := { id := "lei-1966-5172:71", status := .revogado, subs := [] }
+def art_72 : Art := { id := "lei-1966-5172:72", status := .revogado, subs := [] }
+def art_73 : Art := { id := "lei-1966-5172:73", status := .revogado, subs := [] }
 def art_74 : Art := { id := "lei-1966-5172:74", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("p-1", .vigente), ("p-2", .vigente)] }
 def art_75 : Art := { id := "lei-1966-5172:75", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente)] }
 def art_76 : Art := { id := "lei-1966-5172:76", status := .vigente, subs := [] }
@@ -80,15 +94,17 @@ def art_82 : Art := { id := "lei-1966-5172:82", status := .vigente, subs := [("I
 def art_82_A : Art := { id := "lei-1966-5172:82-A", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-2", .vigente)] }
 def art_83 : Art := { id := "lei-1966-5172:83", status := .vigente, subs := [("p-unico", .vigente)] }
 def art_84 : Art := { id := "lei-1966-5172:84", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_85 : Art := { id := "lei-1966-5172:85", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-2", .vigente)] }
-def art_86 : Art := { id := "lei-1966-5172:86", status := .vigente, subs := [] }
-def art_88 : Art := { id := "lei-1966-5172:88", status := .vigente, subs := [] }
+def art_85 : Art := { id := "lei-1966-5172:85", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .revogado)] }
+def art_86 : Art := { id := "lei-1966-5172:86", status := .revogado, subs := [] }
+def art_87 : Art := { id := "lei-1966-5172:87", status := .revogado, subs := [] }
+def art_88 : Art := { id := "lei-1966-5172:88", status := .revogado, subs := [] }
+def art_89 : Art := { id := "lei-1966-5172:89", status := .revogado, subs := [] }
 def art_90 : Art := { id := "lei-1966-5172:90", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_91 : Art := { id := "lei-1966-5172:91", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-1/a", .vigente), ("p-1/b", .vigente), ("p-2", .vigente), ("p-2/a", .vigente), ("p-2/b", .vigente), ("p-2/c", .vigente), ("p-2/d", .vigente), ("p-2/e", .vigente), ("p-3", .vigente)] }
+def art_91 : Art := { id := "lei-1966-5172:91", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-1/a", .vigente), ("p-1/b", .vigente), ("p-2", .vigente), ("p-2/a", .vigente), ("p-2/b", .vigente), ("p-2/c", .vigente), ("p-2/d", .vigente), ("p-2/e", .vigente), ("p-3", .vigente), ("p-4", .revogado), ("p-5", .revogado)] }
 def art_92 : Art := { id := "lei-1966-5172:92", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-unico", .vigente)] }
 def art_93 : Art := { id := "lei-1966-5172:93", status := .revogado, subs := [] }
 def art_94 : Art := { id := "lei-1966-5172:94", status := .revogado, subs := [] }
-def art_95 : Art := { id := "lei-1966-5172:95", status := .vigente, subs := [] }
+def art_95 : Art := { id := "lei-1966-5172:95", status := .revogado, subs := [("p-unico", .revogado)] }
 def art_96 : Art := { id := "lei-1966-5172:96", status := .vigente, subs := [] }
 def art_97 : Art := { id := "lei-1966-5172:97", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("p-1", .vigente), ("p-2", .vigente)] }
 def art_98 : Art := { id := "lei-1966-5172:98", status := .vigente, subs := [] }
@@ -256,14 +272,22 @@ def part_1 : IndexPart where
 def part_2 : IndexPart where
   pfx := "lei-1966-5172:"
   prev := "lei-1966-5172:23"
+  next := "lei-1966-5172:95"
+  arts := [art_24, art_25, art_26, art_27, art_28, art_29, art_3, art_30, art_31, art_32, art_33, art_34, art_35, art_35_A, art_36, art_37, art_38, art_39, art_4, art_40, art_41, art_42, art_43, art_44, art_45, art_46, art_47, art_48, art_49, art_5, art_50, art_51, art_52, art_53, art_54, art_55, art_56, art_57, art_58, art_59, art_6, art_60, art_61, art_62, art_63, art_64, art_65, art_66, art_67, art_68, art_69, art_7, art_70, art_71, art_72, art_73, art_74, art_75, art_76, art_77, art_78, art_79, art_8, art_80, art_81, art_82, art_82_A, art_83, art_84, art_85, art_86, art_87, art_88, art_89, art_9, art_90, art_91, art_92, art_93, art_94]
+  groups := [{ key := "24", nums := ["24"] }, { key := "25", nums := ["25"] }, { key := "26", nums := ["26"] }, { key := "27", nums := ["27"] }, { key := "28", nums := ["28"] }, { key := "29", nums := ["29"] }, { key := "3", nums := ["3"] }, { key := "30", nums := ["30"] }, { key := "31", nums := ["31"] }, { key := "32", nums := ["32"] }, { key := "33", nums := ["33"] }, { key := "34", nums := ["34"] }, { key := "35", nums := ["35", "35-A"] }, { key := "36", nums := ["36"] }, { key := "37", nums := ["37"] }, { key := "38", nums := ["38"] }, { key := "39", nums := ["39"] }, { key := "4", nums := ["4"] }, { key := "40", nums := ["40"] }, { key := "41", nums := ["41"] }, { key := "42", nums := ["42"] }, { key := "43", nums := ["43"] }, { key := "44", nums := ["44"] }, { key := "45", nums := ["45"] }, { key := "46", nums := ["46"] }, { key := "47", nums := ["47"] }, { key := "48", nums := ["48"] }, { key := "49", nums := ["49"] }, { key := "5", nums := ["5"] }, { key := "50", nums := ["50"] }, { key := "51", nums := ["51"] }, { key := "52", nums := ["52"] }, { key := "53", nums := ["53"] }, { key := "54", nums := ["54"] }, { key := "55", nums := ["55"] }, { key := "56", nums := ["56"] }, { key := "57", nums := ["57"] }, { key := "58", nums := ["58"] }, { key := "59", nums := ["59"] }, { key := "6", nums := ["6"] }, { key := "60", nums := ["60"] }, { key := "61", nums := ["61"] }, { key := "62", nums := ["62"] }, { key := "63", nums := ["63"] }, { key := "64", nums := ["64"] }, { key := "65", nums := ["65"] }, { key := "66", nums := ["66"] }, { key := "67", nums := ["67"] }, { key := "68", nums := ["68"] }, { key := "69", nums := ["69"] }, { key := "7", nums := ["7"] }, { key := "70", nums := ["70"] }, { key := "71", nums := ["71"] }, { key := "72", nums := ["72"] }, { key := "73", nums := ["73"] }, { key := "74", nums := ["74"] }, { key := "75", nums := ["75"] }, { key := "76", nums := ["76"] }, { key := "77", nums := ["77"] }, { key := "78", nums := ["78"] }, { key := "79", nums := ["79"] }, { key := "8", nums := ["8"] }, { key := "80", nums := ["80"] }, { key := "81", nums := ["81"] }, { key := "82", nums := ["82", "82-A"] }, { key := "83", nums := ["83"] }, { key := "84", nums := ["84"] }, { key := "85", nums := ["85"] }, { key := "86", nums := ["86"] }, { key := "87", nums := ["87"] }, { key := "88", nums := ["88"] }, { key := "89", nums := ["89"] }, { key := "9", nums := ["9"] }, { key := "90", nums := ["90"] }, { key := "91", nums := ["91"] }, { key := "92", nums := ["92"] }, { key := "93", nums := ["93"] }, { key := "94", nums := ["94"] }]
+  ok := by decide
+
+def part_3 : IndexPart where
+  pfx := "lei-1966-5172:"
+  prev := "lei-1966-5172:94"
   next := ""
-  arts := [art_24, art_25, art_26, art_27, art_28, art_29, art_3, art_30, art_31, art_32, art_33, art_34, art_35, art_35_A, art_36, art_37, art_38, art_39, art_4, art_40, art_41, art_42, art_43, art_44, art_45, art_46, art_47, art_48, art_49, art_5, art_50, art_51, art_6, art_63, art_64, art_65, art_66, art_67, art_68, art_69, art_7, art_70, art_74, art_75, art_76, art_77, art_78, art_79, art_8, art_80, art_81, art_82, art_82_A, art_83, art_84, art_85, art_86, art_88, art_9, art_90, art_91, art_92, art_93, art_94, art_95, art_96, art_97, art_98, art_99]
-  groups := [{ key := "24", nums := ["24"] }, { key := "25", nums := ["25"] }, { key := "26", nums := ["26"] }, { key := "27", nums := ["27"] }, { key := "28", nums := ["28"] }, { key := "29", nums := ["29"] }, { key := "3", nums := ["3"] }, { key := "30", nums := ["30"] }, { key := "31", nums := ["31"] }, { key := "32", nums := ["32"] }, { key := "33", nums := ["33"] }, { key := "34", nums := ["34"] }, { key := "35", nums := ["35", "35-A"] }, { key := "36", nums := ["36"] }, { key := "37", nums := ["37"] }, { key := "38", nums := ["38"] }, { key := "39", nums := ["39"] }, { key := "4", nums := ["4"] }, { key := "40", nums := ["40"] }, { key := "41", nums := ["41"] }, { key := "42", nums := ["42"] }, { key := "43", nums := ["43"] }, { key := "44", nums := ["44"] }, { key := "45", nums := ["45"] }, { key := "46", nums := ["46"] }, { key := "47", nums := ["47"] }, { key := "48", nums := ["48"] }, { key := "49", nums := ["49"] }, { key := "5", nums := ["5"] }, { key := "50", nums := ["50"] }, { key := "51", nums := ["51"] }, { key := "6", nums := ["6"] }, { key := "63", nums := ["63"] }, { key := "64", nums := ["64"] }, { key := "65", nums := ["65"] }, { key := "66", nums := ["66"] }, { key := "67", nums := ["67"] }, { key := "68", nums := ["68"] }, { key := "69", nums := ["69"] }, { key := "7", nums := ["7"] }, { key := "70", nums := ["70"] }, { key := "74", nums := ["74"] }, { key := "75", nums := ["75"] }, { key := "76", nums := ["76"] }, { key := "77", nums := ["77"] }, { key := "78", nums := ["78"] }, { key := "79", nums := ["79"] }, { key := "8", nums := ["8"] }, { key := "80", nums := ["80"] }, { key := "81", nums := ["81"] }, { key := "82", nums := ["82", "82-A"] }, { key := "83", nums := ["83"] }, { key := "84", nums := ["84"] }, { key := "85", nums := ["85"] }, { key := "86", nums := ["86"] }, { key := "88", nums := ["88"] }, { key := "9", nums := ["9"] }, { key := "90", nums := ["90"] }, { key := "91", nums := ["91"] }, { key := "92", nums := ["92"] }, { key := "93", nums := ["93"] }, { key := "94", nums := ["94"] }, { key := "95", nums := ["95"] }, { key := "96", nums := ["96"] }, { key := "97", nums := ["97"] }, { key := "98", nums := ["98"] }, { key := "99", nums := ["99"] }]
+  arts := [art_95, art_96, art_97, art_98, art_99]
+  groups := [{ key := "95", nums := ["95"] }, { key := "96", nums := ["96"] }, { key := "97", nums := ["97"] }, { key := "98", nums := ["98"] }, { key := "99", nums := ["99"] }]
   ok := by decide
 
 def index : Index where
   pfx := "lei-1966-5172:"
-  parts := [part_0, part_1, part_2]
+  parts := [part_0, part_1, part_2, part_3]
   ok := by decide
 
 end BrLaw.Acts.CodigoTributarioNacional

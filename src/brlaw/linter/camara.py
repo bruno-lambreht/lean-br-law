@@ -6,11 +6,12 @@ import json
 import logging
 import re
 from dataclasses import asdict, dataclass
-from pathlib import Path
+from urllib.parse import urlparse
 
 import aiofiles
 import httpx
 from pypdf import PdfReader
+from pypdf.errors import PdfReadError
 
 from brlaw.config import (
     DATA_RAW_DIR,
@@ -24,21 +25,24 @@ logger = logging.getLogger(__name__)
 
 CAMARA_API_BASE_URL = "https://dadosabertos.camara.leg.br/api/v2"
 CAMARA_CACHE_DIR = DATA_RAW_DIR / "proposicoes"
+ALLOWED_BILL_HOSTS = frozenset({"camara.leg.br", "senado.leg.br"})
+RETRYABLE_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
 CAMARA_REQUEST_HEADERS: dict[str, str] = {
     "Accept": "application/json",
-    "User-Agent": "lean-br-law/0.1 (formal legislative linter)",
+    "User-Agent": "lean-br-law/0.2 (formal legislative linter)",
 }
 CAMARA_CRAWL_DELAY_SECONDS = 0.25
 
-# Electronic signature stamps inserted by Camara's Infoleg PDF generator on every page.
+# Electronic signature stamps inserted by Camara's Infoleg / Senado PDF generators on every page.
 CAMARA_PAGE_STAMP_RE = re.compile(
     r"\*[A-Z0-9]{10,}\*.*?infoleg-autenticidade-assinatura\.camara\.leg\.br/\S+",
     re.DOTALL | re.IGNORECASE,
 )
 CAMARA_FOOTER_LINE_RE = re.compile(
-    r"(?:_{10,}.*?(?:camara\.leg\.br|Bras[íi]lia-DF|CEP:\s*70160-900))",
+    r"(?:_{10,}.*?(?:camara\.leg\.br|senado\.leg\.br|Bras[íi]lia-DF|CEP:\s*70160-900))",
     re.DOTALL | re.IGNORECASE,
 )
+SENADO_STAMP_RE = re.compile(r"(?m)^\s*SF/\d{4,}\.\d+.*$")
 
 
 @dataclass
@@ -60,12 +64,22 @@ class ProposicaoBill:
         return f"{self.sigla_tipo}_{self.numero}_{self.ano}"
 
 
+def is_allowed_bill_url(url: str) -> bool:
+    """Restrict inteiros teores fetches to HTTPS endpoints on official Brazilian legislative domains."""
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or not parsed.hostname:
+        return False
+    host = parsed.hostname.lower()
+    return any(host == allowed or host.endswith(f".{allowed}") for allowed in ALLOWED_BILL_HOSTS)
+
+
 def extract_text_from_pdf_bytes(pdf_bytes: bytes) -> str:
     reader = PdfReader(io.BytesIO(pdf_bytes))
     raw_pages = [page.extract_text() or "" for page in reader.pages]
     joined = "\n".join(raw_pages)
     cleaned = CAMARA_PAGE_STAMP_RE.sub("\n", joined)
     cleaned = CAMARA_FOOTER_LINE_RE.sub("\n", cleaned)
+    cleaned = SENADO_STAMP_RE.sub("", cleaned)
     return cleaned.strip()
 
 
@@ -81,11 +95,32 @@ async def _get_with_retry(
             response = await client.get(url, params=params)
             response.raise_for_status()
             return response
+        except httpx.HTTPStatusError as exc:
+            last_error = exc
+            if exc.response.status_code not in RETRYABLE_STATUS_CODES:
+                logger.error(
+                    "Non-retryable Camara HTTP %d on %s: %s",
+                    exc.response.status_code,
+                    url,
+                    exc,
+                    exc_info=True,
+                )
+                raise
+            backoff = RETRY_BACKOFF_BASE_SECONDS * attempt
+            logger.warning(
+                "Retryable Camara HTTP %d on %s [attempt %d/%d] — retrying in %.1fs",
+                exc.response.status_code,
+                url,
+                attempt,
+                MAX_HTTP_RETRIES,
+                backoff,
+            )
+            await asyncio.sleep(backoff)
         except httpx.HTTPError as exc:
             last_error = exc
             backoff = RETRY_BACKOFF_BASE_SECONDS * attempt
             logger.warning(
-                "Camara HTTP error on %s [attempt %d/%d]: %s — retrying in %.1fs",
+                "Camara transport error on %s [attempt %d/%d]: %s — retrying in %.1fs",
                 url,
                 attempt,
                 MAX_HTTP_RETRIES,
@@ -94,32 +129,32 @@ async def _get_with_retry(
             )
             await asyncio.sleep(backoff)
 
-    logger.error("Exhausted retries fetching Camara URL %s: %s", url, last_error)
+    logger.error("Exhausted retries fetching Camara URL %s: %s", url, last_error, exc_info=True)
     assert last_error is not None
     raise last_error
 
 
 async def _read_cached_bill(proposicao_id: int) -> ProposicaoBill | None:
     cache_path = CAMARA_CACHE_DIR / f"{proposicao_id}.json"
-    if not cache_path.exists():
+    if not await asyncio.to_thread(cache_path.exists):
         return None
     try:
         async with aiofiles.open(cache_path, mode="r", encoding="utf-8") as handle:
             payload = json.loads(await handle.read())
         return ProposicaoBill(**payload)
     except (OSError, json.JSONDecodeError, TypeError) as exc:
-        logger.warning("Invalid cached proposition %s at %s: %s", proposicao_id, cache_path, exc)
+        logger.warning("Invalid cached proposition %s at %s: %s", proposicao_id, cache_path, exc, exc_info=True)
         return None
 
 
 async def _write_cached_bill(bill: ProposicaoBill) -> None:
-    CAMARA_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    await asyncio.to_thread(CAMARA_CACHE_DIR.mkdir, parents=True, exist_ok=True)
     cache_path = CAMARA_CACHE_DIR / f"{bill.proposicao_id}.json"
     try:
         async with aiofiles.open(cache_path, mode="w", encoding="utf-8") as handle:
             await handle.write(json.dumps(asdict(bill), ensure_ascii=False, indent=2))
     except OSError as exc:
-        logger.error("Failed writing cached proposition %s to %s: %s", bill.proposicao_id, cache_path, exc)
+        logger.error("Failed writing cached proposition %s to %s: %s", bill.proposicao_id, cache_path, exc, exc_info=True)
         raise
 
 
@@ -142,18 +177,27 @@ async def fetch_proposicao_by_id(
             logger.warning("Missing 'dados' payload for proposition %s", proposicao_id)
             return None
 
-        pdf_url = str(dados.get("urlInteiroTeor") or "")
+        pdf_url = str(dados.get("urlInteiroTeor") or "").strip()
         if not pdf_url:
             logger.warning("Proposition %s has no urlInteiroTeor", proposicao_id)
+            return None
+        if not is_allowed_bill_url(pdf_url):
+            logger.error("Blocked untrusted urlInteiroTeor for proposition %s: %s", proposicao_id, pdf_url)
             return None
 
         pdf_resp = await _get_with_retry(client, pdf_url)
         content_type = pdf_resp.headers.get("content-type", "").lower()
         if "pdf" in content_type or pdf_resp.content.startswith(b"%PDF"):
             try:
-                text = extract_text_from_pdf_bytes(pdf_resp.content)
-            except Exception as exc:
-                logger.error("Failed extracting PDF text for proposition %s (%s): %s", proposicao_id, pdf_url, exc)
+                text = await asyncio.to_thread(extract_text_from_pdf_bytes, pdf_resp.content)
+            except (PdfReadError, ValueError, OSError) as exc:
+                logger.error(
+                    "Failed extracting PDF text for proposition %s (%s): %s",
+                    proposicao_id,
+                    pdf_url,
+                    exc,
+                    exc_info=True,
+                )
                 return None
         else:
             text = pdf_resp.text

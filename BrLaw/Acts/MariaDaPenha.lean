@@ -15,7 +15,7 @@ def art_5 : Art := { id := "lei-2006-11340:5", status := .vigente, subs := [("I"
 def art_6 : Art := { id := "lei-2006-11340:6", status := .vigente, subs := [] }
 def art_7 : Art := { id := "lei-2006-11340:7", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente)] }
 def art_8 : Art := { id := "lei-2006-11340:8", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("VII", .vigente), ("VIII", .vigente), ("IX", .vigente)] }
-def art_9 : Art := { id := "lei-2006-11340:9", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-2/III", .vigente), ("p-3", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente), ("p-8", .vigente)] }
+def art_9 : Art := { id := "lei-2006-11340:9", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-2/III", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente), ("p-8", .vigente)] }
 def art_10 : Art := { id := "lei-2006-11340:10", status := .vigente, subs := [("p-unico", .vigente)] }
 def art_10_A : Art := { id := "lei-2006-11340:10-A", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-2/III", .vigente)] }
 def art_11 : Art := { id := "lei-2006-11340:11", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("p-unico", .vigente)] }
@@ -59,10 +59,10 @@ def art_39 : Art := { id := "lei-2006-11340:39", status := .vigente, subs := [("
 def art_40 : Art := { id := "lei-2006-11340:40", status := .vigente, subs := [] }
 def art_40_A : Art := { id := "lei-2006-11340:40-A", status := .vigente, subs := [] }
 def art_41 : Art := { id := "lei-2006-11340:41", status := .vigente, subs := [] }
-def art_42 : Art := { id := "lei-2006-11340:42", status := .vigente, subs := [("IV", .vigente)] }
-def art_43 : Art := { id := "lei-2006-11340:43", status := .vigente, subs := [("II", .vigente), ("II/f", .vigente)] }
-def art_44 : Art := { id := "lei-2006-11340:44", status := .vigente, subs := [("p-9", .vigente), ("p-11", .vigente)] }
-def art_45 : Art := { id := "lei-2006-11340:45", status := .vigente, subs := [("p-unico", .vigente)] }
+def art_42 : Art := { id := "lei-2006-11340:42", status := .vigente, subs := [] }
+def art_43 : Art := { id := "lei-2006-11340:43", status := .vigente, subs := [] }
+def art_44 : Art := { id := "lei-2006-11340:44", status := .vigente, subs := [] }
+def art_45 : Art := { id := "lei-2006-11340:45", status := .vigente, subs := [] }
 def art_46 : Art := { id := "lei-2006-11340:46", status := .vigente, subs := [] }
 
 def part_0 : IndexPart where

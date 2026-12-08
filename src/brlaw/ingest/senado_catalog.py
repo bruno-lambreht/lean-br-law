@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -32,6 +33,15 @@ SENADO_TIPO_TO_PREFIX: dict[str, str] = {
     "DEL": "dl",
     "EMC": "ec",
 }
+PLANALTO_ERA_PATHS: tuple[tuple[int, str], ...] = (
+    (2023, "_ato2023-2026"),
+    (2019, "_ato2019-2022"),
+    (2015, "_ato2015-2018"),
+    (2011, "_ato2011-2014"),
+    (2007, "_ato2007-2010"),
+    (2004, "_ato2004-2006"),
+)
+YEAR_DIR_MIN = 2001
 
 
 @dataclass(frozen=True)
@@ -72,27 +82,19 @@ def planalto_url_candidates(tipo: str, numero: str, ano: int) -> list[str]:
             f"{base}/leis/lcp/lcp{digits}.htm",
         ]
 
-    # Ordinary federal laws ("LEI") follow presidential-term subdirectories from 2004 onward.
     candidates: list[str] = []
-    if ano >= 2023:
-        candidates.append(f"{base}/_ato2023-2026/{ano}/lei/l{digits}.htm")
-    elif ano >= 2019:
-        candidates.append(f"{base}/_ato2019-2022/{ano}/lei/l{digits}.htm")
-    elif ano >= 2015:
-        candidates.append(f"{base}/_ato2015-2018/{ano}/lei/l{digits}.htm")
-    elif ano >= 2011:
-        candidates.append(f"{base}/_ato2011-2014/{ano}/lei/l{digits}.htm")
-    elif ano >= 2007:
-        candidates.append(f"{base}/_ato2007-2010/{ano}/lei/l{digits}.htm")
-    elif ano >= 2004:
-        candidates.append(f"{base}/_ato2004-2006/{ano}/lei/l{digits}.htm")
-    elif ano >= 2001:
-        candidates.extend(
-            [
-                f"{base}/leis/{ano}/l{digits}compilada.htm",
-                f"{base}/leis/{ano}/l{digits}.htm",
-            ]
-        )
+    for min_year, era_dir in PLANALTO_ERA_PATHS:
+        if ano >= min_year:
+            candidates.append(f"{base}/{era_dir}/{ano}/lei/l{digits}.htm")
+            break
+    else:
+        if ano >= YEAR_DIR_MIN:
+            candidates.extend(
+                [
+                    f"{base}/leis/{ano}/l{digits}compilada.htm",
+                    f"{base}/leis/{ano}/l{digits}.htm",
+                ]
+            )
 
     candidates.extend(
         [
@@ -105,13 +107,15 @@ def planalto_url_candidates(tipo: str, numero: str, ano: int) -> list[str]:
 
 
 def build_act_id(tipo: str, numero: str, ano: int) -> str:
-    prefix = SENADO_TIPO_TO_PREFIX.get(tipo.upper(), tipo.lower())
-    digits = "".join(ch for ch in numero if ch.isdigit()) or numero
-    return f"{prefix}-{ano}-{digits}"
+    raw_prefix = SENADO_TIPO_TO_PREFIX.get(tipo.upper(), tipo.lower())
+    prefix = re.sub(r"[^a-z0-9]", "", raw_prefix) or "norma"
+    digits = "".join(ch for ch in numero if ch.isdigit())
+    safe_num = digits if digits else (re.sub(r"[^a-z0-9]", "", numero.lower()) or "0")
+    return f"{prefix}-{ano}-{safe_num}"
 
 
 def lean_module_name_for_act(act_id: str) -> str:
-    parts = [p for p in act_id.replace(":", "-").split("-") if p]
+    parts = [p for p in re.split(r"[^A-Za-z0-9]+", act_id) if p]
     return "".join(p.capitalize() for p in parts)
 
 
@@ -173,7 +177,7 @@ async def fetch_senado_year(
                 )
                 await asyncio.sleep(backoff)
 
-        logger.error("Failed Senado catalog fetch for %s/%d: %s", tipo, ano, last_error)
+        logger.error("Failed Senado catalog fetch for %s/%d: %s", tipo, ano, last_error, exc_info=True)
         return []
 
 
@@ -187,7 +191,7 @@ async def sync_senado_catalog(
     timeout = httpx.Timeout(HTTP_TIMEOUT_SECONDS)
 
     async with httpx.AsyncClient(
-        headers={"Accept": "application/json", "User-Agent": "lean-br-law/0.1"},
+        headers={"Accept": "application/json", "User-Agent": "lean-br-law/0.2"},
         timeout=timeout,
         follow_redirects=True,
     ) as client:
@@ -207,13 +211,13 @@ async def sync_senado_catalog(
             seen_ids.add(entry.act_id)
             all_entries.append(entry)
 
-    output_path.parent.mkdir(parents=True, exist_ok=True)
+    await asyncio.to_thread(output_path.parent.mkdir, parents=True, exist_ok=True)
     try:
         async with aiofiles.open(output_path, mode="w", encoding="utf-8", newline="\n") as handle:
             for entry in all_entries:
                 await handle.write(json.dumps(asdict(entry), ensure_ascii=False) + "\n")
     except OSError as exc:
-        logger.error("Failed writing Senado catalog to %s: %s", output_path, exc)
+        logger.error("Failed writing Senado catalog to %s: %s", output_path, exc, exc_info=True)
         raise
 
     logger.info(
@@ -231,35 +235,40 @@ async def resolve_planalto_specs_from_catalog(
     entries: list[SenadoNormEntry],
     limit: int = 50,
 ) -> list[ActSpec]:
-    """Probe Planalto candidate URLs asynchronously and emit valid ActSpecs for batch scaling."""
+    """Probe Planalto candidate URLs concurrently via semaphore and emit valid ActSpecs."""
     semaphore = asyncio.Semaphore(HTTP_MAX_CONCURRENCY)
     timeout = httpx.Timeout(HTTP_TIMEOUT_SECONDS)
-    resolved: list[ActSpec] = []
+    subset = entries[:limit]
 
     async with httpx.AsyncClient(
         headers=PLANALTO_REQUEST_HEADERS,
         timeout=timeout,
         follow_redirects=True,
     ) as client:
-        for entry in entries[:limit]:
-            found_url = await _probe_first_valid_url(client, entry.planalto_candidates, semaphore)
-            if not found_url:
-                continue
-            digits = "".join(ch for ch in entry.numero if ch.isdigit())
-            label = f"{entry.tipo} {entry.numero}/{entry.ano}"
-            resolved.append(
-                ActSpec(
-                    act_id=entry.act_id,
-                    lean_module=lean_module_name_for_act(entry.act_id),
-                    short_name=label,
-                    title=entry.norma_nome or label,
-                    planalto_url=found_url,
-                    aliases=(label.lower(),),
-                    law_number_patterns=(
-                        rf"(?:lei(?:\s+complementar)?|decreto-lei)\s+(?:n[ºo°\.]*\s*)?{digits}(?:/{entry.ano}|\s*,?\s*de\s+[\w\s]*{entry.ano})?",
-                    ),
-                )
+        urls = await asyncio.gather(
+            *(_probe_first_valid_url(client, entry.planalto_candidates, semaphore) for entry in subset)
+        )
+
+    resolved: list[ActSpec] = []
+    for entry, found_url in zip(subset, urls, strict=True):
+        if not found_url:
+            continue
+        digits = "".join(ch for ch in entry.numero if ch.isdigit())
+        label = f"{entry.tipo} {entry.numero}/{entry.ano}"
+        resolved.append(
+            ActSpec(
+                act_id=entry.act_id,
+                lean_module=lean_module_name_for_act(entry.act_id),
+                short_name=label,
+                title=entry.norma_nome or label,
+                planalto_url=found_url,
+                aliases=(label.lower(),),
+                law_number_patterns=(
+                    rf"(?:lei(?:\s+complementar)?|decreto-lei)\s+(?:n[ºo°\.,]*\s*)?{digits}(?:/{entry.ano}|\s*,?\s*de\s+[\w\s]*{entry.ano})?",
+                ),
+                enactment_year=entry.ano,
             )
+        )
     return resolved
 
 

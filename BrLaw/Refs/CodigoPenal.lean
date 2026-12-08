@@ -1,5 +1,8 @@
 import BrLaw.Kernel.Basic
+import BrLaw.Acts.Cf1988
 import BrLaw.Acts.CodigoPenal
+import BrLaw.Acts.Eca
+import BrLaw.Acts.MariaDaPenha
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 800000
@@ -10,6 +13,11 @@ open BrLaw
 def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoPenal.art_33, path := "p-3", idx := some 8 }, dst := { art := BrLaw.Acts.CodigoPenal.art_59, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_35, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_34, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_40, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_38, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_40, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_39, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_45, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_46, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_45, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_47, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_45, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_48, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_55, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_46, path := "p-4", idx := some 3 } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_55, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_43, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_56, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_47, path := "", idx := none } },
@@ -33,6 +41,12 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoPenal.art_92, path := "IV", idx := some 5 }, dst := { art := BrLaw.Acts.CodigoPenal.art_180, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_92, path := "p-1", idx := some 6 }, dst := { art := BrLaw.Acts.CodigoPenal.art_92, path := "p-2", idx := some 7 } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_92, path := "p-2", idx := some 7 }, dst := { art := BrLaw.Acts.CodigoPenal.art_121_A, path := "p-1", idx := some 0 } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_92, path := "p-2", idx := some 7 }, dst := { art := BrLaw.Acts.Eca.art_241, path := "p-unico", idx := some 0 } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_92, path := "p-2", idx := some 7 }, dst := { art := BrLaw.Acts.Eca.art_244_A, path := "p-1", idx := some 0 } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_92, path := "p-2", idx := some 7 }, dst := { art := BrLaw.Acts.Eca.art_240, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_92, path := "p-2", idx := some 7 }, dst := { art := BrLaw.Acts.Eca.art_241_A, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_92, path := "p-2", idx := some 7 }, dst := { art := BrLaw.Acts.Eca.art_241_B, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_92, path := "p-2", idx := some 7 }, dst := { art := BrLaw.Acts.Eca.art_241_D, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_92, path := "p-2/III", idx := some 10 }, dst := { art := BrLaw.Acts.CodigoPenal.art_92, path := "p-2", idx := some 7 } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_92, path := "p-4", idx := some 12 }, dst := { art := BrLaw.Acts.CodigoPenal.art_92, path := "p-3", idx := some 11 } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_93, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoPenal.art_92, path := "", idx := none } },
@@ -42,6 +56,11 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoPenal.art_109, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_110, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_112, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_110, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_117, path := "p-2", idx := some 7 }, dst := { art := BrLaw.Acts.CodigoPenal.art_117, path := "V", idx := some 4 } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_121, path := "p-2/VII/a", idx := some 9 }, dst := { art := BrLaw.Acts.Cf1988.art_142, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_121, path := "p-2/VII/a", idx := some 9 }, dst := { art := BrLaw.Acts.Cf1988.art_144, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_121, path := "p-2/VII/b", idx := some 10 }, dst := { art := BrLaw.Acts.Cf1988.art_131, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_121, path := "p-2/VII/b", idx := some 10 }, dst := { art := BrLaw.Acts.Cf1988.art_132, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_121_A, path := "p-2/IV", idx := some 7 }, dst := { art := BrLaw.Acts.MariaDaPenha.art_22, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_121_A, path := "p-2/V", idx := some 8 }, dst := { art := BrLaw.Acts.CodigoPenal.art_121, path := "p-2", idx := some 1 } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_121_A, path := "p-3", idx := some 9 }, dst := { art := BrLaw.Acts.CodigoPenal.art_121_A, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_122, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoPenal.art_129, path := "", idx := none } },
@@ -55,6 +74,10 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoPenal.art_129, path := "p-8-A", idx := some 20 }, dst := { art := BrLaw.Acts.CodigoPenal.art_129, path := "p-3-A", idx := some 12 } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_129, path := "p-10", idx := some 22 }, dst := { art := BrLaw.Acts.CodigoPenal.art_129, path := "p-9", idx := some 21 } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_129, path := "p-11", idx := some 23 }, dst := { art := BrLaw.Acts.CodigoPenal.art_129, path := "p-9", idx := some 21 } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_129, path := "p-12/I/a", idx := some 26 }, dst := { art := BrLaw.Acts.Cf1988.art_142, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_129, path := "p-12/I/a", idx := some 26 }, dst := { art := BrLaw.Acts.Cf1988.art_144, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_129, path := "p-12/I/b", idx := some 27 }, dst := { art := BrLaw.Acts.Cf1988.art_131, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_129, path := "p-12/I/b", idx := some 27 }, dst := { art := BrLaw.Acts.Cf1988.art_132, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_129, path := "p-13", idx := some 32 }, dst := { art := BrLaw.Acts.CodigoPenal.art_121_A, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_138, path := "p-3/II", idx := some 4 }, dst := { art := BrLaw.Acts.CodigoPenal.art_141, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_141, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.CodigoPenal.art_140, path := "p-3", idx := some 4 } },
@@ -85,9 +108,19 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoPenal.art_186, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoPenal.art_184, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_186, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.CodigoPenal.art_184, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_186, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.CodigoPenal.art_184, path := "p-3", idx := some 2 } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_234_B, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoPenal.art_213, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_234_B, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoPenal.art_216_B, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_234_B, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoPenal.art_217_A, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_234_B, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoPenal.art_218_B, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_234_B, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoPenal.art_227, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_234_B, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoPenal.art_228, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_234_B, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoPenal.art_229, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_234_B, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoPenal.art_230, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_234_B, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.CodigoPenal.art_234_B, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_263, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_258, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_264, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoPenal.art_121, path := "p-3", idx := some 23 } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_276, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_274, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_276, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_275, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_282, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.CodigoPenal.art_129, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_282, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.CodigoPenal.art_121, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_285, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_258, path := "", idx := none } },

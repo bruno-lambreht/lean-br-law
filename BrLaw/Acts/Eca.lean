@@ -59,12 +59,12 @@ def art_42 : Art := { id := "lei-1990-8069:42", status := .vigente, subs := [("p
 def art_43 : Art := { id := "lei-1990-8069:43", status := .vigente, subs := [] }
 def art_44 : Art := { id := "lei-1990-8069:44", status := .vigente, subs := [] }
 def art_45 : Art := { id := "lei-1990-8069:45", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
-def art_46 : Art := { id := "lei-1990-8069:46", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente)] }
+def art_46 : Art := { id := "lei-1990-8069:46", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-2-A", .vigente), ("p-3", .vigente), ("p-3-A", .vigente), ("p-4", .vigente), ("p-5", .vigente)] }
 def art_47 : Art := { id := "lei-1990-8069:47", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-9", .vigente), ("p-10", .vigente)] }
 def art_48 : Art := { id := "lei-1990-8069:48", status := .vigente, subs := [("p-unico", .vigente)] }
 def art_49 : Art := { id := "lei-1990-8069:49", status := .vigente, subs := [] }
 def art_50 : Art := { id := "lei-1990-8069:50", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-9", .vigente), ("p-10", .vigente), ("p-11", .vigente), ("p-12", .vigente), ("p-13", .vigente), ("p-13/I", .vigente), ("p-13/II", .vigente), ("p-13/III", .vigente), ("p-14", .vigente), ("p-15", .vigente)] }
-def art_51 : Art := { id := "lei-1990-8069:51", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
+def art_51 : Art := { id := "lei-1990-8069:51", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .revogado)] }
 def art_52 : Art := { id := "lei-1990-8069:52", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("VII", .vigente), ("VIII", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-3/I", .vigente), ("p-3/II", .vigente), ("p-3/III", .vigente), ("p-3/IV", .vigente), ("p-4", .vigente), ("p-4/I", .vigente), ("p-4/II", .vigente), ("p-4/III", .vigente), ("p-4/IV", .vigente), ("p-4/V", .vigente), ("p-4/VI", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-9", .vigente), ("p-10", .vigente), ("p-11", .vigente), ("p-12", .vigente), ("p-13", .vigente), ("p-14", .vigente), ("p-15", .vigente)] }
 def art_52_A : Art := { id := "lei-1990-8069:52-A", status := .vigente, subs := [("p-unico", .vigente)] }
 def art_52_B : Art := { id := "lei-1990-8069:52-B", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
@@ -233,7 +233,7 @@ def art_197_C : Art := { id := "lei-1990-8069:197-C", status := .vigente, subs :
 def art_197_D : Art := { id := "lei-1990-8069:197-D", status := .vigente, subs := [("p-unico", .vigente)] }
 def art_197_E : Art := { id := "lei-1990-8069:197-E", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente)] }
 def art_197_F : Art := { id := "lei-1990-8069:197-F", status := .vigente, subs := [] }
-def art_198 : Art := { id := "lei-1990-8069:198", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("VII", .vigente), ("VIII", .vigente)] }
+def art_198 : Art := { id := "lei-1990-8069:198", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .revogado), ("V", .revogado), ("VI", .revogado), ("VII", .vigente), ("VIII", .vigente)] }
 def art_199 : Art := { id := "lei-1990-8069:199", status := .vigente, subs := [] }
 def art_199_A : Art := { id := "lei-1990-8069:199-A", status := .vigente, subs := [] }
 def art_199_B : Art := { id := "lei-1990-8069:199-B", status := .vigente, subs := [] }
@@ -277,7 +277,7 @@ def art_229 : Art := { id := "lei-1990-8069:229", status := .vigente, subs := [(
 def art_230 : Art := { id := "lei-1990-8069:230", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
 def art_231 : Art := { id := "lei-1990-8069:231", status := .vigente, subs := [] }
 def art_232 : Art := { id := "lei-1990-8069:232", status := .vigente, subs := [] }
-def art_233 : Art := { id := "lei-1990-8069:233", status := .vigente, subs := [] }
+def art_233 : Art := { id := "lei-1990-8069:233", status := .revogado, subs := [] }
 def art_234 : Art := { id := "lei-1990-8069:234", status := .vigente, subs := [] }
 def art_235 : Art := { id := "lei-1990-8069:235", status := .vigente, subs := [] }
 def art_236 : Art := { id := "lei-1990-8069:236", status := .vigente, subs := [] }
@@ -315,7 +315,7 @@ def art_258_A : Art := { id := "lei-1990-8069:258-A", status := .vigente, subs :
 def art_258_B : Art := { id := "lei-1990-8069:258-B", status := .vigente, subs := [("p-unico", .vigente)] }
 def art_258_C : Art := { id := "lei-1990-8069:258-C", status := .vigente, subs := [] }
 def art_259 : Art := { id := "lei-1990-8069:259", status := .vigente, subs := [("p-unico", .vigente)] }
-def art_260 : Art := { id := "lei-1990-8069:260", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .revogado), ("p-1", .vigente), ("p-2", .vigente), ("p-2-A", .vigente), ("p-2-B", .vigente), ("p-2-B/I", .vigente), ("p-2-B/II", .vigente), ("p-2-B/III", .vigente), ("p-2-B/IV", .vigente), ("p-2-B/V", .vigente), ("p-2-B/VI", .vigente), ("p-2-B/VII", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-5/I", .vigente), ("p-5/II", .vigente)] }
+def art_260 : Art := { id := "lei-1990-8069:260", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .revogado), ("p-1-A", .vigente), ("p-2", .vigente), ("p-2-A", .vigente), ("p-2-B", .vigente), ("p-2-B/I", .vigente), ("p-2-B/II", .vigente), ("p-2-B/III", .vigente), ("p-2-B/IV", .vigente), ("p-2-B/V", .vigente), ("p-2-B/VI", .vigente), ("p-2-B/VII", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-5/I", .vigente), ("p-5/II", .vigente)] }
 def art_260_A : Art := { id := "lei-1990-8069:260-A", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vetado), ("p-1/II", .vetado), ("p-1/III", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente), ("p-2/II/a", .vigente), ("p-2/II/b", .vigente), ("p-2/II/c", .vigente), ("p-2/III", .vigente), ("p-2/IV", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente)] }
 def art_260_B : Art := { id := "lei-1990-8069:260-B", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-unico", .vigente)] }
 def art_260_C : Art := { id := "lei-1990-8069:260-C", status := .vigente, subs := [("p-unico", .vigente)] }
@@ -330,7 +330,7 @@ def art_260_K : Art := { id := "lei-1990-8069:260-K", status := .vigente, subs :
 def art_260_L : Art := { id := "lei-1990-8069:260-L", status := .vigente, subs := [] }
 def art_261 : Art := { id := "lei-1990-8069:261", status := .vigente, subs := [("p-unico", .vigente)] }
 def art_262 : Art := { id := "lei-1990-8069:262", status := .vigente, subs := [] }
-def art_263 : Art := { id := "lei-1990-8069:263", status := .vigente, subs := [("p-4", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-3", .vigente), ("p-unico", .vigente), ("p-unico", .vigente)] }
+def art_263 : Art := { id := "lei-1990-8069:263", status := .vigente, subs := [] }
 def art_264 : Art := { id := "lei-1990-8069:264", status := .vigente, subs := [] }
 def art_265 : Art := { id := "lei-1990-8069:265", status := .vigente, subs := [] }
 def art_265_A : Art := { id := "lei-1990-8069:265-A", status := .vigente, subs := [("p-unico", .vigente)] }

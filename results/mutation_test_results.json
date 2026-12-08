@@ -1,0 +1,188 @@
+{
+  "total": 20,
+  "rejected": 20,
+  "accepted_unexpectedly": 0,
+  "pass_rate_pct": 100.0,
+  "cases": [
+    {
+      "case_id": "idx_empty_groups",
+      "category": "Index",
+      "description": "IndexPart com lista de grupos vazia deve ser rejeitado por Group.indexes.",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 1069,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\idx_empty_groups.lean:9:11: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "idx_unsorted_keys",
+      "category": "Index",
+      "description": "IndexPart com chaves fora de ordem lexicografica ('2' antes de '1') deve falhar.",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 957,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\idx_unsorted_keys.lean:11:11: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "idx_lacks_existing_cf5",
+      "category": "Index",
+      "description": "Tentar provar que o art. 5º da CF/88 nao existe no indice real BrLaw.Acts.Cf1988.index.",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 1058,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\idx_lacks_existing_cf5.lean:3:78: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "ref_to_revoked_art",
+      "category": "Ref",
+      "description": "Ref.ok apontando para art. 44 da Lei 4.595/1964 (revogado) deve ser rejeitado.",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 905,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\ref_to_revoked_art.lean:7:46: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "loc_wrong_idx",
+      "category": "Ref",
+      "description": "Loc.valid com indice posicional trocado (nao bate com path) deve falhar.",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 1082,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\loc_wrong_idx.lean:5:47: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "ev_ausente_on_existing",
+      "category": "Fault",
+      "description": "Evidence.ausente sobre subdivisao que existe no artigo deve ser rejeitada.",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 2641,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\ev_ausente_on_existing.lean:4:68: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "ev_ausente_empty_path",
+      "category": "Fault",
+      "description": "Evidence.ausente com path vazio '' deve ser rejeitada (anti-vacuidade).",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 2794,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\ev_ausente_empty_path.lean:4:71: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "ev_inativo_on_live",
+      "category": "Fault",
+      "description": "Evidence.inativo sobre dispositivo vigente (CF/88 art. 5º) deve ser rejeitada.",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 2686,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\ev_inativo_on_live.lean:4:91: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "ev_fora_do_indice_wrong_act_prefix",
+      "category": "Fault",
+      "description": "Evidence.foraDoIndice passando indice de outro ato (prefixo != ato) deve falhar.",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 2686,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\ev_fora_do_indice_wrong_act_prefix.lean:5:97: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "ev_duplicado_on_revoked_plus_live",
+      "category": "Fault",
+      "description": "Evidence.duplicado quando apenas 1 ocorrencia e vigente (outra revogada) deve falhar.",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 2645,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\ev_duplicado_on_revoked_plus_live.lean:4:64: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "ev_salto_same_endpoints",
+      "category": "Fault",
+      "description": "Evidence.salto com antes == depois (vacuo) deve falhar.",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 2748,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\ev_salto_same_endpoints.lean:4:76: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "ev_parens_balanced",
+      "category": "Fault",
+      "description": "Evidence.parenteses sobre texto com parenteses balanceados deve falhar.",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 2689,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\ev_parens_balanced.lean:3:98: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "fault_counted_mismatch",
+      "category": "Fault",
+      "description": "Fault.ok quando words != String.ofList chars em .parenteses deve falhar (Fault.countedBool).",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 2734,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\fault_counted_mismatch.lean:11:47: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "fault_kind_evidence_mismatch",
+      "category": "Fault",
+      "description": "Fault.ok com kind := .remissaoInativa e evidence := .ausente deve falhar (compatibleWith).",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 2879,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\fault_kind_evidence_mismatch.lean:11:46: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "pllint_broken_pl_claims_clean",
+      "category": "PlLint",
+      "description": "Alegar que plOriginal (revogacao do art. 44 Lei 4.595 sem atualizar remissao) passa limpo.",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 2726,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\pllint_broken_pl_claims_clean.lean:3:49: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "pllint_cascade_revoke_ignored",
+      "category": "PlLint",
+      "description": "Alegar que revogar 'p-2' nao invalida remissao para filho 'p-2/I'.",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 2860,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\pllint_cascade_revoke_ignored.lean:4:94: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "pllint_punico_plus_numbered_para",
+      "category": "PlLint",
+      "description": "Alegar que artigo novo misturando 'p-unico' e 'p-1' (LC 95/98 art. 10 III) passa limpo.",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 2665,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\pllint_punico_plus_numbered_para.lean:4:104: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "pllint_add_sub_under_revoked_parent",
+      "category": "PlLint",
+      "description": "Alegar que acrescentar inciso sob paragrafo revogado passa limpo.",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 2640,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\pllint_add_sub_under_revoked_parent.lean:5:77: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "corpus_cp_121_p2a_live",
+      "category": "Corpus",
+      "description": "Alegar que art. 121, § 2º-A do Codigo Penal (revogado pela Lei 14.994/2024) ainda esta vigente.",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 927,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\corpus_cp_121_p2a_live.lean:3:80: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "case_id": "corpus_lei4595_art44_live",
+      "category": "Corpus",
+      "description": "Alegar que o art. 44 da Lei 4.595/1964 (revogado pela Lei 13.506/2017) ainda esta vigente.",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "elapsed_ms": 897,
+      "kernel_message": "C:\\Users\\bruno\\lean-br-law\\.lake\\mutation_tmp\\corpus_lei4595_art44_live.lean:3:72: error: Tactic `decide` proved that the proposition"
+    }
+  ]
+}

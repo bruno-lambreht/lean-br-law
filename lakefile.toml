@@ -1,5 +1,5 @@
 name = "BrLaw"
-defaultTargets = ["BrLaw"]
+defaultTargets = ["BrLaw", "PlLint"]
 
 [[lean_lib]]
 name = "BrLaw"

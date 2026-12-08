@@ -25,6 +25,8 @@ logger = logging.getLogger(__name__)
 
 META_CHARSET_RE = re.compile(rb"charset\s*=\s*['\"]?([a-zA-Z0-9_\-]+)", re.IGNORECASE)
 FALLBACK_ENCODINGS: tuple[str, ...] = ("cp1252", "iso-8859-1", "utf-8")
+META_SCAN_BYTES = 4096
+RETRYABLE_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
 
 
 def decode_planalto_html(raw_bytes: bytes) -> str:
@@ -34,7 +36,7 @@ def decode_planalto_html(raw_bytes: bytes) -> str:
     if raw_bytes.startswith(b"\xef\xbb\xbf"):
         return raw_bytes.decode("utf-8-sig", errors="replace")
 
-    match = META_CHARSET_RE.search(raw_bytes[:4096])
+    match = META_CHARSET_RE.search(raw_bytes[:META_SCAN_BYTES])
     candidates: list[str] = []
     if match:
         declared = match.group(1).decode("ascii", errors="ignore").lower()
@@ -49,38 +51,40 @@ def decode_planalto_html(raw_bytes: bytes) -> str:
     for encoding in candidates:
         try:
             return raw_bytes.decode(encoding)
-        except (LookupError, UnicodeDecodeError):
-            continue
+        except (LookupError, UnicodeDecodeError) as exc:
+            logger.debug("Planalto HTML decode failed with %s (%s); trying next fallback", encoding, exc)
 
+    logger.warning("All strict encodings failed for Planalto HTML (%d bytes); decoding cp1252 with replacement", len(raw_bytes))
     return raw_bytes.decode("cp1252", errors="replace")
 
 
 def raw_html_path(act_id: str) -> Path:
-    return DATA_RAW_DIR / f"{act_id}.htm"
+    safe_id = re.sub(r"[^A-Za-z0-9_\-]", "_", act_id)
+    return DATA_RAW_DIR / f"{safe_id}.htm"
 
 
 async def read_cached_html(act_id: str) -> str | None:
     cache_path = raw_html_path(act_id)
-    if not cache_path.exists():
+    if not await asyncio.to_thread(cache_path.exists):
         return None
     try:
         async with aiofiles.open(cache_path, mode="rb") as handle:
             raw_bytes = await handle.read()
         return decode_planalto_html(raw_bytes)
     except OSError as exc:
-        logger.error("Failed reading cached HTML for %s at %s: %s", act_id, cache_path, exc)
+        logger.error("Failed reading cached HTML for %s at %s: %s", act_id, cache_path, exc, exc_info=True)
         raise
 
 
 async def write_cached_html(act_id: str, raw_bytes: bytes) -> Path:
-    DATA_RAW_DIR.mkdir(parents=True, exist_ok=True)
+    await asyncio.to_thread(DATA_RAW_DIR.mkdir, parents=True, exist_ok=True)
     cache_path = raw_html_path(act_id)
     try:
         async with aiofiles.open(cache_path, mode="wb") as handle:
             await handle.write(raw_bytes)
         return cache_path
     except OSError as exc:
-        logger.error("Failed writing cached HTML for %s to %s: %s", act_id, cache_path, exc)
+        logger.error("Failed writing cached HTML for %s to %s: %s", act_id, cache_path, exc, exc_info=True)
         raise
 
 
@@ -113,11 +117,33 @@ async def fetch_act_html(
                     len(raw_bytes),
                 )
                 return decoded
+            except httpx.HTTPStatusError as exc:
+                last_error = exc
+                if exc.response.status_code not in RETRYABLE_STATUS_CODES:
+                    logger.error(
+                        "Non-retryable HTTP %d fetching %s (%s): %s",
+                        exc.response.status_code,
+                        spec.act_id,
+                        spec.planalto_url,
+                        exc,
+                        exc_info=True,
+                    )
+                    raise
+                backoff = RETRY_BACKOFF_BASE_SECONDS * attempt
+                logger.warning(
+                    "Retryable HTTP %d fetching %s [attempt %d/%d] — retrying in %.1fs",
+                    exc.response.status_code,
+                    spec.act_id,
+                    attempt,
+                    MAX_HTTP_RETRIES,
+                    backoff,
+                )
+                await asyncio.sleep(backoff)
             except httpx.HTTPError as exc:
                 last_error = exc
                 backoff = RETRY_BACKOFF_BASE_SECONDS * attempt
                 logger.warning(
-                    "HTTP error fetching %s (%s) [attempt %d/%d]: %s — retrying in %.1fs",
+                    "Transport error fetching %s (%s) [attempt %d/%d]: %s — retrying in %.1fs",
                     spec.act_id,
                     spec.planalto_url,
                     attempt,
@@ -133,6 +159,7 @@ async def fetch_act_html(
             spec.act_id,
             spec.planalto_url,
             last_error,
+            exc_info=True,
         )
         assert last_error is not None
         raise last_error

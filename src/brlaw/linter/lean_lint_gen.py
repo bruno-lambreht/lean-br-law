@@ -3,7 +3,6 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-import os
 import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -11,7 +10,14 @@ from pathlib import Path
 import aiofiles
 
 from brlaw.codegen.lean_gen import lean_escape_str, sanitize_art_ident
-from brlaw.config import ACT_BY_ID, REPO_ROOT, RESULTS_DIR, ActSpec
+from brlaw.config import (
+    ACT_BY_ID,
+    LEAN_EVAL_TIMEOUT_SECONDS,
+    REPO_ROOT,
+    RESULTS_DIR,
+    ActSpec,
+    get_lake_executable,
+)
 from brlaw.linter.bill_parser import BillAmendment, ParsedBill, parse_proposicao
 from brlaw.linter.camara import search_active_bills
 from brlaw.models import ActDocument, ResolvedRef
@@ -20,6 +26,12 @@ from brlaw.parser.references import compile_act_patterns
 logger = logging.getLogger(__name__)
 
 PLLINT_PROPS_DIR = REPO_ROOT / "PlLint" / "Proposicoes"
+LEAN_FINDING_LINE_RE = re.compile(
+    r"kind\s*:=\s*(?:BrLaw\.FaultKind\.)?([A-Za-z0-9_]+),\s*"
+    r'site\s*:=\s*"((?:[^"\\]|\\.)*)",\s*'
+    r'detail\s*:=\s*"((?:[^"\\]|\\.)*)"'
+)
+EVAL_PLACEHOLDER_RE = re.compile(r"(?m)^#eval findings$")
 
 
 @dataclass
@@ -33,6 +45,19 @@ class BillLintReportRow:
     lean_findings: list[dict[str, str]]
     drafting_warnings: list[str]
     status: str
+
+
+def _sanitize_lean_comment(text: str) -> str:
+    return " ".join(text.replace("\r", " ").replace("\n", " ").split())
+
+
+def _unescape_lean_string(raw: str) -> str:
+    return (
+        raw.replace('\\"', '"')
+        .replace("\\n", "\n")
+        .replace("\\t", "\t")
+        .replace("\\\\", "\\")
+    )
 
 
 def _lean_emenda_expr(am: BillAmendment) -> str:
@@ -65,19 +90,20 @@ def render_bill_lean_module(
     mod_name = re.sub(r"[^A-Za-z0-9_]", "_", parsed.bill.slug)
     ns = f"PlLint.Proposicoes.{mod_name}"
 
-    # Collect minimal exact slice of real Art values from BrLaw.Acts needed by this bill
-    touched_art_keys: set[tuple[str, str]] = set()
-    for am in parsed.amendments:
-        if am.target_act_id in corpus:
-            touched_art_keys.add((am.target_act_id, am.target_art_num))
-
+    # Freeze amended keys before scanning valid_refs to prevent 2nd-hop ref bloat.
+    amended_keys: set[tuple[str, str]] = {
+        (am.target_act_id, am.target_art_num)
+        for am in parsed.amendments
+        if am.target_act_id in corpus
+    }
+    touched_art_keys: set[tuple[str, str]] = set(amended_keys)
     relevant_refs: list[ResolvedRef] = []
+
     for ref in valid_refs:
-        if (ref.dst_act_id, ref.dst_art_num) in touched_art_keys:
+        if (ref.dst_act_id, ref.dst_art_num) in amended_keys:
             relevant_refs.append(ref)
             touched_art_keys.add((ref.src_act_id, ref.src_art_num))
 
-    # Import all BrLaw.Acts modules referenced by amendments AND incoming cross-act references
     needed_acts = sorted({act_id for act_id, _ in touched_art_keys if act_id in corpus})
     imports = ["import PlLint.Engine"]
     for act_id in needed_acts:
@@ -101,6 +127,7 @@ def render_bill_lean_module(
         )
 
     emenda_exprs = [_lean_emenda_expr(am) for am in parsed.amendments]
+    safe_label = _sanitize_lean_comment(parsed.bill.label)
 
     lines: list[str] = imports + [
         "",
@@ -109,7 +136,7 @@ def render_bill_lean_module(
         f"namespace {ns}",
         "open BrLaw PlLint",
         "",
-        f"-- {parsed.bill.label} (Camara ID {parsed.bill.proposicao_id})",
+        f"-- {safe_label} (Camara ID {parsed.bill.proposicao_id})",
         f"def artsVigentes : List Art := [{', '.join(art_exprs)}]",
         "",
         "def refsVigentes : List RefSpec := [",
@@ -133,16 +160,136 @@ def render_bill_lean_module(
     return mod_name, "\n".join(lines)
 
 
+def _render_findings_theorem(findings: list[dict[str, str]]) -> str:
+    if not findings:
+        return "theorem lint_findings_verified : findings = [] := by decide"
+    pairs = ", ".join(
+        f"(.{f['kind']}, {lean_escape_str(f['site'])})" for f in findings
+    )
+    return (
+        "theorem lint_findings_verified :\n"
+        f"    findings.map (fun f => (f.kind, f.site)) = [{pairs}] := by decide"
+    )
+
+
+def _render_walkthrough_pl6986(
+    corpus: dict[str, ActDocument],
+    valid_refs: list[ResolvedRef],
+) -> str | None:
+    """Emit real-corpus Before/After Lean 4 proof walkthrough for active bill PL 6986/2025."""
+    required = {"lei-1990-8069", "dl-1940-2848"}
+    if not required.issubset(corpus.keys()):
+        return None
+    eca_244a = next((a for a in corpus["lei-1990-8069"].articles if a.num == "244-A"), None)
+    cp_218b = next((a for a in corpus["dl-1940-2848"].articles if a.num == "218-B"), None)
+    if eca_244a is None or cp_218b is None:
+        return None
+
+    incoming = [
+        r for r in valid_refs if r.dst_act_id == "lei-1990-8069" and r.dst_art_num == "244-A"
+    ]
+    if not incoming:
+        return None
+
+    touched: set[tuple[str, str]] = {
+        ("lei-1990-8069", "244-A"),
+        ("dl-1940-2848", "218-B"),
+    }
+    for r in incoming:
+        touched.add((r.src_act_id, r.src_art_num))
+
+    needed_acts = sorted({aid for aid, _ in touched if aid in corpus})
+    imports = ["import PlLint.Engine"] + [f"import BrLaw.Acts.{corpus[aid].lean_module}" for aid in needed_acts]
+
+    art_exprs = [
+        f"BrLaw.Acts.{corpus[aid].lean_module}.{sanitize_art_ident(anum)}"
+        for aid, anum in sorted(touched)
+        if any(a.num == anum for a in corpus[aid].articles)
+    ]
+    ref_exprs = [
+        f"  {{ srcArtId := {lean_escape_str(f'{r.src_act_id}:{r.src_art_num}')}, "
+        f"srcPath := {lean_escape_str(r.src_sub_path)}, "
+        f"dstArtId := \"lei-1990-8069:244-A\", "
+        f"dstPath := {lean_escape_str(r.dst_sub_path)} }}"
+        for r in incoming
+    ]
+    redirects = [
+        f"  .redirecionarRemissao {lean_escape_str(f'{r.src_act_id}:{r.src_art_num}')} "
+        f"{lean_escape_str(r.src_sub_path)} \"lei-1990-8069:244-A\" {lean_escape_str(r.dst_sub_path)} "
+        f"\"dl-1940-2848:218-B\" \"\""
+        for r in incoming
+    ]
+    expected_pairs = ", ".join(
+        f"(.remissaoInativa, {lean_escape_str(f'{r.src_act_id}:{r.src_art_num}' + (f'/{r.src_sub_path}' if r.src_sub_path else ''))})"
+        for r in incoming
+    )
+
+    lines = imports + [
+        "",
+        "/-!",
+        "# Estudo de caso real em tramitacao: PL 6986/2025 (Camara dos Deputados)",
+        "",
+        "O art. 3º do PL 6986/2025 revoga o art. 244-A do ECA (Lei 8.069/1990) sem",
+        "atualizar as remissoes vigentes em outras leis federais que citam o dispositivo.",
+        "O kernel do Lean 4 prova sobre os artigos reais do corpus que:",
+        "1. O texto original deixa remissoes orfas em leis federais vigentes;",
+        "2. Redirecionar as remissoes para o art. 218-B do Codigo Penal zera as falhas (`[]`).",
+        "-/",
+        "",
+        "set_option maxRecDepth 4096",
+        "",
+        "namespace PlLint.WalkthroughPL6986",
+        "open BrLaw PlLint",
+        "",
+        f"def artsReais : List Art := [{', '.join(art_exprs)}]",
+        "",
+        "def refsReais : List RefSpec := [",
+        ",\n".join(ref_exprs),
+        "]",
+        "",
+        "def pl6986Original : List Emenda := [",
+        "  .alterarArtigo \"dl-1940-2848:218-B\",",
+        "  .revogarArtigo \"lei-1990-8069:244-A\"",
+        "]",
+        "",
+        "def pl6986Revisado : List Emenda := [",
+        "  .alterarArtigo \"dl-1940-2848:218-B\",",
+        "  .revogarArtigo \"lei-1990-8069:244-A\",",
+        ",\n".join(redirects),
+        "]",
+        "",
+        "def findingsOriginal : List LintFinding := lintProposicao artsReais refsReais pl6986Original",
+        "def findingsRevisado : List LintFinding := lintProposicao artsReais refsReais pl6986Revisado",
+        "",
+        "theorem pl6986_original_quebra_remissoes :",
+        f"    findingsOriginal.map (fun f => (f.kind, f.site)) = [{expected_pairs}] := by decide",
+        "",
+        "theorem pl6986_revisado_passa_limpo : findingsRevisado = [] := by decide",
+        "",
+        "end PlLint.WalkthroughPL6986",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 async def evaluate_lean_module(lean_file: Path) -> list[dict[str, str]]:
-    lake_exe = Path(os.environ.get("USERPROFILE", "")) / ".elan" / "bin" / "lake.exe"
-    cmd = [str(lake_exe) if lake_exe.exists() else "lake", "env", "lean", str(lean_file)]
+    cmd = [get_lake_executable(), "env", "lean", str(lean_file)]
     proc = await asyncio.create_subprocess_exec(
         *cmd,
         cwd=str(REPO_ROOT),
         stdout=asyncio.subprocess.PIPE,
         stderr=asyncio.subprocess.PIPE,
     )
-    stdout_bytes, stderr_bytes = await proc.communicate()
+    try:
+        stdout_bytes, stderr_bytes = await asyncio.wait_for(
+            proc.communicate(), timeout=LEAN_EVAL_TIMEOUT_SECONDS
+        )
+    except TimeoutError as exc:
+        proc.kill()
+        await proc.wait()
+        logger.error("Lean evaluation timed out for %s after %.1fs", lean_file, LEAN_EVAL_TIMEOUT_SECONDS)
+        raise RuntimeError(f"Lean eval timed out for {lean_file}") from exc
+
     stdout_text = stdout_bytes.decode("utf-8", errors="replace").strip()
     stderr_text = stderr_bytes.decode("utf-8", errors="replace").strip()
 
@@ -155,20 +302,25 @@ async def evaluate_lean_module(lean_file: Path) -> list[dict[str, str]]:
 
 def _parse_lean_findings_output(stdout_text: str) -> list[dict[str, str]]:
     findings: list[dict[str, str]] = []
-    pattern = re.compile(
-        r"kind\s*:=\s*(?:BrLaw\.FaultKind\.)?([A-Za-z0-9_]+),\s*"
-        r"site\s*:=\s*\"([^\"]*)\",\s*"
-        r"detail\s*:=\s*\"([^\"]*)\""
-    )
-    for match in pattern.finditer(stdout_text):
+    for match in LEAN_FINDING_LINE_RE.finditer(stdout_text):
         findings.append(
             {
                 "kind": match.group(1),
-                "site": match.group(2),
-                "detail": match.group(3),
+                "site": _unescape_lean_string(match.group(2)),
+                "detail": _unescape_lean_string(match.group(3)),
             }
         )
     return findings
+
+
+async def _write_text(path: Path, content: str) -> None:
+    await asyncio.to_thread(path.parent.mkdir, parents=True, exist_ok=True)
+    try:
+        async with aiofiles.open(path, mode="w", encoding="utf-8", newline="\n") as handle:
+            await handle.write(content)
+    except OSError as exc:
+        logger.error("Failed writing PlLint file %s: %s", path, exc, exc_info=True)
+        raise
 
 
 async def run_live_pl_lint(
@@ -182,7 +334,12 @@ async def run_live_pl_lint(
 ) -> list[BillLintReportRow]:
     active_specs = specs if specs is not None else {aid: ACT_BY_ID[aid] for aid in corpus if aid in ACT_BY_ID}
     act_patterns = compile_act_patterns(list(active_specs.values()))
-    search_keywords = keywords or ["Código Penal", "Código Civil", "Consolidação das Leis do Trabalho", "Código de Processo Penal"]
+    search_keywords = keywords or [
+        "Código Penal",
+        "Código Civil",
+        "Consolidação das Leis do Trabalho",
+        "Código de Processo Penal",
+    ]
     bills = await search_active_bills(
         keywords_list=search_keywords,
         sigla_tipo="PL",
@@ -191,9 +348,8 @@ async def run_live_pl_lint(
         force_refresh=force_refresh,
     )
 
-    PLLINT_PROPS_DIR.mkdir(parents=True, exist_ok=True)
-    for old_file in PLLINT_PROPS_DIR.glob("*.lean"):
-        old_file.unlink(missing_ok=True)
+    await asyncio.to_thread(PLLINT_PROPS_DIR.mkdir, parents=True, exist_ok=True)
+    await asyncio.to_thread(lambda: [f.unlink(missing_ok=True) for f in PLLINT_PROPS_DIR.glob("*.lean")])
 
     report_rows: list[BillLintReportRow] = []
     prop_imports: list[str] = []
@@ -205,18 +361,12 @@ async def run_live_pl_lint(
 
         mod_name, code = render_bill_lean_module(parsed, corpus, valid_refs)
         lean_path = PLLINT_PROPS_DIR / f"{mod_name}.lean"
-        async with aiofiles.open(lean_path, mode="w", encoding="utf-8", newline="\n") as handle:
-            await handle.write(code)
+        await _write_text(lean_path, code)
 
         findings = await evaluate_lean_module(lean_path)
-
-        # Replace `#eval` with a kernel-verified theorem for clean `lake build PlLint`
-        theorem_line = (
-            f"theorem lint_count_verified : findings.length = {len(findings)} := by decide"
-        )
-        final_code = code.replace("#eval findings", theorem_line)
-        async with aiofiles.open(lean_path, mode="w", encoding="utf-8", newline="\n") as handle:
-            await handle.write(final_code)
+        theorem_block = _render_findings_theorem(findings)
+        final_code = EVAL_PLACEHOLDER_RE.sub(lambda _: theorem_block, code, count=1)
+        await _write_text(lean_path, final_code)
 
         prop_imports.append(f"PlLint.Proposicoes.{mod_name}")
         status = "CLEAN" if (not findings and not parsed.drafting_warnings) else "FINDINGS"
@@ -234,11 +384,13 @@ async def run_live_pl_lint(
             )
         )
 
-    umbrella_lines = ["import PlLint.Engine", "import PlLint.DemoPl"] + [
-        f"import {mod}" for mod in prop_imports
-    ]
-    async with aiofiles.open(REPO_ROOT / "PlLint.lean", mode="w", encoding="utf-8", newline="\n") as handle:
-        await handle.write("\n".join(umbrella_lines) + "\n")
+    umbrella_lines = ["import PlLint.Engine", "import PlLint.DemoPl"]
+    walkthrough_code = _render_walkthrough_pl6986(corpus, valid_refs)
+    if walkthrough_code is not None:
+        await _write_text(REPO_ROOT / "PlLint" / "WalkthroughPL6986.lean", walkthrough_code)
+        umbrella_lines.append("import PlLint.WalkthroughPL6986")
+    umbrella_lines.extend(f"import {mod}" for mod in prop_imports)
+    await _write_text(REPO_ROOT / "PlLint.lean", "\n".join(umbrella_lines) + "\n")
 
     await _export_pl_lint_reports(report_rows)
     logger.info("Live PlLint evaluated %d active Camara bills in Lean 4", len(report_rows))
@@ -246,12 +398,10 @@ async def run_live_pl_lint(
 
 
 async def _export_pl_lint_reports(rows: list[BillLintReportRow]) -> None:
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     json_path = RESULTS_DIR / "pl_lint_results.json"
     md_path = RESULTS_DIR / "PL_LINT_REPORT.md"
 
-    async with aiofiles.open(json_path, mode="w", encoding="utf-8", newline="\n") as handle:
-        await handle.write(json.dumps([asdict(r) for r in rows], ensure_ascii=False, indent=2))
+    await _write_text(json_path, json.dumps([asdict(r) for r in rows], ensure_ascii=False, indent=2))
 
     lines: list[str] = [
         "# Relatório `PlLint` — Proposições Ativas da Câmara dos Deputados",
@@ -283,5 +433,4 @@ async def _export_pl_lint_reports(rows: list[BillLintReportRow]) -> None:
             lines.append(f"- **[Redação]** {w}")
         lines.append("")
 
-    async with aiofiles.open(md_path, mode="w", encoding="utf-8", newline="\n") as handle:
-        await handle.write("\n".join(lines))
+    await _write_text(md_path, "\n".join(lines))

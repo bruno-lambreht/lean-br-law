@@ -187,7 +187,7 @@ def art_173 : Art := { id := "lei-1973-6015:173", status := .vigente, subs := [(
 def art_174 : Art := { id := "lei-1973-6015:174", status := .vigente, subs := [] }
 def art_175 : Art := { id := "lei-1973-6015:175", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente)] }
 def art_176 : Art := { id := "lei-1973-6015:176", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/II/a", .vigente), ("p-1/II/b", .vigente), ("p-1/III", .vigente), ("p-1/III/a", .vigente), ("p-1/III/b", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente), ("p-7", .vigente), ("p-8", .vigente), ("p-9", .vigente), ("p-10", .vigente), ("p-11", .vigente), ("p-12", .vigente), ("p-13", .vigente), ("p-14", .vigente), ("p-15", .vigente), ("p-16", .vigente), ("p-17", .vigente), ("p-18", .vigente)] }
-def art_176_A : Art := { id := "lei-1973-6015:176-A", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-4-A", .vigente), ("p-5", .vigente), ("p-5/I", .vigente), ("p-5/II", .vigente), ("p-5/III", .vigente), ("p-5/IV", .vigente), ("p-5/V", .vigente)] }
+def art_176_A : Art := { id := "lei-1973-6015:176-A", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vetado), ("p-4", .vigente), ("p-4-A", .vigente), ("p-5", .vigente), ("p-5/I", .vigente), ("p-5/II", .vigente), ("p-5/III", .vigente), ("p-5/IV", .vigente), ("p-5/V", .vigente)] }
 def art_177 : Art := { id := "lei-1973-6015:177", status := .vigente, subs := [] }
 def art_178 : Art := { id := "lei-1973-6015:178", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("VII", .vigente)] }
 def art_179 : Art := { id := "lei-1973-6015:179", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
@@ -310,12 +310,12 @@ def art_286 : Art := { id := "lei-1973-6015:286", status := .vigente, subs := []
 def art_287 : Art := { id := "lei-1973-6015:287", status := .vigente, subs := [] }
 def art_288 : Art := { id := "lei-1973-6015:288", status := .vigente, subs := [] }
 def art_288_A : Art := { id := "lei-1973-6015:288-A", status := .vigente, subs := [("I", .revogado), ("II", .revogado), ("III", .revogado), ("p-1", .revogado), ("p-2", .revogado), ("p-3", .revogado), ("p-4", .revogado), ("p-4/I", .revogado), ("p-4/II", .revogado)] }
-def art_288_B : Art := { id := "lei-1973-6015:288-B", status := .vigente, subs := [] }
-def art_288_C : Art := { id := "lei-1973-6015:288-C", status := .vigente, subs := [] }
-def art_288_D : Art := { id := "lei-1973-6015:288-D", status := .vigente, subs := [] }
-def art_288_E : Art := { id := "lei-1973-6015:288-E", status := .vigente, subs := [] }
-def art_288_F : Art := { id := "lei-1973-6015:288-F", status := .vigente, subs := [] }
-def art_288_G : Art := { id := "lei-1973-6015:288-G", status := .vigente, subs := [] }
+def art_288_B : Art := { id := "lei-1973-6015:288-B", status := .revogado, subs := [] }
+def art_288_C : Art := { id := "lei-1973-6015:288-C", status := .revogado, subs := [] }
+def art_288_D : Art := { id := "lei-1973-6015:288-D", status := .revogado, subs := [] }
+def art_288_E : Art := { id := "lei-1973-6015:288-E", status := .revogado, subs := [] }
+def art_288_F : Art := { id := "lei-1973-6015:288-F", status := .revogado, subs := [] }
+def art_288_G : Art := { id := "lei-1973-6015:288-G", status := .revogado, subs := [] }
 def art_289 : Art := { id := "lei-1973-6015:289", status := .vigente, subs := [] }
 def art_290 : Art := { id := "lei-1973-6015:290", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-2/a", .vigente), ("p-2/b", .vigente), ("p-2/c", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente)] }
 def art_290_A : Art := { id := "lei-1973-6015:290-A", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("p-1", .vigente), ("p-2", .revogado)] }

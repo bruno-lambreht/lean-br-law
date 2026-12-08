@@ -7,9 +7,10 @@ namespace PlLint.Proposicoes.PL_6565_2025
 open BrLaw PlLint
 
 -- PL 6565/2025 (Camara ID 2598570)
-def artsVigentes : List Art := [BrLaw.Acts.CodigoProcessoPenal.art_4]
+def artsVigentes : List Art := [BrLaw.Acts.CodigoProcessoPenal.art_3_D, BrLaw.Acts.CodigoProcessoPenal.art_4]
 
 def refsVigentes : List RefSpec := [
+  { srcArtId := "dl-1941-3689:3-D", srcPath := "", dstArtId := "dl-1941-3689:4", dstPath := "" }
 ]
 
 def emendas : List Emenda := [
@@ -17,6 +18,6 @@ def emendas : List Emenda := [
 ]
 
 def findings : List LintFinding := lintProposicao artsVigentes refsVigentes emendas
-theorem lint_count_verified : findings.length = 0 := by decide
+theorem lint_findings_verified : findings = [] := by decide
 
 end PlLint.Proposicoes.PL_6565_2025

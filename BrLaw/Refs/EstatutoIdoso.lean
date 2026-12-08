@@ -17,7 +17,9 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.EstatutoIdoso.art_74, path := "III", idx := some 2 }, dst := { art := BrLaw.Acts.EstatutoIdoso.art_43, path := "", idx := none } },
   { src := { art := BrLaw.Acts.EstatutoIdoso.art_74, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.EstatutoIdoso.art_43, path := "", idx := none } },
   { src := { art := BrLaw.Acts.EstatutoIdoso.art_83, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_273, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.EstatutoIdoso.art_110, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_61, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.EstatutoIdoso.art_95, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_181, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.EstatutoIdoso.art_95, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_182, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.EstatutoIdoso.art_110, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_141, path := "", idx := none } },
   { src := { art := BrLaw.Acts.EstatutoIdoso.art_118, path := "", idx := none }, dst := { art := BrLaw.Acts.EstatutoIdoso.art_36, path := "", idx := none } }
 ]
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide

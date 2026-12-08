@@ -130,7 +130,7 @@ def art_109 : Art := { id := "lei-1990-8078:109", status := .vetado, subs := [] 
 def art_110 : Art := { id := "lei-1990-8078:110", status := .vigente, subs := [] }
 def art_111 : Art := { id := "lei-1990-8078:111", status := .vigente, subs := [] }
 def art_112 : Art := { id := "lei-1990-8078:112", status := .vigente, subs := [] }
-def art_113 : Art := { id := "lei-1990-8078:113", status := .vigente, subs := [("p-5", .vigente), ("p-6", .vigente)] }
+def art_113 : Art := { id := "lei-1990-8078:113", status := .vigente, subs := [] }
 def art_114 : Art := { id := "lei-1990-8078:114", status := .vigente, subs := [] }
 def art_115 : Art := { id := "lei-1990-8078:115", status := .vigente, subs := [] }
 def art_116 : Art := { id := "lei-1990-8078:116", status := .vigente, subs := [] }

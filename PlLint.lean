@@ -1,5 +1,6 @@
 import PlLint.Engine
 import PlLint.DemoPl
+import PlLint.WalkthroughPL6986
 import PlLint.Proposicoes.PL_7171_2025
 import PlLint.Proposicoes.PL_6986_2025
 import PlLint.Proposicoes.PL_6985_2025

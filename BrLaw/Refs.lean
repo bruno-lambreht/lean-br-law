@@ -8,7 +8,6 @@ import BrLaw.Refs.Clt
 import BrLaw.Refs.CodigoDefesaConsumidor
 import BrLaw.Refs.Lei4595
 import BrLaw.Refs.Lei13506
-import BrLaw.Refs.Lindb
 import BrLaw.Refs.Eca
 import BrLaw.Refs.Lei8112
 import BrLaw.Refs.LeiImprobidade
@@ -30,5 +29,5 @@ import BrLaw.Refs.CrimesHediondos
 import BrLaw.Refs.DireitosAutorais
 
 namespace BrLaw.Refs
-def totalRefsCount : Nat := 2740
+def totalRefsCount : Nat := 3414
 end BrLaw.Refs

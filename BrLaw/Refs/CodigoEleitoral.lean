@@ -10,6 +10,12 @@ open BrLaw
 
 def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoEleitoral.art_7, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_367, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoEleitoral.art_7, path := "p-2", idx := some 8 }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_5, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoEleitoral.art_7, path := "p-2", idx := some 8 }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_6, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoEleitoral.art_9, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_7, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoEleitoral.art_9, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_8, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoEleitoral.art_10, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_5, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoEleitoral.art_10, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_6, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoEleitoral.art_16, path := "p-2", idx := some 5 }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_16, path := "II", idx := some 3 } },
   { src := { art := BrLaw.Acts.CodigoEleitoral.art_22, path := "II", idx := some 11 }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_276, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoEleitoral.art_22, path := "p-unico", idx := some 12 }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_281, path := "", idx := none } },
@@ -74,6 +80,9 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoEleitoral.art_282, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_279, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoEleitoral.art_298, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_236, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoEleitoral.art_310, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_311, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoEleitoral.art_327, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_324, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoEleitoral.art_327, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_325, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoEleitoral.art_327, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_326, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoEleitoral.art_338, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_239, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoEleitoral.art_343, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_357, path := "p-3", idx := some 2 } },
   { src := { art := BrLaw.Acts.CodigoEleitoral.art_346, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_377, path := "", idx := none } },

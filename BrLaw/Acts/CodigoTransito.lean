@@ -147,7 +147,7 @@ def art_119 : Art := { id := "lei-1997-9503:119", status := .vigente, subs := [(
 def art_120 : Art := { id := "lei-1997-9503:120", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
 def art_121 : Art := { id := "lei-1997-9503:121", status := .vigente, subs := [] }
 def art_122 : Art := { id := "lei-1997-9503:122", status := .vigente, subs := [("I", .vigente), ("II", .vigente)] }
-def art_123 : Art := { id := "lei-1997-9503:123", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-4/I", .vigente), ("p-4/II", .vigente), ("p-4/III", .vigente), ("p-4/IV", .vigente), ("p-4/V", .vigente)] }
+def art_123 : Art := { id := "lei-1997-9503:123", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-4/I", .vigente), ("p-4/II", .vigente), ("p-4/III", .vigente), ("p-4/IV", .vetado), ("p-4/V", .vigente)] }
 def art_124 : Art := { id := "lei-1997-9503:124", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("VII", .vigente), ("VIII", .vigente), ("IX", .revogado), ("X", .vigente), ("XI", .vigente), ("p-unico", .vigente)] }
 def art_125 : Art := { id := "lei-1997-9503:125", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("p-unico", .vigente)] }
 def art_126 : Art := { id := "lei-1997-9503:126", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }

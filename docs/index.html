@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Detectando erros formais nas leis federais brasileiras em Lean 4 | lean-br-law</title>
+  <title>Verificação formal das leis federais brasileiras em Lean 4 | lean-br-law</title>
   <meta
     name="description"
-    content="Formalizamos 30 normas federais estruturantes do Brasil em Lean 4 (32.180 dispositivos), provando 2.740 remissões, 288 falhas estruturais e auditando ao vivo 20 projetos de lei ativos na Câmara dos Deputados."
+    content="Formalizamos 30 leis federais estruturantes do Brasil em Lean 4 (32.179 dispositivos), provando 3.414 remissões, 105 falhas estruturais no kernel, 20 mutações adversariais rejeitadas e auditando ao vivo 20 PLs ativos na Câmara."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,143 +17,197 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand" href="#topo">
         <span class="brand-mark" aria-hidden="true"></span>
         <span>lean-br-law</span>
       </a>
-      <nav class="site-nav" aria-label="Navegação principal">
-        <a href="#achados">Achados</a>
-        <a href="#corpus">Por norma</a>
-        <a href="#explorador">Explorar falhas</a>
-        <a href="#pllint">Linter de PLs</a>
-        <a href="#reproduzir">Reproduzir</a>
-        <a class="nav-cta" href="https://github.com/bruno-lambreht/lean-br-law" target="_blank" rel="noopener">GitHub</a>
-      </nav>
+      <div class="header-controls">
+        <nav class="site-nav" id="primary-nav" aria-label="Navegação principal">
+          <a href="#achados">Achados</a>
+          <a href="#origens">Origens</a>
+          <a href="#explorador">Explorar</a>
+          <a href="#pllint">Linter de PLs</a>
+          <a href="#testes">Testes mecânicos</a>
+          <a href="#reproduzir">Reproduzir</a>
+          <a href="https://github.com/bruno-lambreht/lean-br-law" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema claro ou escuro">Escuro</button>
+        <button id="mobile-nav-btn" class="icon-btn mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      </div>
     </div>
   </header>
 
-  <main id="topo">
-    <article>
-      <header class="hero">
-        <div class="article-meta">
-          <span>Pesquisa aberta</span>
-          <span class="sep">/</span>
-          <span>Direito Federal Brasileiro em Lean 4</span>
-          <span class="sep">/</span>
-          <span class="mono">8 dez 2026</span>
-        </div>
-        <h1>Detectando erros formais nas leis federais brasileiras em Lean 4</h1>
-        <p class="hero-lead">
-          Convertemos a Constituição Federal, os grandes códigos e 22 leis federais estruturantes do Brasil em valores verificáveis no provador de teoremas Lean 4, provando mecanicamente remissões quebradas, referências a dispositivos vetados ou revogados e colisões em projetos de lei que tramitam hoje na Câmara dos Deputados.
-        </p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="#explorador">Explorar as 335 falhas</a>
-          <a class="btn-secondary" href="https://github.com/bruno-lambreht/lean-br-law" target="_blank" rel="noopener">Ver provas no GitHub</a>
-        </div>
-      </header>
+  <div class="page-shell" id="topo">
+    <aside class="toc-rail" aria-label="Índice do estudo">
+      <p class="toc-heading">Neste estudo</p>
+      <ul class="toc-list">
+        <li><a href="#achados">Tipos de falha</a></li>
+        <li><a href="#paridade">Escopo vs. Lexifina</a></li>
+        <li><a href="#casos">Casos verificados</a></li>
+        <li><a href="#origens">De onde vieram os erros</a></li>
+        <li><a href="#corpus">Por diploma federal</a></li>
+        <li><a href="#explorador">Explorador de falhas</a></li>
+        <li><a href="#pllint">Linter de PLs ativos</a></li>
+        <li><a href="#testes">Testes mecânicos</a></li>
+        <li><a href="#reproduzir">Auditoria e reprodução</a></li>
+      </ul>
+    </aside>
 
-      <section class="kpi-band" aria-label="Resumo quantitativo">
-        <div class="kpi-grid">
-          <div class="kpi-cell">
-            <div class="kpi-value" id="kpi-provisions">32.180</div>
-            <div class="kpi-label">Dispositivos modelados em Lean 4</div>
-            <div class="kpi-sub" id="kpi-provisions-sub">9.576 artigos e 22.604 subdivisões em 30 leis</div>
+    <main class="article-main" id="conteudo">
+      <article>
+        <header class="hero">
+          <div class="article-meta">
+            <span>Pesquisa aberta</span>
+            <span class="sep">/</span>
+            <span>Direito Federal Brasileiro em Lean 4</span>
+            <span class="sep">/</span>
+            <span class="mono" id="meta-date">2026-12-08</span>
           </div>
-          <div class="kpi-cell">
-            <div class="kpi-value accent" id="kpi-refs">2.740</div>
+          <h1>Verificação formal das leis federais brasileiras em Lean 4</h1>
+          <p class="hero-lead">
+            Convertemos a Constituição Federal, os grandes códigos e 22 leis federais estruturantes do Brasil em valores verificáveis no provador de teoremas Lean 4 — provando remissões quebradas, definições conflitantes entre leis e defeitos em projetos de lei que tramitam hoje na Câmara dos Deputados.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#explorador">Explorar as <span id="cta-faults-total">179</span> falhas</a>
+            <a class="btn-secondary" href="https://github.com/bruno-lambreht/lean-br-law" target="_blank" rel="noopener">Ver provas no GitHub</a>
+          </div>
+        </header>
+
+        <section class="kpi-strip" aria-label="Resumo quantitativo">
+          <div class="kpi-item">
+            <div class="kpi-value" id="kpi-provisions">32.179</div>
+            <div class="kpi-label">Dispositivos em Lean 4</div>
+            <div class="kpi-sub" id="kpi-provisions-sub">9.626 artigos e 22.553 subdivisões em 30 leis</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-value is-ok" id="kpi-refs">3.414</div>
             <div class="kpi-label">Remissões íntegras provadas</div>
             <div class="kpi-sub">Teoremas Ref.ok decididos pelo kernel</div>
           </div>
-          <div class="kpi-cell">
-            <div class="kpi-value fault" id="kpi-faults-proved">288</div>
+          <div class="kpi-item">
+            <div class="kpi-value is-fault" id="kpi-faults-proved">105</div>
             <div class="kpi-label">Falhas provadas no kernel Lean</div>
-            <div class="kpi-sub" id="kpi-faults-sub">335 falhas totais (47 mecânicas ou STF)</div>
+            <div class="kpi-sub" id="kpi-faults-sub">179 totais (74 mecânicas, definições ou STF)</div>
           </div>
-          <div class="kpi-cell">
+          <div class="kpi-item">
             <div class="kpi-value" id="kpi-pl-count">20</div>
             <div class="kpi-label">PLs de 2025 auditados ao vivo</div>
-            <div class="kpi-sub" id="kpi-pl-sub">3 com colisão provada pelo kernel Lean 4</div>
+            <div class="kpi-sub" id="kpi-pl-sub">Com provas formais no kernel Lean 4</div>
           </div>
+        </section>
+
+        <div class="downloads-strip" aria-label="Downloads diretos dos resultados">
+          <strong>Baixar dados (GitHub):</strong>
+          <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/results/proved.csv" target="_blank" rel="noopener">proved.csv</a>
+          <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/results/faults.csv" target="_blank" rel="noopener">faults.csv</a>
+          <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/results/faults.jsonl" target="_blank" rel="noopener">faults.jsonl</a>
+          <a href="https://github.com/bruno-lambreht/lean-br-law/tree/main/results/by-family" target="_blank" rel="noopener">by-family/*.csv</a>
+          <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/results/SCHEMA.md" target="_blank" rel="noopener">SCHEMA.md</a>
+          <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/REPORT.md" target="_blank" rel="noopener">REPORT.md</a>
+          <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/REPRODUCE.md" target="_blank" rel="noopener">REPRODUCE.md</a>
         </div>
-      </section>
 
-      <section class="prose">
-        <p>
-          Inspirado no trabalho da <a href="https://lexifina.com/blog/logical-errors-in-us-law" target="_blank" rel="noopener">Lexifina sobre a legislação federal americana</a>, o projeto <code>lean-br-law</code> aplica verificação formal sobre textos oficiais compilados do Portal da Legislação do Planalto. Partimos de <span class="mono" id="inline-acts">30</span> atos federais estruturantes — Constituição de 1988 (incluindo o ADCT), Código Civil, Código Penal, CPC, CPP, CTN, CLT, CDC, ECA, CTB, LRF, LGPD, Nova Lei de Licitações, Lei 8.112/1990 e outros 16 diplomas — totalizando <span class="mono" id="inline-articles">9.576</span> artigos e <span class="mono" id="inline-provisions">32.180</span> dispositivos segundo a hierarquia da Lei Complementar nº 95/1998.
-        </p>
-        <p>
-          Cada artigo, parágrafo, inciso, alínea e item torna-se um valor tipado em Lean 4 com seu estado oficial de vigência (<code>vigente</code>, <code>revogado</code>, <code>vetado</code>, <code>renumerado</code>). O compilador do Lean então checa dois conjuntos de teoremas, sem nenhum <code>sorry</code>, <code>native_decide</code> ou axioma customizado: primeiro, prova que todas as <span class="mono" id="inline-refs">2.740</span> remissões válidas apontam para dispositivos existentes e vigentes (<code>Ref.ok</code>); segundo, certifica formalmente cada uma das <span class="mono" id="inline-proved">288</span> falhas estruturais (<code>Fault.ok</code>), somadas a 47 detecções determinísticas de obsolescência e controle de constitucionalidade do STF.
-        </p>
-        <p>
-          Todo o repositório compila em <span class="mono" id="inline-lake-jobs">237</span> jobs paralelos ao longo de <span class="mono" id="inline-lean-files">117</span> arquivos Lean particionados por ato normativo. Para escalar além do núcleo de 30 diplomas, o projeto já inclui sincronização assíncrona do catálogo oficial do Senado Federal (<span class="mono" id="inline-catalog-total">8.251</span> leis, leis complementares e emendas constitucionais entre 1988 e 2026) e ingestor local compatível com o espelho aberto <code>lexifina/brazil-law</code>.
-        </p>
+        <section class="prose-section">
+          <p>
+            Inspirado na formalização do direito americano feita pela <a href="https://lexifina.com/blog/logical-errors-in-us-law" target="_blank" rel="noopener">Lexifina (<code>lean-us-law</code>)</a>, o projeto <code>lean-br-law</code> aplica verificação formal sobre os textos oficiais compilados do Portal da Legislação do Planalto. Partimos de <span class="mono" id="inline-acts">30</span> diplomas estruturantes — Constituição de 1988 (incluindo ADCT), Código Civil, Código Penal, CPC, CPP, CTN, CLT, CDC, ECA, CTB, LRF, LGPD, Nova Lei de Licitações, Lei 8.112/1990 e outros 16 atos — totalizando <span class="mono" id="inline-articles">9.626</span> artigos e <span class="mono" id="inline-provisions">32.179</span> dispositivos conforme a Lei Complementar nº 95/1998.
+          </p>
+          <p>
+            Cada artigo, parágrafo, inciso, alínea e item torna-se um valor tipado em Lean <span class="mono" id="inline-lean-ver">4.36.0</span> com seu estado de vigência (<code>vigente</code>, <code>revogado</code>, <code>vetado</code>, <code>renumerado</code>). Sem nenhum <code>sorry</code>, <code>native_decide</code>, <code>unsafe</code> ou axioma customizado, o compilador prova <span class="mono" id="inline-refs">3.414</span> remissões íntegras (<code>Ref.ok</code>), certifica <span class="mono" id="inline-proved">105</span> falhas estruturais (<code>Fault.ok</code> + <code>Evidence.proves</code>) e rejeita <span class="mono" id="inline-mut-rate">20/20</span> mutações adversariais injetadas contra o próprio kernel.
+          </p>
+          <p>
+            O repositório compila ao longo de <span class="mono" id="inline-lean-files">115</span> arquivos Lean com <span class="mono" id="inline-theorems">159</span> teoremas e provas de índice auditados individualmente via <code>#print axioms</code>. Para escalar além dos 30 diplomas, já sincronizamos o catálogo oficial do Senado Federal (<span class="mono" id="inline-catalog-total">8.251</span> normas entre 1988 e 2026) e mantemos ingestor compatível com o espelho aberto <code>lexifina/brazil-law</code>.
+          </p>
+        </section>
 
-        <h2 id="achados">Tipos de falha e grau de evidência</h2>
-        <p>
-          Separamos o tipo jurídico do erro (o que precisa ser consertado) da forma como ele é comprovado. Uma prova no kernel Lean dá certeza matemática sobre a estrutura: se um dispositivo vigente aponta para um artigo marcado como revogado ou vetado no texto oficial, ou se cita um parágrafo único que deixou de existir após uma emenda, o teorema falha caso o erro não seja real na estrutura modelada. Já indicadores de obsolescência (valores ainda fixados em cruzeiros, prazos vencidos redigidos como vigentes) e decisões do STF mantidas no texto impresso são registrados com citação literal e link oficial para conferência humana.
-        </p>
-      </section>
+        <h2 id="achados">Tipos de falha em cinco famílias</h2>
+        <section class="prose-section">
+          <p>
+            Separamos rigorosamente o <strong>tipo jurídico</strong> da falha (dividido em 5 famílias: <em>Referência</em>, <em>Obsolescência</em>, <em>Redação</em>, <em>Numeração</em> e <em>Lógica</em>) do <strong>grau de evidência</strong>. Falhas estruturais em vermelho são provadas diretamente no kernel do Lean 4; alertas em âmbar vêm de detectores mecânicos determinísticos (moedas extintas, prazos vencidos, órgãos extintos, definições conflitantes/circulares e palavras repetidas). Clique em qualquer subtipo abaixo para filtrar o explorador.
+          </p>
+        </section>
 
-      <section class="wide-section" aria-label="Distribuição das falhas">
-        <div class="taxonomy-layout">
-          <div class="panel">
-            <div class="panel-header">
-              <h3 class="panel-title">Distribuição das <span id="inline-total-faults">335</span> falhas detectadas</h3>
-              <p class="panel-caption">Vermelho: provado em Lean ou STF · Cinza: mecânico</p>
-            </div>
-            <div class="breakdown-list" id="fault-breakdown"></div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-header">
-              <h3 class="panel-title">Três camadas de verificação</h3>
-              <p class="panel-caption">Como cada falha entra no relatório</p>
-            </div>
-            <div class="methods-stack">
-              <div class="method-item">
-                <div class="method-top">
-                  <span class="method-title">Provado no kernel Lean 4</span>
-                  <span class="method-num">288 falhas</span>
-                </div>
-                <p class="method-body">
-                  Certificados <code>inativo</code>, <code>foraDoIndice</code>, <code>ausente</code>, <code>nivelErrado</code>, <code>salto</code>, <code>duplicado</code> e <code>parenteses</code> verificados por <code>decide</code> sobre índices provados completos (<code>Index.ok</code>).
-                </p>
-              </div>
-              <div class="method-item is-mech">
-                <div class="method-top">
-                  <span class="method-title">Detectores mecânicos determinísticos</span>
-                  <span class="method-num">42 alertas</span>
-                </div>
-                <p class="method-body">
-                  Dispositivos vigentes que ainda expressam multas em moedas extintas (<code>cruzeiros</code>, <code>Cr$</code>, <code>UFIR</code>) ou mantêm prazos nominais expirados sem marcação de exaurimento.
-                </p>
-              </div>
-              <div class="method-item is-stf">
-                <div class="method-top">
-                  <span class="method-title">Controle concentrado do STF no texto</span>
-                  <span class="method-num">5 registros</span>
-                </div>
-                <p class="method-body">
-                  O kernel prova que o dispositivo segue marcado como <code>vigente</code> no compilado oficial enquanto a nota do Planalto registra declaração de inconstitucionalidade (ex.: ADI 5766 na CLT, ADIN 869 e ADI 2.404 no ECA).
-                </p>
-              </div>
+        <div class="figure-block" aria-label="Distribuição das falhas por família e subtipo">
+          <div class="figure-head">
+            <h3 class="figure-title">Distribuição das <span id="inline-total-faults">179</span> falhas de alta precisão (v2)</h3>
+            <div class="legend-row">
+              <span class="legend-swatch"><span class="swatch" style="background:var(--fault)"></span>Provado em Lean 4 / STF</span>
+              <span class="legend-swatch"><span class="swatch" style="background:var(--warn)"></span>Mecânico / Definições</span>
             </div>
           </div>
+          <div id="family-breakdown"></div>
         </div>
-      </section>
 
-      <section class="prose">
-        <h2>Erros concretos provados nas leis vigentes</h2>
-        <p>
-          A maioria das falhas mais graves nasce de uma mecânica previsível: uma reforma legislativa revoga ou renumera um dispositivo central, mas esquece de atualizar os artigos de outros capítulos — ou de outras leis — que remetiam a ele. Abaixo estão oito casos verificados manualmente no texto oficial do Planalto após a prova em Lean 4.
-        </p>
-      </section>
+        <h2 id="paridade">O que já equivale à Lexifina — e o que fica para a Fase 3</h2>
+        <section class="prose-section">
+          <p>
+            A pesquisa original da Lexifina sobre as leis americanas combina três camadas distintas: (1) provas estruturais em Lean 4 sobre o índice e remissões, (2) testes mecânicos determinísticos e linter de projetos de lei, e (3) <strong>duas leituras independentes por LLM</strong> sobre 3,23 milhões de dispositivos, que produziram os 2.365 erros lógicos semânticos (números conflitantes, regras conflitantes, condições vazias). No <code>lean-br-law</code> v2, as camadas 1 e 2 já estão completas e auditadas; a camada 3 por LLM não foi ativada para evitar achados não reproduzíveis sem chave de modelo.
+          </p>
+        </section>
 
-      <section class="wide-section" aria-label="Casos reais em destaque">
-        <div class="cases-grid">
-          <div class="case-card is-fault">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Camada</th>
+                <th scope="col">lexifina/lean-us-law (EUA)</th>
+                <th scope="col">lean-br-law v2 (Brasil)</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Kernel Lean 4 + Índices</strong></td>
+                <td><code>Index.ok</code>, <code>Ref.ok</code>, <code>Fault.ok</code>, <code>chars!</code>, <code>counted</code></td>
+                <td><code>Index.ok</code> + teoremas <code>*_sound</code>, <code>chars!</code>, <code>countedBool</code>, <code>compatibleWith</code></td>
+                <td><span class="tag is-ok"><span class="dot"></span>Equivalente</span></td>
+              </tr>
+              <tr>
+                <td><strong>Auditoria e mutações</strong></td>
+                <td><code>audit.sh</code> + suíte de mutação de provas</td>
+                <td><code>tools/audit.ps1</code> (100% dos teoremas) + <code>tools/mutation_test.py</code> (20/20)</td>
+                <td><span class="tag is-ok"><span class="dot"></span>Equivalente</span></td>
+              </tr>
+              <tr>
+                <td><strong>Linter de projetos de lei</strong></td>
+                <td><code>BillLint</code> (H.R. 930 / 119th Congress)</td>
+                <td><code>PlLint</code> ao vivo em 20 PLs/2025 + estudo real <code>PL 6986/2025</code></td>
+                <td><span class="tag is-ok"><span class="dot"></span>Equivalente</span></td>
+              </tr>
+              <tr>
+                <td><strong>Definições e grafo</strong></td>
+                <td>Definições conflitantes, ciclos Tarjan SCC, proveniência</td>
+                <td>130 definições, conflito <code>estabelecimento</code> (CC vs. 11.101), 25 ciclos SCC, proveniência</td>
+                <td><span class="tag is-ok"><span class="dot"></span>Equivalente</span></td>
+              </tr>
+              <tr>
+                <td><strong>Leitura dupla LLM (2.365 erros)</strong></td>
+                <td>Regras conflitantes, números conflitantes, condição vazia</td>
+                <td>Schema <code>Evidence.leituraDupla</code> e <code>Norm.lean</code> prontos; execução LLM ainda não rodada</td>
+                <td><span class="tag is-warn"><span class="dot"></span>Fase 3</span></td>
+              </tr>
+              <tr>
+                <td><strong>Amplitude do corpus</strong></td>
+                <td>3,23 milhões de dispositivos (federal + 50 estados)</td>
+                <td>30 diplomas estruturantes (32.179 disp.) + catálogo Senado (8.251) e mirror <code>brazil-law</code></td>
+                <td><span class="tag is-warn"><span class="dot"></span>Em escala</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="casos">Erros concretos provados nas leis vigentes</h2>
+        <section class="prose-section">
+          <p>
+            A revisão v2 eliminou mais de duzentos falsos positivos herdados de notas editoriais mal-fechadas do Planalto e recuperou novas remissões cruzadas entre códigos — incluindo cinco remissões do Código de Processo Penal (1941) quebradas pela reforma da Parte Geral do Código Penal em 1984 e um conflito direto de definição legal entre o Código Civil e a Lei de Falências.
+          </p>
+        </section>
+
+        <div class="cases-list" aria-label="Casos reais verificados">
+          <div class="case-entry is-fault">
             <div class="case-head">
               <span class="case-law">Código Penal · Art. 147-A, § 1º, II</span>
               <span class="case-id">dl-1940-2848:147-A/p-1/II</span>
@@ -165,179 +219,231 @@
               “II – contra mulher por razões da condição de sexo feminino, nos termos do § 2º-A do art. 121 deste Código;”
             </blockquote>
             <div class="case-foot">
-              <span class="proof-tag is-fault"><span class="dot"></span>Lean: inativo (revogado)</span>
+              <span class="tag is-fault"><span class="dot"></span>Lean: inativo (revogado 2024)</span>
               <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm" target="_blank" rel="noopener">Texto oficial</a>
             </div>
           </div>
 
-          <div class="case-card is-fault">
+          <div class="case-entry is-fault">
             <div class="case-head">
-              <span class="case-law">Lei dos Crimes Hediondos · Art. 9º</span>
-              <span class="case-id">lei-1990-8072:9 → dl-1940-2848</span>
+              <span class="case-law">CPP (1941) → Código Penal (reforma 1984)</span>
+              <span class="case-id">dl-1941-3689:131, 688, 760, 761, 764</span>
             </div>
             <p class="case-summary">
-              Prova cruzada entre dois diplomas distintos: o art. 9º da Lei 8.072/1990 continua remetendo aos arts. 223 e 224 do Código Penal, ambos integralmente revogados pela Lei nº 12.015/2009.
+              Cinco artigos vigentes do Código de Processo Penal continuam remetendo à numeração anterior à Lei nº 7.209/1984 do Código Penal (arts. 37 § 3º, 74 II, 78 § 3º, 84 § 2º e 88 § 1º III) — subdivisões inexistentes há mais de quarenta anos.
             </p>
             <blockquote class="case-quote">
-              “Art. 9º As penas fixadas no art. 6º para os crimes capitulados nos arts. [...] serão acrescidas de metade, respeitado o limite superior de trinta anos de reclusão, estando a vítima em qualquer das hipóteses referidas no art. 224 também do Código Penal.”
+              “Art. 764. [...] nos termos do art. 88, § 1º, III, do Código Penal [o art. 88 atual não possui § 1º nem inciso III].”
             </blockquote>
             <div class="case-foot">
-              <span class="proof-tag is-fault"><span class="dot"></span>Lean: inativo (cruzado CP)</span>
-              <a href="https://www.planalto.gov.br/ccivil_03/leis/l8072compilada.htm" target="_blank" rel="noopener">Texto oficial</a>
-            </div>
-          </div>
-
-          <div class="case-card is-fault">
-            <div class="case-head">
-              <span class="case-law">Lei de Responsabilidade Fiscal · 8 falhas</span>
-              <span class="case-id">lc-2000-101:4, 8, 53, 55, 59, 73-B/C</span>
-            </div>
-            <p class="case-summary">
-              Quatro dispositivos vigentes (arts. 4º I b, 53 IV, 55 I e, 59 § 1º I) remetem ao inciso II do art. 4º — vetado na sanção em 2000. Os arts. 8º e 55 III b citam outros dois dispositivos vetados, e os arts. 73-B e 73-C citam o extinto parágrafo único do art. 48.
-            </p>
-            <blockquote class="case-quote">
-              “b) limitação de empenho, a ser efetivada nas hipóteses previstas no art. 9º e no inciso II do § 1º do art. 31; [...] inciso II deste artigo [VETADO]”
-            </blockquote>
-            <div class="case-foot">
-              <span class="proof-tag is-fault"><span class="dot"></span>Lean: inativo (vetado) + nivelErrado</span>
-              <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm" target="_blank" rel="noopener">Texto oficial</a>
-            </div>
-          </div>
-
-          <div class="case-card is-fault">
-            <div class="case-head">
-              <span class="case-law">Código Civil · Arts. 1.358-L e 1.781</span>
-              <span class="case-id">lei-2002-10406:1358-L/p-2</span>
-            </div>
-            <p class="case-summary">
-              Na multipropriedade imobiliária, o § 2º do art. 1.358-L cita expressamente o § 5º do art. 1.358-J, que foi vetado. Já o art. 1.781 (curatela) segue citando o art. 1.772, revogado pelo CPC de 2015.
-            </p>
-            <blockquote class="case-quote">
-              “§ 2º Aplica-se à multipropriedade [...] observado o disposto no § 5º do art. 1.358-J [VETADO].”
-            </blockquote>
-            <div class="case-foot">
-              <span class="proof-tag is-fault"><span class="dot"></span>Lean: inativo (vetado / revogado)</span>
-              <a href="https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm" target="_blank" rel="noopener">Texto oficial</a>
-            </div>
-          </div>
-
-          <div class="case-card">
-            <div class="case-head">
-              <span class="case-law">Constituição Federal · 7 remissões quebradas</span>
-              <span class="case-id">cf-1988:29, 96, adct:10, 22, 25, 107-A</span>
-            </div>
-            <p class="case-summary">
-              Quatro dispositivos (arts. 29 XIV, 96 I e, ADCT 22 e 25 § 2º) ainda apontam para o “parágrafo único” de artigos que emendas constitucionais desdobraram em § 1º, § 2º e seguintes. O ADCT art. 10 § 3º segue citando o art. 233, revogado pela EC 28/2000.
-            </p>
-            <blockquote class="case-quote">
-              “XIV - perda do mandato do Prefeito, nos termos do art. 28, parágrafo único [hoje §§ 1º e 2º];”
-            </blockquote>
-            <div class="case-foot">
-              <span class="proof-tag"><span class="dot"></span>Lean: nivelErrado + inativo</span>
-              <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm" target="_blank" rel="noopener">Texto oficial</a>
-            </div>
-          </div>
-
-          <div class="case-card">
-            <div class="case-head">
-              <span class="case-law">CPC/2015 e CPP · Parágrafos únicos extintos</span>
-              <span class="case-id">lei-2015-13105:1037 · dl-1941-3689:282</span>
-            </div>
-            <p class="case-summary">
-              O CPC art. 1.037 § 12 II ainda cita o “parágrafo único do art. 1.030” (dividido pela Lei 13.256/2016). No CPP, o art. 282 § 4º cita o “parágrafo único do art. 312” (desdobrado pelo Pacote Anticrime), e os arts. 571 e 597 remetem a três artigos revogados.
-            </p>
-            <blockquote class="case-quote">
-              “§ 4º No caso de descumprimento [...] decretar a prisão preventiva (art. 312, parágrafo único) [hoje § 1º].”
-            </blockquote>
-            <div class="case-foot">
-              <span class="proof-tag"><span class="dot"></span>Lean: nivelErrado + inativo</span>
+              <span class="tag is-fault"><span class="dot"></span>Lean: ausente (cruzado CPP → CP)</span>
               <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm" target="_blank" rel="noopener">Texto oficial</a>
             </div>
           </div>
 
-          <div class="case-card is-fault">
+          <div class="case-entry is-warn">
             <div class="case-head">
-              <span class="case-law">Nova Lei de Licitações e CTB · Vetos órfãos</span>
-              <span class="case-id">lei-2021-14133:184 · lei-1997-9503:20..24</span>
+              <span class="case-law">Código Civil vs. Lei de Falências · “Estabelecimento”</span>
+              <span class="case-id">lei-2002-10406:1142 ↔ lei-2005-11101:167-B/VI</span>
             </div>
             <p class="case-summary">
-              Na Lei 14.133/2021, o § 4º do art. 184 remete ao § 1º do próprio artigo, que foi vetado. No Código de Trânsito Brasileiro, quatro incisos de competência (arts. 20 XI, 21 XIII, 22 XV e 24 XX) remetem ao art. 66, vetado desde 1997.
+              Conflito explícito de definição legal entre dois diplomas empresariais federais: o CC define <em>estabelecimento</em> como “complexo de bens organizado”, enquanto a Lei 11.101/2005 (reforma de 2020) o redefine como “qualquer local de operações com seres humanos e bens”.
+            </p>
+            <blockquote class="case-quote">
+              CC art. 1.142: “todo complexo de bens organizado...” vs. Lei 11.101 art. 167-B, VI: “qualquer local de operações...”
+            </blockquote>
+            <div class="case-foot">
+              <span class="tag is-warn"><span class="dot"></span>Definições: sobreposição verificada</span>
+              <a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm" target="_blank" rel="noopener">Texto oficial</a>
+            </div>
+          </div>
+
+          <div class="case-entry is-fault">
+            <div class="case-head">
+              <span class="case-law">Lei dos Crimes Hediondos · Art. 9º</span>
+              <span class="case-id">lei-1990-8072:9 → dl-1940-2848:223, 224</span>
+            </div>
+            <p class="case-summary">
+              Prova cruzada entre dois diplomas: o art. 9º da Lei nº 8.072/1990 continua mandando agravar penas remetendo aos arts. 223 e 224 do Código Penal, ambos integralmente revogados pela Lei nº 12.015/2009.
+            </p>
+            <blockquote class="case-quote">
+              “...estando a vítima em qualquer das hipóteses referidas no art. 224 também do Código Penal [revogado em 2009].”
+            </blockquote>
+            <div class="case-foot">
+              <span class="tag is-fault"><span class="dot"></span>Lean: inativo (cruzado CP)</span>
+              <a href="https://www.planalto.gov.br/ccivil_03/leis/l8072compilada.htm" target="_blank" rel="noopener">Texto oficial</a>
+            </div>
+          </div>
+
+          <div class="case-entry is-fault">
+            <div class="case-head">
+              <span class="case-law">LRF e CTB · Vetos órfãos mantidos no texto</span>
+              <span class="case-id">lc-2000-101:4/II · lei-1997-9503:66</span>
+            </div>
+            <p class="case-summary">
+              Na LRF, quatro artigos vigentes remetem ao art. 4º, II — vetado na sanção em 2000 — e outros dois remetem ao extinto parágrafo único do art. 48. No CTB, quatro incisos de competência remetem ao art. 66, vetado desde 1997.
             </p>
             <blockquote class="case-quote">
               “XX - fiscalizar o nível de emissão de poluentes e ruído [...] de acordo com o estabelecido no art. 66 [VETADO]”
             </blockquote>
             <div class="case-foot">
-              <span class="proof-tag is-fault"><span class="dot"></span>Lean: inativo (vetado)</span>
-              <a href="https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm" target="_blank" rel="noopener">Texto oficial</a>
+              <span class="tag is-fault"><span class="dot"></span>Lean: inativo (vetado) + nivelErrado</span>
+              <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm" target="_blank" rel="noopener">Texto oficial</a>
             </div>
           </div>
 
-          <div class="case-card">
+          <div class="case-entry is-fault">
             <div class="case-head">
-              <span class="case-law">CLT e ECA · ADI do STF ainda vigente no texto</span>
-              <span class="case-id">dl-1943-5452:790-B, 791-A · lei-1990-8069:247</span>
+              <span class="case-law">CF/88 e CTN · Reforma Tributária (EC 126 / LC 227)</span>
+              <span class="case-id">cf-1988:adct:107-A, 120, 121 · lei-1966-5172:97</span>
             </div>
             <p class="case-summary">
-              Na CLT, o art. 413 parágrafo único aponta para quatro artigos revogados de uma só vez (375, 376, 378 e 384), e os arts. 790-B e 791-A § 4º seguem impressos como vigentes apesar da ADI 5766. No ECA, os arts. 247 § 2º e 254 permanecem apesar das ADIs 869 e 2.404.
+              Três dispositivos do ADCT ainda remetem ao art. 107 (Teto de Gastos), revogado pela EC nº 126/2022. No CTN, a própria LC nº 227/2026 revogou o art. 39 enquanto os arts. 97 II e 100 ainda citam a lista plural de artigos incluindo o 39.
             </p>
             <blockquote class="case-quote">
-              “Parágrafo único. Aplica-se à prorrogação do trabalho do menor o disposto no art. 375, no parágrafo único do art. 376, no art. 378 e no art. 384 [todos revogados].”
+              “II - a majoração de tributos [...] ressalvado o disposto nos artigos 21, 26, 39 [revogado], 57 e 65;”
             </blockquote>
             <div class="case-foot">
-              <span class="proof-tag"><span class="dot"></span>Lean: inativo + inconstitucionalSTF</span>
-              <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm" target="_blank" rel="noopener">Texto oficial</a>
+              <span class="tag is-fault"><span class="dot"></span>Lean: inativo + nivelErrado</span>
+              <a href="https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm" target="_blank" rel="noopener">Texto oficial</a>
+            </div>
+          </div>
+
+          <div class="case-entry is-fault">
+            <div class="case-head">
+              <span class="case-law">Juizados Especiais (9.099/1995) e Lei 13.506/2017</span>
+              <span class="case-id">lei-1995-9099:3/II · lei-2017-13506:51</span>
+            </div>
+            <p class="case-summary">
+              O art. 3º, II da Lei 9.099/1995 ainda remete ao “art. 275, inciso II, do Código de Processo Civil” (procedimento sumário do CPC/1973, extinto em 2015). Já o art. 51 da Lei 13.506/2017 cita o “§ 5º deste artigo”, que nunca existiu.
+            </p>
+            <blockquote class="case-quote">
+              “II - as enumeradas no art. 275, inciso II, do Código de Processo Civil [no CPC/2015 o art. 275 não tem inciso II];”
+            </blockquote>
+            <div class="case-foot">
+              <span class="tag is-fault"><span class="dot"></span>Lean: ausente</span>
+              <a href="https://www.planalto.gov.br/ccivil_03/leis/l9099.htm" target="_blank" rel="noopener">Texto oficial</a>
+            </div>
+          </div>
+
+          <div class="case-entry is-warn">
+            <div class="case-head">
+              <span class="case-law">Órgãos extintos no texto vigente (TFR e BNH)</span>
+              <span class="case-id">dl-1941-3689:624 · lei-1965-4737:16 · lei-1964-4595:4</span>
+            </div>
+            <p class="case-summary">
+              O CPP (art. 624) e o Código Eleitoral (arts. 16 e 25) ainda atribuem competências ao extinto Tribunal Federal de Recursos (substituído pelo STJ em 1988). A CLT (art. 549) e a Lei 4.595 (art. 4º) ainda citam o Banco Nacional da Habitação (extinto em 1986).
+            </p>
+            <blockquote class="case-quote">
+              “II - pelo Tribunal Federal de Recursos, Tribunais de Justiça ou de Alçada, nos demais casos.”
+            </blockquote>
+            <div class="case-foot">
+              <span class="tag is-warn"><span class="dot"></span>Mecânico: orgaoExtinto (6 casos)</span>
+              <a href="https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm" target="_blank" rel="noopener">Texto oficial</a>
             </div>
           </div>
         </div>
-      </section>
 
-      <section class="prose" id="corpus">
-        <h2>Falhas por diploma federal</h2>
-        <p>
-          A densidade de falhas acompanha diretamente a idade da lei e o volume de reformas parciais acumuladas. Diplomas mais recentes e enxutos como a LINDB, a Lei 9.784/1999, a LEP e a Lei de Direitos Autorais passaram com zero falhas estruturais neste conjunto de checagens; já a CLT (1943, 182 artigos revogados), a CF/88 (mais de 130 emendas) e o CPP (1941) concentram o maior número de remissões rompidas e desvios de numeração.
-        </p>
-      </section>
+        <h2 id="origens">De onde vieram os erros</h2>
+        <section class="prose-section">
+          <p>
+            A partir das anotações legislativas oficiais do Planalto (<em>Revogado pela Lei...</em>, <em>Redação dada pela EC...</em>, <em>Incluído pela Lei...</em>), classificamos a origem de cada falha. Entre as falhas estruturais provadas no kernel do Lean 4, a grande maioria <strong>quebrou em reformas posteriores</strong> — um diploma altera ou revoga um dispositivo sem varrer os artigos dependentes.
+          </p>
+        </section>
 
-      <section class="wide-section" aria-label="Gráfico por diploma federal">
-        <div class="panel">
-          <div class="panel-header">
-            <h3 class="panel-title">Todos os 30 atos federais analisados</h3>
+        <div class="figure-block" aria-label="Proveniência dos erros">
+          <div class="figure-head">
+            <h3 class="figure-title">Origem das falhas: reforma posterior vs. texto originário</h3>
+            <p class="figure-caption" id="prov-caption">Carregando...</p>
+          </div>
+          <div class="prop-bar" id="prov-bar" aria-hidden="true"></div>
+          <div class="legend-row" id="prov-legend"></div>
+
+          <div class="split-2col">
+            <div>
+              <h3>Leis e emendas que mais quebraram remissões</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Norma alteradora / revogadora</th>
+                      <th scope="col" style="text-align:right">Falhas</th>
+                    </tr>
+                  </thead>
+                  <tbody id="prov-laws-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h3>Alvos quebrados mais citados</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Dispositivo alvo</th>
+                      <th scope="col">Origem</th>
+                      <th scope="col" style="text-align:right">Citações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="prov-targets-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2 id="corpus">Falhas por diploma federal</h2>
+        <section class="prose-section">
+          <p>
+            A densidade de defeitos acompanha a idade do diploma e o acúmulo de reformas parciais. Normas mais recentes e compactas como LINDB, Lei 9.784/1999, LEP, Lei Maria da Penha, Lei de Drogas, Marco Civil e LDA passaram com <strong>zero falhas</strong>; já CLT (1943, 182 artigos revogados), CPP (1941), CF/88 (130+ emendas), CTB e CTN lideram o ranking. Clique em qualquer lei para filtrar a tabela abaixo.
+          </p>
+        </section>
+
+        <div class="figure-block" aria-label="Gráfico por diploma federal">
+          <div class="figure-head">
+            <h3 class="figure-title">Todos os 30 diplomas federais analisados</h3>
             <div class="legend-row">
               <span class="legend-swatch"><span class="swatch" style="background:var(--fault)"></span>Provadas em Lean 4</span>
-              <span class="legend-swatch"><span class="swatch" style="background:#b8b2a6"></span>Mecânicas / STF</span>
+              <span class="legend-swatch"><span class="swatch" style="background:var(--mech-bar)"></span>Mecânicas / Definições / STF</span>
             </div>
           </div>
           <div class="acts-chart" id="acts-chart"></div>
         </div>
-      </section>
 
-      <section class="prose" id="explorador">
-        <h2>Explorador auditável de todas as falhas</h2>
-        <p>
-          Cada linha abaixo corresponde diretamente a uma entrada de <code>BrLaw/Faults/*.lean</code> verificada em tempo de compilação pelo Lean 4. Filtre por ato normativo, tipo de falha ou grau de evidência e confira o trecho literal contra o texto oficial no Planalto.
-        </p>
-      </section>
+        <h2 id="explorador">Explorador auditável de todas as falhas</h2>
+        <section class="prose-section">
+          <p>
+            Cada linha abaixo aponta diretamente para a declaração <code>def f_&lt;id&gt;</code> em <code>BrLaw/Faults/*.lean</code> no GitHub e para o texto oficial compilado do Planalto. A busca ignora acentuação.
+          </p>
+        </section>
 
-      <section class="wide-section" aria-label="Explorador interativo de falhas">
-        <div class="panel">
+        <div class="figure-block" aria-label="Explorador interativo de falhas">
           <div class="controls-bar">
             <input
               id="filter-search"
               class="control-input"
               type="search"
-              placeholder="Buscar artigo, lei ou texto..."
+              placeholder="Buscar artigo, lei, termo ou citação..."
               aria-label="Buscar falhas"
             />
             <select id="filter-act" class="control-select" aria-label="Filtrar por ato normativo">
-              <option value="all">Todos os atos (30)</option>
+              <option value="all">Todos os atos</option>
+            </select>
+            <select id="filter-family" class="control-select" aria-label="Filtrar por família">
+              <option value="all">Todas as famílias</option>
+              <option value="referencia">Referência</option>
+              <option value="obsolescencia">Obsolescência</option>
+              <option value="redacao">Redação</option>
+              <option value="numeracao">Numeração</option>
+              <option value="logica">Lógica</option>
             </select>
             <select id="filter-kind" class="control-select" aria-label="Filtrar por tipo de falha">
               <option value="all">Todos os tipos</option>
             </select>
-            <select id="filter-proof" class="control-select" aria-label="Filtrar por evidência">
-              <option value="all">Todas as evidências</option>
+            <select id="filter-proof" class="control-select" aria-label="Filtrar por base de verificação">
+              <option value="all">Todas as bases</option>
               <option value="lean">Somente provadas em Lean 4</option>
-              <option value="mech">Somente mecânicas / STF</option>
+              <option value="mech">Somente mecânicas / def / STF</option>
             </select>
           </div>
 
@@ -345,11 +451,11 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Ato</th>
-                  <th>Dispositivo</th>
-                  <th>Tipo</th>
-                  <th>Evidência</th>
-                  <th>Descrição e citação literal</th>
+                  <th scope="col">Ato</th>
+                  <th scope="col">Dispositivo</th>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">Evidência</th>
+                  <th scope="col">Descrição, citação literal e prova</th>
                 </tr>
               </thead>
               <tbody id="explorer-body"></tbody>
@@ -357,7 +463,7 @@
           </div>
 
           <div class="table-footer">
-            <span id="explorer-count"></span>
+            <span id="explorer-count" aria-live="polite"></span>
             <div style="display:flex;align-items:center;gap:8px">
               <button id="pager-prev" class="btn-pager" type="button">Anterior</button>
               <span id="pager-info" class="mono"></span>
@@ -365,113 +471,309 @@
             </div>
           </div>
         </div>
-      </section>
 
-      <section class="prose" id="pllint">
-        <h2>Linter legislativo: testando PLs antes da votação</h2>
-        <p>
-          O mesmo kernel que audita o passado pode barrar erros antes que entrem em vigor. Em 2017, a Lei nº 13.506 revogou integralmente o art. 44 da Lei nº 4.595/1964 (Sistema Financeiro Nacional) sem atualizar o art. 11, § 1º da própria lei, que até hoje submete controladores de bancos “ao disposto no artigo 44, § 8º”. No módulo <code>PlLint/DemoPl.lean</code>, aplicamos as emendas de um projeto sobre o estado vigente em Lean 4: a versão sem o ajuste acusa duas falhas provadas; após redirecionar a remissão e corrigir a numeração do parágrafo, o projeto revisado compila com lista vazia (<code>[]</code>).
-        </p>
-      </section>
+        <h2 id="pllint">Linter legislativo: testando PLs antes da votação</h2>
+        <section class="prose-section">
+          <p>
+            O mesmo kernel que audita leis vigentes impede que novos projetos quebrem o ordenamento. Conectamos o <code>PlLint</code> à API de Dados Abertos da Câmara dos Deputados e auditamos ao vivo <strong>20 projetos de lei ativos de 2025</strong> diretamente contra os valores reais de <code>BrLaw/Acts/*.lean</code>.
+          </p>
+          <h3>Caso emblemático em tramitação: PL 6986/2025 (o “H.R. 930” brasileiro)</h3>
+          <p>
+            O art. 3º do <a href="https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072511" target="_blank" rel="noopener">PL 6986/2025</a> revoga integralmente o art. 244-A do Estatuto da Criança e do Adolescente (ECA), transferindo a conduta para o art. 218-B do Código Penal — mas <strong>esquece de atualizar quatro dispositivos vigentes em três leis federais</strong> que remetem ao art. 244-A. O kernel do Lean 4 prova as 4 quebras no módulo <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/PlLint/WalkthroughPL6986.lean" target="_blank" rel="noopener"><code>PlLint/WalkthroughPL6986.lean</code></a> e demonstra que o redirecionamento zera as falhas (<code>[]</code>).
+          </p>
+        </section>
 
-      <section class="wide-section" aria-label="Exemplo antes e depois no terminal Lean">
-        <div class="terminal-grid">
-          <div class="terminal">
-            <div class="terminal-label">
-              <span>Antes da correção</span>
-              <span>PlLint/DemoPl.lean</span>
-            </div>
-            <pre><span class="t-cmd">$ lake env lean PlLint/DemoPl.lean</span>
-<span class="t-muted">-- Emendas: revogar art. 44 + acrescentar § 1º ao art. 11</span>
-[<span class="t-err">{ kind := .designacaoDuplicada, site := "lei-1964-4595:11/p-1" }</span>,
- <span class="t-err">{ kind := .remissaoInativa,     site := "lei-1964-4595:11/p-1" }</span>]
-
-<span class="t-muted">theorem plOriginal_detecta_duas_falhas :</span>
-  findingsOriginal.length = 2 := <span class="t-ok">by decide</span></pre>
-          </div>
-
-          <div class="terminal">
-            <div class="terminal-label">
-              <span>Após corrigir a minuta</span>
-              <span>PlLint/DemoPl.lean</span>
-            </div>
-            <pre><span class="t-cmd">$ lake build PlLint</span>
-<span class="t-muted">-- Emendas: redirecionar art. 11 § 1º para Lei 13.506 + criar § 2º</span>
-<span class="t-ok">[]</span>
-
-<span class="t-muted">theorem plRevisado_passa_limpo :</span>
-  findingsRevisado = [] := <span class="t-ok">by decide</span></pre>
-          </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">No PL 6986/2025</th>
+                <th scope="col">Erro provado em Lean 4</th>
+                <th scope="col">Correção sugerida</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Art. 3º revoga <code>ECA art. 244-A</code></td>
+                <td><span class="tag is-fault"><span class="dot"></span><code>remissaoInativa</code></span> em <code>Código Penal art. 92, § 2º</code></td>
+                <td>Redirecionar remissão de <code>ECA 244-A § 1º</code> para <code>CP art. 218-B</code></td>
+              </tr>
+              <tr>
+                <td>Art. 3º revoga <code>ECA art. 244-A</code></td>
+                <td><span class="tag is-fault"><span class="dot"></span><code>remissaoInativa</code></span> em <code>ECA art. 190-A</code> e <code>art. 190-C</code></td>
+                <td>Atualizar infiltrações policiais no ECA para remeter ao <code>CP art. 218-B</code></td>
+              </tr>
+              <tr>
+                <td>Art. 3º revoga <code>ECA art. 244-A</code></td>
+                <td><span class="tag is-fault"><span class="dot"></span><code>remissaoInativa</code></span> em <code>Lei 8.072/1990 art. 1º, par. único, VII</code></td>
+                <td>Atualizar rol dos crimes hediondos para <code>CP art. 218-B</code></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-      </section>
 
-      <section class="prose">
-        <h3>Auditoria ao vivo: 20 PLs ativos de 2025 na Câmara dos Deputados</h3>
-        <p>
-          Conectamos o <code>PlLint</code> diretamente à API de Dados Abertos da Câmara (<code>dadosabertos.camara.leg.br</code>), baixamos o inteiro teor em PDF de 20 projetos de lei apresentados em 2025 alterando o Código Penal, o Código Civil, a CLT e o CPP, e geramos um módulo Lean verificável para cada proposição em <code>PlLint/Proposicoes/</code>.
-        </p>
-        <p>
-          Em menos de trinta segundos, o provador identificou e comprovou <strong>três colisões reais de numeração</strong> em projetos que tramitam hoje no Congresso: o <strong>PL 6971/2025</strong> tenta acrescentar um <code>inciso IV</code> ao art. 92 do Código Penal (já criado em 2024 pela Lei 14.994); o <strong>PL 6329/2025</strong> tenta acrescentar um <code>parágrafo único</code> ao art. 971 do Código Civil (já incluído pela Lei da SAF em 2021) além de saltar do Art. 14 direto para o Art. 17; e o <strong>PL 7194/2025</strong> tenta acrescentar um <code>inciso II</code> ao art. 473 da CLT (que já possui incisos I a XII desde 1943). O <strong>PL 7171/2025</strong> ainda fechou as aspas de alteração <code>(NR)”</code> antes dos seus próprios §§ 1º a 3º.
-        </p>
-      </section>
+        <details class="walkthrough">
+          <summary>Ver prova completa antes/depois em Lean 4 — PL 6986/2025 (<code>PlLint/WalkthroughPL6986.lean</code>)</summary>
+          <div class="terminal-grid">
+            <div class="terminal">
+              <div class="terminal-label">
+                <span>Original (protocolado na Câmara)</span>
+                <span>PlLint/WalkthroughPL6986.lean</span>
+              </div>
+              <pre><span class="t-cmd">def pl6986Original : List Emenda := [</span>
+  .alterarArtigo "dl-1940-2848:218-B",
+  .revogarArtigo "lei-1990-8069:244-A"
+]
 
-      <section class="wide-section" aria-label="Tabela dos 20 PLs ativos de 2025">
-        <div class="panel">
-          <div class="panel-header">
-            <h3 class="panel-title">Resultado do <code>PlLint</code> em 20 proposições reais de 2025</h3>
-            <p class="panel-caption">Fonte: API Dados Abertos da Câmara dos Deputados · Provado em Lean 4.36.0</p>
+<span class="t-muted">-- Provado sobre os Art reais de BrLaw.Acts.*:</span>
+<span class="t-err">[(.remissaoInativa, "dl-1940-2848:92/p-2"),</span>
+ <span class="t-err"> (.remissaoInativa, "lei-1990-8069:190-A"),</span>
+ <span class="t-err"> (.remissaoInativa, "lei-1990-8069:190-C"),</span>
+ <span class="t-err"> (.remissaoInativa, "lei-1990-8072:1/p-unico/VII")]</span>
+<span class="t-ok">:= by decide</span></pre>
+            </div>
+            <div class="terminal">
+              <div class="terminal-label">
+                <span>Revisado (4 redirecionamentos)</span>
+                <span>PlLint/WalkthroughPL6986.lean</span>
+              </div>
+              <pre><span class="t-cmd">def pl6986Revisado : List Emenda := [</span>
+  .alterarArtigo "dl-1940-2848:218-B",
+  .revogarArtigo "lei-1990-8069:244-A",
+  .redirecionarRemissao "dl-1940-2848:92" "p-2" ... "218-B" "",
+  .redirecionarRemissao "lei-1990-8069:190-A" "" ... "218-B" "",
+  .redirecionarRemissao "lei-1990-8069:190-C" "" ... "218-B" "",
+  .redirecionarRemissao "lei-1990-8072:1" "p-unico/VII" ... "218-B" ""
+]
+
+theorem pl6986_revisado_passa_limpo :
+  findingsRevisado = <span class="t-ok">[] := by decide</span></pre>
+            </div>
+          </div>
+        </details>
+
+        <details class="walkthrough">
+          <summary>Ver também o controle histórico — Lei 4.595/1964 art. 44 + cascata de revogação (<code>PlLint/DemoPl.lean</code>)</summary>
+          <div class="terminal-grid">
+            <div class="terminal">
+              <div class="terminal-label">
+                <span>Lei 13.506/2017 sem ajuste no art. 11 § 1º</span>
+                <span>PlLint/DemoPl.lean</span>
+              </div>
+              <pre><span class="t-cmd">theorem plOriginal_detecta_duas_falhas :</span>
+  findingsOriginal.map (fun f =&gt; (f.kind, f.site)) =
+    [<span class="t-err">(.designacaoDuplicada, "lei-1964-4595:11/p-1")</span>,
+     <span class="t-err">(.remissaoInativa, "lei-1964-4595:11/p-1")</span>]
+  <span class="t-ok">:= by decide</span></pre>
+            </div>
+            <div class="terminal">
+              <div class="terminal-label">
+                <span>Revisado + cascata p-2 → p-2/I</span>
+                <span>PlLint/DemoPl.lean</span>
+              </div>
+              <pre><span class="t-cmd">theorem plRevisado_passa_limpo :</span>
+  findingsRevisado = <span class="t-ok">[] := by decide</span>
+
+<span class="t-cmd">theorem revogacao_em_cascata_detecta_orfa :</span>
+  (lintProposicao artsCascata refsCascata
+    [.revogarSubdivisao "lei-demo:1" "p-2"]).map ... =
+  [<span class="t-err">(.remissaoInativa, "lei-demo:2")</span>] <span class="t-ok">:= by decide</span></pre>
+            </div>
+          </div>
+        </details>
+
+        <h3>Auditoria ao vivo: 20 projetos de lei ativos de 2025</h3>
+        <section class="prose-section">
+          <p id="pl-narrative">
+            Além do <strong>PL 6986/2025</strong> (4 remissões órfãs provadas em 3 leis federais), o <code>PlLint</code> provou colisões reais no <strong>PL 6971/2025</strong> (mistura <code>Parágrafo único</code> entre <code>§ 3º</code> e <code>§ 4º</code> no novo art. 325-A e tenta criar <code>inciso IV</code> já existente no art. 92 do CP), no <strong>PL 6329/2025</strong> (tenta criar <code>parágrafo único</code> já existente no art. 971 do CC, além de saltar Art. 14 → Art. 17) e no <strong>PL 7194/2025</strong> (colisão no art. 473 II da CLT).
+          </p>
+        </section>
+
+        <div class="figure-block" aria-label="Tabela dos 20 PLs ativos de 2025">
+          <div class="figure-head">
+            <h3 class="figure-title">Resultado do <code>PlLint</code> em 20 proposições reais de 2025</h3>
+            <p class="figure-caption">Fonte: API Dados Abertos da Câmara · Teoremas exatos verificados em Lean 4</p>
           </div>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Proposição</th>
-                  <th style="text-align:right">Emendas</th>
-                  <th>Resultado</th>
-                  <th>Achado ou ementa</th>
-                  <th>Módulo Lean</th>
+                  <th scope="col">Proposição</th>
+                  <th scope="col" style="text-align:right">Emendas</th>
+                  <th scope="col">Resultado</th>
+                  <th scope="col">Achado provado ou ementa</th>
+                  <th scope="col">Módulo Lean</th>
                 </tr>
               </thead>
               <tbody id="pl-table-body"></tbody>
             </table>
           </div>
         </div>
-      </section>
 
-      <section class="prose" id="reproduzir">
-        <h2>Auditoria de axiomas e reprodução local</h2>
-        <p>
-          Nenhuma prova depende de <code>sorry</code>, <code>native_decide</code>, axiomas extras ou código externo. O script <code>tools/audit.ps1</code> varre todos os 117 arquivos Lean do repositório e executa <code>#print axioms</code> em teoremas representativos de cada camada (Kernel, Índices, Remissões, Falhas e PlLint), confirmando apenas os três axiomas padrão do Lean 4 (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).
-        </p>
-      </section>
+        <h2 id="testes">Resultados dos testes mecânicos</h2>
+        <section class="prose-section">
+          <p>
+            A exemplo da suíte <code>mechanical-test-results</code> da Lexifina, cada rodada executa checagens de integridade estrutural, mutações adversariais contra o kernel do Lean 4, detecção de ciclos no grafo de remissões (algoritmo de Tarjan SCC), taxa de remissões quebradas por norma, cobertura de citações e auditoria de definições legais.
+          </p>
+        </section>
 
-      <section class="wide-section" aria-label="Comandos para reproduzir">
+        <div class="figure-block" aria-label="Suíte de testes mecânicos">
+          <div class="tabs-bar" role="tablist" aria-label="Abas de testes mecânicos">
+            <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="overview">Integridade</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="mutations">Mutações Lean (<span id="tab-mut-badge">20/20</span>)</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="broken-rates">Taxa de quebra</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="cycles">Ciclos SCC (<span id="tab-cyc-badge">25</span>)</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="uncited">Não citados</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="definitions">Definições (<span id="tab-def-badge">130</span>)</button>
+          </div>
+
+          <div class="tab-panel is-active" id="tab-overview" role="tabpanel">
+            <div class="mini-stats" id="integrity-stats"></div>
+            <p class="figure-caption">
+              Todos os sites de falha apontam para dispositivos existentes no IR gerado; todas as provas de parênteses satisfazem igualdade literal <code>f.words == String.ofList cs</code> (<code>Fault.countedBool</code>); e todos os 159 teoremas passam em <code>tools/audit.ps1</code> usando exclusivamente os 3 axiomas padrão do Lean 4.
+            </p>
+          </div>
+
+          <div class="tab-panel" id="tab-mutations" role="tabpanel">
+            <p class="figure-caption" style="margin-bottom:12px">
+              Cada mutação abaixo injeta uma afirmação falsa contra o kernel, índices reais, evidências ou <code>PlLint</code> e confirma que o compilador do Lean 4 a rejeita (código de saída ≠ 0).
+            </p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Mutação</th>
+                    <th scope="col">Camada</th>
+                    <th scope="col">Hipótese falsa testada</th>
+                    <th scope="col">Kernel Lean 4</th>
+                    <th scope="col" style="text-align:right">Tempo</th>
+                  </tr>
+                </thead>
+                <tbody id="mutations-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-broken-rates" role="tabpanel">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Ato normativo</th>
+                    <th scope="col" style="text-align:right">Remissões válidas</th>
+                    <th scope="col" style="text-align:right">Remissões quebradas</th>
+                    <th scope="col" style="text-align:right">Taxa de quebra</th>
+                  </tr>
+                </thead>
+                <tbody id="broken-rates-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-cycles" role="tabpanel">
+            <div class="split-2col" style="margin-top:0">
+              <div>
+                <h3>Componentes fortemente conexos (Tarjan SCC)</h3>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Tam.</th>
+                        <th scope="col">Artigos no ciclo mútuo</th>
+                      </tr>
+                    </thead>
+                    <tbody id="cycles-body"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h3>Artigos mais citados do corpus (Hubs)</h3>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Artigo</th>
+                        <th scope="col" style="text-align:right">Entradas</th>
+                        <th scope="col" style="text-align:right">Saídas</th>
+                      </tr>
+                    </thead>
+                    <tbody id="hubs-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-uncited" role="tabpanel">
+            <p class="figure-caption" id="uncited-summary" style="margin-bottom:12px"></p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Ato normativo</th>
+                    <th scope="col" style="text-align:right">Artigos vigentes</th>
+                    <th scope="col" style="text-align:right">Nunca citados</th>
+                    <th scope="col" style="text-align:right">% sem citação</th>
+                  </tr>
+                </thead>
+                <tbody id="uncited-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-definitions" role="tabpanel">
+            <div class="mini-stats" id="definitions-stats"></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Termo definido em múltiplas leis</th>
+                    <th scope="col" style="text-align:right">Ocorrências</th>
+                    <th scope="col">Diplomas</th>
+                  </tr>
+                </thead>
+                <tbody id="definitions-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <h2 id="reproduzir">Auditoria de axiomas e reprodução local</h2>
+        <section class="prose-section">
+          <p>
+            Nenhuma prova depende de <code>sorry</code>, <code>native_decide</code>, <code>unsafe</code>, <code>partial</code>, <code>@[csimp]</code>, <code>Lean.trustCompiler</code> ou axiomas extras. O auditor <code>tools/audit.ps1</code> descobre automaticamente <strong>todos os teoremas e índices</strong> do repositório e verifica <code>#print axioms</code> em cada um, falhando imediatamente se surgir qualquer axioma fora de <code>{propext, Classical.choice, Quot.sound}</code>.
+          </p>
+        </section>
+
         <div class="terminal">
           <div class="terminal-label">
             <span>Reproduzir localmente (Windows / PowerShell)</span>
-            <span>Lean 4.36.0 + Python 3.11+ (uv)</span>
+            <button id="copy-repro-btn" class="copy-btn" type="button">Copiar comandos</button>
           </div>
-          <pre><span class="t-cmd">git clone https://github.com/bruno-lambreht/lean-br-law.git</span>
+          <pre id="repro-commands"><span class="t-cmd">git clone https://github.com/bruno-lambreht/lean-br-law.git</span>
 <span class="t-cmd">cd lean-br-law</span>
 <span class="t-cmd">uv sync</span>
-<span class="t-cmd">uv run pytest -v</span>                                                   <span class="t-muted"># 7 testes unitarios (parser LC 95/98, PlLint, catalogo)</span>
-<span class="t-cmd">uv run python -m brlaw.cli --preset core30</span>                         <span class="t-muted"># ingere 30 leis do Planalto e gera modulos Lean particionados</span>
-<span class="t-cmd">uv run python -m brlaw.cli --preset core30 --lint-bills</span>            <span class="t-muted"># audita ao vivo 20 PLs ativos da Camara dos Deputados</span>
-<span class="t-cmd">lake build BrLaw PlLint</span>                                            <span class="t-muted"># compila e prova 237 jobs no kernel Lean 4</span>
-<span class="t-cmd">powershell -ExecutionPolicy Bypass -File tools/audit.ps1</span>           <span class="t-muted"># verifica zero sorry/native_decide/axiom e #print axioms</span></pre>
+<span class="t-cmd">uv run pytest -v</span>                                                   <span class="t-muted"># 13 testes unitarios e de regressao v2</span>
+<span class="t-cmd">uv run python -m brlaw.cli --preset core30</span>                         <span class="t-muted"># 30 leis do Planalto -&gt; IR, Lean 4 e CSV/JSONL</span>
+<span class="t-cmd">uv run python -m brlaw.cli --preset core30 --lint-bills</span>            <span class="t-muted"># audita 20 PLs ativos de 2025 na Camara</span>
+<span class="t-cmd">lake build BrLaw PlLint</span>                                            <span class="t-muted"># compila todas as provas no kernel Lean 4</span>
+<span class="t-cmd">powershell -ExecutionPolicy Bypass -File tools/audit.ps1</span>           <span class="t-muted"># audita 100% dos teoremas (#print axioms)</span>
+<span class="t-cmd">uv run python tools/mutation_test.py</span>                               <span class="t-muted"># 20 mutacoes adversariais contra o kernel</span></pre>
         </div>
-      </section>
-    </article>
-  </main>
+      </article>
+    </main>
+  </div>
 
   <footer class="site-footer">
     <div>
       Textos oficiais brasileiros em domínio público (Lei nº 9.610/1998, art. 8º, IV). Kernel formal inspirado em
       <a href="https://github.com/lexifina/lean-us-law" target="_blank" rel="noopener">lexifina/lean-us-law</a> (CC0).
     </div>
-    <div style="display:flex;gap:16px">
-      <a href="https://github.com/bruno-lambreht/lean-br-law" target="_blank" rel="noopener">Repositório GitHub</a>
-      <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/results/REPORT.md" target="_blank" rel="noopener">REPORT.md</a>
+    <div class="footer-links">
+      <a href="https://github.com/bruno-lambreht/lean-br-law" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/REPORT.md" target="_blank" rel="noopener">REPORT.md</a>
+      <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/REPRODUCE.md" target="_blank" rel="noopener">REPRODUCE.md</a>
+      <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/results/SCHEMA.md" target="_blank" rel="noopener">SCHEMA.md</a>
       <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/results/PL_LINT_REPORT.md" target="_blank" rel="noopener">PL_LINT_REPORT.md</a>
     </div>
   </footer>

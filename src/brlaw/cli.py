@@ -8,7 +8,10 @@ from pathlib import Path
 
 import aiofiles
 
+from brlaw.checks.definitions import run_definition_checks
+from brlaw.checks.graph_metrics import compute_graph_and_integrity_metrics
 from brlaw.checks.mechanical import run_mechanical_checks
+from brlaw.checks.provenance import annotate_and_summarize_provenance
 from brlaw.codegen.lean_gen import generate_lean_project
 from brlaw.config import ACT_BY_ID, BUILD_IR_DIR, PRESETS, ActSpec
 from brlaw.ingest.brazil_law_mirror import ingest_brazil_law_mirror
@@ -24,14 +27,14 @@ logger = logging.getLogger(__name__)
 
 
 async def save_ir(corpus: dict[str, ActDocument]) -> None:
-    BUILD_IR_DIR.mkdir(parents=True, exist_ok=True)
+    await asyncio.to_thread(BUILD_IR_DIR.mkdir, parents=True, exist_ok=True)
     for act_id, doc in corpus.items():
         out_path = BUILD_IR_DIR / f"{act_id}.json"
         try:
             async with aiofiles.open(out_path, mode="w", encoding="utf-8") as handle:
                 await handle.write(json.dumps(doc.to_dict(), ensure_ascii=False, indent=2))
         except OSError as exc:
-            logger.error("Failed saving IR for %s to %s: %s", act_id, out_path, exc)
+            logger.error("Failed saving IR for %s to %s: %s", act_id, out_path, exc, exc_info=True)
             raise
 
 
@@ -58,7 +61,7 @@ async def load_corpus(
 
     corpus: dict[str, ActDocument] = {}
     for act_id, html_text in html_by_act.items():
-        corpus[act_id] = parse_planalto_html(specs_map[act_id], html_text)
+        corpus[act_id] = await asyncio.to_thread(parse_planalto_html, specs_map[act_id], html_text)
     return specs_map, corpus
 
 
@@ -92,21 +95,29 @@ async def run_pipeline(
 
     ref_result = extract_and_resolve_references(corpus, specs=specs_map)
     mech_faults = run_mechanical_checks(corpus)
+    def_result = run_definition_checks(corpus)
 
     seen_ids = {f.fault_id for f in ref_result.faults}
     all_faults = list(ref_result.faults)
-    for fault in mech_faults:
+    for fault in mech_faults + def_result.faults:
         if fault.fault_id not in seen_ids:
             seen_ids.add(fault.fault_id)
             all_faults.append(fault)
 
+    provenance_summary = annotate_and_summarize_provenance(corpus, all_faults)
+    graph_metrics = compute_graph_and_integrity_metrics(corpus, ref_result.valid_refs, all_faults)
+
     if not lint_bills:
+        # Generate Lean first so every FaultRecord receives its exact lean_file and lean_decl before export.
         await generate_lean_project(corpus=corpus, valid_refs=ref_result.valid_refs, faults=all_faults)
         paths = await export_reports(
             corpus=corpus,
             valid_refs=ref_result.valid_refs,
             faults=all_faults,
             external_unresolved_count=ref_result.external_unresolved_count,
+            provenance_summary=provenance_summary,
+            definitions_summary=def_result.summary,
+            graph_metrics=graph_metrics,
         )
         logger.info("Pipeline completed cleanly. Report: %s", paths["report_md"])
         return

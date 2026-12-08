@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import logging
 import re
 from collections import defaultdict
@@ -33,13 +34,10 @@ def lean_escape_str(value: str) -> str:
     return f'"{escaped}"'
 
 
-def lean_char_list(value: str) -> str:
-    items = [f"Char.ofNat {ord(ch)}" for ch in value]
-    return "[" + ", ".join(items) + "]"
-
-
 def sanitize_art_ident(art_num: str) -> str:
-    cleaned = re.sub(r"[^A-Za-z0-9_]", "_", art_num)
+    """Encode ':' and '#' distinctively so e.g. 'adct:1' never collides with 'adct-1'."""
+    encoded = art_num.replace(":", "_colon_").replace("#", "_hash_")
+    cleaned = re.sub(r"[^A-Za-z0-9_]", "_", encoded)
     return f"art_{cleaned}"
 
 
@@ -109,7 +107,7 @@ def format_loc_expr(
     art_ref = f"BrLaw.Acts.{mod}.{sanitize_art_ident(art_num)}"
     if sub_path == "":
         return f"{{ art := {art_ref}, path := \"\", idx := none }}"
-    idx = article.find_sub_index(sub_path)
+    idx = article.find_live_sub_index(sub_path)
     idx_expr = f"some {idx}" if idx is not None else "none"
     return f"{{ art := {art_ref}, path := {lean_escape_str(sub_path)}, idx := {idx_expr} }}"
 
@@ -119,13 +117,9 @@ async def generate_lean_project(
     valid_refs: list[ResolvedRef],
     faults: list[FaultRecord],
 ) -> dict[str, int]:
-    LEAN_ACTS_DIR.mkdir(parents=True, exist_ok=True)
-    LEAN_REFS_DIR.mkdir(parents=True, exist_ok=True)
-    LEAN_FAULTS_DIR.mkdir(parents=True, exist_ok=True)
-
-    _clean_stale_lean_files(LEAN_ACTS_DIR)
-    _clean_stale_lean_files(LEAN_REFS_DIR)
-    _clean_stale_lean_files(LEAN_FAULTS_DIR)
+    for directory in (LEAN_ACTS_DIR, LEAN_REFS_DIR, LEAN_FAULTS_DIR):
+        await asyncio.to_thread(directory.mkdir, parents=True, exist_ok=True)
+        await _clean_stale_lean_files(directory)
 
     module_by_act = {act_id: doc.lean_module for act_id, doc in corpus.items()}
     corpus_lookup: dict[tuple[str, str], Article] = {
@@ -145,7 +139,7 @@ async def generate_lean_project(
     acts_umbrella = "\n".join(f"import {mod}" for mod in act_imports) + "\n"
     await _write_text(REPO_ROOT / "BrLaw" / "Acts.lean", acts_umbrella)
 
-    # 2. Emit sharded cross-references per source act so lake builds in parallel at federal scale
+    # 2. Emit sharded cross-references per source act so lake builds in parallel
     refs_by_act: dict[str, list[ResolvedRef]] = defaultdict(list)
     for ref in valid_refs:
         refs_by_act[ref.src_act_id].append(ref)
@@ -173,7 +167,7 @@ async def generate_lean_project(
     )
     await _write_text(REPO_ROOT / "BrLaw" / "Refs.lean", refs_umbrella)
 
-    # 3. Emit Faults per act (grouped cleanly so each file compiles fast)
+    # 3. Emit Faults per act with individually named `def f_<id>` declarations for direct deep-linking
     faults_by_act: dict[str, list[FaultRecord]] = defaultdict(list)
     for fault in faults:
         faults_by_act[fault.act_id].append(fault)
@@ -185,6 +179,9 @@ async def generate_lean_project(
             continue
         mod_name = doc.lean_module
         fault_imports.append(f"BrLaw.Faults.{mod_name}")
+        for fault in act_faults:
+            fault.lean_file = f"BrLaw/Faults/{mod_name}.lean"
+            fault.lean_decl = f"BrLaw.Faults.{mod_name}.f_{fault.fault_id}"
         code = _render_faults_module(
             doc=doc,
             act_faults=act_faults,
@@ -205,6 +202,7 @@ async def generate_lean_project(
     root_code = "\n".join(
         [
             "import BrLaw.Kernel.Basic",
+            "import BrLaw.Kernel.Chars",
             "import BrLaw.Kernel.Index",
             "import BrLaw.Kernel.Fault",
             "import BrLaw.Kernel.Norm",
@@ -233,12 +231,15 @@ async def generate_lean_project(
     }
 
 
-def _clean_stale_lean_files(directory: Path) -> None:
-    for old_file in directory.glob("*.lean"):
-        try:
-            old_file.unlink()
-        except OSError as exc:
-            logger.warning("Could not delete stale Lean file %s: %s", old_file, exc)
+async def _clean_stale_lean_files(directory: Path) -> None:
+    def _delete_all() -> None:
+        for old_file in directory.glob("*.lean"):
+            try:
+                old_file.unlink()
+            except OSError as exc:
+                logger.warning("Could not delete stale Lean file %s: %s", old_file, exc, exc_info=True)
+
+    await asyncio.to_thread(_delete_all)
 
 
 def _render_act_module(
@@ -370,7 +371,6 @@ def _render_faults_module(
     module_by_act: dict[str, str],
     index_parts_by_act: dict[str, list[tuple[list[tuple[str, list[Article]]], list[Article]]]],
 ) -> str:
-    # Collect all referenced act modules so cross-act faults import their targets cleanly.
     needed_act_ids: set[str] = {doc.act_id}
     for fault in act_faults:
         dst_act_id = fault.evidence_payload.get("dst_act_id")
@@ -379,6 +379,7 @@ def _render_faults_module(
 
     lines: list[str] = [
         "import BrLaw.Kernel.Basic",
+        "import BrLaw.Kernel.Chars",
         "import BrLaw.Kernel.Index",
         "import BrLaw.Kernel.Fault",
     ]
@@ -396,31 +397,39 @@ def _render_faults_module(
         ]
     )
 
+    for fault in act_faults:
+        site_expr = format_loc_expr(
+            fault.act_id, fault.art_num, fault.sub_path, corpus_lookup, module_by_act
+        )
+        ev_expr = _render_evidence_expr(
+            fault=fault,
+            corpus_lookup=corpus_lookup,
+            module_by_act=module_by_act,
+            index_parts_by_act=index_parts_by_act,
+        )
+        lines.append(
+            f"def f_{fault.fault_id} : Fault := "
+            f"{{ id := {lean_escape_str(fault.fault_id)}, "
+            f"kind := .{fault.kind.value}, "
+            f"site := {site_expr}, "
+            f"words := {lean_escape_str(fault.words)}, "
+            f"evidence := {ev_expr}, "
+            f"note := {lean_escape_str(fault.note)} }}"
+        )
+    lines.append("")
+
     for chunk_idx in range(0, len(act_faults), FAULTS_CHUNK_SIZE):
         chunk = act_faults[chunk_idx : chunk_idx + FAULTS_CHUNK_SIZE]
         name = f"faults_{chunk_idx // FAULTS_CHUNK_SIZE}"
-        lines.append(f"def {name} : List Fault := [")
-        for i, fault in enumerate(chunk):
-            site_expr = format_loc_expr(
-                fault.act_id, fault.art_num, fault.sub_path, corpus_lookup, module_by_act
-            )
-            ev_expr = _render_evidence_expr(
-                fault=fault,
-                corpus_lookup=corpus_lookup,
-                module_by_act=module_by_act,
-                index_parts_by_act=index_parts_by_act,
-            )
-            comma = "," if i + 1 < len(chunk) else ""
-            lines.append(
-                f"  {{ id := {lean_escape_str(fault.fault_id)}, "
-                f"kind := .{fault.kind.value}, "
-                f"site := {site_expr}, "
-                f"words := {lean_escape_str(fault.words)}, "
-                f"evidence := {ev_expr}, "
-                f"note := {lean_escape_str(fault.note)} }}{comma}"
-            )
-        lines.append("]")
+        refs_list = ", ".join(f"f_{f.fault_id}" for f in chunk)
+        lines.append(f"def {name} : List Fault := [{refs_list}]")
         lines.append(f"theorem {name}_ok : {name}.all Fault.ok = true := by decide")
+        lines.append("")
+
+    proved_names = [f"f_{f.fault_id}" for f in act_faults if f.proved_in_lean]
+    if proved_names:
+        lines.append(f"def provedFaults : List Fault := [{', '.join(proved_names)}]")
+        lines.append("theorem provedFaults_all_proved : provedFaults.all (fun f => f.evidence.proves) = true := by decide")
         lines.append("")
 
     lines.append(f"end BrLaw.Faults.{doc.lean_module}")
@@ -476,7 +485,13 @@ def _render_evidence_expr(
         )
 
     if ev == "parenteses":
-        return f".parenteses {lean_char_list(p['text'])}"
+        return f".parenteses (chars! {lean_escape_str(p['text'])})"
+
+    if ev == "sobreposicao":
+        other_loc = format_loc_expr(
+            p["dst_act_id"], p["dst_art_num"], p["dst_sub_path"], corpus_lookup, module_by_act
+        )
+        return f".sobreposicao {other_loc} {lean_escape_str(p['termo'])} {lean_escape_str(p['motivo'])}"
 
     if ev == "inconstitucionalSTF":
         loc_expr = format_loc_expr(
@@ -489,10 +504,10 @@ def _render_evidence_expr(
 
 
 async def _write_text(path: Path, content: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
+    await asyncio.to_thread(path.parent.mkdir, parents=True, exist_ok=True)
     try:
         async with aiofiles.open(path, mode="w", encoding="utf-8", newline="\n") as handle:
             await handle.write(content)
     except OSError as exc:
-        logger.error("Failed writing Lean file %s: %s", path, exc)
+        logger.error("Failed writing Lean file %s: %s", path, exc, exc_info=True)
         raise

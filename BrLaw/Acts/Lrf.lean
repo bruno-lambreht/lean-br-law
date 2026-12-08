@@ -34,7 +34,7 @@ def art_23 : Art := { id := "lc-2000-101:23", status := .vigente, subs := [("p-1
 def art_24 : Art := { id := "lc-2000-101:24", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-2", .vigente)] }
 def art_25 : Art := { id := "lc-2000-101:25", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vetado), ("p-1/III", .vigente), ("p-1/IV", .vigente), ("p-1/IV/a", .vigente), ("p-1/IV/b", .vigente), ("p-1/IV/c", .vigente), ("p-1/IV/d", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
 def art_26 : Art := { id := "lc-2000-101:26", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
-def art_26_A : Art := { id := "lc-2000-101:26-A", status := .vigente, subs := [] }
+def art_26_A : Art := { id := "lc-2000-101:26-A", status := .vetado, subs := [] }
 def art_27 : Art := { id := "lc-2000-101:27", status := .vigente, subs := [("p-unico", .vigente)] }
 def art_28 : Art := { id := "lc-2000-101:28", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
 def art_29 : Art := { id := "lc-2000-101:29", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
@@ -57,11 +57,11 @@ def art_44 : Art := { id := "lc-2000-101:44", status := .vigente, subs := [] }
 def art_45 : Art := { id := "lc-2000-101:45", status := .vigente, subs := [("p-unico", .vigente)] }
 def art_46 : Art := { id := "lc-2000-101:46", status := .vigente, subs := [] }
 def art_47 : Art := { id := "lc-2000-101:47", status := .vigente, subs := [("p-unico", .vigente), ("p-unico/I", .vigente), ("p-unico/II", .vigente), ("p-unico/III", .vigente)] }
-def art_48 : Art := { id := "lc-2000-101:48", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-1/IV", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente)] }
+def art_48 : Art := { id := "lc-2000-101:48", status := .vigente, subs := [("p-unico", .revogado), ("p-unico", .revogado), ("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-1/IV", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente), ("p-5", .vigente), ("p-6", .vigente)] }
 def art_48_A : Art := { id := "lc-2000-101:48-A", status := .vigente, subs := [("I", .vigente), ("II", .vigente)] }
 def art_49 : Art := { id := "lc-2000-101:49", status := .vigente, subs := [("p-unico", .vigente)] }
 def art_50 : Art := { id := "lc-2000-101:50", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("VI", .vigente), ("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_51 : Art := { id := "lc-2000-101:51", status := .vigente, subs := [("p-1", .vigente), ("p-1", .vigente), ("p-2", .vigente)] }
+def art_51 : Art := { id := "lc-2000-101:51", status := .vigente, subs := [("p-1", .vigente), ("p-1/I", .revogado), ("p-1/II", .revogado), ("p-1", .vigente), ("p-2", .vigente)] }
 def art_52 : Art := { id := "lc-2000-101:52", status := .vigente, subs := [("I", .vigente), ("I/a", .vigente), ("I/b", .vigente), ("II", .vigente), ("II/a", .vigente), ("II/b", .vigente), ("II/c", .vigente), ("p-1", .vigente), ("p-2", .vigente)] }
 def art_53 : Art := { id := "lc-2000-101:53", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("V", .vigente), ("p-1", .vigente), ("p-1/I", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/II", .vigente)] }
 def art_54 : Art := { id := "lc-2000-101:54", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("p-unico", .vigente)] }
@@ -75,7 +75,7 @@ def art_61 : Art := { id := "lc-2000-101:61", status := .vigente, subs := [] }
 def art_62 : Art := { id := "lc-2000-101:62", status := .vigente, subs := [("I", .vigente), ("II", .vigente)] }
 def art_63 : Art := { id := "lc-2000-101:63", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("II/a", .vetado), ("II/b", .vigente), ("II/c", .vigente), ("III", .vigente), ("p-1", .vigente), ("p-2", .vigente)] }
 def art_64 : Art := { id := "lc-2000-101:64", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente)] }
-def art_65 : Art := { id := "lc-2000-101:65", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-1", .vigente), ("p-1/I", .vigente), ("p-1/I/a", .vigente), ("p-1/I/b", .vigente), ("p-1/I/c", .vigente), ("p-1/I/d", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/I/a", .vigente), ("p-2/I/b", .vigente), ("p-2/II", .vigente), ("p-3", .vigente)] }
+def art_65 : Art := { id := "lc-2000-101:65", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("p-unico", .revogado), ("p-1", .vigente), ("p-1/I", .vigente), ("p-1/I/a", .vigente), ("p-1/I/b", .vigente), ("p-1/I/c", .vigente), ("p-1/I/d", .vigente), ("p-1/II", .vigente), ("p-1/III", .vigente), ("p-2", .vigente), ("p-2/I", .vigente), ("p-2/I/a", .vigente), ("p-2/I/b", .vigente), ("p-2/II", .vigente), ("p-3", .vigente)] }
 def art_65_A : Art := { id := "lc-2000-101:65-A", status := .vigente, subs := [] }
 def art_66 : Art := { id := "lc-2000-101:66", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente), ("p-3", .vigente), ("p-4", .vigente)] }
 def art_67 : Art := { id := "lc-2000-101:67", status := .vigente, subs := [("I", .vigente), ("II", .vigente), ("III", .vigente), ("IV", .vigente), ("p-1", .vigente), ("p-2", .vigente)] }

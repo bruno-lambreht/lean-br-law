@@ -36,13 +36,13 @@ structure Norm where
   escopo : String := ""
   refs : List Loc := []
   citacao : String
-  deriving Repr, Inhabited
+  deriving DecidableEq, Repr, Inhabited
 
 structure Item where
   loc : Loc
   regras : List Norm
   lido : Bool := true
-  deriving Repr, Inhabited
+  deriving DecidableEq, Repr, Inhabited
 
 def subseq : List (Option Nat) → List (Option Nat) → Bool
   | [], _ => true
@@ -55,9 +55,13 @@ structure Coverage where
   comTexto : List (Option Nat)
   deriving Repr, Inhabited
 
+/-- Verifica identidade estrutural completa (`it.loc.art == c.art`), leitura efetiva (`lido`) e validade das remissoes. -/
 def Coverage.ok (c : Coverage) : Bool :=
   c.itens.all (fun it =>
-    it.loc.art.id == c.art.id && it.loc.valid && it.regras.all (fun n => n.refs.all Loc.valid))
+    it.loc.art == c.art &&
+    it.loc.valid &&
+    it.lido &&
+    it.regras.all (fun n => n.citacao != "" && n.refs.all Loc.valid))
 
 def Coverage.complete (c : Coverage) : Bool :=
   subseq c.comTexto (c.itens.map (fun it => it.loc.idx))

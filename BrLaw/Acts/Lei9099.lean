@@ -29,7 +29,7 @@ def art_18 : Art := { id := "lei-1995-9099:18", status := .vigente, subs := [("I
 def art_19 : Art := { id := "lei-1995-9099:19", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
 def art_20 : Art := { id := "lei-1995-9099:20", status := .vigente, subs := [] }
 def art_21 : Art := { id := "lei-1995-9099:21", status := .vigente, subs := [] }
-def art_22 : Art := { id := "lei-1995-9099:22", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
+def art_22 : Art := { id := "lei-1995-9099:22", status := .vigente, subs := [("p-unico", .revogado), ("p-1", .vigente), ("p-2", .vigente)] }
 def art_23 : Art := { id := "lei-1995-9099:23", status := .vigente, subs := [] }
 def art_24 : Art := { id := "lei-1995-9099:24", status := .vigente, subs := [("p-1", .vigente), ("p-2", .vigente)] }
 def art_25 : Art := { id := "lei-1995-9099:25", status := .vigente, subs := [] }

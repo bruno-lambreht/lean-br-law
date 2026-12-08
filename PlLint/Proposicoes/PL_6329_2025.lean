@@ -17,6 +17,7 @@ def emendas : List Emenda := [
 ]
 
 def findings : List LintFinding := lintProposicao artsVigentes refsVigentes emendas
-theorem lint_count_verified : findings.length = 1 := by decide
+theorem lint_findings_verified :
+    findings.map (fun f => (f.kind, f.site)) = [(.designacaoDuplicada, "lei-2002-10406:971/p-unico")] := by decide
 
 end PlLint.Proposicoes.PL_6329_2025

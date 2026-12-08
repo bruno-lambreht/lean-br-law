@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import logging
 import re
 from pathlib import Path
@@ -20,6 +21,8 @@ logger = logging.getLogger(__name__)
 
 ACT_DIR_RE = re.compile(r"^(lei|lc|dl|lei-complementar|decreto-lei)-(\d+)-de-(\d{4})$", re.IGNORECASE)
 PLANALTO_URL_IN_README_RE = re.compile(r"https?://www\.planalto\.gov\.br/[^\s>)>]+", re.IGNORECASE)
+README_HEAD_READ_BYTES = 1024
+MIRROR_SUBDIRS: tuple[str, ...] = ("codigos-e-estatutos", "leis-complementares", "decretos-leis", "leis")
 
 
 async def ingest_brazil_law_mirror(
@@ -27,11 +30,11 @@ async def ingest_brazil_law_mirror(
     limit: int | None = None,
 ) -> tuple[dict[str, ActSpec], dict[str, ActDocument]]:
     federal_dir = mirror_root / "federal"
-    if not federal_dir.exists():
+    if not await asyncio.to_thread(federal_dir.exists):
         logger.error("brazil-law mirror missing 'federal/' directory at %s", mirror_root)
         raise FileNotFoundError(f"Expected 'federal/' inside {mirror_root}")
 
-    act_dirs = _discover_act_dirs(federal_dir)
+    act_dirs = await asyncio.to_thread(_discover_act_dirs, federal_dir)
     if limit is not None:
         act_dirs = act_dirs[:limit]
 
@@ -45,7 +48,7 @@ async def ingest_brazil_law_mirror(
         html_wrapped = await _read_act_dir_as_html(act_dir)
         if not html_wrapped:
             continue
-        doc = parse_planalto_html(spec, html_wrapped)
+        doc = await asyncio.to_thread(parse_planalto_html, spec, html_wrapped)
         if not doc.articles:
             continue
         specs[spec.act_id] = spec
@@ -57,7 +60,7 @@ async def ingest_brazil_law_mirror(
 
 def _discover_act_dirs(federal_dir: Path) -> list[Path]:
     found: list[Path] = []
-    for subdir_name in ("codigos-e-estatutos", "leis-complementares", "decretos-leis", "leis"):
+    for subdir_name in MIRROR_SUBDIRS:
         base = federal_dir / subdir_name
         if not base.exists():
             continue
@@ -71,6 +74,7 @@ def _discover_act_dirs(federal_dir: Path) -> list[Path]:
 async def _spec_from_act_dir(act_dir: Path) -> ActSpec:
     slug = act_dir.name
     match = ACT_DIR_RE.match(slug)
+    enactment_year = 0
     if match:
         kind_raw, num, year = match.groups()
         prefix_map = {
@@ -83,8 +87,9 @@ async def _spec_from_act_dir(act_dir: Path) -> ActSpec:
         prefix = prefix_map.get(kind_raw.lower(), "lei")
         act_id = f"{prefix}-{year}-{num}"
         short = f"{prefix.upper()} {num}/{year}"
+        enactment_year = int(year)
         patterns = (
-            rf"(?:lei(?:\s+complementar)?|decreto-lei)\s+(?:n[ºo°\.]*\s*)?{num}(?:/{year}|\s*,?\s*de\s+[\w\s]*{year})?",
+            rf"(?:lei(?:\s+complementar)?|decreto-lei)\s+(?:n[ºo°\.,]*\s*)?{num}(?:/{year}|\s*,?\s*de\s+[\w\s]*{year})?",
         )
     else:
         act_id = re.sub(r"[^a-z0-9\-]", "-", slug.lower())
@@ -94,10 +99,10 @@ async def _spec_from_act_dir(act_dir: Path) -> ActSpec:
     readme_path = act_dir / "README.md"
     title = short
     source_url = "https://www.planalto.gov.br/ccivil_03/"
-    if readme_path.exists():
+    if await asyncio.to_thread(readme_path.exists):
         try:
             async with aiofiles.open(readme_path, mode="r", encoding="utf-8", errors="replace") as handle:
-                head = await handle.read(1024)
+                head = await handle.read(README_HEAD_READ_BYTES)
             first_line = head.splitlines()[0].lstrip("# ").strip() if head else short
             if first_line:
                 title = first_line
@@ -105,7 +110,7 @@ async def _spec_from_act_dir(act_dir: Path) -> ActSpec:
             if url_match:
                 source_url = url_match.group(0)
         except OSError as exc:
-            logger.warning("Could not read README in %s: %s", act_dir, exc)
+            logger.warning("Could not read README in %s: %s", act_dir, exc, exc_info=True)
 
     return ActSpec(
         act_id=act_id,
@@ -115,11 +120,12 @@ async def _spec_from_act_dir(act_dir: Path) -> ActSpec:
         planalto_url=source_url,
         aliases=(short.lower(),),
         law_number_patterns=patterns,
+        enactment_year=enactment_year,
     )
 
 
 async def _read_act_dir_as_html(act_dir: Path) -> str:
-    art_files = sorted(act_dir.glob("art-*.md"))
+    art_files = await asyncio.to_thread(lambda: sorted(act_dir.glob("art-*.md")))
     if not art_files:
         return ""
     blocks: list[str] = ["<html><body>"]
@@ -128,7 +134,7 @@ async def _read_act_dir_as_html(act_dir: Path) -> str:
             async with aiofiles.open(art_file, mode="r", encoding="utf-8", errors="replace") as handle:
                 content = await handle.read()
         except OSError as exc:
-            logger.error("Failed reading article file %s: %s", art_file, exc)
+            logger.error("Failed reading article file %s: %s", art_file, exc, exc_info=True)
             continue
         for line in content.splitlines():
             stripped = line.strip()

@@ -18,10 +18,31 @@
     "ementa": "Torna mais gravoso o tratamento penal destinado ao autor do crime de favorecimento da prostituição ou de outra forma de exploração sexual de criança ou adolescente ou de vulnerável praticado em faixa de fronteira.",
     "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072511",
     "lean_module": "PlLint.Proposicoes.PL_6986_2025",
-    "amendments_count": 1,
-    "lean_findings": [],
+    "amendments_count": 2,
+    "lean_findings": [
+      {
+        "kind": "remissaoInativa",
+        "site": "dl-1940-2848:92/p-2",
+        "detail": "Dispositivo citado nao esta vigente apos o PL: lei-1990-8069:244-A/p-1"
+      },
+      {
+        "kind": "remissaoInativa",
+        "site": "lei-1990-8069:190-A",
+        "detail": "Dispositivo citado nao esta vigente apos o PL: lei-1990-8069:244-A"
+      },
+      {
+        "kind": "remissaoInativa",
+        "site": "lei-1990-8069:190-C",
+        "detail": "Dispositivo citado nao esta vigente apos o PL: lei-1990-8069:244-A"
+      },
+      {
+        "kind": "remissaoInativa",
+        "site": "lei-1990-8072:1/p-unico/VII",
+        "detail": "Dispositivo citado nao esta vigente apos o PL: lei-1990-8069:244-A/p-1"
+      }
+    ],
     "drafting_warnings": [],
-    "status": "CLEAN"
+    "status": "FINDINGS"
   },
   {
     "label": "PL 6985/2025",
@@ -42,6 +63,11 @@
     "lean_module": "PlLint.Proposicoes.PL_6971_2025",
     "amendments_count": 3,
     "lean_findings": [
+      {
+        "kind": "designacaoDuplicada",
+        "site": "dl-1940-2848:325-A/p-unico",
+        "detail": "Artigo proposto mistura 'paragrafo unico' com paragrafos numerados (LC 95/98 art. 10 III)."
+      },
       {
         "kind": "designacaoDuplicada",
         "site": "dl-1940-2848:92/IV",
@@ -79,7 +105,7 @@
     "ementa": "Altera a Lei n.º 8.069, de 13 de julho de 1990 (Estatuto da Criança e do Adolescente), e a Lei n.º 10.406, de 10 de janeiro de 2002 (Código Civil), para instituir a Diretriz Nacional de Prevenção ao Casamento Infantil.",
     "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071619",
     "lean_module": "PlLint.Proposicoes.PL_6622_2025",
-    "amendments_count": 2,
+    "amendments_count": 9,
     "lean_findings": [],
     "drafting_warnings": [],
     "status": "CLEAN"
@@ -122,8 +148,10 @@
     "lean_module": "PlLint.Proposicoes.PL_6304_2025",
     "amendments_count": 2,
     "lean_findings": [],
-    "drafting_warnings": [],
-    "status": "CLEAN"
+    "drafting_warnings": [
+      "PL 6304/2025: numeração duplicada nos artigos do próprio projeto (Art. 2 repetido)."
+    ],
+    "status": "FINDINGS"
   },
   {
     "label": "PL 2864/2025",
@@ -175,7 +203,7 @@
     "ementa": "Altera a Consolidação das Leis do Trabalho (CLT), aprovada pelo Decreto-Lei n.º 5.452, de 1º de maio de 1943, e a Lei n.º 9.249, de 26 de dezembro de 1995, para incentivar a implementação voluntária de Programas de Saúde Mental e Apoio Psicossocial nas empresas, e dispor sobre benefícios fiscais e licença específica para tratamento.",
     "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072742",
     "lean_module": "PlLint.Proposicoes.PL_7194_2025",
-    "amendments_count": 3,
+    "amendments_count": 2,
     "lean_findings": [
       {
         "kind": "designacaoDuplicada",
@@ -229,7 +257,7 @@
     "ementa": "Altera o Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal) e a Lei nº 14.601, de 19 de junho de 2023, para vedar a inscrição, como responsável familiar no Programa Bolsa Família, de pessoa condenada, pela prática de crime hediondo previsto na Lei nº 8.072, de 25 de julho de 1990.",
     "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070440",
     "lean_module": "PlLint.Proposicoes.PL_6523_2025",
-    "amendments_count": 2,
+    "amendments_count": 1,
     "lean_findings": [],
     "drafting_warnings": [],
     "status": "CLEAN"
@@ -240,7 +268,7 @@
     "ementa": "Altera o Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal), para proibir a concessão de fiança a presos que apresentem histórico de reiteração delitiva ou habitualidade criminosa.",
     "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070438",
     "lean_module": "PlLint.Proposicoes.PL_6521_2025",
-    "amendments_count": 1,
+    "amendments_count": 3,
     "lean_findings": [],
     "drafting_warnings": [
       "Aspas tipográficas desbalanceadas no corpo normativo do PL 6521/2025 (abertas=1, fechadas=0)."

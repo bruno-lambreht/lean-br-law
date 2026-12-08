@@ -25,7 +25,17 @@ structure Art where
   id : String
   status : Status
   subs : List (String × Status)
-  deriving Repr, Inhabited
+  deriving DecidableEq, Repr, Inhabited
+
+/-- Auxiliar puramente estrutural para obter o caminho do pai de uma subdivisao ("p-2/VII/a" -> "p-2/VII"). -/
+def dropLastPathSeg : List Char → List Char → List Char
+  | [], _ => []
+  | '/' :: cs, acc =>
+    if cs.contains '/' then dropLastPathSeg cs ('/' :: acc) else acc.reverse
+  | c :: cs, acc => dropLastPathSeg cs (c :: acc)
+
+def parentPathOf (path : String) : String :=
+  String.ofList (dropLastPathSeg path.toList [])
 
 namespace Art
 
@@ -40,6 +50,10 @@ def live (a : Art) (path : String) : Bool :=
 /-- Quantas subdivisoes compartilham o mesmo caminho `path` (valor >= 2 indica duplicata). -/
 def count (a : Art) (path : String) : Nat :=
   (a.subs.filter (fun x => x.1 == path)).length
+
+/-- Quantas subdivisoes VIGENTES compartilham o mesmo caminho `path`. -/
+def countLive (a : Art) (path : String) : Nat :=
+  (a.subs.filter (fun x => x.1 == path && x.2 == .vigente)).length
 
 theorem live_has {a : Art} {p : String} (h : a.live p = true) : a.has p = true := by
   unfold live at h
@@ -73,7 +87,7 @@ structure Loc where
   art : Art
   path : String
   idx : Option Nat
-  deriving Repr, Inhabited
+  deriving DecidableEq, Repr, Inhabited
 
 namespace Loc
 
@@ -134,7 +148,7 @@ end Loc
 structure Ref where
   src : Loc
   dst : Loc
-  deriving Repr, Inhabited
+  deriving DecidableEq, Repr, Inhabited
 
 /-- Remissao integra: origem existe e destino existe e vigora. -/
 def Ref.ok (r : Ref) : Bool := r.src.valid && r.dst.vigente

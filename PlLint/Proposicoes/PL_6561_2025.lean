@@ -17,6 +17,6 @@ def emendas : List Emenda := [
 ]
 
 def findings : List LintFinding := lintProposicao artsVigentes refsVigentes emendas
-theorem lint_count_verified : findings.length = 0 := by decide
+theorem lint_findings_verified : findings = [] := by decide
 
 end PlLint.Proposicoes.PL_6561_2025
