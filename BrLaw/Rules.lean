@@ -30,6 +30,6 @@ import BrLaw.Rules.CrimesHediondos
 import BrLaw.Rules.DireitosAutorais
 
 namespace BrLaw.Rules
-def totalCoveredArticles : Nat := 896
-def totalNormsCount : Nat := 2731
+def totalCoveredArticles : Nat := 1138
+def totalNormsCount : Nat := 3646
 end BrLaw.Rules

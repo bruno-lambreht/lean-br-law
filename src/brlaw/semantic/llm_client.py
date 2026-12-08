@@ -20,6 +20,7 @@ from brlaw.config import (
     LLM_MAX_TOKENS,
     LLM_MODEL_PASS1,
     LLM_MODEL_PASS2,
+    LLM_MODEL_PASS2_GATE,
     LLM_PASS2_API_KEY,
     LLM_PASS2_BASE_URL,
     LLM_SITE_URL,
@@ -42,6 +43,7 @@ class LLMClientConfig:
     model_pass1: str = LLM_MODEL_PASS1
     pass2_base_url: str = LLM_PASS2_BASE_URL
     pass2_api_key: str = LLM_PASS2_API_KEY
+    model_pass2_gate: str = LLM_MODEL_PASS2_GATE
     model_pass2: str = LLM_MODEL_PASS2
     max_concurrency: int = LLM_MAX_CONCURRENCY
     timeout_seconds: float = LLM_TIMEOUT_SECONDS
@@ -66,6 +68,7 @@ class LLMClientConfig:
             model_pass1=self.model_pass1,
             pass2_base_url=self.pass2_base_url or self.base_url,
             pass2_api_key=self.pass2_api_key or self.api_key,
+            model_pass2_gate=self.model_pass2_gate,
             model_pass2=self.model_pass2,
             max_concurrency=self.max_concurrency,
             timeout_seconds=self.timeout_seconds,

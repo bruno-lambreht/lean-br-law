@@ -173,7 +173,7 @@
   setText(
     "kpi-faults-sub",
     secondReadCount > 0
-      ? `${fmt.format(faults.total)} totais (${fmt.format(nonLeanNonLlm)} mecânicas/STF · ${fmt.format(secondReadCount)} Fase 3 LLM)`
+      ? `${fmt.format(faults.total)} totais (${fmt.format(nonLeanNonLlm)} mecânicas/STF · ${fmt.format(secondReadCount)} leitura dupla)`
       : `${fmt.format(faults.total)} totais (${fmt.format(faults.mechanical_or_recorded)} mecânicas, definições ou STF)`
   );
   setText("kpi-pl-count", fmt.format(data.plLint.length));
@@ -673,7 +673,7 @@
             : f.evidence_kind === "inconstitucionalSTF"
             ? `<span class="tag is-fault"><span class="dot"></span>STF</span>`
             : f.evidence_kind === "leituraDupla"
-            ? `<span class="tag is-warn"><span class="dot"></span>Fase 3 (leitura dupla)</span>`
+            ? `<span class="tag is-warn"><span class="dot"></span>Leitura dupla</span>`
             : `<span class="tag is-warn"><span class="dot"></span>${escapeHtml(f.evidence_kind)}</span>`;
 
           const leanLink = f.lean_file

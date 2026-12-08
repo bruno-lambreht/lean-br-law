@@ -7,15 +7,15 @@
 - **Dispositivos totais modelados em Lean 4:** 32179
 - **Remissões íntegras provadas em Lean (`Ref.ok`):** 3414
 - **Remissões externas fora do escopo (ignoradas):** 261
-- **Falhas detectadas:** 195 (**105 provadas no kernel Lean 4**; 90 mecânicas/definições/STF/LLM)
-- **Camada de Regras Hohfeldianas (`BrLaw.Rules`):** 2731 normas verificadas (`Coverage.ok && Coverage.complete`) em 896 artigos
+- **Falhas detectadas:** 197 (**105 provadas no kernel Lean 4**; 92 mecânicas/definições/STF/LLM)
+- **Camada de Regras Hohfeldianas (`BrLaw.Rules`):** 3646 normas verificadas (`Coverage.ok && Coverage.complete`) em 1138 artigos
 
 ## Falhas por Família (`Family`)
 | Família | Quantidade |
 |---|---:|
-| `referencia` | 101 |
+| `referencia` | 102 |
 | `obsolescencia` | 71 |
-| `redacao` | 18 |
+| `redacao` | 19 |
 | `numeracao` | 3 |
 | `logica` | 2 |
 
@@ -24,9 +24,9 @@
 |---|---:|
 | `remissaoInativa` | 67 |
 | `moedaExtinta` | 52 |
-| `remissaoErrada` | 18 |
+| `remissaoErrada` | 19 |
 | `remissaoInexistente` | 16 |
-| `palavraFaltante` | 12 |
+| `palavraFaltante` | 13 |
 | `prazoVencido` | 11 |
 | `orgaoExtinto` | 6 |
 | `pontuacao` | 3 |
@@ -39,8 +39,8 @@
 | `definicaoCircular` | 1 |
 
 ## Proveniência — De onde vieram os erros
-- **Quebraram em reforma/emenda posterior (`reforma`):** 113
-- **Presentes na redação originária (`original`):** 80
+- **Quebraram em reforma/emenda posterior (`reforma`):** 114
+- **Presentes na redação originária (`original`):** 81
 - **Atingidos por controle de constitucionalidade (`stf`):** 2
 
 ## Auditoria de Definições Legais
@@ -57,9 +57,9 @@
 | CPC (`lei-2015-13105`) | 1074 | 2852 | 1 | 3 | 3 | 2 |
 | CPP (`dl-1941-3689`) | 846 | 1288 | 35 | 0 | 25 | 16 |
 | CTN (`lei-1966-5172`) | 245 | 573 | 22 | 1 | 12 | 12 |
-| CLT (`dl-1943-5452`) | 1025 | 1919 | 182 | 2 | 38 | 9 |
+| CLT (`dl-1943-5452`) | 1025 | 1919 | 182 | 2 | 39 | 9 |
 | CDC (`lei-1990-8078`) | 130 | 342 | 0 | 12 | 2 | 1 |
-| Lei 4.595/1964 (`lei-1964-4595`) | 65 | 203 | 13 | 0 | 8 | 6 |
+| Lei 4.595/1964 (`lei-1964-4595`) | 65 | 203 | 13 | 0 | 9 | 6 |
 | Lei 13.506/2017 (`lei-2017-13506`) | 72 | 215 | 9 | 0 | 6 | 6 |
 | LINDB (`dl-1942-4657`) | 30 | 59 | 0 | 1 | 0 | 0 |
 | ECA (`lei-1990-8069`) | 329 | 921 | 2 | 0 | 15 | 2 |

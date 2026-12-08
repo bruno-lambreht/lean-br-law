@@ -22,6 +22,7 @@ from brlaw.config import (
     LLM_BASE_URL,
     LLM_MODEL_PASS1,
     LLM_MODEL_PASS2,
+    LLM_MODEL_PASS2_GATE,
     LLM_PASS2_API_KEY,
     LLM_PASS2_BASE_URL,
     PRESETS,
@@ -222,6 +223,7 @@ async def run_pipeline(
             model_pass1=(llm_model_pass1 or LLM_MODEL_PASS1).strip(),
             pass2_base_url=(llm_base_url or LLM_PASS2_BASE_URL).strip().rstrip("/"),
             pass2_api_key=LLM_PASS2_API_KEY,
+            model_pass2_gate=LLM_MODEL_PASS2_GATE,
             model_pass2=(llm_model_pass2 or LLM_MODEL_PASS2).strip(),
         )
         llm_readings, llm_confirmations = await run_phase3_double_reading(

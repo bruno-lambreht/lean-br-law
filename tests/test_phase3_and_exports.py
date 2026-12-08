@@ -99,7 +99,7 @@ async def test_phase3_double_read_checkpoint_and_deterministic_screening(tmp_pat
     doc = parse_planalto_html(ACT_BY_ID["lei-1999-9784"], html)
     corpus = {"lei-1999-9784": doc}
     fake_client = _FakeAsyncLLMClient()
-    cfg = LLMClientConfig(model_pass1="mock-pass1", model_pass2="mock-pass2")
+    cfg = LLMClientConfig(model_pass1="mock-pass1", model_pass2="mock-pass2", model_pass2_gate="")
 
     readings, confirmations = await run_phase3_double_reading(
         corpus=corpus,

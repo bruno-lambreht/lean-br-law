@@ -13,15 +13,15 @@
     "external_out_of_mvp_skipped": 261
   },
   "faults": {
-    "total": 195,
+    "total": 197,
     "proved_in_lean": 105,
-    "mechanical_or_recorded": 90,
+    "mechanical_or_recorded": 92,
     "by_kind": {
       "remissaoInativa": 67,
       "moedaExtinta": 52,
-      "remissaoErrada": 18,
+      "remissaoErrada": 19,
       "remissaoInexistente": 16,
-      "palavraFaltante": 12,
+      "palavraFaltante": 13,
       "prazoVencido": 11,
       "orgaoExtinto": 6,
       "pontuacao": 3,
@@ -34,24 +34,24 @@
       "definicaoCircular": 1
     },
     "by_family": {
-      "referencia": 101,
+      "referencia": 102,
       "obsolescencia": 71,
-      "redacao": 18,
+      "redacao": 19,
       "numeracao": 3,
       "logica": 2
     },
     "by_basis": {
       "proved_in_lean": 105,
       "mechanical": 70,
-      "second_read": 16,
+      "second_read": 18,
       "stf_note": 2,
       "definition_check": 2
     },
     "by_evidence": {
       "mecanico": 71,
       "inativo": 67,
+      "leituraDupla": 18,
       "nivelErrado": 16,
-      "leituraDupla": 16,
       "ausente": 13,
       "foraDoIndice": 3,
       "parenteses": 3,
@@ -129,7 +129,7 @@
       "subdivisions": 1919,
       "revoked_articles": 182,
       "vetoed_articles": 2,
-      "faults": 38,
+      "faults": 39,
       "proved_faults": 9
     },
     {
@@ -149,7 +149,7 @@
       "subdivisions": 203,
       "revoked_articles": 13,
       "vetoed_articles": 0,
-      "faults": 8,
+      "faults": 9,
       "proved_faults": 6
     },
     {
@@ -365,8 +365,8 @@
   ],
   "provenance": {
     "by_category": {
-      "original": 80,
-      "reforma": 113,
+      "original": 81,
+      "reforma": 114,
       "stf": 2
     },
     "proved_by_category": {
@@ -569,7 +569,7 @@
       },
       {
         "decade": "1960s",
-        "faults": 17
+        "faults": 18
       },
       {
         "decade": "1970s",
@@ -589,7 +589,7 @@
       },
       {
         "decade": "2010s",
-        "faults": 25
+        "faults": 26
       },
       {
         "decade": "2020s",
@@ -1058,9 +1058,9 @@
         "act_id": "dl-1943-5452",
         "short_name": "CLT",
         "valid_refs": 236,
-        "broken_refs": 8,
-        "total_refs": 244,
-        "broken_rate_pct": 3.28
+        "broken_refs": 9,
+        "total_refs": 245,
+        "broken_rate_pct": 3.67
       },
       {
         "act_id": "lei-1995-9099",
@@ -1457,8 +1457,8 @@
       ]
     },
     "integrity": {
-      "fault_sites_valid": 195,
-      "fault_sites_total": 195,
+      "fault_sites_valid": 197,
+      "fault_sites_total": 197,
       "parens_exact_match": 3,
       "parens_total": 3,
       "struck_revoked_stubs_preserved": 118
@@ -1466,34 +1466,34 @@
   },
   "rules": {
     "rule_modules": 30,
-    "covered_articles": 896,
-    "total_norms": 2731,
+    "covered_articles": 1138,
+    "total_norms": 3646,
     "by_kind": {
-      "sancao": 550,
-      "procedimento": 520,
-      "definicao": 371,
-      "proibicao": 347,
-      "competencia": 310,
-      "direito": 209,
-      "dever": 194,
-      "permissao": 100,
-      "isencao": 76,
-      "outro": 36,
-      "revogacao": 15,
-      "vigencia": 2,
-      "finalidade": 1
+      "procedimento": 900,
+      "sancao": 612,
+      "definicao": 481,
+      "proibicao": 409,
+      "competencia": 354,
+      "dever": 299,
+      "direito": 243,
+      "permissao": 131,
+      "isencao": 111,
+      "outro": 77,
+      "revogacao": 17,
+      "finalidade": 9,
+      "vigencia": 3
     }
   },
   "phase3": {
     "enabled": true,
-    "pass1_articles_read": 86,
-    "pass2_total_checked": 157,
-    "pass2_confirmed": 41,
-    "screened_accepted": 16,
+    "pass1_articles_read": 386,
+    "pass2_total_checked": 620,
+    "pass2_confirmed": 43,
+    "screened_accepted": 18,
     "screening_stats": {
-      "confirmed_in": 41,
-      "accepted": 16,
-      "dropped_unconfirmed": 116,
+      "confirmed_in": 43,
+      "accepted": 18,
+      "dropped_unconfirmed": 577,
       "dropped_missing_site": 0,
       "dropped_inactive": 0,
       "dropped_quote_mismatch": 2,

@@ -69,47 +69,43 @@ ALLOWED_SEMANTIC_FAULT_KINDS = frozenset(
 )
 
 PASS1_SYSTEM_PROMPT = """Você é um jurista formal especialista em legislação federal brasileira (LC 95/1998), seguindo estritamente o rigor da auditoria Lexifina.
-Analise o texto oficial de um artigo vigente e produza um JSON estrito com duas chaves:
-1. "norms": lista concisa (máximo 8 por artigo) das principais normas jurídicas (Hohfeld) declaradas no artigo e subdivisões vigentes.
-   Cada item deve ter:
-   - "sub_path": string ("" para caput, ou exatamente o caminho entre colchetes, ex: "p-1", "I", "p-2/II/a")
-   - "kind": um dentre ["dever","proibicao","permissao","competencia","direito","isencao","definicao","sancao","vigencia","revogacao","procedimento","finalidade","outro"]
-   - "sujeito": string curta com o destinatário/sujeito da norma
-   - "condicao": string curta com a condição de incidência (ou "" se incondicional)
-   - "citacao": trecho LITERAL curto (20 a 140 chars) copiado EXATAMENTE do texto fornecido
-2. "candidates": lista de POSSÍVEIS erros lógicos, semânticos ou redacionais REAIS (retorne [] na imensa maioria dos artigos — exija padrão altíssimo!).
-   IGNORE COMPLETAMENTE:
-   - remissões a artigos externos ou revogados/vetados (já verificados por outro motor formal);
-   - moedas antigas (cruzeiros/cruzados), notas editoriais do Planalto entre parênteses ("Incluído pela Lei...", "Redação dada pela...");
-   - escolhas políticas do legislador, lacunas regulamentares ("nos termos da lei") ou divergências doutrinárias.
-   Sinalize APENAS defeitos literais objetivos e verificáveis DENTRO DO TEXTO FORNECIDO:
-   - "valorDivergente" (números/prazos/percentuais/frações/extenso literalmente incompatíveis no mesmo artigo)
-   - "contradicao" (duas regras no mesmo artigo que obrigam e proíbem a mesma conduta sem ressalva/exceção)
+Sua tarefa PRINCIPAL é encontrar erros LÓGICOS, NUMÉRICOS, SEMÂNTICOS ou REDAÇÃO QUEBRADA dentro do artigo vigente fornecido.
+Responda APENAS com JSON válido contendo exatamente duas chaves:
+1. "norms": lista curta (MÁXIMO 3 normas principais do artigo — seja conciso para nunca truncar o JSON!).
+   Cada item: {"sub_path": ""|"p-1"|"I"|..., "kind": "dever|proibicao|permissao|competencia|direito|isencao|definicao|sancao|vigencia|revogacao|procedimento|finalidade|outro", "sujeito": "...", "condicao": "...", "citacao": "trecho literal curto (20-120 chars)"}
+2. "candidates": lista de POSSÍVEIS erros LÓGICOS/NUMÉRICOS/SEMÂNTICOS reais (retorne [] na grande maioria dos artigos!).
+   NUNCA reporte (falsos positivos proibidos):
+   - regras válidas da LC 95/1998 (artigos e parágrafos >= 10 usam cardinal sem 'º', como '§ 10'; 'incisos do caput' é correto; '°' vs 'º' ou espaço após 'a)' não é erro);
+   - exceções explícitas entre caput e parágrafos ('salvo', 'exceto', 'ressalvado');
+   - prazos ou regras distintos para sujeitos/fases diferentes (ex.: prazo em dobro para Fazenda Pública);
+   - notas editoriais do Planalto entre parênteses ('Incluído pela Lei...', 'Redação dada pela...', 'Vide...') ou títulos/rubricas de seção;
+   - alegações sobre conteúdo de OUTRAS leis ou artigos não transcritos no prompt;
+   - moedas antigas (cruzeiros/cruzados) ou escolhas políticas do legislador.
+   PRIORIZE defeitos lógicos e numéricos objetivos DENTRO DO TEXTO FORNECIDO:
+   - "valorDivergente" (números/prazos/percentuais/frações que não fecham ou se contradizem, algarismo vs. extenso divergente, ou omissão interna de hipótese listada no mesmo parágrafo)
+   - "contradicao" (duas regras no mesmo artigo que obrigam e proíbem a mesma conduta sem exceção/ressalva)
    - "condicaoImpossivel" (condição vazia ou matematicamente/logicamente impossível de satisfazer)
-   - "definicaoCircular" (definição que se apoia circularmente no próprio termo definido)
-   - "definicaoConflitante" (duas definições incompatíveis do mesmo termo no mesmo artigo)
-   - "regraInvertida" (regra redigida com operador/palavra trocada ou negação invertida que inverte literalmente o sentido)
-   - "palavraFaltante" (palavra obviamente perdida que torna a frase gramaticalmente quebrada ou sem sentido)
-   - "palavraRepetida" (palavra duplicada por deslize tipográfico no texto legal)
-   - "remissaoErrada" (referência interna impossível ou sem antecedente, ex: "no inciso anterior" no inciso I, ou "no parágrafo seguinte" sem parágrafo seguinte)
-   - "autorreferencia" (dispositivo que remete circularmente a si mesmo sem conteúdo normativo)
-   Cada candidato deve ter:
-   - "sub_path": string exata do dispositivo
-   - "kind": um dos tipos acima
-   - "words": trecho LITERAL (20 a 220 chars) copiado CARACTERE POR CARACTERE do texto fornecido que evidencia o erro
-   - "reason": explicação técnica objetiva em português (máximo 2 frases)
+   - "definicaoCircular" (definição que reutiliza circularmente o próprio termo definido)
+   - "definicaoConflitante" (duas definições incompatíveis do mesmo termo dentro do artigo)
+   - "regraInvertida" (regra redigida com negação/operador invertido que inverte o sentido normativo)
+   - "remissaoErrada" (referência interna impossível no próprio artigo, ex.: remete a parágrafo marcado REVOGADO/VETADO no texto fornecido, 'inciso anterior' no inciso I, ou grafia corrompida como '§§ lo')
+   - "autorreferencia" (dispositivo que remete circularmente a si mesmo sem conteúdo)
+   - "palavraFaltante" (palavra/letra claramente perdida que corrompe o texto legal, ex.: 'auisténcia', 'ode cujus', 's impugnações')
+   - "palavraRepetida" (palavra literalmente repetida em sequência, ex.: 'de de')
+   Cada candidato: {"sub_path": "caminho exato", "kind": "tipo acima", "words": "trecho LITERAL (20-200 chars) copiado CARACTERE POR CARACTERE", "reason": "explicação técnica objetiva (máx. 2 frases)"}
 
-NÃO invente texto. Retorne APENAS JSON válido."""
+Retorne APENAS JSON válido."""
 
 PASS2_SYSTEM_PROMPT = """Você é um auditor jurídico independente e extremamente cético (segunda leitura adversarial, padrão Lexifina).
 Você recebe o texto oficial integral de um artigo brasileiro vigente e UMA alegação pontual de erro lógico/semântico.
-Seu trabalho é TENTAR REFUTAR a alegação — presuma que o texto está CORRETO até prova literal em contrário:
+Presuma que a lei está CORRETA e tente REFUTAR a alegação:
 - Rejeite ("confirmed": false) se:
-  (a) o texto fizer sentido numa leitura jurídica sistemática razoável;
-  (b) houver exceção, ressalva ou distinção de hipóteses entre caput, parágrafos e incisos;
-  (c) for escolha política do legislador, remissão a outra lei não fornecida, moeda antiga, ou nota editorial "(Redação dada pela Lei...)";
-  (d) a citação literal não demonstrar erro real no texto oficial.
-- Confirme ("confirmed": true) SOMENTE se as palavras literais do artigo realmente contiverem contradição lógica direta, números incompatíveis, condição vazia/impossível, definição circular, referência interna sem antecedente ou deslize redacional inequívoco.
+  (a) fizer sentido numa leitura jurídica sistemática razoável;
+  (b) houver exceção/ressalva ('salvo', 'exceto') ou distinção de sujeitos/fases entre caput, parágrafos e incisos;
+  (c) for regra válida da LC 95/1998 ('§ 10' sem 'º', 'incisos do caput'), variação tipográfica menor ('°' vs 'º', espaço após parêntese) ou nota editorial '(Incluído/Redação dada/Vide...)';
+  (d) depender de supor o conteúdo de OUTRO artigo ou OUTRA lei que não foi transcrito no prompt;
+  (e) for título/rubrica de artigo ou seção subsequente colado ao fim do texto (artefato de parser), ou escolha política do legislador.
+- Confirme ("confirmed": true) SOMENTE se as palavras literais transcritas contiverem contradição lógica direta, números/somas incompatíveis, condição vazia/impossível, omissão interna objetiva, definição circular, remissão a parágrafo expressamente marcado REVOGADO/VETADO no texto acima ou corrupção literal inequívoca.
 
 Responda APENAS com JSON válido:
 {
@@ -413,7 +409,7 @@ async def run_phase3_double_reading(
                 if r is not None:
                     readings.append(r)
 
-        # 2. Pass 2: independent adversarial confirmation on every unconfirmed candidate
+        # 2. Pass 2: deterministic pre-filter + optional fast thinking gate + cross-family adversarial judge
         pending_candidates = [
             cand
             for reading in readings
@@ -421,10 +417,51 @@ async def run_phase3_double_reading(
             if cand.candidate_id not in done_p2_ids
         ]
 
+        p2_completed = 0
+        p2_gate_confirmed = 0
+        p2_final_confirmed = 0
+        use_gate = bool(cfg.model_pass2_gate and cfg.model_pass2_gate != cfg.model_pass2)
+
+        def _deterministic_prefilter_reason(cand: CandidateLogicFault) -> str | None:
+            from brlaw.parser.lc95 import PARENTHETICAL_NOTE_RE
+            from brlaw.semantic.screen_logic import (
+                ARTIFACT_REASON_RE,
+                MIN_VERIFIED_QUOTE_CHARS,
+                REPEATED_WORD_RE,
+                normalize_for_quote_match,
+            )
+
+            stripped_quote = normalize_for_quote_match(PARENTHETICAL_NOTE_RE.sub(" ", cand.words))
+            if len(stripped_quote) < MIN_VERIFIED_QUOTE_CHARS or ARTIFACT_REASON_RE.search(cand.reason):
+                return "Prefiltro determinístico: nota editorial, artefato de título ou citação curta."
+            if cand.kind == FaultKind.PALAVRA_REPETIDA.value and not REPEATED_WORD_RE.search(stripped_quote):
+                return "Prefiltro determinístico: ausência de palavra consecutiva repetida na citação."
+            return None
+
         async def _run_one_p2(cand: CandidateLogicFault) -> Pass2Confirmation | None:
+            nonlocal p2_completed, p2_gate_confirmed, p2_final_confirmed
             pair = art_lookup.get((cand.act_id, cand.art_num))
             if pair is None:
                 return None
+
+            pre_reason = _deterministic_prefilter_reason(cand)
+            if pre_reason is not None and client is None:
+                conf = Pass2Confirmation(
+                    candidate_id=cand.candidate_id,
+                    act_id=cand.act_id,
+                    art_num=cand.art_num,
+                    sub_path=cand.sub_path,
+                    kind=cand.kind,
+                    confirmed=False,
+                    words=cand.words[:300],
+                    reason=pre_reason,
+                    model_pass1=cand.model_pass1,
+                    model_pass2="deterministic-prefilter",
+                )
+                await _append_jsonl(pass2_path, asdict(conf), p2_lock)
+                p2_completed += 1
+                return conf
+
             doc, article = pair
             article_text = format_article_for_llm(doc, article)
             user_prompt = (
@@ -435,6 +472,53 @@ async def run_phase3_double_reading(
                 f"- Trecho apontado: {cand.words}\n"
                 f"- Alegação: {cand.reason}\n"
             )
+
+            # Stage 2a: fast high-accuracy reasoning gate before slower cross-family judge
+            if use_gate:
+                try:
+                    gate_raw = await client_p2.chat_json(
+                        model=cfg.model_pass2_gate,
+                        system_prompt=PASS2_SYSTEM_PROMPT,
+                        user_prompt=user_prompt,
+                    )
+                except Exception as exc:
+                    logger.error(
+                        "Pass 2a gate failed for candidate %s (%s:%s): %s",
+                        cand.candidate_id,
+                        cand.act_id,
+                        cand.art_num,
+                        exc,
+                        exc_info=True,
+                    )
+                    return None
+
+                if not bool(gate_raw.get("confirmed", False)):
+                    conf = Pass2Confirmation(
+                        candidate_id=cand.candidate_id,
+                        act_id=cand.act_id,
+                        art_num=cand.art_num,
+                        sub_path=cand.sub_path,
+                        kind=cand.kind,
+                        confirmed=False,
+                        words=" ".join(str(gate_raw.get("words") or cand.words).split()).strip()[:300],
+                        reason=" ".join(str(gate_raw.get("reason") or cand.reason).split()).strip()[:360],
+                        model_pass1=cand.model_pass1,
+                        model_pass2=cfg.model_pass2_gate,
+                    )
+                    await _append_jsonl(pass2_path, asdict(conf), p2_lock)
+                    p2_completed += 1
+                    if p2_completed % PROGRESS_LOG_EVERY == 0 or p2_completed == len(pending_candidates):
+                        logger.info(
+                            "Pass 2 progress: %d/%d completed (gate_pass=%d, final_confirmed=%d)",
+                            p2_completed,
+                            len(pending_candidates),
+                            p2_gate_confirmed,
+                            p2_final_confirmed,
+                        )
+                    return conf
+                p2_gate_confirmed += 1
+
+            # Stage 2b (or direct Pass 2): independent cross-family adversarial confirmation
             try:
                 raw = await client_p2.chat_json(
                     model=cfg.model_pass2,
@@ -452,25 +536,38 @@ async def run_phase3_double_reading(
                 )
                 return None
 
+            is_confirmed = bool(raw.get("confirmed", False))
+            if is_confirmed:
+                p2_final_confirmed += 1
             conf = Pass2Confirmation(
                 candidate_id=cand.candidate_id,
                 act_id=cand.act_id,
                 art_num=cand.art_num,
                 sub_path=cand.sub_path,
                 kind=cand.kind,
-                confirmed=bool(raw.get("confirmed", False)),
+                confirmed=is_confirmed,
                 words=" ".join(str(raw.get("words") or cand.words).split()).strip()[:300],
                 reason=" ".join(str(raw.get("reason") or cand.reason).split()).strip()[:360],
                 model_pass1=cand.model_pass1,
                 model_pass2=cfg.model_pass2,
             )
             await _append_jsonl(pass2_path, asdict(conf), p2_lock)
+            p2_completed += 1
+            if p2_completed % PROGRESS_LOG_EVERY == 0 or p2_completed == len(pending_candidates):
+                logger.info(
+                    "Pass 2 progress: %d/%d completed (gate_pass=%d, final_confirmed=%d)",
+                    p2_completed,
+                    len(pending_candidates),
+                    p2_gate_confirmed,
+                    p2_final_confirmed,
+                )
             return conf
 
         if pending_candidates:
             logger.info(
-                "Phase 3 Pass 2: confirming %d candidates adversarially with model=%s",
+                "Phase 3 Pass 2: confirming %d candidates adversarially (gate=%s -> final=%s)",
                 len(pending_candidates),
+                cfg.model_pass2_gate or "none",
                 cfg.model_pass2,
             )
             p2_results = await asyncio.gather(*(_run_one_p2(c) for c in pending_candidates))
