@@ -3,8 +3,8 @@
 $repoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $repoRoot
 
-$leanFiles = Get-ChildItem -Path @("BrLaw", "PlLint") -Filter "*.lean" -Recurse -ErrorAction SilentlyContinue
-$rootFiles = Get-ChildItem -Path @("BrLaw.lean", "PlLint.lean") -ErrorAction SilentlyContinue
+$leanFiles = Get-ChildItem -Path @("BrLaw", "PlLint", "ClausulasPetreas") -Filter "*.lean" -Recurse -ErrorAction SilentlyContinue
+$rootFiles = Get-ChildItem -Path @("BrLaw.lean", "PlLint.lean", "ClausulasPetreas.lean") -ErrorAction SilentlyContinue
 $allFiles = @($leanFiles) + @($rootFiles)
 
 $forbiddenPattern = '\bsorry\b|sorryAx|\badmit\b|native_decide|Lean\.ofReduceBool|Lean\.trustCompiler|debug\.skipKernelTC|^\s*(?:(?:private|protected|noncomputable|unsafe)\s+)*axiom\s|^\s*unsafe\s+|^\s*opaque\s+|implemented_by|@\[extern|@\[csimp'
@@ -28,7 +28,7 @@ Write-Host "OK: zero forbidden constructs across $($allFiles.Count) Lean files."
 $imports = New-Object System.Collections.Generic.List[string]
 $prints = New-Object System.Collections.Generic.List[string]
 
-foreach ($file in $leanFiles) {
+foreach ($file in $allFiles) {
     $rel = $file.FullName.Substring($repoRoot.Length + 1)
     $mod = ($rel -replace '\\', '.') -replace '\.lean$', ''
     $lines = Get-Content -Path $file.FullName -Encoding UTF8
@@ -48,7 +48,7 @@ foreach ($file in $leanFiles) {
             } elseif ($curNs.EndsWith(".$ended")) {
                 $curNs = $curNs.Substring(0, $curNs.Length - $ended.Length - 1)
             }
-        } elseif ($line -match '^\s*theorem\s+([A-Za-z0-9_]+)') {
+        } elseif ($line -match '^\s*theorem\s+([A-Za-z0-9_\.]+)') {
             $thmName = $Matches[1]
             $fullName = if ($curNs -ne "") { "$curNs.$thmName" } else { $thmName }
             $prints.Add("#print axioms $fullName")
@@ -83,25 +83,27 @@ $allowedAxioms = @("propext", "Classical.choice", "Quot.sound")
 $badLines = @()
 $checkedCount = 0
 
-foreach ($rawLine in $output) {
-    $line = [string]$rawLine
-    if ($line -match "depends on axioms:\s*\[([^\]]*)\]") {
-        $checkedCount++
-        $axioms = $Matches[1].Split(",") | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" }
-        foreach ($ax in $axioms) {
-            if ($allowedAxioms -notcontains $ax) {
-                $badLines += $line
-            }
+$joinedOutput = ($output | ForEach-Object { [string]$_ }) -join "`n"
+if ($joinedOutput -match "(?m)^.*error:.*$") {
+    $badLines += $Matches[0]
+}
+
+$dependsMatches = [regex]::Matches($joinedOutput, "depends on axioms:\s*\[([^\]]*)\]")
+foreach ($m in $dependsMatches) {
+    $checkedCount++
+    $axioms = $m.Groups[1].Value.Split(",") | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" }
+    foreach ($ax in $axioms) {
+        if ($allowedAxioms -notcontains $ax) {
+            $badLines += $m.Value
         }
-    } elseif ($line -match "does not depend on any axioms") {
-        $checkedCount++
-    } elseif ($line -match "error:") {
-        $badLines += $line
     }
 }
 
-if ($checkedCount -eq 0) {
-    Write-Error "FAIL: axiom audit checked 0 declarations."
+$noAxiomMatches = [regex]::Matches($joinedOutput, "does not depend on any axioms")
+$checkedCount += $noAxiomMatches.Count
+
+if ($checkedCount -ne $prints.Count) {
+    Write-Error "FAIL: expected $($prints.Count) audited declarations, parsed $checkedCount."
     exit 1
 }
 
@@ -111,4 +113,4 @@ if ($badLines.Count -gt 0) {
     exit 1
 }
 
-Write-Host "OK: audited ALL $checkedCount Lean theorems and index proofs — 100% clean (only standard axioms)."
+Write-Host "OK: audited ALL $checkedCount/$($prints.Count) Lean theorems and index proofs — 100% clean (only standard axioms)."

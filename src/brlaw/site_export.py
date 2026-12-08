@@ -48,8 +48,12 @@ async def _read_lean_version() -> str:
 
 async def _count_lean_files_and_theorems() -> tuple[int, int]:
     def _scan() -> tuple[int, int]:
-        files = list((REPO_ROOT / "BrLaw").rglob("*.lean")) + list((REPO_ROOT / "PlLint").rglob("*.lean"))
-        for root_file in (REPO_ROOT / "BrLaw.lean", REPO_ROOT / "PlLint.lean"):
+        files = (
+            list((REPO_ROOT / "BrLaw").rglob("*.lean"))
+            + list((REPO_ROOT / "PlLint").rglob("*.lean"))
+            + list((REPO_ROOT / "ClausulasPetreas").rglob("*.lean"))
+        )
+        for root_file in (REPO_ROOT / "BrLaw.lean", REPO_ROOT / "PlLint.lean", REPO_ROOT / "ClausulasPetreas.lean"):
             if root_file.exists():
                 files.append(root_file)
         theorems = 0

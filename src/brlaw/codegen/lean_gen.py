@@ -199,6 +199,7 @@ async def generate_lean_project(
     await _write_text(REPO_ROOT / "BrLaw" / "Faults.lean", faults_umbrella)
 
     # 4. Update BrLaw.lean root
+    rules_import = ["import BrLaw.Rules"] if (REPO_ROOT / "BrLaw" / "Rules.lean").exists() else []
     root_code = "\n".join(
         [
             "import BrLaw.Kernel.Basic",
@@ -209,6 +210,7 @@ async def generate_lean_project(
             "import BrLaw.Acts",
             "import BrLaw.Refs",
             "import BrLaw.Faults",
+            *rules_import,
             "",
         ]
     )
@@ -492,6 +494,9 @@ def _render_evidence_expr(
             p["dst_act_id"], p["dst_art_num"], p["dst_sub_path"], corpus_lookup, module_by_act
         )
         return f".sobreposicao {other_loc} {lean_escape_str(p['termo'])} {lean_escape_str(p['motivo'])}"
+
+    if ev == "leituraDupla":
+        return f".leituraDupla {lean_escape_str(p['citacao'])} {lean_escape_str(p['motivo'])}"
 
     if ev == "inconstitucionalSTF":
         loc_expr = format_loc_expr(

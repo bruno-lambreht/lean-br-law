@@ -5,11 +5,16 @@ import csv
 import io
 import json
 import logging
+import sqlite3
 from collections import Counter
 from dataclasses import asdict
 from pathlib import Path
 
 import aiofiles
+import openpyxl
+from openpyxl.styles import Font
+import pyarrow as pa
+import pyarrow.parquet as pq
 
 from brlaw.config import REPO_ROOT, RESULTS_DIR
 from brlaw.models import ActDocument, FaultFamily, FaultRecord, ResolvedRef, Status
@@ -18,6 +23,30 @@ logger = logging.getLogger(__name__)
 
 CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
 SAMPLE_PROVED_REPORT_LIMIT = 50
+XLSX_MAX_CELL_LEN = 32_000
+
+EXPORT_COLUMNS: tuple[str, ...] = (
+    "fault_id",
+    "act_id",
+    "short_name",
+    "art_num",
+    "sub_path",
+    "family",
+    "kind",
+    "basis",
+    "evidence_kind",
+    "proved_in_lean",
+    "target_citation",
+    "target_id",
+    "origin_category",
+    "origin_law",
+    "origin_year",
+    "lean_file",
+    "lean_decl",
+    "note",
+    "words",
+    "source_url",
+)
 
 
 def safe_csv_cell(value: object) -> str:
@@ -28,6 +57,32 @@ def safe_csv_cell(value: object) -> str:
     return text
 
 
+def _fault_row_dict(corpus: dict[str, ActDocument], f: FaultRecord) -> dict[str, object]:
+    short = corpus[f.act_id].short_name if f.act_id in corpus else f.act_id
+    return {
+        "fault_id": f.fault_id,
+        "act_id": f.act_id,
+        "short_name": short,
+        "art_num": f.art_num,
+        "sub_path": f.sub_path,
+        "family": f.family,
+        "kind": f.kind.value,
+        "basis": f.basis,
+        "evidence_kind": f.evidence_kind,
+        "proved_in_lean": bool(f.proved_in_lean),
+        "target_citation": f.target_citation,
+        "target_id": f.target_id,
+        "origin_category": f.origin_category,
+        "origin_law": f.origin_law,
+        "origin_year": f.origin_year,
+        "lean_file": f.lean_file,
+        "lean_decl": f.lean_decl,
+        "note": f.note,
+        "words": f.words,
+        "source_url": f.source_url,
+    }
+
+
 async def export_reports(
     corpus: dict[str, ActDocument],
     valid_refs: list[ResolvedRef],
@@ -36,6 +91,8 @@ async def export_reports(
     provenance_summary: dict[str, object] | None = None,
     definitions_summary: dict[str, object] | None = None,
     graph_metrics: dict[str, object] | None = None,
+    rules_summary: dict[str, object] | None = None,
+    phase3_summary: dict[str, object] | None = None,
 ) -> dict[str, Path]:
     by_family_dir = RESULTS_DIR / "by-family"
     await asyncio.to_thread(by_family_dir.mkdir, parents=True, exist_ok=True)
@@ -48,6 +105,8 @@ async def export_reports(
         provenance_summary=provenance_summary,
         definitions_summary=definitions_summary,
         graph_metrics=graph_metrics,
+        rules_summary=rules_summary,
+        phase3_summary=phase3_summary,
     )
     summary_path = RESULTS_DIR / "summary.json"
     faults_json_path = RESULTS_DIR / "faults.json"
@@ -55,6 +114,11 @@ async def export_reports(
     faults_csv_path = RESULTS_DIR / "faults.csv"
     proved_csv_path = RESULTS_DIR / "proved.csv"
     mechanical_csv_path = RESULTS_DIR / "mechanical.csv"
+    logical_csv_path = RESULTS_DIR / "logical.csv"
+    logical_jsonl_path = RESULTS_DIR / "logical.jsonl"
+    sqlite_path = RESULTS_DIR / "faults.sqlite"
+    xlsx_path = RESULTS_DIR / "faults.xlsx"
+    parquet_path = RESULTS_DIR / "faults.parquet"
     schema_md_path = RESULTS_DIR / "SCHEMA.md"
     report_md_path = RESULTS_DIR / "REPORT.md"
     root_report_path = REPO_ROOT / "REPORT.md"
@@ -62,6 +126,9 @@ async def export_reports(
 
     proved_faults = [f for f in faults if f.proved_in_lean]
     mechanical_faults = [f for f in faults if not f.proved_in_lean]
+    logical_faults = [
+        f for f in faults if f.family == FaultFamily.LOGICA.value or f.basis == "second_read"
+    ]
 
     await _write_text(summary_path, json.dumps(summary, ensure_ascii=False, indent=2))
     await _write_text(
@@ -75,10 +142,21 @@ async def export_reports(
     await _write_text(faults_csv_path, _render_csv(corpus, faults))
     await _write_text(proved_csv_path, _render_csv(corpus, proved_faults))
     await _write_text(mechanical_csv_path, _render_csv(corpus, mechanical_faults))
+    await _write_text(logical_csv_path, _render_csv(corpus, logical_faults))
+    await _write_text(
+        logical_jsonl_path,
+        "\n".join(json.dumps(asdict(f), ensure_ascii=False) for f in logical_faults)
+        + ("\n" if logical_faults else ""),
+    )
 
     for family in FaultFamily:
         fam_faults = [f for f in faults if f.family == family.value]
         await _write_text(by_family_dir / f"{family.value}.csv", _render_csv(corpus, fam_faults))
+
+    rows = [_fault_row_dict(corpus, f) for f in faults]
+    await asyncio.to_thread(_export_sqlite, sqlite_path, rows, summary)
+    await asyncio.to_thread(_export_xlsx, xlsx_path, rows, summary)
+    await asyncio.to_thread(_export_parquet, parquet_path, rows)
 
     report_md = _render_markdown_report(corpus, summary, faults)
     await _write_text(report_md_path, report_md)
@@ -86,7 +164,7 @@ async def export_reports(
     await _write_text(schema_md_path, _render_schema_md())
     await _write_text(reproduce_md_path, _render_reproduce_md())
 
-    logger.info("Exported multi-format audit reports into %s", RESULTS_DIR)
+    logger.info("Exported multi-format audit reports (CSV, JSONL, SQLite, XLSX, Parquet) into %s", RESULTS_DIR)
     return {
         "summary": summary_path,
         "faults_json": faults_json_path,
@@ -94,9 +172,217 @@ async def export_reports(
         "faults_csv": faults_csv_path,
         "proved_csv": proved_csv_path,
         "mechanical_csv": mechanical_csv_path,
+        "logical_csv": logical_csv_path,
+        "sqlite": sqlite_path,
+        "xlsx": xlsx_path,
+        "parquet": parquet_path,
         "schema_md": schema_md_path,
         "report_md": report_md_path,
     }
+
+
+def _export_sqlite(path: Path, rows: list[dict[str, object]], summary: dict[str, object]) -> None:
+    try:
+        if path.exists():
+            path.unlink()
+        conn = sqlite3.connect(str(path))
+        try:
+            cur = conn.cursor()
+            cur.execute(
+                """
+                CREATE TABLE faults (
+                    fault_id TEXT PRIMARY KEY,
+                    act_id TEXT NOT NULL,
+                    short_name TEXT NOT NULL,
+                    art_num TEXT NOT NULL,
+                    sub_path TEXT NOT NULL,
+                    family TEXT NOT NULL,
+                    kind TEXT NOT NULL,
+                    basis TEXT NOT NULL,
+                    evidence_kind TEXT NOT NULL,
+                    proved_in_lean INTEGER NOT NULL,
+                    target_citation TEXT,
+                    target_id TEXT,
+                    origin_category TEXT,
+                    origin_law TEXT,
+                    origin_year INTEGER,
+                    lean_file TEXT,
+                    lean_decl TEXT,
+                    note TEXT,
+                    words TEXT,
+                    source_url TEXT
+                )
+                """
+            )
+            cur.execute("CREATE INDEX idx_faults_act ON faults(act_id)")
+            cur.execute("CREATE INDEX idx_faults_family ON faults(family)")
+            cur.execute("CREATE INDEX idx_faults_kind ON faults(kind)")
+            cur.execute("CREATE INDEX idx_faults_proved ON faults(proved_in_lean)")
+
+            cur.executemany(
+                f"INSERT INTO faults ({', '.join(EXPORT_COLUMNS)}) VALUES ({', '.join('?' for _ in EXPORT_COLUMNS)})",
+                [
+                    tuple(
+                        int(r[col]) if col == "proved_in_lean" else r[col]
+                        for col in EXPORT_COLUMNS
+                    )
+                    for r in rows
+                ],
+            )
+
+            cur.execute(
+                """
+                CREATE TABLE per_act (
+                    act_id TEXT PRIMARY KEY,
+                    short_name TEXT NOT NULL,
+                    articles INTEGER NOT NULL,
+                    subdivisions INTEGER NOT NULL,
+                    revoked_articles INTEGER NOT NULL,
+                    vetoed_articles INTEGER NOT NULL,
+                    faults INTEGER NOT NULL,
+                    proved_faults INTEGER NOT NULL
+                )
+                """
+            )
+            per_act = summary.get("per_act") or []
+            cur.executemany(
+                "INSERT INTO per_act VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    (
+                        a["act_id"],
+                        a["short_name"],
+                        a["articles"],
+                        a["subdivisions"],
+                        a["revoked_articles"],
+                        a["vetoed_articles"],
+                        a["faults"],
+                        a["proved_faults"],
+                    )
+                    for a in per_act
+                ],
+            )
+
+            cur.execute("CREATE TABLE summary_meta (key TEXT PRIMARY KEY, json_value TEXT NOT NULL)")
+            for key in ("corpus", "references", "faults", "provenance", "definitions", "rules", "phase3"):
+                if key in summary:
+                    cur.execute(
+                        "INSERT INTO summary_meta VALUES (?, ?)",
+                        (key, json.dumps(summary[key], ensure_ascii=False)),
+                    )
+            conn.commit()
+        finally:
+            conn.close()
+    except (OSError, sqlite3.Error) as exc:
+        logger.error("Failed exporting SQLite database to %s: %s", path, exc, exc_info=True)
+        raise
+
+
+def _export_xlsx(path: Path, rows: list[dict[str, object]], summary: dict[str, object]) -> None:
+    try:
+        wb = openpyxl.Workbook()
+        bold = Font(bold=True)
+
+        ws_sum = wb.active
+        ws_sum.title = "Resumo"
+        ws_sum.append(["Métrica", "Valor"])
+        for cell in ws_sum[1]:
+            cell.font = bold
+        corpus_info = summary["corpus"]
+        refs_info = summary["references"]
+        faults_info = summary["faults"]
+        summary_pairs = [
+            ("Atos analisados", corpus_info["acts"]),
+            ("Artigos modelados", corpus_info["articles"]),
+            ("Subdivisões modeladas", corpus_info["subdivisions"]),
+            ("Dispositivos totais", corpus_info["provisions_total"]),
+            ("Remissões íntegras provadas (Ref.ok)", refs_info["valid_live_proved"]),
+            ("Falhas totais", faults_info["total"]),
+            ("Falhas provadas em Lean 4", faults_info["proved_in_lean"]),
+            ("Falhas mecânicas / definições / STF / LLM", faults_info["mechanical_or_recorded"]),
+        ]
+        if isinstance(summary.get("rules"), dict):
+            summary_pairs.append(("Normas Hohfeldianas em BrLaw.Rules", summary["rules"].get("total_norms", 0)))
+        for k, v in summary_pairs:
+            ws_sum.append([k, v])
+
+        def _fill_fault_sheet(title: str, subset: list[dict[str, object]]) -> None:
+            ws = wb.create_sheet(title=title)
+            ws.append(list(EXPORT_COLUMNS))
+            for cell in ws[1]:
+                cell.font = bold
+            for r in subset:
+                ws.append(
+                    [
+                        r[col]
+                        if isinstance(r[col], (bool, int)) or r[col] is None
+                        else safe_csv_cell(r[col])[:XLSX_MAX_CELL_LEN]
+                        for col in EXPORT_COLUMNS
+                    ]
+                )
+
+        _fill_fault_sheet("Todas as Falhas", rows)
+        _fill_fault_sheet("Provadas Lean", [r for r in rows if r["proved_in_lean"]])
+        _fill_fault_sheet(
+            "Logicas e Definicoes",
+            [r for r in rows if r["family"] == FaultFamily.LOGICA.value or r["basis"] == "second_read"],
+        )
+
+        ws_act = wb.create_sheet(title="Por Ato")
+        ws_act.append(["act_id", "short_name", "articles", "subdivisions", "revoked", "vetoed", "faults", "proved_faults"])
+        for cell in ws_act[1]:
+            cell.font = bold
+        for a in summary.get("per_act") or []:
+            ws_act.append(
+                [
+                    a["act_id"],
+                    safe_csv_cell(a["short_name"]),
+                    a["articles"],
+                    a["subdivisions"],
+                    a["revoked_articles"],
+                    a["vetoed_articles"],
+                    a["faults"],
+                    a["proved_faults"],
+                ]
+            )
+
+        wb.save(str(path))
+    except OSError as exc:
+        logger.error("Failed exporting XLSX workbook to %s: %s", path, exc, exc_info=True)
+        raise
+
+
+def _export_parquet(path: Path, rows: list[dict[str, object]]) -> None:
+    try:
+        schema = pa.schema(
+            [
+                ("fault_id", pa.string()),
+                ("act_id", pa.string()),
+                ("short_name", pa.string()),
+                ("art_num", pa.string()),
+                ("sub_path", pa.string()),
+                ("family", pa.string()),
+                ("kind", pa.string()),
+                ("basis", pa.string()),
+                ("evidence_kind", pa.string()),
+                ("proved_in_lean", pa.bool_()),
+                ("target_citation", pa.string()),
+                ("target_id", pa.string()),
+                ("origin_category", pa.string()),
+                ("origin_law", pa.string()),
+                ("origin_year", pa.int64()),
+                ("lean_file", pa.string()),
+                ("lean_decl", pa.string()),
+                ("note", pa.string()),
+                ("words", pa.string()),
+                ("source_url", pa.string()),
+            ]
+        )
+        arrays = {col: [r[col] for r in rows] for col in EXPORT_COLUMNS}
+        table = pa.table(arrays, schema=schema)
+        pq.write_table(table, str(path), compression="snappy")
+    except (OSError, pa.ArrowException) as exc:
+        logger.error("Failed exporting Parquet table to %s: %s", path, exc, exc_info=True)
+        raise
 
 
 def build_summary(
@@ -107,6 +393,8 @@ def build_summary(
     provenance_summary: dict[str, object] | None = None,
     definitions_summary: dict[str, object] | None = None,
     graph_metrics: dict[str, object] | None = None,
+    rules_summary: dict[str, object] | None = None,
+    phase3_summary: dict[str, object] | None = None,
 ) -> dict[str, object]:
     total_articles = sum(len(doc.articles) for doc in corpus.values())
     vigente_articles = sum(
@@ -175,60 +463,25 @@ def build_summary(
         result["definitions"] = definitions_summary
     if graph_metrics is not None:
         result["graph_metrics"] = graph_metrics
+    if rules_summary is not None:
+        result["rules"] = rules_summary
+    if phase3_summary is not None:
+        result["phase3"] = phase3_summary
     return result
 
 
 def _render_csv(corpus: dict[str, ActDocument], faults: list[FaultRecord]) -> str:
     buf = io.StringIO()
     writer = csv.writer(buf)
-    writer.writerow(
-        [
-            "fault_id",
-            "act_id",
-            "short_name",
-            "art_num",
-            "sub_path",
-            "family",
-            "kind",
-            "basis",
-            "evidence_kind",
-            "proved_in_lean",
-            "target_citation",
-            "target_id",
-            "origin_category",
-            "origin_law",
-            "origin_year",
-            "lean_file",
-            "lean_decl",
-            "note",
-            "words",
-            "source_url",
-        ]
-    )
+    writer.writerow(list(EXPORT_COLUMNS))
     for f in faults:
-        short = corpus[f.act_id].short_name if f.act_id in corpus else f.act_id
+        row = _fault_row_dict(corpus, f)
         writer.writerow(
             [
-                safe_csv_cell(f.fault_id),
-                safe_csv_cell(f.act_id),
-                safe_csv_cell(short),
-                safe_csv_cell(f.art_num),
-                safe_csv_cell(f.sub_path),
-                safe_csv_cell(f.family),
-                safe_csv_cell(f.kind.value),
-                safe_csv_cell(f.basis),
-                safe_csv_cell(f.evidence_kind),
-                str(f.proved_in_lean).lower(),
-                safe_csv_cell(f.target_citation),
-                safe_csv_cell(f.target_id),
-                safe_csv_cell(f.origin_category),
-                safe_csv_cell(f.origin_law),
-                "" if f.origin_year is None else str(f.origin_year),
-                safe_csv_cell(f.lean_file),
-                safe_csv_cell(f.lean_decl),
-                safe_csv_cell(f.note),
-                safe_csv_cell(f.words),
-                safe_csv_cell(f.source_url),
+                str(row[col]).lower()
+                if col == "proved_in_lean"
+                else ("" if row[col] is None else safe_csv_cell(row[col]))
+                for col in EXPORT_COLUMNS
             ]
         )
     return buf.getvalue()
@@ -245,9 +498,10 @@ def _render_markdown_report(
     per_act = summary["per_act"]
     prov = summary.get("provenance")
     defs = summary.get("definitions")
+    rules = summary.get("rules")
 
     lines: list[str] = [
-        "# Relatório de Verificação Formal — `lean-br-law` (v2)",
+        "# Relatório de Verificação Formal — `lean-br-law` (v2 + Fase 3)",
         "",
         "## Resumo do Corpus",
         f"- **Atos analisados:** {corpus_info['acts']}",
@@ -255,13 +509,21 @@ def _render_markdown_report(
         f"- **Subdivisões (parágrafos, incisos, alíneas, itens):** {corpus_info['subdivisions']}",
         f"- **Dispositivos totais modelados em Lean 4:** {corpus_info['provisions_total']}",
         f"- **Remissões íntegras provadas em Lean (`Ref.ok`):** {refs_info['valid_live_proved']}",
-        f"- **Remissões externas fora do escopo Core-30 (ignoradas):** {refs_info['external_out_of_mvp_skipped']}",
-        f"- **Falhas detectadas:** {faults_info['total']} (**{faults_info['proved_in_lean']} provadas no kernel Lean 4**; {faults_info['mechanical_or_recorded']} mecânicas/definições/STF)",
-        "",
-        "## Falhas por Família (`Family`)",
-        "| Família | Quantidade |",
-        "|---|---:|",
+        f"- **Remissões externas fora do escopo (ignoradas):** {refs_info['external_out_of_mvp_skipped']}",
+        f"- **Falhas detectadas:** {faults_info['total']} (**{faults_info['proved_in_lean']} provadas no kernel Lean 4**; {faults_info['mechanical_or_recorded']} mecânicas/definições/STF/LLM)",
     ]
+    if isinstance(rules, dict):
+        lines.append(
+            f"- **Camada de Regras Hohfeldianas (`BrLaw.Rules`):** {rules.get('total_norms', 0)} normas verificadas (`Coverage.ok && Coverage.complete`) em {rules.get('covered_articles', 0)} artigos"
+        )
+    lines.extend(
+        [
+            "",
+            "## Falhas por Família (`Family`)",
+            "| Família | Quantidade |",
+            "|---|---:|",
+        ]
+    )
     for fam, count in faults_info["by_family"].items():
         lines.append(f"| `{fam}` | {count} |")
 
@@ -316,11 +578,13 @@ def _render_markdown_report(
     lines.extend(
         [
             "",
-            "## Mudanças v1 → v2 (Falsos positivos removidos e ganhos de precisão)",
+            "## Mudanças v1 → v2/Fase 3 (Paridade com `lexifina/lean-us-law`)",
             "- **Parênteses (`pontuacao`):** removidas anotações editoriais mal-fechadas do Planalto e listas inline `1)`/`1º)`; mantidos apenas desbalanceamentos reais do texto normativo.",
-            "- **Remissões quebradas (`remissaoInexistente`/`remissaoInativa`):** separador de sentenças imune a pontos de milhar (`Lei nº 8.069`), isolamento de blocos citados de alteração, preservação de dispositivos tachados revogados, expansão de faixas revogadas (`Arts. 187 a 196`) e extração de listas plurais (`arts. X, Y e Z`).",
-            "- **Numeração (`designacaoDuplicada`/`saltoNumeracao`):** correção de OCR romano do Planalto (`Il`→`II`), sufixos sem travessão (`I-A`), contagem apenas de duplicatas vigentes (`Art.countLive ≥ 2`) e respeito ao alfabeto pré-2009 (`j → l`).",
-            "- **Kernel Lean 4 e auditoria:** teoremas de correção (`Index.lacks_window_sound`, `Evidence.*_sound`), `Evidence.compatibleWith`, `Fault.countedBool`, verificação de 100% dos teoremas em `tools/audit.ps1` e suíte de 20 mutações adversariais (`tools/mutation_test.py`).",
+            "- **Remissões quebradas:** separador de sentenças imune a pontos de milhar (`Lei nº 8.069`), isolamento de blocos citados, preservação de dispositivos tachados revogados, expansão de faixas revogadas (`Arts. 187 a 196`) e listas plurais (`arts. X, Y e Z`).",
+            "- **Camada `BrLaw.Rules` (`Coverage.ok && Coverage.complete`):** normas Hohfeldianas tipadas verificadas no kernel do Lean 4.",
+            "- **Módulo constitucional `ClausulasPetreas/`:** formalização da Brecha de Gödel na CF/88 (Art. 60 §§ 1º, 2º e 4º — leitura literal vs. autoprotegida do STF).",
+            "- **Fase 3 (Leitura Dupla LLM OpenRouter/Ollama):** pipeline assíncrono resumível (Passo 1 + Passo 2 adversarial + `screen_logic.py` determinístico).",
+            "- **Exports multi-formato:** `faults.sqlite`, `faults.xlsx`, `faults.parquet`, `logical.csv`, `proved.csv`, `by-family/*.csv`.",
             "",
             f"## Amostra de Falhas Provadas em Lean 4 (primeiras {SAMPLE_PROVED_REPORT_LIMIT})",
             "| Ato | Dispositivo | Tipo | Evidência | Declaração Lean | Descrição |",
@@ -343,19 +607,22 @@ def _render_markdown_report(
 def _render_schema_md() -> str:
     return """# Esquema dos Arquivos de Resultados (`results/`)
 
-Todos os achados do `lean-br-law` são exportados em múltiplos formatos para auditoria independente:
+Todos os achados do `lean-br-law` são exportados nos mesmos formatos do `lexifina/lean-us-law`:
 
-- `results/faults.json` — lista completa em JSON com `evidence_payload` estruturado.
-- `results/faults.jsonl` — um achado JSON por linha (streaming / `jq` / DuckDB).
-- `results/faults.csv` — tabela completa (todas as falhas).
+- `results/faults.sqlite` — banco SQLite indexado (`faults`, `per_act`, `summary_meta`).
+- `results/faults.xlsx` — planilha Excel multi-aba (`Resumo`, `Todas as Falhas`, `Provadas Lean`, `Logicas e Definicoes`, `Por Ato`).
+- `results/faults.parquet` — formato colunar Apache Parquet (DuckDB / Polars / pandas).
+- `results/faults.json` e `results/faults.jsonl` — lista completa em JSON e JSON Lines.
+- `results/faults.csv` — tabela completa.
 - `results/proved.csv` — subconjunto **estritamente provado no kernel do Lean 4** (`proved_in_lean=true`).
-- `results/mechanical.csv` — subconjunto de checagens mecânicas determinísticas, definições e controle STF.
-- `results/by-family/<familia>.csv` — tabelas separadas por família (`referencia`, `numeracao`, `redacao`, `logica`, `obsolescencia`).
-- `results/summary.json` — agregados do corpus, proveniência, definições e métricas de grafo (ciclos Tarjan SCC).
+- `results/mechanical.csv` — subconjunto de checagens mecânicas, definições, STF e segunda leitura.
+- `results/logical.csv` e `results/logical.jsonl` — falhas da família `logica` + achados da Fase 3 (`second_read`).
+- `results/by-family/<familia>.csv` — tabelas separadas (`referencia`, `numeracao`, `redacao`, `logica`, `obsolescencia`).
+- `results/summary.json` — agregados do corpus, proveniência, definições, regras Hohfeldianas e ciclos Tarjan SCC.
 - `results/pl_lint_results.json` — resultados do linter legislativo `PlLint` sobre PLs ativos da Câmara.
-- `results/mutation_test_results.json` — resultado da suíte de mutações adversariais contra o kernel do Lean 4.
+- `results/mutation_test_results.json` — resultado da suíte de 24 mutações adversariais contra o kernel do Lean 4.
 
-## Colunas CSV / Campos JSON
+## Colunas CSV / SQLite / Parquet / XLSX
 
 | Campo | Tipo | Descrição |
 |---|---|---|
@@ -366,8 +633,8 @@ Todos os achados do `lean-br-law` são exportados em múltiplos formatos para au
 | `sub_path` | `string` | Caminho hierárquico LC 95/98 (`""`, `p-1`, `p-unico/II/a`). |
 | `family` | `enum` | `referencia`, `numeracao`, `redacao`, `logica`, `obsolescencia`. |
 | `kind` | `enum` | Subtipo exato correspondente a `BrLaw.FaultKind`. |
-| `basis` | `enum` | `proved_in_lean`, `mechanical`, `definition_check`, `stf_note`. |
-| `evidence_kind` | `string` | Construtor `BrLaw.Evidence` (`inativo`, `ausente`, `foraDoIndice`, `nivelErrado`, `duplicado`, `salto`, `parenteses`, `sobreposicao`, `inconstitucionalSTF`, `mecanico`). |
+| `basis` | `enum` | `proved_in_lean`, `mechanical`, `definition_check`, `stf_note`, `second_read`. |
+| `evidence_kind` | `string` | Construtor `BrLaw.Evidence` (`inativo`, `ausente`, `foraDoIndice`, `nivelErrado`, `duplicado`, `salto`, `parenteses`, `sobreposicao`, `leituraDupla`, `inconstitucionalSTF`, `mecanico`). |
 | `proved_in_lean` | `bool` | `true` somente quando `Evidence.proves = true` e `Fault.ok = true` no kernel do Lean 4. |
 | `target_citation` | `string` | Trecho literal citado no texto normativo (quando aplicável). |
 | `target_id` | `string` | Identificador canônico do dispositivo alvo citado. |
@@ -385,45 +652,45 @@ Todos os achados do `lean-br-law` são exportados em múltiplos formatos para au
 def _render_reproduce_md() -> str:
     return """# Como Reproduzir a Verificação Formal (`lean-br-law`)
 
-Todos os teoremas em `BrLaw/` e `PlLint/` podem ser verificados localmente do zero usando apenas o toolchain oficial do Lean 4 e Python (`uv`).
+Todos os teoremas em `BrLaw/`, `PlLint/` e `ClausulasPetreas/` podem ser verificados localmente do zero com Lean 4 e Python (`uv`).
 
-## 1. Pré-requisitos
-- **Lean 4:** versão fixada em [`lean-toolchain`](lean-toolchain) via `elan`.
-- **Python 3.11+ e `uv`:** dependências fixadas em [`pyproject.toml`](pyproject.toml).
-
-## 2. Recompilar e auditar as provas Lean 4 (sem baixar nada da internet)
+## 1. Recompilar e auditar 100% das provas Lean 4 (offline)
 ```powershell
-# Compila todos os módulos de atos, remissões, falhas e PlLint
-lake build BrLaw PlLint
-
-# Audita 100% dos teoremas do repositório: zero sorry, zero axiomas customizados, zero trustCompiler
+lake build BrLaw PlLint ClausulasPetreas
 powershell -ExecutionPolicy Bypass -File tools/audit.ps1
-
-# Executa a suíte de 20 mutações adversariais contra o kernel do Lean 4
 uv run python tools/mutation_test.py
 ```
 
-## 3. Reexecutar todo o pipeline a partir dos HTMLs oficiais do Planalto
+## 2. Reexecutar o pipeline determinístico (Core-30 + PlLint + SQLite/XLSX/Parquet)
 ```powershell
 uv sync
 uv run pytest -v
-
-# Gera IR, resolve remissões, checa definições/proveniência/grafo, gera código Lean e relatórios
 uv run python -m brlaw.cli --preset core30
-
-# Roda o linter legislativo PlLint sobre PLs ativos da Câmara dos Deputados
 uv run python -m brlaw.cli --preset core30 --lint-bills --bill-year 2025 --bills-per-keyword 5
-
-# Recompila o Lean 4 e exporta o bundle do site editorial (docs/data.js)
-lake build BrLaw PlLint
+lake build BrLaw PlLint ClausulasPetreas
 uv run python tools/mutation_test.py
 uv run python -m brlaw.site_export
 ```
 
-## 4. O que o kernel do Lean 4 garante (e o que não garante)
-- **Provado no kernel (`proved_in_lean = true`):** `Ref.ok`, `IndexPart.ok`, `Index.ok`, `Fault.ok` (com `Evidence.compatibleWith`, `Fault.countedBool`, `Evidence.proves`), e `PlLint` (`lintProposicao`).
-- **Checado mecanicamente (fora da prova estrutural do kernel):** moedas extintas, prazos vencidos, órgãos extintos, palavras repetidas, divergências numéricas, definições conflitantes/circulares e notas STF.
-- **Fase 3 (ainda não automatizada):** leitura dupla semântica por LLM sobre o texto normativo (equivalente aos 2.365 erros lógicos de segunda leitura do projeto americano `lexifina/lean-us-law`).
+## 3. Rodar a Fase 3 — Leitura Dupla Semântica (OpenRouter ou Ollama local)
+Configure `.env` a partir de `.env.example`:
+- **OpenRouter:** `LLM_BASE_URL=https://openrouter.ai/api/v1`, `LLM_API_KEY=sk-or-...`, `LLM_MODEL_PASS1=google/gemini-2.5-flash`, `LLM_MODEL_PASS2=anthropic/claude-sonnet-4`
+- **Ollama local:** `LLM_BASE_URL=http://localhost:11434/v1`, `LLM_API_KEY=`, `LLM_MODEL_PASS1=qwen2.5:14b`, `LLM_MODEL_PASS2=llama3.1:70b`
+
+```powershell
+# Teste rápido em 50 artigos (resumível via checkpoint JSONL em build/semantic/):
+uv run python -m brlaw.cli --preset core30 --phase3-llm --limit-articles 50
+
+# Rodada completa no Core-30 (retoma automaticamente do último artigo concluído):
+uv run python -m brlaw.cli --preset core30 --phase3-llm
+lake build BrLaw PlLint ClausulasPetreas
+```
+
+## 4. Expandir o corpus além das 30 leis centrais
+```powershell
+# Resolve +50 leis federais oficiais do catálogo do Senado no Planalto:
+uv run python -m brlaw.cli --preset core30 --expand-senado 50
+```
 """
 
 

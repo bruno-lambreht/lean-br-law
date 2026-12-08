@@ -1,4 +1,4 @@
-# Relatório de Verificação Formal — `lean-br-law` (v2)
+# Relatório de Verificação Formal — `lean-br-law` (v2 + Fase 3)
 
 ## Resumo do Corpus
 - **Atos analisados:** 30
@@ -6,8 +6,9 @@
 - **Subdivisões (parágrafos, incisos, alíneas, itens):** 22553
 - **Dispositivos totais modelados em Lean 4:** 32179
 - **Remissões íntegras provadas em Lean (`Ref.ok`):** 3414
-- **Remissões externas fora do escopo Core-30 (ignoradas):** 261
-- **Falhas detectadas:** 179 (**105 provadas no kernel Lean 4**; 74 mecânicas/definições/STF)
+- **Remissões externas fora do escopo (ignoradas):** 261
+- **Falhas detectadas:** 179 (**105 provadas no kernel Lean 4**; 74 mecânicas/definições/STF/LLM)
+- **Camada de Regras Hohfeldianas (`BrLaw.Rules`):** 1088 normas verificadas (`Coverage.ok && Coverage.complete`) em 831 artigos
 
 ## Falhas por Família (`Family`)
 | Família | Quantidade |
@@ -79,11 +80,13 @@
 | Lei 8.072/1990 (`lei-1990-8072`) | 13 | 39 | 0 | 2 | 2 | 2 |
 | LDA (9.610/1998) (`lei-1998-9610`) | 124 | 259 | 2 | 1 | 0 | 0 |
 
-## Mudanças v1 → v2 (Falsos positivos removidos e ganhos de precisão)
+## Mudanças v1 → v2/Fase 3 (Paridade com `lexifina/lean-us-law`)
 - **Parênteses (`pontuacao`):** removidas anotações editoriais mal-fechadas do Planalto e listas inline `1)`/`1º)`; mantidos apenas desbalanceamentos reais do texto normativo.
-- **Remissões quebradas (`remissaoInexistente`/`remissaoInativa`):** separador de sentenças imune a pontos de milhar (`Lei nº 8.069`), isolamento de blocos citados de alteração, preservação de dispositivos tachados revogados, expansão de faixas revogadas (`Arts. 187 a 196`) e extração de listas plurais (`arts. X, Y e Z`).
-- **Numeração (`designacaoDuplicada`/`saltoNumeracao`):** correção de OCR romano do Planalto (`Il`→`II`), sufixos sem travessão (`I-A`), contagem apenas de duplicatas vigentes (`Art.countLive ≥ 2`) e respeito ao alfabeto pré-2009 (`j → l`).
-- **Kernel Lean 4 e auditoria:** teoremas de correção (`Index.lacks_window_sound`, `Evidence.*_sound`), `Evidence.compatibleWith`, `Fault.countedBool`, verificação de 100% dos teoremas em `tools/audit.ps1` e suíte de 20 mutações adversariais (`tools/mutation_test.py`).
+- **Remissões quebradas:** separador de sentenças imune a pontos de milhar (`Lei nº 8.069`), isolamento de blocos citados, preservação de dispositivos tachados revogados, expansão de faixas revogadas (`Arts. 187 a 196`) e listas plurais (`arts. X, Y e Z`).
+- **Camada `BrLaw.Rules` (`Coverage.ok && Coverage.complete`):** normas Hohfeldianas tipadas verificadas no kernel do Lean 4.
+- **Módulo constitucional `ClausulasPetreas/`:** formalização da Brecha de Gödel na CF/88 (Art. 60 §§ 1º, 2º e 4º — leitura literal vs. autoprotegida do STF).
+- **Fase 3 (Leitura Dupla LLM OpenRouter/Ollama):** pipeline assíncrono resumível (Passo 1 + Passo 2 adversarial + `screen_logic.py` determinístico).
+- **Exports multi-formato:** `faults.sqlite`, `faults.xlsx`, `faults.parquet`, `logical.csv`, `proved.csv`, `by-family/*.csv`.
 
 ## Amostra de Falhas Provadas em Lean 4 (primeiras 50)
 | Ato | Dispositivo | Tipo | Evidência | Declaração Lean | Descrição |

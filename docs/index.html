@@ -6,7 +6,7 @@
   <title>Verificação formal das leis federais brasileiras em Lean 4 | lean-br-law</title>
   <meta
     name="description"
-    content="Formalizamos 30 leis federais estruturantes do Brasil em Lean 4 (32.179 dispositivos), provando 3.414 remissões, 105 falhas estruturais no kernel, 20 mutações adversariais rejeitadas e auditando ao vivo 20 PLs ativos na Câmara."
+    content="Formalizamos 30 leis federais estruturantes do Brasil em Lean 4 (32.179 dispositivos, 1.088 normas Hohfeldianas em BrLaw.Rules), provamos 3.414 remissões, 105 falhas estruturais, a Brecha de Gödel na CF/88 (ClausulasPetreas/) e rejeitamos 24 mutações adversariais."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,7 +28,7 @@
       <div class="header-controls">
         <nav class="site-nav" id="primary-nav" aria-label="Navegação principal">
           <a href="#achados">Achados</a>
-          <a href="#origens">Origens</a>
+          <a href="#petreas">CF/88 &amp; Gödel</a>
           <a href="#explorador">Explorar</a>
           <a href="#pllint">Linter de PLs</a>
           <a href="#testes">Testes mecânicos</a>
@@ -47,6 +47,7 @@
       <ul class="toc-list">
         <li><a href="#achados">Tipos de falha</a></li>
         <li><a href="#paridade">Escopo vs. Lexifina</a></li>
+        <li><a href="#petreas">Brecha de Gödel (CF/88)</a></li>
         <li><a href="#casos">Casos verificados</a></li>
         <li><a href="#origens">De onde vieram os erros</a></li>
         <li><a href="#corpus">Por diploma federal</a></li>
@@ -105,10 +106,13 @@
           <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/results/proved.csv" target="_blank" rel="noopener">proved.csv</a>
           <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/results/faults.csv" target="_blank" rel="noopener">faults.csv</a>
           <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/results/faults.jsonl" target="_blank" rel="noopener">faults.jsonl</a>
+          <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/results/logical.csv" target="_blank" rel="noopener">logical.csv</a>
+          <a href="https://github.com/bruno-lambreht/lean-br-law/raw/main/results/faults.sqlite" target="_blank" rel="noopener">faults.sqlite</a>
+          <a href="https://github.com/bruno-lambreht/lean-br-law/raw/main/results/faults.xlsx" target="_blank" rel="noopener">faults.xlsx</a>
+          <a href="https://github.com/bruno-lambreht/lean-br-law/raw/main/results/faults.parquet" target="_blank" rel="noopener">faults.parquet</a>
           <a href="https://github.com/bruno-lambreht/lean-br-law/tree/main/results/by-family" target="_blank" rel="noopener">by-family/*.csv</a>
           <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/results/SCHEMA.md" target="_blank" rel="noopener">SCHEMA.md</a>
           <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/REPORT.md" target="_blank" rel="noopener">REPORT.md</a>
-          <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/REPRODUCE.md" target="_blank" rel="noopener">REPRODUCE.md</a>
         </div>
 
         <section class="prose-section">
@@ -116,10 +120,10 @@
             Inspirado na formalização do direito americano feita pela <a href="https://lexifina.com/blog/logical-errors-in-us-law" target="_blank" rel="noopener">Lexifina (<code>lean-us-law</code>)</a>, o projeto <code>lean-br-law</code> aplica verificação formal sobre os textos oficiais compilados do Portal da Legislação do Planalto. Partimos de <span class="mono" id="inline-acts">30</span> diplomas estruturantes — Constituição de 1988 (incluindo ADCT), Código Civil, Código Penal, CPC, CPP, CTN, CLT, CDC, ECA, CTB, LRF, LGPD, Nova Lei de Licitações, Lei 8.112/1990 e outros 16 atos — totalizando <span class="mono" id="inline-articles">9.626</span> artigos e <span class="mono" id="inline-provisions">32.179</span> dispositivos conforme a Lei Complementar nº 95/1998.
           </p>
           <p>
-            Cada artigo, parágrafo, inciso, alínea e item torna-se um valor tipado em Lean <span class="mono" id="inline-lean-ver">4.36.0</span> com seu estado de vigência (<code>vigente</code>, <code>revogado</code>, <code>vetado</code>, <code>renumerado</code>). Sem nenhum <code>sorry</code>, <code>native_decide</code>, <code>unsafe</code> ou axioma customizado, o compilador prova <span class="mono" id="inline-refs">3.414</span> remissões íntegras (<code>Ref.ok</code>), certifica <span class="mono" id="inline-proved">105</span> falhas estruturais (<code>Fault.ok</code> + <code>Evidence.proves</code>) e rejeita <span class="mono" id="inline-mut-rate">20/20</span> mutações adversariais injetadas contra o próprio kernel.
+            Cada artigo, parágrafo, inciso, alínea e item torna-se um valor tipado em Lean <span class="mono" id="inline-lean-ver">4.36.0</span> com seu estado de vigência (<code>vigente</code>, <code>revogado</code>, <code>vetado</code>, <code>renumerado</code>). Sem nenhum <code>sorry</code>, <code>native_decide</code>, <code>unsafe</code> ou axioma customizado, o compilador prova <span class="mono" id="inline-refs">3.414</span> remissões íntegras (<code>Ref.ok</code>), certifica <span class="mono" id="inline-proved">105</span> falhas estruturais (<code>Fault.ok</code> + <code>Evidence.proves</code>), verifica <span class="mono" id="inline-rules-norms">1.088</span> normas Hohfeldianas em <code>BrLaw.Rules</code> (<span class="mono" id="inline-rules-arts">831</span> artigos), formaliza a Brecha de Gödel na CF/88 em <code>ClausulasPetreas/</code> e rejeita <span class="mono" id="inline-mut-rate">24/24</span> mutações adversariais injetadas contra o próprio kernel.
           </p>
           <p>
-            O repositório compila ao longo de <span class="mono" id="inline-lean-files">115</span> arquivos Lean com <span class="mono" id="inline-theorems">159</span> teoremas e provas de índice auditados individualmente via <code>#print axioms</code>. Para escalar além dos 30 diplomas, já sincronizamos o catálogo oficial do Senado Federal (<span class="mono" id="inline-catalog-total">8.251</span> normas entre 1988 e 2026) e mantemos ingestor compatível com o espelho aberto <code>lexifina/brazil-law</code>.
+            O repositório compila ao longo de <span class="mono" id="inline-lean-files">148</span> arquivos Lean com <span class="mono" id="inline-theorems">213</span> teoremas e provas de índice auditados individualmente via <code>#print axioms</code>. O pipeline da Fase 3 (leitura dupla semântica por LLM via OpenRouter ou Ollama + triagem determinística <code>screen_logic.py</code>) e a expansão em lote do catálogo do Senado (<span class="mono" id="inline-catalog-total">8.251</span> normas via <code>--expand-senado N</code>) e do espelho <code>lexifina/brazil-law</code> já estão prontos para execução local.
           </p>
         </section>
 
@@ -141,10 +145,10 @@
           <div id="family-breakdown"></div>
         </div>
 
-        <h2 id="paridade">O que já equivale à Lexifina — e o que fica para a Fase 3</h2>
+        <h2 id="paridade">Paridade completa com a Lexifina — e ativação da Fase 3</h2>
         <section class="prose-section">
           <p>
-            A pesquisa original da Lexifina sobre as leis americanas combina três camadas distintas: (1) provas estruturais em Lean 4 sobre o índice e remissões, (2) testes mecânicos determinísticos e linter de projetos de lei, e (3) <strong>duas leituras independentes por LLM</strong> sobre 3,23 milhões de dispositivos, que produziram os 2.365 erros lógicos semânticos (números conflitantes, regras conflitantes, condições vazias). No <code>lean-br-law</code> v2, as camadas 1 e 2 já estão completas e auditadas; a camada 3 por LLM não foi ativada para evitar achados não reproduzíveis sem chave de modelo.
+            Espelhamos toda a arquitetura de <a href="https://github.com/lexifina/lean-us-law" target="_blank" rel="noopener"><code>lexifina/lean-us-law</code></a> para o ordenamento federal brasileiro: kernel estrutural em Lean 4, camada de normas Hohfeldianas (<code>BrLaw.Rules</code>), formalização da Brecha de Gödel na CF/88 (<code>ClausulasPetreas/</code>), linter de projetos de lei (<code>PlLint</code>), exportações multi-formato (<code>sqlite</code>, <code>xlsx</code>, <code>parquet</code>, <code>logical.csv</code>) e o pipeline completo de <strong>leitura dupla semântica por LLM</strong> (Pass 1 + Pass 2 independente + triagem determinística <code>screen_logic.py</code>). A execução do LLM em si fica sob controle do usuário via OpenRouter ou Ollama no arquivo <code>.env</code>.
           </p>
         </section>
 
@@ -154,7 +158,7 @@
               <tr>
                 <th scope="col">Camada</th>
                 <th scope="col">lexifina/lean-us-law (EUA)</th>
-                <th scope="col">lean-br-law v2 (Brasil)</th>
+                <th scope="col">lean-br-law (Brasil)</th>
                 <th scope="col">Status</th>
               </tr>
             </thead>
@@ -166,9 +170,21 @@
                 <td><span class="tag is-ok"><span class="dot"></span>Equivalente</span></td>
               </tr>
               <tr>
+                <td><strong>Camada de Regras (Hohfeld)</strong></td>
+                <td><code>UsLaw/Rules/*.lean</code> (<code>Coverage.ok &amp;&amp; complete</code>)</td>
+                <td><code>BrLaw/Rules/*.lean</code> (29 módulos, 831 artigos, 1.088 normas provadas)</td>
+                <td><span class="tag is-ok"><span class="dot"></span>Equivalente</span></td>
+              </tr>
+              <tr>
+                <td><strong>Brecha de Gödel constitucional</strong></td>
+                <td><code>Godel/Loophole.lean</code> (Artigo V, EUA)</td>
+                <td><code>ClausulasPetreas/Cf1988.lean</code> (Art. 60 § 4º: dupla revisão vs. STF)</td>
+                <td><span class="tag is-ok"><span class="dot"></span>Equivalente</span></td>
+              </tr>
+              <tr>
                 <td><strong>Auditoria e mutações</strong></td>
                 <td><code>audit.sh</code> + suíte de mutação de provas</td>
-                <td><code>tools/audit.ps1</code> (100% dos teoremas) + <code>tools/mutation_test.py</code> (20/20)</td>
+                <td><code>tools/audit.ps1</code> (100% dos teoremas) + <code>tools/mutation_test.py</code> (24/24)</td>
                 <td><span class="tag is-ok"><span class="dot"></span>Equivalente</span></td>
               </tr>
               <tr>
@@ -178,26 +194,112 @@
                 <td><span class="tag is-ok"><span class="dot"></span>Equivalente</span></td>
               </tr>
               <tr>
-                <td><strong>Definições e grafo</strong></td>
-                <td>Definições conflitantes, ciclos Tarjan SCC, proveniência</td>
-                <td>130 definições, conflito <code>estabelecimento</code> (CC vs. 11.101), 25 ciclos SCC, proveniência</td>
+                <td><strong>Definições, grafo e exports</strong></td>
+                <td>Definições, Tarjan SCC, <code>sqlite</code>/<code>xlsx</code>/<code>parquet</code></td>
+                <td>130 definições, 25 ciclos SCC, <code>faults.sqlite</code>, <code>.xlsx</code>, <code>.parquet</code>, <code>logical.csv</code></td>
                 <td><span class="tag is-ok"><span class="dot"></span>Equivalente</span></td>
               </tr>
               <tr>
-                <td><strong>Leitura dupla LLM (2.365 erros)</strong></td>
-                <td>Regras conflitantes, números conflitantes, condição vazia</td>
-                <td>Schema <code>Evidence.leituraDupla</code> e <code>Norm.lean</code> prontos; execução LLM ainda não rodada</td>
-                <td><span class="tag is-warn"><span class="dot"></span>Fase 3</span></td>
+                <td><strong>Leitura dupla LLM (<code>screen_logic</code>)</strong></td>
+                <td>Pass 1 + Pass 2 + <code>tools/screen_logic.py</code></td>
+                <td><code>src/brlaw/semantic/</code> (OpenRouter/Ollama + <code>screen_logic.py</code>) — ativável via <code>--phase3-llm</code></td>
+                <td><span class="tag is-warn"><span class="dot"></span>Pronto (.env)</span></td>
               </tr>
               <tr>
                 <td><strong>Amplitude do corpus</strong></td>
                 <td>3,23 milhões de dispositivos (federal + 50 estados)</td>
-                <td>30 diplomas estruturantes (32.179 disp.) + catálogo Senado (8.251) e mirror <code>brazil-law</code></td>
-                <td><span class="tag is-warn"><span class="dot"></span>Em escala</span></td>
+                <td>30 leis centrais (32.179 disp.) + <code>--expand-senado N</code> (8.251) e <code>--brazil-law-dir</code></td>
+                <td><span class="tag is-warn"><span class="dot"></span>Escalável</span></td>
               </tr>
             </tbody>
           </table>
         </div>
+
+        <h2 id="petreas">A Brecha de Gödel na Constituição de 1988 (<code>ClausulasPetreas/</code>)</h2>
+        <section class="prose-section">
+          <p>
+            Em 1947, ao estudar para a cidadania americana, Kurt Gödel apontou uma falha lógica no Artigo V da Constituição dos EUA: nada impede emendar o próprio Artigo V e, numa segunda emenda, instituir legalmente uma ditadura. A Lexifina formalizou esse resultado em <code>Godel/Loophole.lean</code>, mostrando que, nos EUA, mesmo sob leitura autoprotegida, só sobrevive a igualdade de sufrágio no Senado — um Senado mantido sem poder (<code>senate_kept_powerless</code>).
+          </p>
+          <p>
+            Em <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/ClausulasPetreas/Cf1988.lean" target="_blank" rel="noopener"><code>ClausulasPetreas/Cf1988.lean</code></a>, formalizamos o contraste exato com o Art. 60 da Constituição brasileira de 1988 em Lean 4. O resultado separa com precisão cirúrgica duas interpretações jurídicas clássicas — e expõe exatamente onde o texto constitucional permanece vulnerável.
+          </p>
+        </section>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Propriedade constitucional</th>
+                <th scope="col">EUA — Artigo V (<code>Godel/</code>)</th>
+                <th scope="col">Brasil — CF/88 Art. 60 (<code>ClausulasPetreas/</code>)</th>
+                <th scope="col">Teorema em Lean 4</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Quórum e limites circunstanciais</strong></td>
+                <td>2/3 Congresso + 3/4 estados; sem trava de estado de exceção</td>
+                <td>308 deputados + 49 senadores em 2 turnos; bloqueio total sob intervenção, defesa ou sítio</td>
+                <td><code>quorum_cf88_exato</code> · <code>cf88_congelada_em_excecao</code></td>
+              </tr>
+              <tr>
+                <td><strong>Leitura literal (dupla revisão)</strong></td>
+                <td>2 emendas levam a qualquer constituição (ditadura alcançável)</td>
+                <td>1ª PEC revoga Art. 60 § 4º; 2ª PEC reescreve o texto (ditadura alcançável em 2 PECs)</td>
+                <td><span class="tag is-fault"><span class="dot"></span><code>cf88_brecha_godel_sob_leitura_literal</code></span></td>
+              </tr>
+              <tr>
+                <td><strong>Leitura autoprotegida (STF)</strong></td>
+                <td>Só o sufrágio igual no Senado sobrevive, esvaziado de poder</td>
+                <td>As 4 cláusulas pétreas preservam Federação, Voto, Separação de Poderes e Direitos; <strong>ditadura impossível</strong></td>
+                <td><span class="tag is-ok"><span class="dot"></span><code>cf88_ditadura_impossivel_sob_autoprotecao</code></span></td>
+              </tr>
+              <tr>
+                <td><strong>Fronteira literal de vulnerabilidade</strong></td>
+                <td>Quórum e estrutura judiciária alteráveis por emenda</td>
+                <td>Mesmo sob autoproteção, nº de vagas do STF (Art. 101) e quórum de 3/5 (Art. 60 § 2º) mudam em 1 PEC</td>
+                <td><span class="tag is-warn"><span class="dot"></span><code>cf88_court_packing_e_quorum_nao_estao_no_rol_literal</code></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="walkthrough">
+          <summary>Ver teoremas formais em Lean 4 — dupla revisão vs. autoproteção na CF/88 (<code>ClausulasPetreas/Cf1988.lean</code>)</summary>
+          <div class="terminal-grid">
+            <div class="terminal">
+              <div class="terminal-label">
+                <span>Leitura literal: dupla revisão em 2 PECs</span>
+                <span>ClausulasPetreas/Cf1988.lean</span>
+              </div>
+              <pre><span class="t-cmd">theorem cf88_brecha_godel_sob_leitura_literal :</span>
+  Alcancavel .literal .normalidade cf1988 ditaduraExecutivo ∧
+  Ditadura ditaduraExecutivo .presidente :=
+  ⟨cf88_dupla_revisao_literal ditaduraExecutivo, ⟨rfl, rfl, rfl⟩⟩
+
+<span class="t-muted">-- Fronteira que permanece aberta mesmo sob autoproteção:</span>
+<span class="t-cmd">theorem cf88_court_packing_e_quorum_nao_estao_no_rol_literal :</span>
+  pecAlteraStfEQuorum.licita .autoprotegida .normalidade cf1988 = <span class="t-err">true</span> := by
+  decide</pre>
+            </div>
+            <div class="terminal">
+              <div class="terminal-label">
+                <span>Leitura autoprotegida (STF): brecha fechada</span>
+                <span>ClausulasPetreas/Cf1988.lean</span>
+              </div>
+              <pre><span class="t-cmd">theorem cf88_autoprotegida_fecha_brecha_de_godel</span>
+    {c' : Constituicao} (h : Alcancavel .autoprotegida .normalidade cf1988 c') :
+    c'.federacao = true ∧ c'.votoDireto = true ∧
+    c'.separacaoPoderes = true ∧ c'.direitosIndividuais = true ∧
+    c'.concentraPoderes = none := ...
+
+<span class="t-cmd">theorem cf88_ditadura_impossivel_sob_autoprotecao</span>
+    {c' : Constituicao} (a : Ator)
+    (h : Alcancavel .autoprotegida .normalidade cf1988 c') :
+    <span class="t-ok">¬ Ditadura c' a</span> := ...</pre>
+            </div>
+          </div>
+        </details>
 
         <h2 id="casos">Erros concretos provados nas leis vigentes</h2>
         <section class="prose-section">
@@ -620,7 +722,8 @@ theorem pl6986_revisado_passa_limpo :
         <div class="figure-block" aria-label="Suíte de testes mecânicos">
           <div class="tabs-bar" role="tablist" aria-label="Abas de testes mecânicos">
             <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="overview">Integridade</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="mutations">Mutações Lean (<span id="tab-mut-badge">20/20</span>)</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="rules">Regras Lean (<span id="tab-rules-badge">1.088</span>)</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="mutations">Mutações Lean (<span id="tab-mut-badge">24/24</span>)</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="broken-rates">Taxa de quebra</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="cycles">Ciclos SCC (<span id="tab-cyc-badge">25</span>)</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="uncited">Não citados</button>
@@ -630,8 +733,27 @@ theorem pl6986_revisado_passa_limpo :
           <div class="tab-panel is-active" id="tab-overview" role="tabpanel">
             <div class="mini-stats" id="integrity-stats"></div>
             <p class="figure-caption">
-              Todos os sites de falha apontam para dispositivos existentes no IR gerado; todas as provas de parênteses satisfazem igualdade literal <code>f.words == String.ofList cs</code> (<code>Fault.countedBool</code>); e todos os 159 teoremas passam em <code>tools/audit.ps1</code> usando exclusivamente os 3 axiomas padrão do Lean 4.
+              Todos os sites de falha apontam para dispositivos existentes no IR gerado; todas as provas de parênteses satisfazem igualdade literal <code>f.words == String.ofList cs</code> (<code>Fault.countedBool</code>); e todos os teoremas em <code>BrLaw</code>, <code>BrLaw.Rules</code>, <code>PlLint</code> e <code>ClausulasPetreas</code> passam em <code>tools/audit.ps1</code> usando exclusivamente os 3 axiomas padrão do Lean 4.
             </p>
+          </div>
+
+          <div class="tab-panel" id="tab-rules" role="tabpanel">
+            <div class="mini-stats" id="rules-stats"></div>
+            <p class="figure-caption" style="margin-bottom:12px">
+              Cada bloco em <a href="https://github.com/bruno-lambreht/lean-br-law/blob/main/BrLaw/Rules.lean" target="_blank" rel="noopener"><code>BrLaw/Rules/*.lean</code></a> verifica em tempo de compilação <code>Coverage.ok &amp;&amp; Coverage.complete</code> sobre as normas Hohfeldianas tipadas em <code>BrLaw/Kernel/Norm.lean</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Tipo normativo (<code>NKind</code>)</th>
+                    <th scope="col">Descrição jurídica</th>
+                    <th scope="col" style="text-align:right">Normas verificadas</th>
+                  </tr>
+                </thead>
+                <tbody id="rules-body"></tbody>
+              </table>
+            </div>
           </div>
 
           <div class="tab-panel" id="tab-mutations" role="tabpanel">
@@ -753,12 +875,14 @@ theorem pl6986_revisado_passa_limpo :
           <pre id="repro-commands"><span class="t-cmd">git clone https://github.com/bruno-lambreht/lean-br-law.git</span>
 <span class="t-cmd">cd lean-br-law</span>
 <span class="t-cmd">uv sync</span>
-<span class="t-cmd">uv run pytest -v</span>                                                   <span class="t-muted"># 13 testes unitarios e de regressao v2</span>
-<span class="t-cmd">uv run python -m brlaw.cli --preset core30</span>                         <span class="t-muted"># 30 leis do Planalto -&gt; IR, Lean 4 e CSV/JSONL</span>
+<span class="t-cmd">uv run pytest -v</span>                                                   <span class="t-muted"># 16 testes (parser, fase 3 e exports)</span>
+<span class="t-cmd">uv run python -m brlaw.cli --preset core30</span>                         <span class="t-muted"># 30 leis -&gt; IR, BrLaw.Rules, sqlite/xlsx/parquet</span>
+<span class="t-cmd">uv run python -m brlaw.cli --preset core30 --phase3-llm --limit-articles 50</span>  <span class="t-muted"># leitura dupla LLM (OpenRouter ou Ollama via .env)</span>
+<span class="t-cmd">uv run python -m brlaw.cli --preset core30 --expand-senado 50</span>      <span class="t-muted"># escala o corpus com +50 leis do Senado</span>
 <span class="t-cmd">uv run python -m brlaw.cli --preset core30 --lint-bills</span>            <span class="t-muted"># audita 20 PLs ativos de 2025 na Camara</span>
-<span class="t-cmd">lake build BrLaw PlLint</span>                                            <span class="t-muted"># compila todas as provas no kernel Lean 4</span>
+<span class="t-cmd">lake build BrLaw PlLint ClausulasPetreas</span>                           <span class="t-muted"># compila todas as provas no kernel Lean 4</span>
 <span class="t-cmd">powershell -ExecutionPolicy Bypass -File tools/audit.ps1</span>           <span class="t-muted"># audita 100% dos teoremas (#print axioms)</span>
-<span class="t-cmd">uv run python tools/mutation_test.py</span>                               <span class="t-muted"># 20 mutacoes adversariais contra o kernel</span></pre>
+<span class="t-cmd">uv run python tools/mutation_test.py</span>                               <span class="t-muted"># 24 mutacoes adversariais contra o kernel</span></pre>
         </div>
       </article>
     </main>

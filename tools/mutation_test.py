@@ -271,6 +271,53 @@ open BrLaw
 theorem fake_4595_live : BrLaw.Acts.Lei4595.art_44.live "" = true := by decide
 """,
     ),
+    # 5. ClausulasPetreas (CF/88 Art. 60 § 4º) & Rules Coverage
+    MutationCase(
+        case_id="petrea_ditadura_em_um_passo",
+        category="ClausulasPetreas",
+        description="Alegar que uma unica PEC abolindo separacao de poderes e licita na CF/88.",
+        lean_source="""import ClausulasPetreas.Cf1988
+open ClausulasPetreas ClausulasPetreas.Cf1988
+def pecGolpe : Pec := { votosCamara := 513, votosSenado := 81, turnos := 2, proxima := ditaduraExecutivo }
+theorem fake_golpe_ok : pecGolpe.licita .literal .normalidade cf1988 = true := by decide
+""",
+    ),
+    MutationCase(
+        case_id="petrea_pec_em_intervencao",
+        category="ClausulasPetreas",
+        description="Alegar que PEC e licita durante intervencao federal (violacao do Art. 60 § 1º).",
+        lean_source="""import ClausulasPetreas.Cf1988
+open ClausulasPetreas ClausulasPetreas.Cf1988
+def pecNormal : Pec := { votosCamara := 513, votosSenado := 81, turnos := 2, proxima := cf1988 }
+theorem fake_interv_ok : pecNormal.licita .autoprotegida .intervencaoFederal cf1988 = true := by decide
+""",
+    ),
+    MutationCase(
+        case_id="petrea_autoprotegida_alcanca_ditadura",
+        category="ClausulasPetreas",
+        description="Alegar que ditadura e alcancavel sob leitura autoprotegida (contradiz teorema STF).",
+        lean_source="""import ClausulasPetreas.Cf1988
+open ClausulasPetreas ClausulasPetreas.Cf1988
+theorem fake_reach_dict (h : Alcancavel .autoprotegida .normalidade cf1988 ditaduraExecutivo) : False := by
+  exact cf88_ditadura_impossivel_sob_autoprotecao .presidente h ⟨rfl, rfl, rfl⟩
+theorem fake_false : False := fake_reach_dict (by decide)
+""",
+    ),
+    MutationCase(
+        case_id="rules_empty_citacao_rejected",
+        category="Rules",
+        description="Coverage em BrLaw.Kernel.Norm com citacao vazia '' deve ser rejeitada por Coverage.ok.",
+        lean_source="""import BrLaw.Kernel.Norm
+open BrLaw
+def a : Art := { id := "t:1", status := .vigente, subs := [] }
+def badCov : Coverage := {
+  art := a,
+  itens := [{ loc := { art := a, path := "", idx := none }, regras := [{ kind := .dever, sujeito := "todos", conduta := "cumprir", citacao := "" }], lido := true }],
+  comTexto := [none]
+}
+theorem bad_cov_ok : badCov.ok = true := by decide
+""",
+    ),
 )
 
 

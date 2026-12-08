@@ -1,8 +1,12 @@
-name = "BrLaw"
-defaultTargets = ["BrLaw", "PlLint"]
+name = "lean_br_law"
+version = "0.2.0"
+defaultTargets = ["BrLaw", "PlLint", "ClausulasPetreas"]
 
 [[lean_lib]]
 name = "BrLaw"
 
 [[lean_lib]]
 name = "PlLint"
+
+[[lean_lib]]
+name = "ClausulasPetreas"

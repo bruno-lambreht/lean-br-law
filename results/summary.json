@@ -1455,5 +1455,25 @@
       "parens_total": 3,
       "struck_revoked_stubs_preserved": 118
     }
+  },
+  "rules": {
+    "rule_modules": 29,
+    "covered_articles": 831,
+    "total_norms": 1088,
+    "by_kind": {
+      "sancao": 477,
+      "proibicao": 201,
+      "direito": 146,
+      "definicao": 130,
+      "dever": 64,
+      "competencia": 50,
+      "isencao": 20
+    }
+  },
+  "phase3": {
+    "enabled": false,
+    "pass1_articles_read": 0,
+    "pass2_confirmed": 0,
+    "screened_accepted": 0
   }
 }

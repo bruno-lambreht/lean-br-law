@@ -4,23 +4,25 @@
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-171614?style=flat-square)](lean-toolchain)
 [![Licença](https://img.shields.io/badge/Licença-CC0_1.0-5c574e?style=flat-square)](LICENSE)
 
-Formalização em **Lean 4** dos 30 diplomas federais estruturantes do Brasil — Constituição Federal de 1988 (incluindo ADCT), os sete grandes códigos e 22 leis estruturantes — inspirada em [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law).
+Formalização em **Lean 4** dos 30 diplomas federais estruturantes do Brasil — Constituição Federal de 1988 (incluindo ADCT), os sete grandes códigos e 22 leis estruturantes — com camada de normas Hohfeldianas (`BrLaw.Rules`), análise formal da Brecha de Gödel na CF/88 (`ClausulasPetreas/`), linter de projetos de lei (`PlLint`) e pipeline da Fase 3 (leitura dupla semântica por LLM via OpenRouter ou Ollama), em paridade arquitetural com [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law).
 
 **[Acessar o relatório interativo no GitHub Pages →](https://bruno-lambreht.github.io/lean-br-law/)**
 
 ---
 
-## Números Verificados (v2 — Alta Precisão)
+## Números Verificados
 
 | Métrica | Valor verificado |
 |---|---:|
 | **Atos federais formalizados em Lean 4** | **30** |
 | **Dispositivos modelados (LC 95/1998)** | **32.179** (`9.626` artigos · `22.553` subdivisões) |
-| **Remissões íntegras provadas em Lean (`Ref.ok`)** | **3.414** (`129` cruzadas entre leis · `3.113` internas) |
+| **Remissões íntegras provadas em Lean (`Ref.ok`)** | **3.414** (`298` cruzadas entre leis · `3.116` internas) |
 | **Falhas estruturais provadas no kernel Lean (`Fault.ok` + `Evidence.proves`)** | **105** |
 | **Falhas mecânicas, definições e STF registradas** | **74** (`179` achados totais de alta precisão) |
-| **Teoremas e índices auditados (`tools/audit.ps1`, 0 axiomas extras)** | **160** em **115** arquivos `.lean` |
-| **Mutações adversariais rejeitadas pelo kernel (`tools/mutation_test.py`)** | **20 / 20 (100%)** |
+| **Normas Hohfeldianas verificadas (`BrLaw/Rules/*.lean`, `Coverage.ok && complete`)** | **1.088** em **831** artigos (`29` módulos) |
+| **Teoremas da Brecha de Gödel na CF/88 (`ClausulasPetreas/`)** | **13** teoremas formais (dupla revisão vs. STF) |
+| **Teoremas e índices auditados (`tools/audit.ps1`, 0 axiomas extras)** | **213** em **148** arquivos `.lean` |
+| **Mutações adversariais rejeitadas pelo kernel (`tools/mutation_test.py`)** | **24 / 24 (100%)** |
 | **PLs ativos de 2025 auditados ao vivo na Câmara (`PlLint`)** | **20** (**4** com falhas provadas em Lean · **8** erros totais) |
 | **Catálogo do Senado Federal sincronizado (1988–2026)** | **8.251** normas (`LEI`, `LCP`, `EMC`) |
 
@@ -46,6 +48,17 @@ Formalização em **Lean 4** dos 30 diplomas federais estruturantes do Brasil �
 
 ---
 
+## A Brecha de Gödel na CF/88 (`ClausulasPetreas/`)
+
+Análogo brasileiro de [`lexifina/lean-us-law/Godel/`](https://github.com/lexifina/lean-us-law/tree/main/Godel), provado em [`ClausulasPetreas/Kernel.lean`](ClausulasPetreas/Kernel.lean) e [`ClausulasPetreas/Cf1988.lean`](ClausulasPetreas/Cf1988.lean):
+
+- **`quorum_cf88_exato` e `cf88_congelada_em_excecao`:** prova o quórum exato de 3/5 em 2 turnos (`308` deputados / `49` senadores, Art. 60 § 2º) e o congelamento total sob intervenção federal, estado de defesa ou estado de sítio (Art. 60 § 1º).
+- **`cf88_brecha_godel_sob_leitura_literal`:** sob leitura estritamente literal (tese da dupla revisão), 2 PECs alcançam qualquer constituição, inclusive uma ditadura.
+- **`cf88_autoprotegida_fecha_brecha_de_godel` e `cf88_ditadura_impossivel_sob_autoprotecao`:** ao contrário do Artigo V dos EUA (onde apenas o sufrágio igual no Senado sobrevive sem poder), sob a leitura autoprotegida do STF (ADI 939 / ADI 466) as 4 cláusulas pétreas do Art. 60 § 4º **fecham matematicamente a brecha de Gödel** — nenhuma cadeia finita de PECs alcança ditadura.
+- **`cf88_court_packing_e_quorum_nao_estao_no_rol_literal`:** prova a fronteira exata da proteção — mesmo sob autoproteção, o número de ministros do STF (Art. 101) e o quórum de 3/5 (Art. 60 § 2º) não estão no rol literal do Art. 60 § 4º e podem ser alterados em uma única PEC.
+
+---
+
 ## Linter Legislativo `PlLint` — Proposições Ativas de 2025
 
 O motor `PlLint` simula comandos da LC 95/1998 diretamente sobre os artigos reais de `BrLaw/Acts/*.lean`:
@@ -57,31 +70,50 @@ O motor `PlLint` simula comandos da LC 95/1998 diretamente sobre os artigos reai
 
 ---
 
-## Paridade Honesta com `lexifina/lean-us-law`
+## Paridade Completa com `lexifina/lean-us-law`
 
-| Recurso | `lean-us-law` | `lean-br-law` v2 |
+| Recurso | `lean-us-law` | `lean-br-law` |
 |---|---|---|
 | Kernel Lean 4 (`Index.ok`, `Ref.ok`, `Fault.ok`, `chars!`, `countedBool`) | Sim | **Sim (+ teoremas `*_sound` e `compatibleWith`)** |
-| Auditoria de 100% dos teoremas (`#print axioms`) + mutação adversarial | Sim | **Sim (`tools/audit.ps1` + `20/20` em `tools/mutation_test.py`)** |
+| Camada de regras Hohfeldianas (`Rules/*.lean`, `Coverage.ok && complete`) | Sim | **Sim (`BrLaw/Rules/*.lean`: 29 módulos, 831 arts, 1.088 normas)** |
+| Formalização da Brecha de Gödel constitucional | `Godel/Loophole.lean` | **Sim (`ClausulasPetreas/Cf1988.lean`, 13 teoremas)** |
+| Auditoria de 100% dos teoremas (`#print axioms`) + mutação adversarial | Sim | **Sim (`tools/audit.ps1`: 213 teoremas · `mutation_test.py`: 24/24)** |
 | Linter legislativo (`BillLint` / `PlLint`) em projetos ativos | Sim (`H.R. 930`) | **Sim (`PL 6986/2025` + 20 PLs/2025 da Câmara)** |
-| Proveniência ("de onde vieram"), ciclos Tarjan SCC e definições | Sim | **Sim (74% das falhas Lean vieram de reformas; 25 ciclos SCC; 130 definições)** |
-| Downloads multi-formato (`proved.csv`, `faults.jsonl`, `by-family/`, `SCHEMA.md`) | Sim | **Sim (`results/`)** |
-| Leitura dupla semântica por LLM (os 2.365 erros lógicos de 2ª leitura) | Sim | **Fase 3** (`Evidence.leituraDupla` e `Norm.lean` prontos; ainda sem chamada LLM) |
-| Escala total de normas | 3,23M disp. | **30 leis centrais (32.179 disp.)** + catálogo Senado (`8.251`) + ingestor `brazil-law` |
+| Proveniência ("de onde vieram"), ciclos Tarjan SCC e definições | Sim | **Sim (77% das falhas Lean vieram de reformas; 25 ciclos SCC; 130 definições)** |
+| Downloads multi-formato (`csv`, `jsonl`, `sqlite`, `xlsx`, `parquet`, `logical.csv`) | Sim | **Sim (`results/`)** |
+| Fase 3 — Leitura dupla semântica por LLM + `screen_logic.py` | Sim | **Pronto (`src/brlaw/semantic/` + OpenRouter/Ollama via `.env`)** |
+| Expansão do corpus além das 30 leis centrais | 3,23M disp. | **Pronto (`--expand-senado N` sobre 8.251 leis + `--brazil-law-dir`)** |
 
 ---
 
-## Downloads e Reprodução
+## Como Rodar a Fase 3 (Leitura Dupla LLM) e Expandir o Corpus
 
-- Relatórios completos: [`REPORT.md`](REPORT.md) · [`REPRODUCE.md`](REPRODUCE.md) · [`results/SCHEMA.md`](results/SCHEMA.md) · [`results/PL_LINT_REPORT.md`](results/PL_LINT_REPORT.md)
-- Dados estruturados: [`results/proved.csv`](results/proved.csv) · [`results/mechanical.csv`](results/mechanical.csv) · [`results/faults.csv`](results/faults.csv) · [`results/faults.jsonl`](results/faults.jsonl) · [`results/by-family/`](results/by-family/)
+1. Copie `.env.example` para `.env` e configure **OpenRouter** ou **Ollama** local:
+   - **OpenRouter:** defina `LLM_BASE_URL=https://openrouter.ai/api/v1`, `LLM_API_KEY=sk-or-...`, `LLM_MODEL_PASS1=...`, `LLM_MODEL_PASS2=...`.
+   - **Ollama local:** defina `LLM_BASE_URL=http://localhost:11434/v1`, `LLM_API_KEY=ollama`, `LLM_MODEL_PASS1=qwen2.5:14b`, `LLM_MODEL_PASS2=llama3.1:8b`.
+2. Execute a leitura dupla retomável (grava checkpoints em `build/semantic/*.jsonl` e aplica triagem determinística `screen_logic.py`):
+
+```powershell
+# Teste inicial em 50 artigos + compilação Lean
+uv run python -m brlaw.cli --preset core30 --phase3-llm --limit-articles 50
+
+# Expandir o corpus com +50 leis do catálogo oficial do Senado Federal
+uv run python -m brlaw.cli --preset core30 --expand-senado 50
+```
+
+---
+
+## Downloads e Reprodução Completa
+
+- Relatórios: [`REPORT.md`](REPORT.md) · [`REPRODUCE.md`](REPRODUCE.md) · [`results/SCHEMA.md`](results/SCHEMA.md) · [`results/PL_LINT_REPORT.md`](results/PL_LINT_REPORT.md)
+- Dados estruturados: [`results/proved.csv`](results/proved.csv) · [`results/mechanical.csv`](results/mechanical.csv) · [`results/faults.csv`](results/faults.csv) · [`results/faults.jsonl`](results/faults.jsonl) · [`results/logical.csv`](results/logical.csv) · [`results/faults.sqlite`](results/faults.sqlite) · [`results/faults.xlsx`](results/faults.xlsx) · [`results/faults.parquet`](results/faults.parquet) · [`results/by-family/`](results/by-family/)
 
 ```powershell
 uv sync
 uv run pytest -v
 uv run python -m brlaw.cli --preset core30
 uv run python -m brlaw.cli --preset core30 --lint-bills --bill-year 2025 --bills-per-keyword 5
-lake build BrLaw PlLint
+lake build BrLaw PlLint ClausulasPetreas
 powershell -ExecutionPolicy Bypass -File tools/audit.ps1
 uv run python tools/mutation_test.py
 uv run python -m brlaw.site_export

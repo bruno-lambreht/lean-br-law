@@ -6,3 +6,4 @@ import BrLaw.Kernel.Norm
 import BrLaw.Acts
 import BrLaw.Refs
 import BrLaw.Faults
+import BrLaw.Rules

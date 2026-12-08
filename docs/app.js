@@ -31,6 +31,27 @@
     saltoNumeracao: { name: "Salto de numeração", family: "numeracao", style: "is-fault" },
     definicaoConflitante: { name: "Definição conflitante", family: "logica", style: "is-warn" },
     definicaoCircular: { name: "Definição circular", family: "logica", style: "is-warn" },
+    regraConflitante: { name: "Regra conflitante (2ª leitura)", family: "logica", style: "is-fault" },
+    numeroConflitante: { name: "Números conflitantes (2ª leitura)", family: "logica", style: "is-fault" },
+    condicaoVazia: { name: "Condição vazia (2ª leitura)", family: "logica", style: "is-fault" },
+    substituicao: { name: "Substituição / deslize textual", family: "redacao", style: "is-warn" },
+    palavraFaltante: { name: "Palavra faltante", family: "redacao", style: "is-warn" },
+  };
+
+  const RULE_KIND_META = {
+    sancao: { name: "sancao", desc: "Penas, multas, sanções administrativas e agravantes" },
+    proibicao: { name: "proibicao", desc: "Vedações expressas (é vedado / proibido)" },
+    direito: { name: "direito", desc: "Direitos subjetivos, garantias e prerrogativas" },
+    definicao: { name: "definicao", desc: "Definições legais explícitas (considera-se / entende-se)" },
+    dever: { name: "dever", desc: "Obrigações e mandamentos positivos (deverá / é obrigatório)" },
+    competencia: { name: "competencia", desc: "Atribuições de poder e competências privativas" },
+    isencao: { name: "isencao", desc: "Imunidades, isenções e ressalvas de incidência" },
+    permissao: { name: "permissao", desc: "Faculdades e autorizações normativas" },
+    procedimento: { name: "procedimento", desc: "Ritos, prazos e requisitos procedimentais" },
+    vigencia: { name: "vigencia", desc: "Cláusulas de entrada em vigor e transição" },
+    revogacao: { name: "revogacao", desc: "Cláusulas expressas de revogação" },
+    finalidade: { name: "finalidade", desc: "Objetivos e princípios orientadores" },
+    outro: { name: "outro", desc: "Outros enunciados normativos tipados" },
   };
 
   const ACT_LABELS = {};
@@ -163,6 +184,8 @@
   setText("inline-lean-ver", data.meta.leanVersion || "4.36.0");
   setText("inline-lean-files", fmt.format(data.meta.leanFilesCount || 0));
   setText("inline-theorems", fmt.format(data.meta.leanTheoremsCount || 0));
+  setText("inline-rules-norms", fmt.format(data.summary.rules?.total_norms || 0));
+  setText("inline-rules-arts", fmt.format(data.summary.rules?.covered_articles || 0));
   setText("inline-mut-rate", `${muts.rejected}/${muts.total}`);
   setText("inline-catalog-total", fmt.format(data.meta.catalog?.total || 0));
 
@@ -375,6 +398,8 @@
   // 6. Mechanical Test Suite Tabs
   const gm = data.summary.graph_metrics;
   const defs = data.summary.definitions;
+  const rulesSummary = data.summary.rules;
+  setText("tab-rules-badge", fmt.format(rulesSummary?.total_norms || 0));
   setText("tab-mut-badge", `${muts.rejected}/${muts.total}`);
   setText("tab-cyc-badge", fmt.format(gm?.graph?.scc_cycles_count || 0));
   setText("tab-def-badge", fmt.format(defs?.total_definitions_extracted || 0));
@@ -403,6 +428,33 @@
       <div><div class="mini-stat-val">${fmt.format(it.struck_revoked_stubs_preserved)}</div><div class="mini-stat-lbl">Dispositivos tachados preservados</div></div>
       <div><div class="mini-stat-val">${fmt.format(data.meta.leanTheoremsCount || 0)}</div><div class="mini-stat-lbl">Teoremas auditados (0 axiomas extras)</div></div>
     `;
+  }
+
+  // Tab 1b: Hohfeldian Rules (BrLaw.Rules)
+  const rulesStatsEl = document.getElementById("rules-stats");
+  if (rulesStatsEl && rulesSummary) {
+    rulesStatsEl.innerHTML = `
+      <div><div class="mini-stat-val">${fmt.format(rulesSummary.total_norms)}</div><div class="mini-stat-lbl">Normas Hohfeldianas verificadas</div></div>
+      <div><div class="mini-stat-val">${fmt.format(rulesSummary.covered_articles)}</div><div class="mini-stat-lbl">Artigos cobertos (Coverage.ok)</div></div>
+      <div><div class="mini-stat-val">${fmt.format(rulesSummary.rule_modules)}</div><div class="mini-stat-lbl">Módulos em BrLaw/Rules/*.lean</div></div>
+      <div><div class="mini-stat-val">${fmt.format(Object.keys(rulesSummary.by_kind || {}).length)}</div><div class="mini-stat-lbl">Tipos NKind ativos no corpus</div></div>
+    `;
+  }
+  const rulesBody = document.getElementById("rules-body");
+  if (rulesBody && rulesSummary?.by_kind) {
+    const entries = Object.entries(rulesSummary.by_kind).sort((a, b) => b[1] - a[1]);
+    rulesBody.innerHTML = entries
+      .map(([kind, count]) => {
+        const meta = RULE_KIND_META[kind] || { name: kind, desc: "Enunciado normativo" };
+        return `
+          <tr>
+            <td><code>.${escapeHtml(meta.name)}</code></td>
+            <td>${escapeHtml(meta.desc)}</td>
+            <td class="num" style="text-align:right">${fmt.format(count)}</td>
+          </tr>
+        `;
+      })
+      .join("");
   }
 
   // Tab 2: Proof Mutations
