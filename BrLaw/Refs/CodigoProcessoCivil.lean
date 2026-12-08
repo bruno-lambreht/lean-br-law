@@ -1,10 +1,9 @@
 import BrLaw.Kernel.Basic
 import BrLaw.Acts.Cf1988
-import BrLaw.Acts.CodigoEleitoral
-import BrLaw.Acts.LeiRegistrosPublicos
+import BrLaw.Acts.AcaoCivilPublica
 import BrLaw.Acts.CodigoDefesaConsumidor
-import BrLaw.Acts.Lei9099
 import BrLaw.Acts.CodigoCivil
+import BrLaw.Acts.MandadoSeguranca
 import BrLaw.Acts.CodigoProcessoCivil
 
 set_option maxRecDepth 8192
@@ -34,6 +33,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_110, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_313, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_111, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_76, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_126, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_131, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_139, path := "X", idx := some 9 }, dst := { art := BrLaw.Acts.AcaoCivilPublica.art_5, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_139, path := "X", idx := some 9 }, dst := { art := BrLaw.Acts.CodigoDefesaConsumidor.art_82, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_156, path := "p-4", idx := some 3 }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_148, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_156, path := "p-4", idx := some 3 }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_467, path := "", idx := none } },
@@ -162,12 +162,12 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_626, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_247, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_629, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_627, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_630, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_627, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_630, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_620, path := "p-1", idx := some 12 } },
-  { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_631, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_872, path := "", idx := none } }
+  { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_630, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_620, path := "p-1", idx := some 12 } }
 ]
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide
 
 def refs_1 : List Ref := [
+  { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_631, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_872, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_631, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_873, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_639, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_627, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_646, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_860, path := "", idx := none } },
@@ -292,13 +292,7 @@ def refs_1 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_1057, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_525, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_1057, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_535, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_1058, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_840, path := "I", idx := some 0 } },
-  { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_1064, path := "", idx := none }, dst := { art := BrLaw.Acts.Lei9099.art_48, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_1065, path := "", idx := none }, dst := { art := BrLaw.Acts.Lei9099.art_50, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_1066, path := "", idx := none }, dst := { art := BrLaw.Acts.Lei9099.art_83, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_1067, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoEleitoral.art_275, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_1068, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoCivil.art_274, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_1068, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoCivil.art_2027, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_1071, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_216_A, path := "", idx := none } }
+  { src := { art := BrLaw.Acts.CodigoProcessoCivil.art_1059, path := "", idx := none }, dst := { art := BrLaw.Acts.MandadoSeguranca.art_7, path := "p-2", idx := some 4 } }
 ]
 theorem refs_1_ok : refs_1.all Ref.ok = true := by decide
 

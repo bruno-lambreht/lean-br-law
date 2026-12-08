@@ -4,6 +4,7 @@ import BrLaw.Acts.CodigoPenal
 import BrLaw.Acts.CodigoProcessoPenal
 import BrLaw.Acts.Eca
 import BrLaw.Acts.CrimesHediondos
+import BrLaw.Acts.EstatutoDesarmamento
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 800000
@@ -118,6 +119,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoProcessoPenal.art_350, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoPenal.art_327, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenal.art_350, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoPenal.art_328, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenal.art_350, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoProcessoPenal.art_282, path := "p-4", idx := some 5 } },
+  { src := { art := BrLaw.Acts.CodigoProcessoPenal.art_350_A, path := "p-2", idx := some 11 }, dst := { art := BrLaw.Acts.EstatutoDesarmamento.art_6, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenal.art_355, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.CodigoProcessoPenal.art_362, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenal.art_356, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoPenal.art_354, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenal.art_366, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoPenal.art_312, path := "", idx := none } },
@@ -160,12 +162,12 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoProcessoPenal.art_492, path := "p-5", idx := some 15 }, dst := { art := BrLaw.Acts.CodigoProcessoPenal.art_492, path := "p-4", idx := some 14 } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenal.art_530_B, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_184, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenal.art_530_H, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_184, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.CodigoProcessoPenal.art_530_I, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoPenal.art_530_B, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.CodigoProcessoPenal.art_530_I, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoPenal.art_530_C, path := "", idx := none } }
+  { src := { art := BrLaw.Acts.CodigoProcessoPenal.art_530_I, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoPenal.art_530_B, path := "", idx := none } }
 ]
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide
 
 def refs_1 : List Ref := [
+  { src := { art := BrLaw.Acts.CodigoProcessoPenal.art_530_I, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoPenal.art_530_C, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenal.art_530_I, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoPenal.art_530_D, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenal.art_530_I, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoPenal.art_530_E, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenal.art_530_I, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoPenal.art_530_F, path := "", idx := none } },

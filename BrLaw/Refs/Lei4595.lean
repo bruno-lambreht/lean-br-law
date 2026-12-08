@@ -2,6 +2,7 @@ import BrLaw.Kernel.Basic
 import BrLaw.Acts.Cf1988
 import BrLaw.Acts.Lrf
 import BrLaw.Acts.Lei4595
+import BrLaw.Acts.LeiSA
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 800000
@@ -37,6 +38,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.Lei4595.art_33, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.Lei4595.art_10, path := "X", idx := some 14 } },
   { src := { art := BrLaw.Acts.Lei4595.art_33, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.Lei4595.art_10, path := "X", idx := some 14 } },
   { src := { art := BrLaw.Acts.Lei4595.art_33, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.Lei4595.art_33, path := "p-1", idx := some 0 } },
+  { src := { art := BrLaw.Acts.Lei4595.art_34, path := "p-3/I", idx := some 8 }, dst := { art := BrLaw.Acts.LeiSA.art_116, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Lei4595.art_34, path := "p-4/III", idx := some 20 }, dst := { art := BrLaw.Acts.Lei4595.art_10, path := "V", idx := some 9 } },
   { src := { art := BrLaw.Acts.Lei4595.art_34, path := "p-4/IV", idx := some 21 }, dst := { art := BrLaw.Acts.Lei4595.art_4, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Lei4595.art_37, path := "", idx := none }, dst := { art := BrLaw.Acts.Lei4595.art_17, path := "", idx := none } },

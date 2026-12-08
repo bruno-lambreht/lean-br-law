@@ -1,6 +1,7 @@
 import BrLaw.Kernel.Basic
 import BrLaw.Acts.Cf1988
 import BrLaw.Acts.CodigoProcessoPenal
+import BrLaw.Acts.LeiIss
 import BrLaw.Acts.LeiImprobidade
 import BrLaw.Acts.CodigoProcessoCivil
 
@@ -32,6 +33,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LeiImprobidade.art_10, path := "III", idx := some 2 }, dst := { art := BrLaw.Acts.LeiImprobidade.art_1, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiImprobidade.art_10, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.LeiImprobidade.art_1, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiImprobidade.art_10, path := "XIII", idx := some 12 }, dst := { art := BrLaw.Acts.LeiImprobidade.art_1, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LeiImprobidade.art_10, path := "XXII", idx := some 21 }, dst := { art := BrLaw.Acts.LeiIss.art_8_A, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.LeiImprobidade.art_10, path := "p-1", idx := some 22 }, dst := { art := BrLaw.Acts.LeiImprobidade.art_1, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiImprobidade.art_11, path := "XII", idx := some 11 }, dst := { art := BrLaw.Acts.Cf1988.art_37, path := "p-1", idx := some 25 } },
   { src := { art := BrLaw.Acts.LeiImprobidade.art_11, path := "p-2", idx := some 13 }, dst := { art := BrLaw.Acts.LeiImprobidade.art_11, path := "p-1", idx := some 12 } },

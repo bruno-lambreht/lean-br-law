@@ -29,7 +29,7 @@ from brlaw.config import (
     ActSpec,
 )
 from brlaw.ingest.brazil_law_mirror import ingest_brazil_law_mirror
-from brlaw.ingest.planalto import fetch_corpus_html
+from brlaw.ingest.federative import fetch_and_parse_corpus
 from brlaw.ingest.senado_catalog import (
     SENADO_CATALOG_PATH,
     SenadoNormEntry,
@@ -159,11 +159,7 @@ async def load_corpus(
         selected_specs = selected_specs[:limit]
 
     specs_map = {spec.act_id: spec for spec in selected_specs}
-    html_by_act = await fetch_corpus_html(specs=selected_specs, force_refresh=force_refresh)
-
-    corpus: dict[str, ActDocument] = {}
-    for act_id, html_text in html_by_act.items():
-        corpus[act_id] = await asyncio.to_thread(parse_planalto_html, specs_map[act_id], html_text)
+    corpus = await fetch_and_parse_corpus(specs=selected_specs, force_refresh=force_refresh)
     return specs_map, corpus
 
 
@@ -295,7 +291,7 @@ def main() -> None:
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
     parser = argparse.ArgumentParser(description="lean-br-law verification pipeline")
-    parser.add_argument("--preset", choices=list(PRESETS.keys()), default="core30", help="Curated corpus preset")
+    parser.add_argument("--preset", choices=list(PRESETS.keys()), default="federativo", help="Curated corpus preset")
     parser.add_argument("--refresh", action="store_true", help="Re-download Planalto/Camara ignoring cache")
     parser.add_argument("--acts", nargs="*", help="Subset of act_ids to process")
     parser.add_argument("--brazil-law-dir", type=Path, default=None, help="Path to local lexifina/brazil-law clone")

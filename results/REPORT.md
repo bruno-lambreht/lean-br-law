@@ -1,66 +1,67 @@
-# Relatório de Verificação Formal — `lean-br-law` (v2 + Fase 3)
+# Relatório de Verificação Formal — `lean-br-law`
 
 ## Resumo do Corpus
-- **Atos analisados:** 30
-- **Artigos:** 9626 (vigentes: 9108, revogados: 430, vetados: 88)
-- **Subdivisões (parágrafos, incisos, alíneas, itens):** 22553
-- **Dispositivos totais modelados em Lean 4:** 32179
-- **Remissões íntegras provadas em Lean (`Ref.ok`):** 3414
-- **Remissões externas fora do escopo (ignoradas):** 261
-- **Falhas detectadas:** 197 (**105 provadas no kernel Lean 4**; 92 mecânicas/definições/STF/LLM)
-- **Camada de Regras Hohfeldianas (`BrLaw.Rules`):** 3646 normas verificadas (`Coverage.ok && Coverage.complete`) em 1138 artigos
+- **Atos analisados:** 182
+- **Artigos:** 40455 (vigentes: 38735, revogados: 1431, vetados: 289)
+- **Subdivisões (parágrafos, incisos, alíneas, itens):** 120363
+- **Dispositivos totais modelados em Lean 4:** 160818
+- **Remissões íntegras provadas em Lean (`Ref.ok`):** 14743
+- **Remissões externas fora do escopo (ignoradas):** 1828
+- **Falhas detectadas:** 4083 (**3267 provadas no kernel Lean 4**; 816 mecânicas/definições/STF/LLM)
+- **Camada de Regras Hohfeldianas (`BrLaw.Rules`):** 7272 normas verificadas (`Coverage.ok && Coverage.complete`) em 4156 artigos
 
 ## Falhas por Família (`Family`)
 | Família | Quantidade |
 |---|---:|
-| `referencia` | 102 |
-| `obsolescencia` | 71 |
-| `redacao` | 19 |
-| `numeracao` | 3 |
-| `logica` | 2 |
+| `numeracao` | 2037 |
+| `referencia` | 1151 |
+| `obsolescencia` | 695 |
+| `redacao` | 190 |
+| `logica` | 10 |
 
 ## Falhas por Tipo (`FaultKind`)
 | Tipo | Quantidade |
 |---|---:|
-| `remissaoInativa` | 67 |
-| `moedaExtinta` | 52 |
-| `remissaoErrada` | 19 |
-| `remissaoInexistente` | 16 |
+| `designacaoDuplicada` | 1783 |
+| `remissaoInexistente` | 898 |
+| `moedaExtinta` | 346 |
+| `saltoNumeracao` | 254 |
+| `inconstitucionalSTFNoTexto` | 215 |
+| `remissaoInativa` | 157 |
+| `prazoVencido` | 122 |
+| `pontuacao` | 119 |
+| `remissaoErrada` | 59 |
+| `palavraRepetida` | 52 |
+| `autorreferencia` | 37 |
 | `palavraFaltante` | 13 |
-| `prazoVencido` | 11 |
-| `orgaoExtinto` | 6 |
-| `pontuacao` | 3 |
-| `inconstitucionalSTFNoTexto` | 2 |
-| `designacaoDuplicada` | 2 |
-| `valorDivergente` | 2 |
-| `palavraRepetida` | 1 |
-| `saltoNumeracao` | 1 |
-| `definicaoConflitante` | 1 |
-| `definicaoCircular` | 1 |
+| `orgaoExtinto` | 12 |
+| `definicaoConflitante` | 7 |
+| `valorDivergente` | 6 |
+| `definicaoCircular` | 3 |
 
 ## Proveniência — De onde vieram os erros
-- **Quebraram em reforma/emenda posterior (`reforma`):** 114
-- **Presentes na redação originária (`original`):** 81
-- **Atingidos por controle de constitucionalidade (`stf`):** 2
+- **Quebraram em reforma/emenda posterior (`reforma`):** 585
+- **Presentes na redação originária (`original`):** 3283
+- **Atingidos por controle de constitucionalidade (`stf`):** 215
 
 ## Auditoria de Definições Legais
-- **Definições explícitas extraídas:** 130 (128 termos únicos)
-- **Conflitos entre leis (`definicaoConflitante` / `.sobreposicao`):** 1
-- **Definições circulares (`definicaoCircular`):** 1
+- **Definições explícitas extraídas:** 384 (348 termos únicos)
+- **Conflitos entre leis (`definicaoConflitante` / `.sobreposicao`):** 7
+- **Definições circulares (`definicaoCircular`):** 3
 
 ## Por Ato Normativo
 | Ato | Artigos | Subdivisões | Revogados | Vetados | Falhas | Provadas (Lean) |
 |---|---:|---:|---:|---:|---:|---:|
-| CF/88 (`cf-1988`) | 428 | 2979 | 10 | 0 | 20 | 11 |
-| CC (`lei-2002-10406`) | 2083 | 1774 | 65 | 1 | 4 | 2 |
+| CF/88 (`cf-1988`) | 428 | 2979 | 10 | 0 | 19 | 10 |
+| CC (`lei-2002-10406`) | 2083 | 1774 | 65 | 1 | 5 | 2 |
 | CP (`dl-1940-2848`) | 434 | 933 | 27 | 4 | 7 | 2 |
 | CPC (`lei-2015-13105`) | 1074 | 2852 | 1 | 3 | 3 | 2 |
 | CPP (`dl-1941-3689`) | 846 | 1288 | 35 | 0 | 25 | 16 |
-| CTN (`lei-1966-5172`) | 245 | 573 | 22 | 1 | 12 | 12 |
-| CLT (`dl-1943-5452`) | 1025 | 1919 | 182 | 2 | 39 | 9 |
+| CTN (`lei-1966-5172`) | 245 | 573 | 22 | 1 | 13 | 12 |
+| CLT (`dl-1943-5452`) | 1027 | 1918 | 182 | 4 | 40 | 10 |
 | CDC (`lei-1990-8078`) | 130 | 342 | 0 | 12 | 2 | 1 |
 | Lei 4.595/1964 (`lei-1964-4595`) | 65 | 203 | 13 | 0 | 9 | 6 |
-| Lei 13.506/2017 (`lei-2017-13506`) | 72 | 215 | 9 | 0 | 6 | 6 |
+| Lei 13.506/2017 (`lei-2017-13506`) | 72 | 215 | 9 | 0 | 0 | 0 |
 | LINDB (`dl-1942-4657`) | 30 | 59 | 0 | 1 | 0 | 0 |
 | ECA (`lei-1990-8069`) | 329 | 921 | 2 | 0 | 15 | 2 |
 | Lei 8.112/1990 (`lei-1990-8112`) | 263 | 600 | 16 | 2 | 2 | 2 |
@@ -70,24 +71,176 @@
 | Lei 9.784/1999 (`lei-1999-9784`) | 80 | 142 | 0 | 1 | 0 | 0 |
 | LRF (LC 101/2000) (`lc-2000-101`) | 83 | 459 | 0 | 4 | 10 | 10 |
 | Estatuto do Idoso (`lei-2003-10741`) | 118 | 200 | 0 | 1 | 1 | 1 |
-| Lei 11.101/2005 (`lei-2005-11101`) | 261 | 881 | 1 | 1 | 1 | 1 |
+| Lei 11.101/2005 (`lei-2005-11101`) | 261 | 881 | 1 | 1 | 2 | 2 |
 | Lei Maria da Penha (`lei-2006-11340`) | 57 | 143 | 0 | 1 | 0 | 0 |
 | Lei de Drogas (`lei-2006-11343`) | 100 | 296 | 0 | 16 | 0 | 0 |
 | Marco Civil (`lei-2014-12965`) | 37 | 168 | 5 | 0 | 0 | 0 |
 | LGPD (`lei-2018-13709`) | 80 | 375 | 1 | 6 | 1 | 1 |
-| Lei 14.133/2021 (`lei-2021-14133`) | 196 | 1240 | 0 | 2 | 3 | 1 |
+| Lei 14.133/2021 (`lei-2021-14133`) | 196 | 1240 | 0 | 2 | 4 | 1 |
 | LEP (7.210/1984) (`lei-1984-7210`) | 219 | 507 | 2 | 1 | 0 | 0 |
 | LRP (6.015/1973) (`lei-1973-6015`) | 321 | 628 | 10 | 0 | 5 | 1 |
 | Código Eleitoral (`lei-1965-4737`) | 388 | 923 | 20 | 0 | 8 | 2 |
 | Lei 8.072/1990 (`lei-1990-8072`) | 13 | 39 | 0 | 2 | 3 | 2 |
 | LDA (9.610/1998) (`lei-1998-9610`) | 124 | 259 | 2 | 1 | 2 | 0 |
+| Lei das S.A. (6.404/1976) (`lei-1976-6404`) | 313 | 1188 | 8 | 0 | 3 | 1 |
+| Lei 6.385/1976 (CVM) (`lei-1976-6385`) | 44 | 228 | 2 | 3 | 0 | 0 |
+| Lei do Cheque (7.357/1985) (`lei-1985-7357`) | 71 | 105 | 0 | 2 | 1 | 0 |
+| LPI (9.279/1996) (`lei-1996-9279`) | 248 | 384 | 1 | 0 | 2 | 0 |
+| Lei de Protesto (9.492/1997) (`lei-1997-9492`) | 46 | 100 | 0 | 0 | 0 | 0 |
+| Lei do CADE (12.529/2011) (`lei-2011-12529`) | 130 | 389 | 0 | 6 | 2 | 2 |
+| Lei das Estatais (13.303/2016) (`lei-2016-13303`) | 98 | 518 | 0 | 1 | 1 | 1 |
+| Liberdade Econômica (13.874/2019) (`lei-2019-13874`) | 21 | 113 | 0 | 0 | 0 | 0 |
+| LC 179/2021 (BC) (`lc-2021-179`) | 14 | 39 | 0 | 0 | 4 | 0 |
+| Marco das Startups (LC 182/2021) (`lc-2021-182`) | 19 | 105 | 0 | 1 | 0 | 0 |
+| Marco das Garantias (14.711/2023) (`lei-2023-14711`) | 19 | 52 | 0 | 0 | 0 | 0 |
+| Marco dos Seguros (15.040/2024) (`lei-2024-15040`) | 134 | 191 | 0 | 0 | 0 | 0 |
+| LCP (DL 3.688/1941) (`dl-1941-3688`) | 72 | 76 | 6 | 0 | 49 | 0 |
+| CPM (DL 1.001/1969) (`dl-1969-1001`) | 411 | 620 | 10 | 0 | 1 | 1 |
+| CPPM (DL 1.002/1969) (`dl-1969-1002`) | 718 | 999 | 3 | 0 | 11 | 5 |
+| Lei 7.492/1986 (SFN) (`lei-1986-7492`) | 35 | 27 | 0 | 2 | 0 | 0 |
+| Lei do Racismo (7.716/1989) (`lei-1989-7716`) | 27 | 17 | 0 | 4 | 1 | 1 |
+| Prisão Temporária (7.960/1989) (`lei-1989-7960`) | 7 | 27 | 0 | 0 | 0 | 0 |
+| Lei 8.137/1990 (Ordem Trib.) (`lei-1990-8137`) | 23 | 63 | 4 | 1 | 5 | 2 |
+| Interceptação (9.296/1996) (`lei-1996-9296`) | 14 | 24 | 0 | 0 | 0 | 0 |
+| Lei de Tortura (9.455/1997) (`lei-1997-9455`) | 4 | 16 | 0 | 0 | 0 | 0 |
+| Crimes Ambientais (9.605/1998) (`lei-1998-9605`) | 87 | 207 | 0 | 8 | 1 | 0 |
+| Lavagem de Dinheiro (9.613/1998) (`lei-1998-9613`) | 29 | 130 | 4 | 0 | 0 | 0 |
+| Desarmamento (10.826/2003) (`lei-2003-10826`) | 41 | 124 | 0 | 0 | 2 | 0 |
+| Org. Criminosas (12.850/2013) (`lei-2013-12850`) | 36 | 129 | 0 | 0 | 0 | 0 |
+| Antiterrorismo (13.260/2016) (`lei-2016-13260`) | 20 | 24 | 0 | 3 | 0 | 0 |
+| Abuso de Autoridade (13.869/2019) (`lei-2019-13869`) | 46 | 56 | 0 | 6 | 0 | 0 |
+| Lei 4.320/1964 (Finanças) (`lei-1964-4320`) | 116 | 166 | 0 | 1 | 3 | 3 |
+| Execução Fiscal (6.830/1980) (`lei-1980-6830`) | 42 | 107 | 0 | 0 | 1 | 0 |
+| Lei Kandir (LC 87/1996) (`lc-1996-87`) | 40 | 262 | 0 | 6 | 3 | 3 |
+| Lei do ISS (LC 116/2003) (`lc-2003-116`) | 12 | 73 | 0 | 0 | 0 | 0 |
+| Simples Nacional (LC 123/2006) (`lc-2006-123`) | 134 | 895 | 3 | 8 | 10 | 6 |
+| Transação Tributária (13.988/2020) (`lei-2020-13988`) | 38 | 151 | 0 | 1 | 0 | 0 |
+| Reforma Tributária (LC 214/2025) (`lc-2025-214`) | 580 | 3708 | 1 | 4 | 8 | 4 |
+| Incorporações (4.591/1964) (`lei-1964-4591`) | 86 | 350 | 7 | 1 | 3 | 1 |
+| Ação Popular (4.717/1965) (`lei-1965-4717`) | 22 | 69 | 0 | 0 | 1 | 1 |
+| Parcelamento do Solo (6.766/1979) (`lei-1979-6766`) | 66 | 209 | 0 | 0 | 3 | 3 |
+| ACP (7.347/1985) (`lei-1985-7347`) | 23 | 32 | 0 | 0 | 1 | 0 |
+| Inquilinato (8.245/1991) (`lei-1991-8245`) | 91 | 234 | 0 | 2 | 0 | 0 |
+| Estatuto da OAB (8.906/1994) (`lei-1994-8906`) | 96 | 397 | 0 | 0 | 0 | 0 |
+| Arbitragem (9.307/1996) (`lei-1996-9307`) | 47 | 105 | 1 | 0 | 0 | 0 |
+| Lei da ADI/ADC (9.868/1999) (`lei-1999-9868`) | 39 | 55 | 0 | 1 | 0 | 0 |
+| Lei da ADPF (9.882/1999) (`lei-1999-9882`) | 14 | 27 | 0 | 1 | 0 | 0 |
+| JEF (10.259/2001) (`lei-2001-10259`) | 27 | 36 | 0 | 0 | 0 | 0 |
+| Súmula Vinculante (11.417/2006) (`lei-2006-11417`) | 11 | 19 | 0 | 0 | 0 | 0 |
+| Mandado de Segurança (12.016/2009) (`lei-2009-12016`) | 29 | 46 | 0 | 0 | 0 | 0 |
+| JEFP (12.153/2009) (`lei-2009-12153`) | 28 | 37 | 0 | 0 | 0 | 0 |
+| Alienação Parental (12.318/2010) (`lei-2010-12318`) | 12 | 23 | 0 | 2 | 0 | 0 |
+| Lei de Mediação (13.140/2015) (`lei-2015-13140`) | 48 | 78 | 0 | 0 | 0 | 0 |
+| Desapropriações (DL 3.365/1941) (`dl-1941-3365`) | 49 | 95 | 0 | 0 | 3 | 1 |
+| Concessões (8.987/1995) (`lei-1995-8987`) | 52 | 174 | 0 | 3 | 3 | 1 |
+| LGT (9.472/1997) (`lei-1997-9472`) | 221 | 459 | 11 | 0 | 1 | 1 |
+| Lei do Petróleo (9.478/1997) (`lei-1997-9478`) | 109 | 415 | 4 | 2 | 2 | 1 |
+| Lei das PPPs (11.079/2004) (`lei-2004-11079`) | 32 | 168 | 0 | 0 | 5 | 3 |
+| Consórcios Públicos (11.107/2005) (`lei-2005-11107`) | 22 | 73 | 0 | 1 | 0 | 0 |
+| Saneamento (11.445/2007) (`lei-2007-11445`) | 83 | 411 | 3 | 10 | 4 | 1 |
+| LAI (12.527/2011) (`lei-2011-12527`) | 49 | 195 | 0 | 2 | 4 | 4 |
+| Lei Anticorrupção (12.846/2013) (`lei-2013-12846`) | 33 | 97 | 2 | 0 | 0 | 0 |
+| MROSC (13.019/2014) (`lei-2014-13019`) | 98 | 389 | 11 | 5 | 1 | 1 |
+| Governo Digital (14.129/2021) (`lei-2021-14129`) | 55 | 204 | 0 | 1 | 0 | 0 |
+| Lei do SUS (8.080/1990) (`lei-1990-8080`) | 90 | 297 | 0 | 12 | 1 | 1 |
+| Custeio Prev. (8.212/1991) (`lei-1991-8212`) | 118 | 574 | 25 | 1 | 14 | 6 |
+| Benefícios Prev. (8.213/1991) (`lei-1991-8213`) | 178 | 623 | 22 | 3 | 7 | 3 |
+| LDB (9.394/1996) (`lei-1996-9394`) | 121 | 527 | 2 | 2 | 0 | 0 |
+| Recursos Hídricos (9.433/1997) (`lei-1997-9433`) | 57 | 182 | 0 | 4 | 2 | 2 |
+| Planos de Saúde (9.656/1998) (`lei-1998-9656`) | 58 | 295 | 7 | 0 | 0 | 0 |
+| Estatuto da Cidade (10.257/2001) (`lei-2001-10257`) | 61 | 235 | 0 | 6 | 3 | 2 |
+| Igualdade Racial (12.288/2010) (`lei-2010-12288`) | 65 | 109 | 0 | 0 | 0 | 0 |
+| Resíduos Sólidos (12.305/2010) (`lei-2010-12305`) | 57 | 297 | 0 | 0 | 6 | 1 |
+| Código Florestal (12.651/2012) (`lei-2012-12651`) | 89 | 467 | 0 | 5 | 5 | 2 |
+| LBI / PcD (13.146/2015) (`lei-2015-13146`) | 130 | 297 | 0 | 3 | 1 | 0 |
+| Lei de Migração (13.445/2017) (`lei-2017-13445`) | 125 | 351 | 0 | 4 | 2 | 1 |
+| LC 95/1998 (Técnica Leg.) (`lc-1998-95`) | 20 | 73 | 0 | 2 | 0 | 0 |
+| CBA (7.565/1986) (`lei-1986-7565`) | 348 | 675 | 71 | 0 | 10 | 5 |
+| Lei Geral do Esporte (14.597/2023) (`lei-2023-14597`) | 220 | 710 | 0 | 57 | 6 | 6 |
+| CE/AC (`ce-ac-1989`) | 275 | 878 | 7 | 0 | 15 | 6 |
+| CE/AL (`ce-al-1989`) | 337 | 1040 | 3 | 0 | 17 | 13 |
+| CE/AP (`ce-ap-1991`) | 508 | 1672 | 0 | 0 | 175 | 172 |
+| CE/AM (`ce-am-1989`) | 371 | 1789 | 13 | 0 | 19 | 8 |
+| CE/BA (`ce-ba-1989`) | 362 | 1099 | 7 | 0 | 26 | 20 |
+| CE/CE (`ce-ce-1989`) | 299 | 1274 | 17 | 0 | 175 | 173 |
+| LODF (`ce-df-1993`) | 425 | 1441 | 1 | 0 | 26 | 18 |
+| CE/ES (`ce-es-1989`) | 353 | 1085 | 8 | 0 | 15 | 11 |
+| CE/GO (`ce-go-1989`) | 287 | 1059 | 1 | 0 | 100 | 94 |
+| CE/MA (`ce-ma-1989`) | 362 | 1041 | 15 | 0 | 20 | 12 |
+| CE/MT (`ce-mt-1989`) | 447 | 1335 | 1 | 0 | 77 | 61 |
+| CE/MS (`ce-ms-1989`) | 330 | 994 | 12 | 0 | 9 | 5 |
+| CE/MG (`ce-mg-1989`) | 311 | 1547 | 7 | 0 | 6 | 4 |
+| CE/PA (`ce-pa-1989`) | 375 | 1522 | 10 | 0 | 188 | 176 |
+| CE/PB (`ce-pb-1989`) | 375 | 1284 | 7 | 0 | 9 | 6 |
+| CE/PR (`ce-pr-1989`) | 337 | 1145 | 9 | 0 | 6 | 3 |
+| CE/PE (`ce-pe-1989`) | 337 | 1248 | 69 | 0 | 17 | 3 |
+| CE/PI (`ce-pi-1989`) | 333 | 1030 | 9 | 0 | 133 | 127 |
+| CE/RJ (`ce-rj-1989`) | 462 | 1345 | 0 | 0 | 11 | 9 |
+| CE/RN (`ce-rn-1989`) | 199 | 1062 | 6 | 0 | 72 | 70 |
+| CE/RS (`ce-rs-1989`) | 339 | 1101 | 0 | 0 | 62 | 2 |
+| CE/RO (`ce-ro-1989`) | 367 | 1384 | 1 | 0 | 68 | 49 |
+| CE/RR (`ce-rr-1991`) | 297 | 874 | 0 | 0 | 135 | 118 |
+| CE/SC (`ce-sc-1989`) | 250 | 1359 | 9 | 0 | 103 | 97 |
+| CE/SP (`ce-sp-1989`) | 372 | 904 | 6 | 0 | 17 | 11 |
+| CE/SE (`ce-se-1989`) | 351 | 1143 | 8 | 0 | 32 | 31 |
+| CE/TO (`ce-to-1989`) | 153 | 845 | 0 | 0 | 67 | 60 |
+| Estatuto SP (`sp-lei-1968-10261`) | 351 | 578 | 14 | 2 | 7 | 7 |
+| PA SP (`sp-lei-1998-10177`) | 94 | 163 | 0 | 0 | 0 | 0 |
+| ICMS SP (`sp-lei-1989-6374`) | 151 | 1203 | 10 | 1 | 46 | 36 |
+| ITCMD SP (`sp-lei-2000-10705`) | 37 | 95 | 0 | 0 | 0 | 0 |
+| Estatuto MG (`mg-lei-1952-869`) | 295 | 444 | 29 | 3 | 1 | 0 |
+| PA MG (`mg-lei-2002-14184`) | 75 | 112 | 0 | 0 | 1 | 0 |
+| CTE MG (`mg-lei-1975-6763`) | 315 | 1905 | 54 | 0 | 22 | 12 |
+| RJU DF (`df-lc-2011-840`) | 297 | 1105 | 0 | 1 | 3 | 3 |
+| PAF DF (`df-lei-2011-4567`) | 125 | 325 | 0 | 0 | 3 | 2 |
+| CTDF (`df-lc-1994-4`) | 74 | 225 | 0 | 0 | 0 | 0 |
+| Estatuto RS (`rs-lc-1994-10098`) | 324 | 695 | 0 | 0 | 34 | 26 |
+| PA RJ (`rj-lei-2009-5427`) | 26 | 33 | 0 | 0 | 55 | 53 |
+| Estatuto RJ (`rj-dl-1975-220`) | 87 | 217 | 0 | 0 | 13 | 13 |
+| LOM Rio Branco (`lom-ac-riobranco`) | 329 | 898 | 0 | 0 | 139 | 138 |
+| LOM Maceió (`lom-al-maceio`) | 181 | 489 | 0 | 0 | 2 | 2 |
+| CTM Macapá (`ctm-ap-macapa`) | 556 | 1565 | 0 | 0 | 14 | 14 |
+| LOM Manaus (`lom-am-manaus`) | 546 | 1547 | 12 | 0 | 48 | 19 |
+| LOM Salvador (`lom-ba-salvador`) | 285 | 837 | 0 | 0 | 78 | 76 |
+| CTM Salvador (`ctm-ba-salvador`) | 470 | 1181 | 0 | 0 | 145 | 143 |
+| LOM Fortaleza (`lom-ce-fortaleza`) | 361 | 851 | 10 | 0 | 37 | 34 |
+| CTM Fortaleza (`ctm-ce-fortaleza`) | 457 | 1177 | 41 | 0 | 120 | 119 |
+| LOM Vitória (`lom-es-vitoria`) | 293 | 924 | 0 | 0 | 23 | 21 |
+| LOM Goiânia (`lom-go-goiania`) | 312 | 1031 | 9 | 0 | 30 | 9 |
+| CTM Goiânia (`ctm-go-goiania`) | 280 | 828 | 7 | 0 | 93 | 20 |
+| CTM São Luís (`ctm-ma-saoluis`) | 350 | 1066 | 0 | 0 | 36 | 8 |
+| LOM Cuiabá (`lom-mt-cuiaba`) | 258 | 711 | 3 | 0 | 8 | 1 |
+| CTM Cuiabá (`ctm-mt-cuiaba`) | 445 | 1153 | 24 | 0 | 48 | 33 |
+| LOM Campo Grande (`lom-ms-campogrande`) | 233 | 789 | 5 | 0 | 3 | 3 |
+| CTM Campo Grande (`ctm-ms-campogrande`) | 249 | 329 | 71 | 0 | 23 | 17 |
+| LOM BH (`lom-mg-bh`) | 308 | 1169 | 0 | 0 | 35 | 33 |
+| LOM Belém (`lom-pa-belem`) | 213 | 757 | 0 | 0 | 149 | 147 |
+| LOM João Pessoa (`lom-pb-joaopessoa`) | 276 | 954 | 0 | 0 | 13 | 13 |
+| LOM Curitiba (`lom-pr-curitiba`) | 331 | 739 | 0 | 0 | 95 | 94 |
+| CTM Curitiba (`ctm-pr-curitiba`) | 177 | 648 | 0 | 0 | 60 | 60 |
+| LOM Recife (`lom-pe-recife`) | 211 | 767 | 1 | 0 | 6 | 4 |
+| LOM Teresina (`lom-pi-teresina`) | 1478 | 3219 | 0 | 5 | 70 | 47 |
+| PD Rio (LC 111) (`lc-rj-rio-111`) | 338 | 1767 | 0 | 0 | 44 | 35 |
+| LOTCM Rio (`lom-rj-tcm-289`) | 104 | 373 | 3 | 0 | 1 | 0 |
+| LOM Natal (`lom-rn-natal`) | 201 | 589 | 0 | 0 | 3 | 3 |
+| LOM Porto Alegre (`lom-rs-portoalegre`) | 289 | 812 | 0 | 0 | 15 | 2 |
+| LOM Porto Velho (`lom-ro-portovelho`) | 288 | 833 | 0 | 0 | 65 | 64 |
+| CTM Porto Velho (`ctm-ro-portovelho`) | 704 | 1887 | 120 | 0 | 35 | 35 |
+| LOM Boa Vista (`lom-rr-boavista`) | 116 | 337 | 47 | 0 | 15 | 14 |
+| Org. Adm. Floripa (`lc-sc-florianopolis-770`) | 136 | 1300 | 0 | 0 | 17 | 16 |
+| LOM São Paulo (`lom-sp-saopaulo`) | 265 | 759 | 0 | 0 | 11 | 6 |
+| CTM São Paulo (`ctm-sp-saopaulo`) | 206 | 715 | 107 | 0 | 88 | 49 |
+| LOM Aracaju (`lom-se-aracaju`) | 410 | 1089 | 0 | 0 | 37 | 35 |
+| CTM Aracaju (`ctm-se-aracaju`) | 472 | 1467 | 0 | 0 | 273 | 242 |
+| LOM Palmas (`lom-to-palmas`) | 206 | 693 | 0 | 0 | 8 | 8 |
+| CTM Palmas (`ctm-to-palmas`) | 160 | 539 | 0 | 0 | 20 | 16 |
 
-## Mudanças v1 → v2/Fase 3 (Paridade com `lexifina/lean-us-law`)
-- **Parênteses (`pontuacao`):** removidas anotações editoriais mal-fechadas do Planalto e listas inline `1)`/`1º)`; mantidos apenas desbalanceamentos reais do texto normativo.
-- **Remissões quebradas:** separador de sentenças imune a pontos de milhar (`Lei nº 8.069`), isolamento de blocos citados, preservação de dispositivos tachados revogados, expansão de faixas revogadas (`Arts. 187 a 196`) e listas plurais (`arts. X, Y e Z`).
+## Arquitetura de Verificação (Paridade com `lexifina/lean-us-law`)
+- **Escala federativa (3 esferas):** União (Portal do Planalto), 27 Constituições Estaduais + Top 5 UFs (Assembleias Legislativas / SINJ-DF) e 27 capitais (conector genérico REST SAPL/Interlegis e portais oficiais).
+- **Kernel estrutural Lean 4 (`BrLaw.Kernel`):** `Index.ok`, `Ref.ok`, `Fault.ok`, `chars!` e `countedBool` para parênteses e provas estruturais sem `sorry`, `native_decide` ou axiomas extras.
 - **Camada `BrLaw.Rules` (`Coverage.ok && Coverage.complete`):** normas Hohfeldianas tipadas verificadas no kernel do Lean 4.
 - **Módulo constitucional `ClausulasPetreas/`:** formalização da Brecha de Gödel na CF/88 (Art. 60 §§ 1º, 2º e 4º — leitura literal vs. autoprotegida do STF).
-- **Fase 3 (Leitura Dupla LLM OpenRouter/Ollama):** pipeline assíncrono resumível (Passo 1 + Passo 2 adversarial + `screen_logic.py` determinístico).
+- **Leitura Dupla Semântica (NVIDIA NIM / OpenRouter / Ollama):** pipeline assíncrono resumível (Passo 1 + Passo 2 adversarial + `screen_logic.py` determinístico).
 - **Exports multi-formato:** `faults.sqlite`, `faults.xlsx`, `faults.parquet`, `logical.csv`, `proved.csv`, `by-family/*.csv`.
 
 ## Amostra de Falhas Provadas em Lean 4 (primeiras 50)
@@ -97,7 +250,6 @@
 | CF/88 | Art. 96 (I/e) | `remissaoErrada` | `nivelErrado` | `BrLaw.Faults.Cf1988.f_42dd881b4ff7` | Cita 'art. 169, parágrafo único' (p-unico), inexistente em cf-1988:169; existe 'p-1'. |
 | CF/88 | Art. adct:10 (p-3) | `remissaoInativa` | `inativo` | `BrLaw.Faults.Cf1988.f_abdc538df638` | Cita 'art. 233' (cf-1988:233), mas o artigo alvo está com status 'revogado'. |
 | CF/88 | Art. adct:22 | `remissaoErrada` | `nivelErrado` | `BrLaw.Faults.Cf1988.f_69a723f3913c` | Cita 'art. 134, parágrafo único' (p-unico), inexistente em cf-1988:134; existe 'p-1'. |
-| CF/88 | Art. adct:25 (p-2) | `remissaoErrada` | `nivelErrado` | `BrLaw.Faults.Cf1988.f_8169617cd7de` | Cita 'art. 62, parágrafo único' (p-unico), inexistente em cf-1988:62; existe 'p-1'. |
 | CF/88 | Art. adct:34 (p-1) | `remissaoInexistente` | `ausente` | `BrLaw.Faults.Cf1988.f_5b6e5e598599` | Cita 'art. 25, III' (cf-1988:25/III), subdivisão ausente no artigo alvo. |
 | CF/88 | Art. adct:71 | `remissaoInexistente` | `ausente` | `BrLaw.Faults.Cf1988.f_6315e7bd0f6f` | Cita '§ 3º do art. 60' (cf-1988:adct:60/p-3), subdivisão ausente no artigo alvo. |
 | CF/88 | Art. adct:92-B | `remissaoInexistente` | `foraDoIndice` | `BrLaw.Faults.Cf1988.f_4c3ad30b2733` | Cita 'arts. 40 e 92-A [art. 92-A]' (cf-1988:92-A), artigo ausente no ato alvo. |
@@ -143,3 +295,4 @@
 | CLT | Art. 413 (p-unico) | `remissaoInativa` | `inativo` | `BrLaw.Faults.Clt.f_18627b7c3678` | Cita 'art. 378' (dl-1943-5452:378), mas o artigo alvo está com status 'revogado'. |
 | CLT | Art. 413 (p-unico) | `remissaoInativa` | `inativo` | `BrLaw.Faults.Clt.f_240e5b2969d0` | Cita 'art. 384' (dl-1943-5452:384), mas o artigo alvo está com status 'revogado'. |
 | CLT | Art. 416 | `remissaoInativa` | `inativo` | `BrLaw.Faults.Clt.f_78fd934c4828` | Cita 'art. 422' (dl-1943-5452:422), mas o artigo alvo está com status 'revogado'. |
+| CLT | Art. 555 (b) | `remissaoInativa` | `inativo` | `BrLaw.Faults.Clt.f_d3b0ecf1b9db` | Cita 'art. 536' (dl-1943-5452:536), mas o artigo alvo está com status 'revogado'. |

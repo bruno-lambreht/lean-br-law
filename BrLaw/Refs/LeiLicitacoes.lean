@@ -1,6 +1,10 @@
 import BrLaw.Kernel.Basic
 import BrLaw.Acts.Cf1988
-import BrLaw.Acts.CodigoProcessoCivil
+import BrLaw.Acts.SimplesNacional
+import BrLaw.Acts.Lei4320
+import BrLaw.Acts.CusteioPrevidencia
+import BrLaw.Acts.LeiAnticorrupcao
+import BrLaw.Acts.OrgCriminosas
 import BrLaw.Acts.LeiLicitacoes
 
 set_option maxRecDepth 8192
@@ -49,6 +53,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_53, path := "p-3", idx := some 5 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_54, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_54, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_54, path := "p-2", idx := some 1 } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_58, path := "p-4", idx := some 3 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_96, path := "p-1", idx := some 0 } },
+  { src := { art := BrLaw.Acts.LeiLicitacoes.art_60, path := "p-2", idx := some 9 }, dst := { art := BrLaw.Acts.SimplesNacional.art_44, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_63, path := "p-3", idx := some 6 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_63, path := "p-2", idx := some 5 } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_63, path := "p-4", idx := some 7 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_63, path := "p-2", idx := some 5 } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_67, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_88, path := "p-3", idx := some 2 } },
@@ -57,6 +62,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_67, path := "p-12", idx := some 19 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_156, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_68, path := "VI", idx := some 5 }, dst := { art := BrLaw.Acts.Cf1988.art_7, path := "XXXIII", idx := some 34 } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_72, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_23, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LeiLicitacoes.art_75, path := "IV/l", idx := some 17 }, dst := { art := BrLaw.Acts.OrgCriminosas.art_3, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_75, path := "p-6", idx := some 40 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_23, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_75, path := "p-7", idx := some 41 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_75, path := "p-1", idx := some 33 } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_76, path := "p-4", idx := some 23 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_76, path := "p-3", idx := some 20 } },
@@ -93,6 +99,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_117, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_7, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_121, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_121, path := "p-2", idx := some 1 } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_121, path := "p-4", idx := some 8 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_121, path := "p-3", idx := some 2 } },
+  { src := { art := BrLaw.Acts.LeiLicitacoes.art_121, path := "p-5", idx := some 9 }, dst := { art := BrLaw.Acts.CusteioPrevidencia.art_31, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_125, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_124, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_126, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_124, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_127, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_125, path := "", idx := none } },
@@ -103,7 +110,9 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_137, path := "p-3", idx := some 16 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_137, path := "p-2", idx := some 10 } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_137, path := "p-3/II", idx := some 18 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_124, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_137, path := "p-4", idx := some 19 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_96, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LeiLicitacoes.art_146, path := "", idx := none }, dst := { art := BrLaw.Acts.Lei4320.art_63, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_148, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_147, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LeiLicitacoes.art_155, path := "XII", idx := some 11 }, dst := { art := BrLaw.Acts.LeiAnticorrupcao.art_5, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_156, path := "p-2", idx := some 10 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_155, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_156, path := "p-3", idx := some 11 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_155, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_156, path := "p-4", idx := some 12 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_155, path := "", idx := none } },
@@ -127,7 +136,6 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_176, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_7, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_176, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_8, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_176, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_17, path := "p-2", idx := some 8 } },
-  { src := { art := BrLaw.Acts.LeiLicitacoes.art_177, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_1048, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_184, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_124, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_191, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_193, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiLicitacoes.art_191, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.LeiLicitacoes.art_193, path := "", idx := none } }

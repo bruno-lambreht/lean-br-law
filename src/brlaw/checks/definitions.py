@@ -130,6 +130,9 @@ def extract_definitions(corpus: dict[str, ActDocument]) -> list[StatutoryDefinit
                 continue
 
             caput_clean = _strip_notes(article.text)
+            if re.search(r"\bpassa(?:m)?\s+a\s+vigorar\b", caput_clean, re.IGNORECASE):
+                # Amending articles quote provisions inserted into another statute, not standalone definitions here.
+                continue
             is_glossary_article = bool(GLOSSARY_INTRO_RE.search(caput_clean))
 
             if is_glossary_article:

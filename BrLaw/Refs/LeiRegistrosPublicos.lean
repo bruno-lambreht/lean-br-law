@@ -1,4 +1,6 @@
 import BrLaw.Kernel.Basic
+import BrLaw.Acts.LeiDesapropriacoes
+import BrLaw.Acts.LeiIncorporacoes
 import BrLaw.Acts.CodigoTributarioNacional
 import BrLaw.Acts.LeiRegistrosPublicos
 import BrLaw.Acts.CodigoCivil
@@ -94,6 +96,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_212, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_213, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_212, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_213, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_213, path := "p-1", idx := some 9 }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_225, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_213, path := "p-10/II", idx := some 20 }, dst := { art := BrLaw.Acts.LeiIncorporacoes.art_32, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_213, path := "p-17", idx := some 37 }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_213, path := "p-4", idx := some 12 } },
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_216_A, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_384, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_216_A, path := "p-6", idx := some 9 }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_216_A, path := "p-4", idx := some 7 } },
@@ -106,6 +109,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_216_A, path := "p-15", idx := some 18 }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_382, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_216_A, path := "p-15", idx := some 18 }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_383, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_216_B, path := "p-3", idx := some 8 }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_216_B, path := "p-1", idx := some 0 } },
+  { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_221, path := "VI", idx := some 5 }, dst := { art := BrLaw.Acts.LeiDesapropriacoes.art_3, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_227, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_176, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_231, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_176, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_235, path := "p-1", idx := some 3 }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_233, path := "II", idx := some 1 } },

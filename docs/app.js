@@ -55,8 +55,10 @@
   };
 
   const ACT_LABELS = {};
+  const ACT_LEVEL = {};
   for (const row of data.summary.per_act) {
     ACT_LABELS[row.act_id] = row.short_name;
+    ACT_LEVEL[row.act_id] = row.federative_level || "federal";
   }
 
   const setText = (id, text) => {
@@ -180,9 +182,12 @@
   setText("kpi-pl-sub", `${plWithLean} com falha provada pelo kernel Lean 4`);
 
   setText("inline-acts", fmt.format(corpus.acts));
+  setText("corpus-acts-heading", fmt.format(corpus.acts));
   setText("inline-articles", fmt.format(corpus.articles));
   setText("inline-provisions", fmt.format(corpus.provisions_total));
   setText("inline-refs", fmt.format(refs.valid_live_proved));
+  setText("inline-cross-refs", fmt.format(data.summary.federative?.cross_federative_refs || 0));
+  setText("inline-cross-refs-2", fmt.format(data.summary.federative?.cross_federative_refs || 0));
   setText("inline-proved", fmt.format(faults.proved_in_lean));
   setText("inline-total-faults", fmt.format(faults.total));
   setText("inline-lean-ver", data.meta.leanVersion || "4.36.0");
@@ -190,11 +195,44 @@
   setText("inline-theorems", fmt.format(data.meta.leanTheoremsCount || 0));
   setText("inline-rules-norms", fmt.format(data.summary.rules?.total_norms || 0));
   setText("inline-rules-arts", fmt.format(data.summary.rules?.covered_articles || 0));
+  setText("par-rules-mods", fmt.format(data.summary.rules?.rule_modules || 0));
+  setText("par-rules-arts", fmt.format(data.summary.rules?.covered_articles || 0));
+  setText("par-rules-norms", fmt.format(data.summary.rules?.total_norms || 0));
+  setText("par-defs", fmt.format(data.summary.definitions?.total_definitions_extracted || 0));
+  setText("par-cycles", fmt.format(data.summary.graph_metrics?.graph?.scc_cycles_count || 0));
   setText("inline-mut-rate", `${muts.rejected}/${muts.total}`);
   setText("inline-catalog-total", fmt.format(data.meta.catalog?.total || 0));
 
+  // 1b. Federative 3-sphere table
+  const fedBody = document.getElementById("federative-table-body");
+  if (fedBody && data.summary.federative?.by_level) {
+    const byLvl = data.summary.federative.by_level;
+    const rows = [
+      { key: "federal", name: "União (Federal)", scope: "CF/88, códigos e leis federais estruturantes (Planalto)" },
+      { key: "estadual", name: "Estados e DF", scope: "Todas as 27 Constituições Estaduais (+ LODF) e leis consolidadas de SP, MG, DF, RS e RJ" },
+      { key: "municipal", name: "Capitais (Municipal)", scope: "Leis Orgânicas e Códigos Tributários das 27 capitais (SAPL/Interlegis e portais oficiais)" },
+    ];
+    fedBody.innerHTML = rows
+      .filter((r) => byLvl[r.key])
+      .map((r) => {
+        const b = byLvl[r.key];
+        return `
+          <tr>
+            <td><strong>${escapeHtml(r.name)}</strong></td>
+            <td>${escapeHtml(r.scope)}</td>
+            <td class="num" style="text-align:right">${fmt.format(b.acts)}</td>
+            <td class="num" style="text-align:right">${fmt.format(b.articles)}</td>
+            <td class="num" style="text-align:right">${fmt.format(b.provisions)}</td>
+            <td class="num" style="text-align:right">${fmt.format(b.proved_faults)}</td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
   // Explorer DOM refs declared early so chart clicks can filter directly
   const searchInput = document.getElementById("filter-search");
+  const levelSelect = document.getElementById("filter-level");
   const actSelect = document.getElementById("filter-act");
   const familySelect = document.getElementById("filter-family");
   const kindSelect = document.getElementById("filter-kind");
@@ -323,12 +361,21 @@
     }
   }
 
-  // 4. Render per-act horizontal chart (clickable rows filter Explorer)
+  // 4. Render per-act horizontal chart with sphere tabs (clickable rows filter Explorer)
   const actsChartEl = document.getElementById("acts-chart");
-  if (actsChartEl) {
-    const sortedActs = [...data.summary.per_act].sort((a, b) => b.faults - a.faults || b.articles - a.articles);
-    const maxFaults = Math.max(...sortedActs.map((r) => r.faults), 1);
-    actsChartEl.innerHTML = sortedActs
+  const corpusLevelBtns = Array.from(document.querySelectorAll("[data-corpus-level]"));
+  const renderActsChart = (levelFilter) => {
+    if (!actsChartEl) return;
+    let subset = [...data.summary.per_act];
+    if (levelFilter !== "all") {
+      subset = subset.filter((r) => (r.federative_level || "federal") === levelFilter);
+    }
+    subset.sort((a, b) => b.faults - a.faults || b.articles - a.articles);
+    if (levelFilter === "all" || subset.length > 50) {
+      subset = subset.slice(0, 50);
+    }
+    const maxFaults = Math.max(...subset.map((r) => r.faults), 1);
+    actsChartEl.innerHTML = subset
       .map((row) => {
         const provedPct = (row.proved_faults / maxFaults) * 100;
         const mechCount = Math.max(0, row.faults - row.proved_faults);
@@ -350,6 +397,15 @@
     actsChartEl.querySelectorAll("[data-filter-act]").forEach((btn) => {
       btn.addEventListener("click", () => {
         jumpToExplorerFilter({ act: btn.getAttribute("data-filter-act") || "all" });
+      });
+    });
+  };
+  if (actsChartEl) {
+    renderActsChart("federal");
+    corpusLevelBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        corpusLevelBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderActsChart(btn.getAttribute("data-corpus-level") || "federal");
       });
     });
   }
@@ -538,7 +594,7 @@
   if (gm?.uncited) {
     setText(
       "uncited-summary",
-      `${fmt.format(gm.uncited.total_uncited_articles)} de ${fmt.format(gm.uncited.total_vigente_articles)} artigos vigentes (${gm.uncited.uncited_pct}%) não recebem nenhuma remissão explícita dentro do Core-30.`
+      `${fmt.format(gm.uncited.total_uncited_articles)} de ${fmt.format(gm.uncited.total_vigente_articles)} artigos vigentes (${gm.uncited.uncited_pct}%) não recebem nenhuma remissão explícita dentro do corpus federativo.`
     );
     const uncBody = document.getElementById("uncited-body");
     if (uncBody) {
@@ -604,17 +660,19 @@
     const KIND_PRIORITY = {
       remissaoInativa: 0,
       remissaoErrada: 1,
-      remissaoInexistente: 2,
+      valorDivergente: 2,
       definicaoConflitante: 3,
       definicaoCircular: 4,
-      inconstitucionalSTFNoTexto: 5,
-      designacaoDuplicada: 6,
-      saltoNumeracao: 7,
-      pontuacao: 8,
-      orgaoExtinto: 9,
-      palavraRepetida: 10,
-      prazoVencido: 11,
-      moedaExtinta: 12,
+      remissaoInexistente: 5,
+      inconstitucionalSTFNoTexto: 6,
+      palavraFaltante: 7,
+      designacaoDuplicada: 8,
+      saltoNumeracao: 9,
+      pontuacao: 10,
+      orgaoExtinto: 11,
+      palavraRepetida: 12,
+      prazoVencido: 13,
+      moedaExtinta: 14,
     };
     const sortedFaults = [...data.faults].sort(
       (a, b) => (KIND_PRIORITY[a.kind] ?? 20) - (KIND_PRIORITY[b.kind] ?? 20)
@@ -622,12 +680,14 @@
 
     const getFiltered = () => {
       const q = normalizeSearch((searchInput?.value || "").trim());
+      const level = levelSelect?.value || "all";
       const act = actSelect.value;
       const family = familySelect?.value || "all";
       const kind = kindSelect.value;
       const proof = proofSelect?.value || "all";
 
       return sortedFaults.filter((f) => {
+        if (level !== "all" && (ACT_LEVEL[f.act_id] || "federal") !== level) return false;
         if (act !== "all" && f.act_id !== act) return false;
         if (family !== "all" && f.family !== family) return false;
         if (kind !== "all" && f.kind !== kind) return false;
@@ -718,6 +778,7 @@
     };
 
     searchInput?.addEventListener("input", resetAndRender);
+    levelSelect?.addEventListener("change", resetAndRender);
     actSelect.addEventListener("change", resetAndRender);
     familySelect?.addEventListener("change", resetAndRender);
     kindSelect.addEventListener("change", resetAndRender);

@@ -130,6 +130,9 @@ class ActDocument:
     title: str
     source_url: str
     articles: list[Article]
+    federative_level: str = "federal"
+    uf: str = "BR"
+    municipality: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

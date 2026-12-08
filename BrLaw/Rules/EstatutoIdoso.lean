@@ -1,6 +1,5 @@
 import BrLaw.Kernel.Basic
 import BrLaw.Kernel.Norm
-import BrLaw.Acts.CodigoPenal
 import BrLaw.Acts.EstatutoIdoso
 
 set_option maxRecDepth 8192
@@ -45,7 +44,7 @@ def rules_0 : List Coverage := [
   { art := BrLaw.Acts.EstatutoIdoso.art_107, itens := [{ loc := { art := BrLaw.Acts.EstatutoIdoso.art_107, path := "", idx := none }, regras := [{ kind := .sancao, sujeito := "agente", conduta := "cominacao penal ou multa", condicoes := [], refs := [], citacao := "Art. 107. Coagir, de qualquer modo, a pessoa idosa a doar, contratar, testar ou outorgar procuração: Pena – reclusão de 2 a 5 anos." }], lido := true }], comTexto := [none] },
   { art := BrLaw.Acts.EstatutoIdoso.art_108, itens := [{ loc := { art := BrLaw.Acts.EstatutoIdoso.art_108, path := "", idx := none }, regras := [{ kind := .sancao, sujeito := "agente", conduta := "cominacao penal ou multa", condicoes := [], refs := [], citacao := "Art. 108. Lavrar ato notarial que envolva pessoa idosa sem discernimento de seus atos, sem a devida representação legal: Pena – reclusão..." }], lido := true }], comTexto := [none] },
   { art := BrLaw.Acts.EstatutoIdoso.art_109, itens := [{ loc := { art := BrLaw.Acts.EstatutoIdoso.art_109, path := "", idx := none }, regras := [{ kind := .sancao, sujeito := "agente", conduta := "cominacao penal ou multa", condicoes := [], refs := [], citacao := "Art. 109. Impedir ou embaraçar ato do representante do Ministério Público ou de qualquer outro agente fiscalizador: Pena – reclusão de 6..." }], lido := true }], comTexto := [none] },
-  { art := BrLaw.Acts.EstatutoIdoso.art_110, itens := [{ loc := { art := BrLaw.Acts.EstatutoIdoso.art_110, path := "", idx := none }, regras := [{ kind := .procedimento, sujeito := "Decreto-Lei nº 2.848/1940 (Código Penal)", conduta := "alterações previstas no art. 110 da Lei nº 10.741/2003", condicoes := ["alterações previstas no art. 110 da Lei nº 10.741/2003"], refs := [{ art := BrLaw.Acts.CodigoPenal.art_141, path := "", idx := none }], citacao := "O Decreto-Lei no 2.848, de 7 de dezembro de 1940, Código Penal, passa a vigorar com as seguintes alterações" }], lido := true }], comTexto := [none] }
+  { art := BrLaw.Acts.EstatutoIdoso.art_110, itens := [{ loc := { art := BrLaw.Acts.EstatutoIdoso.art_110, path := "", idx := none }, regras := [{ kind := .procedimento, sujeito := "Decreto-Lei nº 2.848/1940 (Código Penal)", conduta := "alterações previstas no art. 110 da Lei nº 10.741/2003", condicoes := ["alterações previstas no art. 110 da Lei nº 10.741/2003"], refs := [], citacao := "O Decreto-Lei no 2.848, de 7 de dezembro de 1940, Código Penal, passa a vigorar com as seguintes alterações" }], lido := true }], comTexto := [none] }
 ]
 theorem rules_0_ok : rules_0.all (fun c => c.ok && c.complete) = true := by decide
 

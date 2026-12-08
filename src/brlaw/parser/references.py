@@ -45,11 +45,20 @@ HISTORICAL_EXTERNAL_ACT_RE = re.compile(
 )
 ANAPHORIC_EXTERNAL_RE = re.compile(
     r"\bd[ao]\s+(?:referid[ao]|mesm[ao]|citad[ao]|mencionad[ao]|aludid[ao])\s+"
-    r"(?:Lei|Decreto-Lei|Decreto|C[óo]digo|Estatuto|Constitui[çc][ãa]o|Medida\s+Provis[óo]ria|Resolu[çc][ãa]o)\b",
+    r"(?:Lei|Decreto-Lei|Decreto|C[óo]digo|Estatuto|Constitui[çc][ãa]o|Medida\s+Provis[óo]ria|Resolu[çc][ãa]o|"
+    r"diploma(?:\s+legal)?)\b",
     re.IGNORECASE,
 )
 SELF_ACT_SCOPE_RE = re.compile(
-    r"\bdest[ae]\s+(?:Lei|C[óo]digo|Constitui[çc][ãa]o|Decreto-Lei|Consolida[çc][ãa]o|Estatuto)\b",
+    r"\bdest[ae]\s+(?:Lei(?:\s+Org[âa]nica|\s+Complementar)?|C[óo]digo|Constitui[çc][ãa]o|Decreto-Lei|Consolida[çc][ãa]o|Estatuto)\b",
+    re.IGNORECASE,
+)
+STATE_CONST_SELF_RE = re.compile(
+    r"\bConstitui[çc][ãa]o\s+(?:Estadual|d[oe]\s+Estado)\b",
+    re.IGNORECASE,
+)
+FEDERAL_CONST_EXPLICIT_RE = re.compile(
+    r"\bConstitui[çc][ãa]o\s+(?:Federal|da\s+Rep[úu]blica|de\s+1988)\b",
     re.IGNORECASE,
 )
 EXPLICIT_ADCT_RE = re.compile(
@@ -253,6 +262,14 @@ def resolve_target_act(
     if anaphoric_match:
         candidates.append((anaphoric_match.start(), "anaphoric", None))
 
+    # Inside a State Constitution, "Constituição Estadual" / "Constituição do Estado" refers to self,
+    # and bare "Constituição" without "Federal"/"da República" also resolves to self unless explicit.
+    if current_act_id.startswith("ce-"):
+        if STATE_CONST_SELF_RE.search(clause) and not FEDERAL_CONST_EXPLICIT_RE.search(clause):
+            return (current_act_id, is_adct)
+        if in_corpus_match and in_corpus_match[1] == "cf-1988" and not FEDERAL_CONST_EXPLICIT_RE.search(clause):
+            in_corpus_match = None
+
     if candidates:
         candidates.sort(key=lambda item: (item[0], 0 if item[1] in ("adct", "in_corpus") else 1))
         _, kind, matched_act = candidates[0]
@@ -261,6 +278,8 @@ def resolve_target_act(
         if kind == "self":
             return (current_act_id, False)
         if kind == "in_corpus" and matched_act is not None:
+            if current_act_id.startswith("ce-") and matched_act == "cf-1988" and not FEDERAL_CONST_EXPLICIT_RE.search(clause):
+                return (current_act_id, is_adct)
             return (matched_act, False)
         if kind == "anaphoric":
             return _last_act_mention_in_leading(leading_context, patterns_to_use, in_corpus_ids)
@@ -330,6 +349,27 @@ def build_sub_path(
     return "/".join(parts)
 
 
+REVOCATION_ARTICLE_RE = re.compile(
+    r"^(?:Art(?:igo|\s*\.)?\s*[\d\.]+[º°o]?(?:-[A-Z]+)?\s*[\.\-–—:]?\s*)?"
+    r"(?:Ficam?\s+revogad[oa]s?|Revogam?-se|S[ãa]o\s+revogad[oa]s?)\b",
+    re.IGNORECASE,
+)
+AMENDING_STATUTE_CAPUT_RE = re.compile(
+    r"\bpassa(?:m)?\s+a\s+vigorar\s+(?:com\s+a[s]?\s+seguinte[s]?|acrescid[oa]s?\s+d[oa]s?)",
+    re.IGNORECASE,
+)
+
+
+def _is_revocation_or_amending_article(article: Article) -> bool:
+    """Skip self-reference checks on external amending articles and revocation lists."""
+    clean_caput = clean_prose_for_references(article.text)
+    if REVOCATION_ARTICLE_RE.search(clean_caput):
+        return True
+    if AMENDING_STATUTE_CAPUT_RE.search(clean_caput):
+        return True
+    return False
+
+
 def extract_and_resolve_references(
     corpus: dict[str, ActDocument],
     specs: dict[str, ActSpec] | None = None,
@@ -353,6 +393,8 @@ def extract_and_resolve_references(
     for act_id, doc in corpus.items():
         for article in doc.articles:
             if article.status != Status.VIGENTE:
+                continue
+            if _is_revocation_or_amending_article(article):
                 continue
 
             units: list[tuple[str, str]] = [("", article.text)]

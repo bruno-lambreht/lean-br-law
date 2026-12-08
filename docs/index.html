@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verificação formal das leis federais brasileiras em Lean 4 | lean-br-law</title>
+  <title>Verificação formal das leis brasileiras em Lean 4 | lean-br-law</title>
   <meta
     name="description"
-    content="Formalizamos 30 leis federais estruturantes do Brasil em Lean 4 (32.179 dispositivos, 3.646 normas Hohfeldianas em BrLaw.Rules), provamos 3.414 remissões, 105 falhas estruturais, 18 achados de leitura dupla semântica, a Brecha de Gödel na CF/88 e 24 mutações adversariais."
+    content="Formalizamos 182 diplomas das três esferas da federação brasileira em Lean 4 (105 leis federais, 27 Constituições Estaduais, Top 5 UFs e 27 capitais; 160.818 dispositivos, 7.272 normas Hohfeldianas em BrLaw.Rules), provando 14.743 remissões (2.051 interfederativas), a Brecha de Gödel na CF/88 e 24 mutações adversariais."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,6 +27,7 @@
       </a>
       <div class="header-controls">
         <nav class="site-nav" id="primary-nav" aria-label="Navegação principal">
+          <a href="#federacao">Federação</a>
           <a href="#achados">Achados</a>
           <a href="#petreas">CF/88 &amp; Gödel</a>
           <a href="#explorador">Explorar</a>
@@ -45,12 +46,13 @@
     <aside class="toc-rail" aria-label="Índice do estudo">
       <p class="toc-heading">Neste estudo</p>
       <ul class="toc-list">
+        <li><a href="#federacao">Escala federativa</a></li>
         <li><a href="#achados">Tipos de falha</a></li>
         <li><a href="#paridade">Escopo vs. Lexifina</a></li>
         <li><a href="#petreas">Brecha de Gödel (CF/88)</a></li>
         <li><a href="#casos">Casos verificados</a></li>
         <li><a href="#origens">De onde vieram os erros</a></li>
-        <li><a href="#corpus">Por diploma federal</a></li>
+        <li><a href="#corpus">Por diploma normativo</a></li>
         <li><a href="#explorador">Explorador de falhas</a></li>
         <li><a href="#pllint">Linter de PLs ativos</a></li>
         <li><a href="#testes">Testes mecânicos</a></li>
@@ -64,35 +66,35 @@
           <div class="article-meta">
             <span>Pesquisa aberta</span>
             <span class="sep">/</span>
-            <span>Direito Federal Brasileiro em Lean 4</span>
+            <span>Direito Federativo Brasileiro em Lean 4</span>
             <span class="sep">/</span>
             <span class="mono" id="meta-date">2026-12-08</span>
           </div>
-          <h1>Verificação formal das leis federais brasileiras em Lean 4</h1>
+          <h1>Verificação formal das leis brasileiras em Lean 4</h1>
           <p class="hero-lead">
-            Convertemos a Constituição Federal, os grandes códigos e 22 leis federais estruturantes do Brasil em valores verificáveis no provador de teoremas Lean 4 — provando remissões quebradas, definições conflitantes entre leis e defeitos em projetos de lei que tramitam hoje na Câmara dos Deputados.
+            Convertemos 182 diplomas das três esferas da federação — 105 leis federais estruturantes, todas as 27 Constituições Estaduais, leis consolidadas de SP, MG, DF, RS e RJ, e normas orgânicas e tributárias das 27 capitais — em valores verificáveis no provador de teoremas Lean 4, provando remissões quebradas intra e interfederativas, conflitos de definição e defeitos em projetos de lei ativos na Câmara dos Deputados.
           </p>
           <div class="hero-actions">
-            <a class="btn-primary" href="#explorador">Explorar as <span id="cta-faults-total">197</span> falhas</a>
+            <a class="btn-primary" href="#explorador">Explorar as <span id="cta-faults-total">4.083</span> falhas</a>
             <a class="btn-secondary" href="https://github.com/bruno-lambreht/lean-br-law" target="_blank" rel="noopener">Ver provas no GitHub</a>
           </div>
         </header>
 
         <section class="kpi-strip" aria-label="Resumo quantitativo">
           <div class="kpi-item">
-            <div class="kpi-value" id="kpi-provisions">32.179</div>
+            <div class="kpi-value" id="kpi-provisions">160.818</div>
             <div class="kpi-label">Dispositivos em Lean 4</div>
-            <div class="kpi-sub" id="kpi-provisions-sub">9.626 artigos e 22.553 subdivisões em 30 leis</div>
+            <div class="kpi-sub" id="kpi-provisions-sub">40.455 artigos e 120.363 subdivisões em 182 leis</div>
           </div>
           <div class="kpi-item">
-            <div class="kpi-value is-ok" id="kpi-refs">3.414</div>
+            <div class="kpi-value is-ok" id="kpi-refs">14.743</div>
             <div class="kpi-label">Remissões íntegras provadas</div>
             <div class="kpi-sub">Teoremas Ref.ok decididos pelo kernel</div>
           </div>
           <div class="kpi-item">
-            <div class="kpi-value is-fault" id="kpi-faults-proved">105</div>
+            <div class="kpi-value is-fault" id="kpi-faults-proved">3.267</div>
             <div class="kpi-label">Falhas provadas no kernel Lean</div>
-            <div class="kpi-sub" id="kpi-faults-sub">197 totais (74 mecânicas/STF · 18 leitura dupla)</div>
+            <div class="kpi-sub" id="kpi-faults-sub">4.083 totais (798 mecânicas/STF · 18 leitura dupla)</div>
           </div>
           <div class="kpi-item">
             <div class="kpi-value" id="kpi-pl-count">20</div>
@@ -117,15 +119,38 @@
 
         <section class="prose-section">
           <p>
-            Inspirado na formalização do direito americano feita pela <a href="https://lexifina.com/blog/logical-errors-in-us-law" target="_blank" rel="noopener">Lexifina (<code>lean-us-law</code>)</a>, o projeto <code>lean-br-law</code> aplica verificação formal sobre os textos oficiais compilados do Portal da Legislação do Planalto. Partimos de <span class="mono" id="inline-acts">30</span> diplomas estruturantes — Constituição de 1988 (incluindo ADCT), Código Civil, Código Penal, CPC, CPP, CTN, CLT, CDC, ECA, CTB, LRF, LGPD, Nova Lei de Licitações, Lei 8.112/1990 e outros 16 atos — totalizando <span class="mono" id="inline-articles">9.626</span> artigos e <span class="mono" id="inline-provisions">32.179</span> dispositivos conforme a Lei Complementar nº 95/1998.
+            Inspirado na formalização do direito americano feita pela <a href="https://lexifina.com/blog/logical-errors-in-us-law" target="_blank" rel="noopener">Lexifina (<code>lean-us-law</code>)</a>, o projeto <code>lean-br-law</code> aplica verificação formal sobre textos oficiais consolidados da União (Portal do Planalto), dos 27 Estados e Distrito Federal (Assembleias Legislativas e SINJ-DF) e das 27 capitais brasileiras (conector genérico REST SAPL/Interlegis e portais municipais). O corpus reúne <span class="mono" id="inline-acts">182</span> diplomas, totalizando <span class="mono" id="inline-articles">40.455</span> artigos e <span class="mono" id="inline-provisions">160.818</span> dispositivos conforme a Lei Complementar nº 95/1998.
           </p>
           <p>
-            Cada artigo, parágrafo, inciso, alínea e item torna-se um valor tipado em Lean <span class="mono" id="inline-lean-ver">4.36.0</span> com seu estado de vigência (<code>vigente</code>, <code>revogado</code>, <code>vetado</code>, <code>renumerado</code>). Sem nenhum <code>sorry</code>, <code>native_decide</code>, <code>unsafe</code> ou axioma customizado, o compilador prova <span class="mono" id="inline-refs">3.414</span> remissões íntegras (<code>Ref.ok</code>), certifica <span class="mono" id="inline-proved">105</span> falhas estruturais (<code>Fault.ok</code> + <code>Evidence.proves</code>), verifica <span class="mono" id="inline-rules-norms">3.646</span> normas Hohfeldianas em <code>BrLaw.Rules</code> (<span class="mono" id="inline-rules-arts">1.138</span> artigos nos 30 diplomas), formaliza a Brecha de Gödel na CF/88 em <code>ClausulasPetreas/</code> e rejeita <span class="mono" id="inline-mut-rate">24/24</span> mutações adversariais injetadas contra o próprio kernel.
+            Cada artigo, parágrafo, inciso, alínea e item torna-se um valor tipado em Lean <span class="mono" id="inline-lean-ver">4.36.0</span> com seu estado de vigência (<code>vigente</code>, <code>revogado</code>, <code>vetado</code>, <code>renumerado</code>). Sem nenhum <code>sorry</code>, <code>native_decide</code>, <code>unsafe</code> ou axioma customizado, o compilador prova <span class="mono" id="inline-refs">14.743</span> remissões íntegras (<code>Ref.ok</code>) — das quais <span class="mono" id="inline-cross-refs">2.051</span> ligam normas estaduais e municipais diretamente a diplomas federais —, certifica <span class="mono" id="inline-proved">3.267</span> falhas estruturais (<code>Fault.ok</code> + <code>Evidence.proves</code>), verifica <span class="mono" id="inline-rules-norms">7.272</span> normas Hohfeldianas em <code>BrLaw.Rules</code> (<span class="mono" id="inline-rules-arts">4.156</span> artigos), formaliza a Brecha de Gödel na CF/88 em <code>ClausulasPetreas/</code> e rejeita <span class="mono" id="inline-mut-rate">24/24</span> mutações adversariais injetadas contra o próprio kernel.
           </p>
           <p>
-            Sobre os 386 artigos de maior densidade normativa distribuídos pelos 30 diplomas, executamos também a <strong>leitura dupla semântica</strong> por modelos independentes com triagem determinística contra o texto oficial (<code>screen_logic.py</code>) — revelando defeitos literais e omissões lógicas que escapam a verificadores sintáticos, como <code>"20% (vinco por cento)"</code> na CLT, <code>"§§ lo"</code> na Lei dos Crimes Hediondos, <code>"ode cujus"</code> na CF/88 (EC 132/2023), <code>CPC art. 1.037 § 6º</code> remetendo ao revogado <code>§ 5º</code> e <code>CLT art. 896 § 13</code> remetendo ao <code>§ 3º</code> revogado pela Reforma Trabalhista.
+            Sobre 386 artigos federais de alta densidade normativa, executamos também a <strong>leitura dupla semântica</strong> por modelos independentes com triagem determinística contra o texto oficial (<code>screen_logic.py</code>) — revelando defeitos literais e omissões lógicas que escapam a verificadores sintáticos, como <code>"20% (vinco por cento)"</code> na CLT, <code>"§§ lo"</code> na Lei dos Crimes Hediondos, <code>"ode cujus"</code> na CF/88 (EC 132/2023), <code>CPC art. 1.037 § 6º</code> remetendo ao revogado <code>§ 5º</code> e <code>CLT art. 896 § 13</code> remetendo ao <code>§ 3º</code> revogado pela Reforma Trabalhista.
           </p>
         </section>
+
+        <h2 id="federacao">Escala federativa: União, 27 Estados e 27 Capitais</h2>
+        <section class="prose-section">
+          <p>
+            Diferente de corpora puramente federais, a modelagem simultânea das três esferas expõe a <strong>quebra interfederativa</strong>: quando uma Emenda Constitucional federal revoga ou renumera um artigo da CF/88, dezenas de Constituições Estaduais e Leis Orgânicas Municipais permanecem citando o dispositivo extinto por décadas. O kernel prova <span class="mono" id="inline-cross-refs-2">2.051</span> remissões interfederativas válidas e <strong>75 remissões interfederativas quebradas</strong> — além de divergências literais entre algarismo e extenso em leis estaduais e municipais.
+          </p>
+        </section>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Esfera federativa</th>
+                <th scope="col">Escopo coberto</th>
+                <th scope="col" style="text-align:right">Diplomas</th>
+                <th scope="col" style="text-align:right">Artigos</th>
+                <th scope="col" style="text-align:right">Dispositivos</th>
+                <th scope="col" style="text-align:right">Falhas Lean</th>
+              </tr>
+            </thead>
+            <tbody id="federative-table-body"></tbody>
+          </table>
+        </div>
 
         <h2 id="achados">Tipos de falha em cinco famílias</h2>
         <section class="prose-section">
@@ -136,7 +161,7 @@
 
         <div class="figure-block" aria-label="Distribuição das falhas por família e subtipo">
           <div class="figure-head">
-            <h3 class="figure-title">Distribuição das <span id="inline-total-faults">197</span> falhas verificadas por família e subtipo</h3>
+            <h3 class="figure-title">Distribuição das <span id="inline-total-faults">4.083</span> falhas verificadas por família e subtipo</h3>
             <div class="legend-row">
               <span class="legend-swatch"><span class="swatch" style="background:var(--fault)"></span>Provado em Lean 4 / STF</span>
               <span class="legend-swatch"><span class="swatch" style="background:var(--warn)"></span>Mecânico / Definições</span>
@@ -172,7 +197,7 @@
               <tr>
                 <td><strong>Camada de Regras (Hohfeld)</strong></td>
                 <td><code>UsLaw/Rules/*.lean</code> (<code>Coverage.ok &amp;&amp; complete</code>)</td>
-                <td><code>BrLaw/Rules/*.lean</code> (30 módulos, 1.138 artigos, 3.646 normas provadas)</td>
+                <td><code>BrLaw/Rules/*.lean</code> (<span id="par-rules-mods">171</span> módulos, <span id="par-rules-arts">4.156</span> artigos, <span id="par-rules-norms">7.272</span> normas provadas)</td>
                 <td><span class="tag is-ok"><span class="dot"></span>Equivalente</span></td>
               </tr>
               <tr>
@@ -196,20 +221,20 @@
               <tr>
                 <td><strong>Definições, grafo e exports</strong></td>
                 <td>Definições, Tarjan SCC, <code>sqlite</code>/<code>xlsx</code>/<code>parquet</code></td>
-                <td>130 definições, 25 ciclos SCC, <code>faults.sqlite</code>, <code>.xlsx</code>, <code>.parquet</code>, <code>logical.csv</code></td>
+                <td><span id="par-defs">384</span> definições, <span id="par-cycles">107</span> ciclos SCC, <code>faults.sqlite</code>, <code>.xlsx</code>, <code>.parquet</code>, <code>logical.csv</code></td>
                 <td><span class="tag is-ok"><span class="dot"></span>Equivalente</span></td>
               </tr>
               <tr>
                 <td><strong>Leitura dupla LLM (<code>screen_logic</code>)</strong></td>
                 <td>Pass 1 + Pass 2 + <code>tools/screen_logic.py</code></td>
-                <td>386 artigos → 620 candidatos auditados (Nemotron 120B → StepFun Step-5 / Ultra 550B) → <strong>18 verificados</strong></td>
+                <td>386 artigos federais → 620 candidatos auditados (Nemotron 120B → StepFun Step-5 / Ultra 550B) → <strong>18 verificados</strong></td>
                 <td><span class="tag is-ok"><span class="dot"></span>Equivalente</span></td>
               </tr>
               <tr>
-                <td><strong>Amplitude do corpus</strong></td>
-                <td>3,23 milhões de dispositivos (federal + 50 estados)</td>
-                <td>30 leis centrais (32.179 disp.) + <code>--expand-senado N</code> (8.251) e <code>--brazil-law-dir</code></td>
-                <td><span class="tag is-warn"><span class="dot"></span>Escalável</span></td>
+                <td><strong>Amplitude federativa</strong></td>
+                <td>Federal + 50 estados (EUA)</td>
+                <td>182 diplomas nas 3 esferas (105 federais + 27 UFs + Top 5 UFs + 27 capitais via SAPL/Interlegis; 160.818 disp.)</td>
+                <td><span class="tag is-ok"><span class="dot"></span>3 Esferas</span></td>
               </tr>
             </tbody>
           </table>
@@ -447,6 +472,40 @@
 
           <div class="case-entry is-fault">
             <div class="case-head">
+              <span class="case-law">Interfederativo · Constituições Estaduais → CF/88 revogada/renumerada</span>
+              <span class="case-id">ce-am-1989:147 → cf-1988:171 · ce-ap/ba/ce → cf-1988:155/I/b</span>
+            </div>
+            <p class="case-summary">
+              Provas cruzadas entre Constituições Estaduais e a CF/88: o art. 147, § 1º, V da Constituição do Amazonas ainda remete ao art. 171, § 4º da CF/88 (revogado pela EC nº 6/1995); já as Constituições do Amapá (art. 170 IV), Bahia (art. 152 IV) e Ceará (art. 202 IV) continuam citando o extinto <code>art. 155, I, "b"</code> da CF/88 (renumerado pela EC nº 3/1993), enquanto AL, AM, CE, ES, GO e MT ainda remetem a <code>parágrafo único</code> de artigos da CF/88 desdobrados em múltiplos parágrafos.
+            </p>
+            <blockquote class="case-quote">
+              CE/AM art. 147 § 1º V: “...art. 171, § 4º da Constituição Federal [REVOGADO pela EC 6/1995]” · CE/BA art. 152 IV: “...art. 155, I, b [EC 3/1993]”
+            </blockquote>
+            <div class="case-foot">
+              <span class="tag is-fault"><span class="dot"></span>Lean: 75 quebras interfederativas</span>
+              <a href="https://sapl.al.am.leg.br/norma/10048" target="_blank" rel="noopener">CE/AM (SAPL)</a>
+            </div>
+          </div>
+
+          <div class="case-entry is-warn">
+            <div class="case-head">
+              <span class="case-law">Divergências numéricas literais em Estados e Capitais</span>
+              <span class="case-id">rs-lc-1994-10098:103 · ctm-mt-cuiaba:315/IV · ce-pi-1989:21-A/II</span>
+            </div>
+            <p class="case-summary">
+              O detector determinístico algarismo vs. extenso expõe contradições literais vigentes nas esferas estadual e municipal: o Estatuto dos Servidores do Rio Grande do Sul (LC 10.098/1994, art. 103) grafa <em>“24 (cinco)”</em>, o Código Tributário de Cuiabá (LC 43/1997, art. 315 IV) grafa <em>“50 (quarenta)”</em> e a Constituição do Piauí (art. 21-A II) grafa <em>“100 (cem mil)”</em>.
+            </p>
+            <blockquote class="case-quote">
+              RS LC 10.098 art. 103: “24 (cinco)” · CTM Cuiabá art. 315 IV: “50 (quarenta)” · CE/PI art. 21-A II: “100 (cem mil)”
+            </blockquote>
+            <div class="case-foot">
+              <span class="tag is-warn"><span class="dot"></span>Algarismo ≠ extenso</span>
+              <a href="https://sapl.al.pi.leg.br/ta/42/text" target="_blank" rel="noopener">CE/PI (SAPL)</a>
+            </div>
+          </div>
+
+          <div class="case-entry is-fault">
+            <div class="case-head">
               <span class="case-law">CLT Art. 896 § 13 &amp; CPC Art. 1.037 § 6º · Leitura Dupla</span>
               <span class="case-id">dl-1943-5452:896/p-13 · lei-2015-13105:1037/p-6</span>
             </div>
@@ -511,20 +570,26 @@
           </div>
         </div>
 
-        <h2 id="corpus">Falhas por diploma federal</h2>
+        <h2 id="corpus">Falhas por diploma normativo</h2>
         <section class="prose-section">
           <p>
-            A densidade de defeitos acompanha a idade do diploma e o acúmulo de reformas parciais. Normas mais recentes e compactas como LINDB, Lei 9.784/1999, LEP, Lei Maria da Penha, Lei de Drogas, Marco Civil e LDA passaram com <strong>zero falhas</strong>; já CLT (1943, 182 artigos revogados), CPP (1941), CF/88 (130+ emendas), CTB e CTN lideram o ranking. Clique em qualquer lei para filtrar a tabela abaixo.
+            A densidade de defeitos acompanha a idade do diploma, o volume de emendas parciais e o descompasso entre reformas federais e consolidações estaduais e municipais. Use as abas abaixo para alternar entre União, Estados/DF e Capitais, ou clique em qualquer diploma para filtrar o explorador.
           </p>
         </section>
 
-        <div class="figure-block" aria-label="Gráfico por diploma federal">
+        <div class="figure-block" aria-label="Gráfico por diploma normativo">
           <div class="figure-head">
-            <h3 class="figure-title">Todos os 30 diplomas federais analisados</h3>
+            <h3 class="figure-title">Ranking de falhas entre os <span id="corpus-acts-heading">182</span> diplomas analisados</h3>
             <div class="legend-row">
               <span class="legend-swatch"><span class="swatch" style="background:var(--fault)"></span>Provadas em Lean 4</span>
               <span class="legend-swatch"><span class="swatch" style="background:var(--mech-bar)"></span>Mecânicas / Definições / STF</span>
             </div>
+          </div>
+          <div class="tabs-bar" id="corpus-level-tabs" role="tablist" aria-label="Filtrar gráfico por esfera">
+            <button class="tab-btn is-active" type="button" data-corpus-level="federal">União (105)</button>
+            <button class="tab-btn" type="button" data-corpus-level="estadual">Estados e DF (40)</button>
+            <button class="tab-btn" type="button" data-corpus-level="municipal">Capitais (37)</button>
+            <button class="tab-btn" type="button" data-corpus-level="all">Top 50 geral</button>
           </div>
           <div class="acts-chart" id="acts-chart"></div>
         </div>
@@ -545,6 +610,12 @@
               placeholder="Buscar artigo, lei, termo ou citação..."
               aria-label="Buscar falhas"
             />
+            <select id="filter-level" class="control-select" aria-label="Filtrar por esfera federativa">
+              <option value="all">Todas as esferas</option>
+              <option value="federal">União (Federal)</option>
+              <option value="estadual">Estados e DF</option>
+              <option value="municipal">Capitais (Municipal)</option>
+            </select>
             <select id="filter-act" class="control-select" aria-label="Filtrar por ato normativo">
               <option value="all">Todos os atos</option>
             </select>
@@ -740,12 +811,12 @@ theorem pl6986_revisado_passa_limpo :
         <div class="figure-block" aria-label="Suíte de testes mecânicos">
           <div class="tabs-bar" role="tablist" aria-label="Abas de testes mecânicos">
             <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="overview">Integridade</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="rules">Regras Lean (<span id="tab-rules-badge">3.646</span>)</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="rules">Regras Lean (<span id="tab-rules-badge">7.272</span>)</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="mutations">Mutações Lean (<span id="tab-mut-badge">24/24</span>)</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="broken-rates">Taxa de quebra</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="cycles">Ciclos SCC (<span id="tab-cyc-badge">25</span>)</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="cycles">Ciclos SCC (<span id="tab-cyc-badge">107</span>)</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="uncited">Não citados</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="definitions">Definições (<span id="tab-def-badge">130</span>)</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="definitions">Definições (<span id="tab-def-badge">384</span>)</button>
           </div>
 
           <div class="tab-panel is-active" id="tab-overview" role="tabpanel">
@@ -893,10 +964,11 @@ theorem pl6986_revisado_passa_limpo :
           <pre id="repro-commands"><span class="t-cmd">git clone https://github.com/bruno-lambreht/lean-br-law.git</span>
 <span class="t-cmd">cd lean-br-law</span>
 <span class="t-cmd">uv sync</span>
-<span class="t-cmd">uv run pytest -v</span>                                                   <span class="t-muted"># 16 testes (parser, fase 3 e exports)</span>
-<span class="t-cmd">uv run python -m brlaw.cli --preset core30</span>                         <span class="t-muted"># 30 leis -&gt; IR, BrLaw.Rules, sqlite/xlsx/parquet</span>
-<span class="t-cmd">uv run python -m brlaw.cli --preset core30 --phase3-llm --limit-articles 50</span>  <span class="t-muted"># leitura dupla LLM (OpenRouter ou Ollama via .env)</span>
-<span class="t-cmd">uv run python -m brlaw.cli --preset core30 --expand-senado 50</span>      <span class="t-muted"># escala o corpus com +50 leis do Senado</span>
+<span class="t-cmd">uv run pytest -v</span>                                                   <span class="t-muted"># 20 testes (LC 95, SAPL, federativo, exports)</span>
+<span class="t-cmd">uv run python -m brlaw.cli --preset federativo</span>                     <span class="t-muted"># 182 leis (Uniao + 27 UFs + Top 5 UFs + 27 capitais)</span>
+<span class="t-cmd">uv run python -m brlaw.cli --preset core105</span>                        <span class="t-muted"># apenas 105 leis federais estruturantes</span>
+<span class="t-cmd">uv run python -m brlaw.cli --preset estados27</span>                      <span class="t-muted"># apenas as 27 Constituicoes Estaduais (+ LODF)</span>
+<span class="t-cmd">uv run python -m brlaw.cli --preset capitais</span>                       <span class="t-muted"># apenas normas das 27 capitais (SAPL + portais)</span>
 <span class="t-cmd">uv run python -m brlaw.cli --preset core30 --lint-bills</span>            <span class="t-muted"># audita 20 PLs ativos de 2025 na Camara</span>
 <span class="t-cmd">lake build BrLaw PlLint ClausulasPetreas</span>                           <span class="t-muted"># compila todas as provas no kernel Lean 4</span>
 <span class="t-cmd">powershell -ExecutionPolicy Bypass -File tools/audit.ps1</span>           <span class="t-muted"># audita 100% dos teoremas (#print axioms)</span>

@@ -1,5 +1,8 @@
 import BrLaw.Kernel.Basic
 import BrLaw.Acts.Cf1988
+import BrLaw.Acts.AcaoCivilPublica
+import BrLaw.Acts.LdbEducacao
+import BrLaw.Acts.LeiAcessoInformacao
 import BrLaw.Acts.Lgpd
 
 set_option maxRecDepth 8192
@@ -34,6 +37,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.Lgpd.art_18, path := "p-5", idx := some 15 }, dst := { art := BrLaw.Acts.Lgpd.art_18, path := "p-3", idx := some 11 } },
   { src := { art := BrLaw.Acts.Lgpd.art_18, path := "p-8", idx := some 18 }, dst := { art := BrLaw.Acts.Lgpd.art_18, path := "p-1", idx := some 9 } },
   { src := { art := BrLaw.Acts.Lgpd.art_20, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.Lgpd.art_20, path := "p-1", idx := some 0 } },
+  { src := { art := BrLaw.Acts.Lgpd.art_23, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiAcessoInformacao.art_1, path := "p-unico", idx := some 0 } },
   { src := { art := BrLaw.Acts.Lgpd.art_23, path := "III", idx := some 2 }, dst := { art := BrLaw.Acts.Lgpd.art_39, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Lgpd.art_24, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_173, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Lgpd.art_26, path := "", idx := none }, dst := { art := BrLaw.Acts.Lgpd.art_6, path := "", idx := none } },
@@ -42,6 +46,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.Lgpd.art_27, path := "III", idx := some 2 }, dst := { art := BrLaw.Acts.Lgpd.art_26, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.Lgpd.art_33, path := "VII", idx := some 10 }, dst := { art := BrLaw.Acts.Lgpd.art_23, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Lgpd.art_33, path := "IX", idx := some 12 }, dst := { art := BrLaw.Acts.Lgpd.art_7, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.Lgpd.art_33, path := "p-unico", idx := some 13 }, dst := { art := BrLaw.Acts.LeiAcessoInformacao.art_1, path := "p-unico", idx := some 0 } },
   { src := { art := BrLaw.Acts.Lgpd.art_33, path := "p-unico", idx := some 13 }, dst := { art := BrLaw.Acts.Lgpd.art_33, path := "I", idx := some 0 } },
   { src := { art := BrLaw.Acts.Lgpd.art_34, path := "", idx := none }, dst := { art := BrLaw.Acts.Lgpd.art_33, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Lgpd.art_35, path := "", idx := none }, dst := { art := BrLaw.Acts.Lgpd.art_33, path := "", idx := none } },
@@ -53,11 +58,13 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.Lgpd.art_46, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.Lgpd.art_6, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Lgpd.art_50, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.Lgpd.art_6, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Lgpd.art_52, path := "p-1/VIII", idx := some 20 }, dst := { art := BrLaw.Acts.Lgpd.art_48, path := "p-2/II", idx := some 9 } },
+  { src := { art := BrLaw.Acts.Lgpd.art_52, path := "p-5", idx := some 27 }, dst := { art := BrLaw.Acts.AcaoCivilPublica.art_13, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Lgpd.art_52, path := "p-7", idx := some 31 }, dst := { art := BrLaw.Acts.Lgpd.art_46, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Lgpd.art_55_D, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.Cf1988.art_52, path := "III/f", idx := some 8 } },
   { src := { art := BrLaw.Acts.Lgpd.art_55_E, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.Lgpd.art_55_E, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.Lgpd.art_55_J, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.Lgpd.art_2, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Lgpd.art_55_J, path := "p-1", idx := some 24 }, dst := { art := BrLaw.Acts.Cf1988.art_170, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.Lgpd.art_62, path := "", idx := none }, dst := { art := BrLaw.Acts.LdbEducacao.art_9, path := "p-2", idx := some 12 } },
   { src := { art := BrLaw.Acts.Lgpd.art_65, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.Lgpd.art_55_A, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Lgpd.art_65, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.Lgpd.art_55_C, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Lgpd.art_65, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.Lgpd.art_55_D, path := "", idx := none } },

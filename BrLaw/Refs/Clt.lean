@@ -2,6 +2,7 @@ import BrLaw.Kernel.Basic
 import BrLaw.Acts.Cf1988
 import BrLaw.Acts.CodigoPenal
 import BrLaw.Acts.Clt
+import BrLaw.Acts.CusteioPrevidencia
 import BrLaw.Acts.CodigoTransito
 import BrLaw.Acts.CodigoCivil
 import BrLaw.Acts.CodigoProcessoCivil
@@ -93,7 +94,6 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.Clt.art_392_C, path := "", idx := none }, dst := { art := BrLaw.Acts.Clt.art_392_A, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Clt.art_393, path := "", idx := none }, dst := { art := BrLaw.Acts.Clt.art_392, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Clt.art_394_A, path := "p-2", idx := some 4 }, dst := { art := BrLaw.Acts.Cf1988.art_248, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.Clt.art_401, path := "p-2", idx := some 3 }, dst := { art := BrLaw.Acts.Clt.art_401, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Clt.art_405, path := "p-5", idx := some 10 }, dst := { art := BrLaw.Acts.Clt.art_390, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Clt.art_406, path := "", idx := none }, dst := { art := BrLaw.Acts.Clt.art_405, path := "p-3", idx := some 4 } },
   { src := { art := BrLaw.Acts.Clt.art_407, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.Clt.art_483, path := "", idx := none } },
@@ -111,6 +111,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.Clt.art_448_A, path := "", idx := none }, dst := { art := BrLaw.Acts.Clt.art_10, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Clt.art_448_A, path := "", idx := none }, dst := { art := BrLaw.Acts.Clt.art_448, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Clt.art_452_A, path := "p-7", idx := some 11 }, dst := { art := BrLaw.Acts.Clt.art_452_A, path := "p-6", idx := some 5 } },
+  { src := { art := BrLaw.Acts.Clt.art_458, path := "p-5", idx := some 12 }, dst := { art := BrLaw.Acts.CusteioPrevidencia.art_28, path := "p-9/q", idx := some 40 } },
   { src := { art := BrLaw.Acts.Clt.art_461, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.Clt.art_461, path := "p-2", idx := some 1 } },
   { src := { art := BrLaw.Acts.Clt.art_461, path := "p-7", idx := some 6 }, dst := { art := BrLaw.Acts.Clt.art_510, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Clt.art_468, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.Clt.art_468, path := "p-1", idx := some 0 } },
@@ -146,7 +147,6 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.Clt.art_545, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.Clt.art_553, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Clt.art_553, path := "f", idx := some 5 }, dst := { art := BrLaw.Acts.Clt.art_529, path := "p-unico", idx := some 3 } },
   { src := { art := BrLaw.Acts.Clt.art_557, path := "", idx := none }, dst := { art := BrLaw.Acts.Clt.art_553, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.Clt.art_558, path := "", idx := none }, dst := { art := BrLaw.Acts.Clt.art_513, path := "p-unico", idx := some 5 } },
   { src := { art := BrLaw.Acts.Clt.art_558, path := "", idx := none }, dst := { art := BrLaw.Acts.Clt.art_511, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Clt.art_559, path := "", idx := none }, dst := { art := BrLaw.Acts.Clt.art_513, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Clt.art_570, path := "", idx := none }, dst := { art := BrLaw.Acts.Clt.art_577, path := "", idx := none } },
@@ -162,12 +162,12 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.Clt.art_591, path := "", idx := none }, dst := { art := BrLaw.Acts.Clt.art_589, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Clt.art_591, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.Clt.art_589, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Clt.art_598, path := "", idx := none }, dst := { art := BrLaw.Acts.Clt.art_553, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.Clt.art_608, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.Clt.art_607, path := "", idx := none } }
+  { src := { art := BrLaw.Acts.Clt.art_608, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.Clt.art_607, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.Clt.art_611_A, path := "p-1", idx := some 15 }, dst := { art := BrLaw.Acts.Clt.art_8, path := "p-3", idx := some 2 } }
 ]
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide
 
 def refs_1 : List Ref := [
-  { src := { art := BrLaw.Acts.Clt.art_611_A, path := "p-1", idx := some 15 }, dst := { art := BrLaw.Acts.Clt.art_8, path := "p-3", idx := some 2 } },
   { src := { art := BrLaw.Acts.Clt.art_611_B, path := "XXX", idx := some 29 }, dst := { art := BrLaw.Acts.Clt.art_373_A, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Clt.art_611_B, path := "XXX", idx := some 29 }, dst := { art := BrLaw.Acts.Clt.art_390, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Clt.art_611_B, path := "XXX", idx := some 29 }, dst := { art := BrLaw.Acts.Clt.art_392, path := "", idx := none } },
@@ -243,6 +243,7 @@ def refs_1 : List Ref := [
   { src := { art := BrLaw.Acts.Clt.art_867, path := "p-unico/a", idx := some 1 }, dst := { art := BrLaw.Acts.Clt.art_616, path := "p-3", idx := some 2 } },
   { src := { art := BrLaw.Acts.Clt.art_867, path := "p-unico/b", idx := some 2 }, dst := { art := BrLaw.Acts.Clt.art_616, path := "p-3", idx := some 2 } },
   { src := { art := BrLaw.Acts.Clt.art_876, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.Cf1988.art_195, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.Clt.art_879, path := "p-5", idx := some 6 }, dst := { art := BrLaw.Acts.CusteioPrevidencia.art_28, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Clt.art_882, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_835, path := "", idx := none } },
   { src := { art := BrLaw.Acts.Clt.art_896_C, path := "p-9", idx := some 8 }, dst := { art := BrLaw.Acts.Clt.art_896_C, path := "p-7", idx := some 6 } },
   { src := { art := BrLaw.Acts.Clt.art_896_C, path := "p-12", idx := some 13 }, dst := { art := BrLaw.Acts.Clt.art_896_C, path := "p-11", idx := some 10 } },

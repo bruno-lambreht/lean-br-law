@@ -27,8 +27,15 @@ CP1252_C1_MAP = str.maketrans(
         "\x94": "”",
         "\x96": "–",
         "\x97": "—",
+        "\u00ad": "",
+        "\ufb00": "ff",
+        "\ufb01": "fi",
+        "\ufb02": "fl",
+        "\ufb03": "ffi",
+        "\ufb04": "ffl",
     }
 )
+CONTROL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
 
 PREMATURE_CLOSE_HTML_RE = re.compile(r"</?(?:body|html|texto|materia)\b[^>]*>", re.IGNORECASE)
 SUP_ORDINAL_ART_RE = re.compile(r"\b(Art\.?\s*\d+(?:\.\d{3})*)\s+([oº°])(?=\s|[\.\-–—:])")
@@ -41,7 +48,36 @@ CLT_BODY_START_RE = re.compile(r"^\s*CONSOLIDA[ÇC][ÃA]O\s+DAS\s+LEIS\s+DO\s+TR
 BARE_HEADER_TAIL_RE = re.compile(r"(?:^|\s)(?:Art\.?|Arts\.?|§|§§)$", re.IGNORECASE)
 
 ADCT_HEADING_RE = re.compile(
-    r"^\s*ATO\s+DAS\s+DISPOSI[ÇC][ÕO]ES\s+CONSTITUCIONAIS\s+TRANSIT[ÓO]RIAS\b",
+    r"^\s*(?:ATO\s+DAS\s+)?DISPOSI[ÇC][ÕO]ES\s+(?:CONSTITUCIONAIS\s+|ORG[ÂA]NICAS\s+)?(?:GERAIS\s+E\s+)?TRANSIT[ÓO]RI[AO]S?\b",
+    re.IGNORECASE,
+)
+BACKMATTER_INDEX_RE = re.compile(
+    r"^\s*(?:[ÍI]NDICE\s+(?:ALFAB[ÉE]TICO|REMISSIVO|TEM[ÁA]TICO|GERAL|SISTEM[ÁA]TICO)|"
+    r"QUADRO\s+DE\s+EMENDAS\s+CONSTITUCIONAIS|RELA[ÇC][ÃA]O\s+DAS\s+EMENDAS|"
+    r"EMENDAS\s+CONSTITUCIONAIS\s*$|"
+    r"(?-i:EMENDA\s+CONSTITUCIONAL\s+N[º°o\.]*\s*(?:0?1|1)\b))",
+    re.IGNORECASE,
+)
+MIN_ARTICLES_BEFORE_APPENDIX = 100
+TOC_LEADER_RE = re.compile(r"\.{4,}\s*\d+\s*$")
+PDF_PAGE_NUM_RE = re.compile(r"^\s*(?:[-–—]\s*)?\d{1,4}(?:\s*[-–—])?\s*$")
+PDF_RUNNING_HEADER_RE = re.compile(
+    r"^\s*(?:CONSTITUI[ÇC][ÃA]O\s+DO\s+ESTADO|ASSEMBLEIA\s+LEGISLATIVA|C[ÂA]MARA\s+MUNICIPAL|"
+    r"LEI\s+ORG[ÂA]NICA\s+DO\s+MUNIC[ÍI]PIO|C[ÓO]DIGO\s+TRIBUT[ÁA]RIO\s+MUNICIPAL|P[ÁA]GINA\s+\d+)\b",
+    re.IGNORECASE,
+)
+NEW_UNIT_START_RE = re.compile(
+    r"^(?:(?:Art(?:igo|\s*\.)?|ART(?:IGO|\s*\.)?|Arts?\.?|ARTS?\.?)\s*\d|§|"
+    r"(?:Par[áa]grafo\s+[úu]nico|PAR[ÁA]GRAFO\s+[ÚU]NICO)\b|"
+    r"[IVXLCDM]+(?:\s*-[A-Z]{1,2})?\s*[-–—]|"
+    r"[a-z](?:\s*-\s*\d+)?\)\s+|"
+    r"(?:LIVRO|T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|SUBSE[ÇC][ÃA]O|"
+    r"Livro|T[íi]tulo|Cap[íi]tulo|Se[çc][ãa]o|Subse[çc][ãa]o)\b|"
+    r"(?:ATO\s+DAS\s+|Ato\s+das\s+)?(?:DISPOSI[ÇC][ÕO]ES|Disposi[çc][õo]es)\b)"
+)
+SUPERSEDED_REDACTION_RE = re.compile(
+    r"(?:[-–—•*]\s*|\(\s*|^\s*)(?:Reda[çc][ãa]o\s+(?:original|anterior|primitiva|revogada|antiga|vigente\s+at[ée])|"
+    r"Texto\s+(?:original|anterior|primitivo|revogado))\b",
     re.IGNORECASE,
 )
 STRUCTURAL_HEADING_RE = re.compile(
@@ -53,11 +89,11 @@ SIGNATURE_LINE_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Architectural note: LC 95/1998 letter suffixes attach directly with a hyphen and uppercase
-# letters (e.g. "Art. 121-A.", "§ 2º-A."). Disallowing whitespace before '-' and lowercase
-# continuation stops 1940s style ("Art. 56 - As penas") from absorbing the first word as suffix.
+# Architectural note: Handles Planalto historical variations including "Art . 5º" (space before dot),
+# "Artigo 69" (full word in 1960s statutes like Lei 4.320/1964), and "Art. 22A." (suffix without hyphen).
+# Uppercase-only suffix `[A-Z]` attached directly to digits avoids absorbing lowercase ordinals or prose.
 ARTICLE_RE = re.compile(
-    r"^Art\.?\s*(\d+(?:\.\d{3})*)[º°o]?(?:-([A-Z]{1,2}(?:-[A-Z]{1,2})*))?(?=\s*[\.\-–—:]|\s+)(?:\s*[\.\-–—:]\s*|\s+)(.*)$",
+    r"^(?:Art(?:igo|\s*\.)?|ARTIGO|artigo)\s*(\d+(?:\.\d{3})*)[º°o]?(?:-?([A-Z]{1,2}(?:-[A-Z]{1,2})*))?(?=\s*[\.\-–—:]|\s+)(?:\s*[\.\-–—:]\s*|\s+)(.*)$",
     re.DOTALL,
 )
 ART_RANGE_RE = re.compile(
@@ -65,8 +101,8 @@ ART_RANGE_RE = re.compile(
     re.IGNORECASE | re.DOTALL,
 )
 PARAGRAFO_UNICO_RE = re.compile(
-    r"^Par[áa]grafo\s+[úu]nico\.?\s*(?:[\-–—:]\s*)?(.*)$",
-    re.IGNORECASE | re.DOTALL,
+    r"^(?:Par[áa]grafo\s+[úu]nico|PAR[ÁA]GRAFO\s+[ÚU]NICO)\.?\s*(?:[\-–—:]\s*)?(.*)$",
+    re.DOTALL,
 )
 PARAGRAFO_NUM_RE = re.compile(
     r"^§\s*(\d+)[º°o]?(?:-([A-Z]{1,2}(?:-[A-Z]{1,2})*))?(?=\s*[\.\-–—:]|\s+)(?:\s*[\.\-–—:]\s*|\s+)(.*)$",
@@ -122,7 +158,7 @@ VALID_ROMAN_RE = re.compile(
 )
 NON_SUBSTANTIVE_RE = re.compile(r"^[\s\.\-–—,:;\"'“”‘’«»()\[\]]*$")
 BARE_REVOKED_TEXT_RE = re.compile(
-    r"^(?:Revogad[oa]s?|Suprimid[oa]s?|Sem\s+efeito)(?:\s+pel[oa]\b.*|[\s\.\-;,:()]*)$",
+    r"^(?:(?:Revogad[oa]s?|Suprimid[oa]s?|Sem\s+efeito)[\s\.\-;,:()]*)+(?:\s*pel[oa]\b.*)?$",
     re.IGNORECASE,
 )
 AMENDING_BLOCK_INTRO_RE = re.compile(
@@ -146,7 +182,8 @@ def is_valid_roman(token: str) -> bool:
 
 def normalize_whitespace(text: str) -> str:
     translated = text.translate(CP1252_C1_MAP).replace("\xa0", " ")
-    return " ".join(translated.split())
+    cleaned = CONTROL_CHARS_RE.sub("", translated)
+    return " ".join(cleaned.split())
 
 
 def _normalize_line(raw_text: str) -> str:
@@ -210,8 +247,16 @@ def infer_status(body_text: str, notes: list[str], fully_struck: bool = False) -
     return Status.VIGENTE
 
 
+SAPL_STRUCK_CLASSES = frozenset(
+    {"revogado", "desativado", "dispositivo-revogado", "tachado", "text-decoration-line-through"}
+)
+
+
 def is_struck_node(tag: Tag) -> bool:
     if tag.name in {"strike", "s", "del"}:
+        return True
+    classes = tag.get("class")
+    if isinstance(classes, list) and any(str(c).lower() in SAPL_STRUCK_CLASSES for c in classes):
         return True
     style = tag.get("style")
     if isinstance(style, str) and LINE_THROUGH_RE.search(style):
@@ -242,11 +287,21 @@ def _starts_provision_header(text: str) -> bool:
     return False
 
 
-def _has_substantive_live_text(live: str) -> bool:
+BARE_HEADER_ONLY_RE = re.compile(
+    r"^(?:(?:Art(?:igo|\s*\.)?|§)\s*[\d\.]+[º°o]?(?:-?[A-Z]{1,2})?|Par[áa]grafo\s+[úu]nico|[IVXLCDM]+(?:-[A-Z]{1,2})?|[a-z]\))\s*[\.\-–—:)\s]*$",
+    re.IGNORECASE,
+)
+
+
+def _has_substantive_live_text(live: str, has_struck: bool = False) -> bool:
     if not live:
         return False
     remaining = strip_notes_for_status(live)
-    return not NON_SUBSTANTIVE_RE.match(remaining)
+    if NON_SUBSTANTIVE_RE.match(remaining):
+        return False
+    if has_struck and BARE_HEADER_ONLY_RE.match(remaining):
+        return False
+    return True
 
 
 def extract_paragraph_items(html_text: str) -> list[ParagraphItem]:
@@ -275,7 +330,7 @@ def extract_paragraph_items(html_text: str) -> list[ParagraphItem]:
         if not live and not struck:
             return
 
-        if _has_substantive_live_text(live):
+        if _has_substantive_live_text(live, has_struck=bool(struck)):
             items.append(ParagraphItem(text=live, fully_struck=False, has_struck_span=bool(struck)))
             return
 
@@ -394,8 +449,93 @@ def _expand_range_numbers(start_str: str, sep: str, end_str: str) -> list[int]:
     return list(range(start_num, end_num + 1))
 
 
+def extract_plain_text_paragraphs(plain_text: str) -> list[ParagraphItem]:
+    """Reconstruct LC 95/1998 logical paragraphs from PDF or plain-text official consolidated acts."""
+    raw_lines = plain_text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    paragraphs: list[str] = []
+    buffer: list[str] = []
+    started_articles = False
+    article_starts = 0
+
+    def _flush() -> None:
+        if not buffer:
+            return
+        joined = ""
+        for part in buffer:
+            if not joined:
+                joined = part
+            elif joined.endswith("-") and len(joined) >= 3 and joined[-2].isalpha() and part and part[0].islower():
+                # Re-join PDF line-wrapped Portuguese hyphenation (e.g. "Cons-\ntituição" -> "Constituição").
+                joined = joined[:-1] + part
+            else:
+                joined = f"{joined} {part}"
+        cleaned = _normalize_line(joined)
+        if cleaned:
+            paragraphs.append(cleaned)
+        buffer.clear()
+
+    for raw in raw_lines:
+        stripped = normalize_whitespace(raw)
+        if not stripped:
+            _flush()
+            continue
+        if PDF_PAGE_NUM_RE.match(stripped):
+            continue
+        if TOC_LEADER_RE.search(stripped):
+            continue
+        if article_starts >= MIN_ARTICLES_BEFORE_APPENDIX and BACKMATTER_INDEX_RE.match(stripped):
+            _flush()
+            break
+        if started_articles and len(stripped) <= 90 and PDF_RUNNING_HEADER_RE.match(stripped):
+            continue
+        if NEW_UNIT_START_RE.match(stripped):
+            _flush()
+            if ARTICLE_RE.match(stripped):
+                started_articles = True
+                article_starts += 1
+            buffer.append(stripped)
+            continue
+        if not started_articles:
+            if ADCT_HEADING_RE.match(stripped) or STRUCTURAL_HEADING_RE.match(stripped):
+                _flush()
+                paragraphs.append(stripped)
+            continue
+        buffer.append(stripped)
+
+    _flush()
+    items: list[ParagraphItem] = []
+    for p in paragraphs:
+        if not p:
+            continue
+        is_superseded = bool(SUPERSEDED_REDACTION_RE.search(p))
+        if is_superseded and items and not _starts_provision_header(p) and len(p) <= 140:
+            # Standalone "- Redação original" label following a blank line marks the previous paragraph superseded.
+            prev = items[-1]
+            items[-1] = ParagraphItem(text=f"{prev.text} {p}", fully_struck=True, has_struck_span=True)
+            continue
+        items.append(ParagraphItem(text=p, fully_struck=is_superseded, has_struck_span=is_superseded))
+    return items
+
+
+def parse_plain_text_act(spec: ActSpec, plain_text: str) -> ActDocument:
+    """Parse an official consolidated plain-text / PDF-extracted statute via the LC 95/1998 state machine."""
+    scoped_text = plain_text
+    if spec.act_id == "lom-pi-teresina":
+        # TRF1 Teresina compendium binds LOM followed by CTM/Estatuto; isolate LOM cleanly.
+        marker = "CÓDIGO TRIBUTÁRIO DO MUNICÍPIO DE TERESINA"
+        cut = scoped_text.find(marker, 20_000)
+        if cut != -1:
+            scoped_text = scoped_text[:cut]
+    items = extract_plain_text_paragraphs(scoped_text)
+    return parse_paragraph_items(spec, items)
+
+
 def parse_planalto_html(spec: ActSpec, html_text: str) -> ActDocument:
     items = extract_paragraph_items(html_text)
+    return parse_paragraph_items(spec, items)
+
+
+def parse_paragraph_items(spec: ActSpec, items: list[ParagraphItem]) -> ActDocument:
     raw_articles: list[tuple[Article, bool]] = []
 
     current_article: Article | None = None
@@ -407,6 +547,7 @@ def parse_planalto_html(spec: ActSpec, html_text: str) -> ActDocument:
     in_quote_block = False
     in_unquoted_amending_block = False
     quote_block_len = 0
+    supports_adct = spec.act_id == "cf-1988" or spec.act_id.startswith(("ce-", "lom-"))
 
     for item in items:
         line = item.text
@@ -424,7 +565,7 @@ def parse_planalto_html(spec: ActSpec, html_text: str) -> ActDocument:
             quote_block_len = 0
             continue
 
-        if spec.act_id == "cf-1988" and started_body and ADCT_HEADING_RE.match(line):
+        if supports_adct and started_body and ADCT_HEADING_RE.match(line):
             in_adct = True
             current_article = None
             current_para = None
@@ -437,7 +578,7 @@ def parse_planalto_html(spec: ActSpec, html_text: str) -> ActDocument:
         if SIGNATURE_LINE_RE.match(line) and started_body:
             in_quote_block = False
             in_unquoted_amending_block = False
-            if spec.act_id not in {"cf-1988", "dl-1943-5452"}:
+            if not supports_adct and spec.act_id != "dl-1943-5452":
                 break
             current_article = None
             current_para = None
@@ -517,6 +658,9 @@ def parse_planalto_html(spec: ActSpec, html_text: str) -> ActDocument:
         art_match = ARTICLE_RE.match(line)
         if art_match:
             started_body = True
+            raw_base_num = art_match.group(1).replace(".", "")
+            if supports_adct and not in_adct and len(raw_articles) >= 100 and raw_base_num == "1" and not art_match.group(2):
+                in_adct = True
             num = normalize_article_number(art_match.group(1), art_match.group(2), in_adct)
             body = art_match.group(3).strip()
             notes = extract_notes(line)
@@ -737,6 +881,9 @@ def parse_planalto_html(spec: ActSpec, html_text: str) -> ActDocument:
         title=spec.title,
         source_url=spec.planalto_url,
         articles=articles,
+        federative_level=spec.federative_level,
+        uf=spec.uf,
+        municipality=spec.municipality,
     )
 
 

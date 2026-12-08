@@ -1,9 +1,11 @@
 import BrLaw.Kernel.Basic
 import BrLaw.Acts.Cf1988
 import BrLaw.Acts.CodigoProcessoPenal
+import BrLaw.Acts.ExecucaoFiscal
 import BrLaw.Acts.CodigoCivil
 import BrLaw.Acts.LeiFalencias
 import BrLaw.Acts.CodigoProcessoCivil
+import BrLaw.Acts.LeiMediacao
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 800000
@@ -43,6 +45,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LeiFalencias.art_7_A, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.LeiFalencias.art_99, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_7_A, path := "p-4/II", idx := some 10 }, dst := { art := BrLaw.Acts.LeiFalencias.art_9, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_7_A, path := "p-4/III", idx := some 11 }, dst := { art := BrLaw.Acts.LeiFalencias.art_76, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LeiFalencias.art_7_A, path := "p-4/IV", idx := some 12 }, dst := { art := BrLaw.Acts.ExecucaoFiscal.art_3, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_7_A, path := "p-4/VI", idx := some 14 }, dst := { art := BrLaw.Acts.LeiFalencias.art_86, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_7_A, path := "p-4/VI", idx := some 14 }, dst := { art := BrLaw.Acts.LeiFalencias.art_122, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_7_A, path := "p-4/VII", idx := some 15 }, dst := { art := BrLaw.Acts.LeiFalencias.art_10, path := "", idx := none } },
@@ -65,6 +68,8 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LeiFalencias.art_18, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiFalencias.art_7, path := "p-2", idx := some 1 } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_19, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.LeiFalencias.art_6, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_20_B, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.LeiFalencias.art_49, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LeiFalencias.art_20_B, path := "p-1", idx := some 4 }, dst := { art := BrLaw.Acts.LeiMediacao.art_16, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LeiFalencias.art_20_B, path := "p-1", idx := some 4 }, dst := { art := BrLaw.Acts.LeiMediacao.art_17, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_20_B, path := "p-1", idx := some 4 }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_305, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_20_B, path := "p-3", idx := some 6 }, dst := { art := BrLaw.Acts.LeiFalencias.art_6, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_20_B, path := "p-3", idx := some 6 }, dst := { art := BrLaw.Acts.LeiFalencias.art_20_B, path := "p-1", idx := some 4 } },
@@ -158,14 +163,14 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LeiFalencias.art_62, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiFalencias.art_94, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_63, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiFalencias.art_61, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_64, path := "IV/d", idx := some 7 }, dst := { art := BrLaw.Acts.LeiFalencias.art_51, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.LeiFalencias.art_65, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiFalencias.art_64, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.LeiFalencias.art_65, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.LeiFalencias.art_65, path := "p-1", idx := some 0 } },
-  { src := { art := BrLaw.Acts.LeiFalencias.art_66, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiFalencias.art_67, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.LeiFalencias.art_66, path := "p-1/II", idx := some 2 }, dst := { art := BrLaw.Acts.LeiFalencias.art_39, path := "p-4", idx := some 3 } }
+  { src := { art := BrLaw.Acts.LeiFalencias.art_65, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiFalencias.art_64, path := "", idx := none } }
 ]
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide
 
 def refs_1 : List Ref := [
+  { src := { art := BrLaw.Acts.LeiFalencias.art_65, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.LeiFalencias.art_65, path := "p-1", idx := some 0 } },
+  { src := { art := BrLaw.Acts.LeiFalencias.art_66, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiFalencias.art_67, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LeiFalencias.art_66, path := "p-1/II", idx := some 2 }, dst := { art := BrLaw.Acts.LeiFalencias.art_39, path := "p-4", idx := some 3 } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_66, path := "p-2", idx := some 3 }, dst := { art := BrLaw.Acts.LeiFalencias.art_66, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_66, path := "p-3", idx := some 4 }, dst := { art := BrLaw.Acts.LeiFalencias.art_141, path := "p-1", idx := some 2 } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_66, path := "p-3", idx := some 4 }, dst := { art := BrLaw.Acts.LeiFalencias.art_142, path := "", idx := none } },
@@ -312,11 +317,15 @@ def refs_1 : List Ref := [
   { src := { art := BrLaw.Acts.LeiFalencias.art_189, path := "p-2", idx := some 3 }, dst := { art := BrLaw.Acts.LeiFalencias.art_42, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_192, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.LeiFalencias.art_192, path := "p-2", idx := some 1 } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_192, path := "p-4", idx := some 3 }, dst := { art := BrLaw.Acts.LeiFalencias.art_99, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.LeiFalencias.art_199, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiFalencias.art_198, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LeiFalencias.art_199, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiFalencias.art_198, path := "", idx := none } }
+]
+theorem refs_1_ok : refs_1.all Ref.ok = true := by decide
+
+def refs_2 : List Ref := [
   { src := { art := BrLaw.Acts.LeiFalencias.art_199, path := "p-2", idx := some 2 }, dst := { art := BrLaw.Acts.LeiFalencias.art_49, path := "p-3", idx := some 2 } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_199, path := "p-2", idx := some 2 }, dst := { art := BrLaw.Acts.LeiFalencias.art_199, path := "p-1", idx := some 1 } },
   { src := { art := BrLaw.Acts.LeiFalencias.art_200, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiFalencias.art_192, path := "", idx := none } }
 ]
-theorem refs_1_ok : refs_1.all Ref.ok = true := by decide
+theorem refs_2_ok : refs_2.all Ref.ok = true := by decide
 
 end BrLaw.Refs.LeiFalencias

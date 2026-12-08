@@ -27,20 +27,36 @@ META_CHARSET_RE = re.compile(rb"charset\s*=\s*['\"]?([a-zA-Z0-9_\-]+)", re.IGNOR
 FALLBACK_ENCODINGS: tuple[str, ...] = ("cp1252", "iso-8859-1", "utf-8")
 META_SCAN_BYTES = 4096
 RETRYABLE_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
+INVALID_C1_CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
+STALE_META_CHARSET_RE = re.compile(r"<meta\b[^>]*\bcharset\s*=[^>]*>", re.IGNORECASE)
+
+
+def _sanitize_decoded_html(text: str) -> str:
+    """Remove C0/C1 control characters and stale meta charset tags so lxml parses decoded str cleanly."""
+    return STALE_META_CHARSET_RE.sub("", INVALID_C1_CONTROL_RE.sub("", text))
 
 
 def decode_planalto_html(raw_bytes: bytes) -> str:
-    """Decode Planalto HTML honoring UTF BOMs and declared meta charset with cp1252 fallback."""
+    """Decode Planalto/Assembly HTML honoring UTF BOMs, strict UTF-8, then cp1252, sanitizing C1 control bytes."""
     if raw_bytes.startswith((b"\xff\xfe", b"\xfe\xff")):
-        return raw_bytes.decode("utf-16", errors="replace")
+        return _sanitize_decoded_html(raw_bytes.decode("utf-16", errors="replace"))
     if raw_bytes.startswith(b"\xef\xbb\xbf"):
-        return raw_bytes.decode("utf-8-sig", errors="replace")
+        return _sanitize_decoded_html(raw_bytes.decode("utf-8-sig", errors="replace"))
+
+    # Architectural note: Several Planalto pages (e.g. lcp123.htm) carry a legacy
+    # `<meta charset=windows-1252>` header despite serving UTF-8 bytes. Trying strict
+    # UTF-8 first prevents mojibake (`Â§ 1Âº`), while genuine cp1252 Portuguese bytes fail
+    # strict UTF-8 immediately and fall through to cp1252 cleanly.
+    try:
+        return _sanitize_decoded_html(raw_bytes.decode("utf-8"))
+    except UnicodeDecodeError:
+        pass
 
     match = META_CHARSET_RE.search(raw_bytes[:META_SCAN_BYTES])
     candidates: list[str] = []
     if match:
         declared = match.group(1).decode("ascii", errors="ignore").lower()
-        if declared in {"iso-8859-1", "latin1", "latin-1"}:
+        if declared in {"iso-8859-1", "latin1", "latin-1", "utf-8", "utf8"}:
             candidates.append("cp1252")
         else:
             candidates.append(declared)
@@ -50,12 +66,28 @@ def decode_planalto_html(raw_bytes: bytes) -> str:
 
     for encoding in candidates:
         try:
-            return raw_bytes.decode(encoding)
+            decoded = raw_bytes.decode(encoding)
+            # Architectural note: Some Planalto files (e.g. lcp123.htm) are UTF-8 with a few stray
+            # cp1252 bytes; strict UTF-8 fails, and cp1252 succeeds with telltale UTF-8 mojibake.
+            if encoding != "utf-8":
+                mojibake_hits = (
+                    decoded.count("Â§")
+                    + decoded.count("Ã§")
+                    + decoded.count("Ã£")
+                    + decoded.count("Ã©")
+                )
+                if mojibake_hits >= 10:
+                    logger.info(
+                        "Detected mixed UTF-8/cp1252 bytes (%d mojibake markers); decoding as UTF-8 with replacement",
+                        mojibake_hits,
+                    )
+                    return _sanitize_decoded_html(raw_bytes.decode("utf-8", errors="replace"))
+            return _sanitize_decoded_html(decoded)
         except (LookupError, UnicodeDecodeError) as exc:
             logger.debug("Planalto HTML decode failed with %s (%s); trying next fallback", encoding, exc)
 
     logger.warning("All strict encodings failed for Planalto HTML (%d bytes); decoding cp1252 with replacement", len(raw_bytes))
-    return raw_bytes.decode("cp1252", errors="replace")
+    return _sanitize_decoded_html(raw_bytes.decode("cp1252", errors="replace"))
 
 
 def raw_html_path(act_id: str) -> Path:

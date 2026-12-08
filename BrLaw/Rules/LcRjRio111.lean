@@ -1,0 +1,24 @@
+import BrLaw.Kernel.Basic
+import BrLaw.Kernel.Norm
+import BrLaw.Acts.LcRjRio111
+import BrLaw.Acts.CodigoCivil
+
+set_option maxRecDepth 8192
+set_option maxHeartbeats 800000
+
+namespace BrLaw.Rules.LcRjRio111
+open BrLaw
+
+def rules_0 : List Coverage := [
+  { art := BrLaw.Acts.LcRjRio111.art_17, itens := [{ loc := { art := BrLaw.Acts.LcRjRio111.art_17, path := "", idx := none }, regras := [{ kind := .proibicao, sujeito := "destinatario legal", conduta := "vedacao expressa", condicoes := [], refs := [{ art := BrLaw.Acts.CodigoCivil.art_1245, path := "", idx := none }], citacao := "Art.17. Fica consagrado o uso, proibido o parcelamento e vedada a alteração da destinação de imóvel cuja propriedade, nos termos do art...." }], lido := true }], comTexto := [none] },
+  { art := BrLaw.Acts.LcRjRio111.art_57, itens := [{ loc := { art := BrLaw.Acts.LcRjRio111.art_57, path := "p-5", idx := some 29 }, regras := [{ kind := .proibicao, sujeito := "destinatario legal", conduta := "vedacao expressa", condicoes := [], refs := [], citacao := "§ 5º É vedada a execução de obra de construção, reconstrução, modificação, acréscimo e reforma que dificultem ou impeçam a livre circulaç..." }], lido := true }], comTexto := [some 29] },
+  { art := BrLaw.Acts.LcRjRio111.art_82, itens := [{ loc := { art := BrLaw.Acts.LcRjRio111.art_82, path := "p-2", idx := some 1 }, regras := [{ kind := .isencao, sujeito := "beneficiario", conduta := "isencao expressa", condicoes := [], refs := [], citacao := "§ 2º É isenta de contrapartidas a outorga do direito de alteração de uso concedida para implantação de:" }], lido := true }], comTexto := [some 1] },
+  { art := BrLaw.Acts.LcRjRio111.art_89, itens := [{ loc := { art := BrLaw.Acts.LcRjRio111.art_89, path := "", idx := none }, regras := [{ kind := .definicao, sujeito := "operação urbana consorciada", conduta := "de intervenções e medidas coordenadas pelo Poder Público Municipal, com a participação dos proprietários, moradores, usu", condicoes := [], refs := [], citacao := "Art. 89. Considera-se operação urbana consorciada o conjunto de intervenções e medidas coordenadas pelo Poder Público Municipal, com a pa..." }], lido := true }], comTexto := [none] },
+  { art := BrLaw.Acts.LcRjRio111.art_91, itens := [{ loc := { art := BrLaw.Acts.LcRjRio111.art_91, path := "p-1", idx := some 0 }, regras := [{ kind := .definicao, sujeito := "finalidade básica da operação urbana consorciada", conduta := "contida em um dos itens abaixo:", condicoes := [], refs := [], citacao := "§1º Considera-se finalidade básica da operação urbana consorciada aquela contida em um dos itens abaixo:" }], lido := true }], comTexto := [some 0] },
+  { art := BrLaw.Acts.LcRjRio111.art_294, itens := [{ loc := { art := BrLaw.Acts.LcRjRio111.art_294, path := "p-1", idx := some 0 }, regras := [{ kind := .definicao, sujeito := "estabelecimento", conduta := "local onde pessoas físicas ou jurídicas exerçam suas atividades;", condicoes := [], refs := [], citacao := "§1º Considera-se estabelecimento qualquer local onde pessoas físicas ou jurídicas exerçam suas atividades;" }], lido := true }], comTexto := [some 0] },
+  { art := BrLaw.Acts.LcRjRio111.art_309, itens := [{ loc := { art := BrLaw.Acts.LcRjRio111.art_309, path := "p-2", idx := some 1 }, regras := [{ kind := .proibicao, sujeito := "destinatario legal", conduta := "vedacao expressa", condicoes := [], refs := [], citacao := "§ 2º É vedada aos servidores de órgãos da administração direta, indireta e fundacional do Município a prestação de serviços de consultori..." }], lido := true }], comTexto := [some 1] },
+  { art := BrLaw.Acts.LcRjRio111.art_312, itens := [{ loc := { art := BrLaw.Acts.LcRjRio111.art_312, path := "p-1", idx := some 0 }, regras := [{ kind := .direito, sujeito := "titular", conduta := "garantia ou direito assegurado", condicoes := [], refs := [], citacao := "§ 1º A participação da população é assegurada pela representação de entidades e associações comunitárias em grupos de trabalho, comissões..." }], lido := true }, { loc := { art := BrLaw.Acts.LcRjRio111.art_312, path := "p-2", idx := some 1 }, regras := [{ kind := .direito, sujeito := "titular", conduta := "garantia ou direito assegurado", condicoes := [], refs := [], citacao := "§ 2º A participação individual é assegurada pela participação e direito à voz em Audiências Públicas." }], lido := true }, { loc := { art := BrLaw.Acts.LcRjRio111.art_312, path := "p-6", idx := some 5 }, regras := [{ kind := .direito, sujeito := "titular", conduta := "garantia ou direito assegurado", condicoes := [], refs := [], citacao := "§ 6º É garantida a participação da população em todas as etapas do processo de planejamento, pelo amplo acesso às informações, assim como..." }], lido := true }], comTexto := [some 0, some 1, some 5] }
+]
+theorem rules_0_ok : rules_0.all (fun c => c.ok && c.complete) = true := by decide
+
+end BrLaw.Rules.LcRjRio111

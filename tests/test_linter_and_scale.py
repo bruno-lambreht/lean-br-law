@@ -45,7 +45,8 @@ def test_senado_catalog_url_candidates_and_ids() -> None:
     assert lean_module_name_for_act("lei-2021-14133") == "Lei202114133"
 
     cands_2021 = planalto_url_candidates("LEI", "14133", 2021)
-    assert cands_2021[0] == "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+    assert cands_2021[0] == "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133compilado.htm"
+    assert "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm" in cands_2021
 
     cands_lcp = planalto_url_candidates("LCP", "101", 2000)
     assert "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm" in cands_lcp

@@ -30,7 +30,8 @@ ROMAN_VALUES: dict[str, int] = {
 
 EXTINCT_CURRENCY_RE = re.compile(
     r"(?:Cr\$|NCz\$|Cz\$|\b(?:"
-    r"cruzeiros?(?:\s+reais|\s+novos)?|cruzados?(?:\s+novos)?|"
+    r"cruzeiros?(?:\s+reais|\s+novos)?(?!\s+d[oe]\s+(?:sul|oeste|norte|leste))|"
+    r"cruzados?(?:\s+novos)?|"
     r"mil-r[ée]is|contos?\s+de\s+r[ée]is|"
     r"sal[áa]rios?(?:[\s-]+de[\s-]+)refer[êe]ncia|"
     r"maior(?:es)?\s+valor(?:es)?\s+de\s+refer[êe]ncia|"

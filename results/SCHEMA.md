@@ -9,7 +9,7 @@ Todos os achados do `lean-br-law` são exportados nos mesmos formatos do `lexifi
 - `results/faults.csv` — tabela completa.
 - `results/proved.csv` — subconjunto **estritamente provado no kernel do Lean 4** (`proved_in_lean=true`).
 - `results/mechanical.csv` — subconjunto de checagens mecânicas, definições, STF e segunda leitura.
-- `results/logical.csv` e `results/logical.jsonl` — falhas da família `logica` + achados da Fase 3 (`second_read`).
+- `results/logical.csv` e `results/logical.jsonl` — falhas da família `logica` + achados da leitura dupla semântica (`second_read`).
 - `results/by-family/<familia>.csv` — tabelas separadas (`referencia`, `numeracao`, `redacao`, `logica`, `obsolescencia`).
 - `results/summary.json` — agregados do corpus, proveniência, definições, regras Hohfeldianas e ciclos Tarjan SCC.
 - `results/pl_lint_results.json` — resultados do linter legislativo `PlLint` sobre PLs ativos da Câmara.

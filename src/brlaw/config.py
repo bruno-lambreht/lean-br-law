@@ -140,6 +140,11 @@ class ActSpec:
     aliases: tuple[str, ...]
     law_number_patterns: tuple[str, ...]
     enactment_year: int = 0
+    federative_level: str = "federal"
+    uf: str = "BR"
+    municipality: str = ""
+    source_format: str = "html"
+    fallback_urls: tuple[str, ...] = ()
 
 
 # Architectural note: Negative lookaheads on historical charters/codes (e.g. "Constituição de 1967",
@@ -154,8 +159,10 @@ MVP_ACTS: tuple[ActSpec, ...] = (
         planalto_url="https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
         aliases=("constituição federal", "constituição da república", "constituição", "cf/88", "cf/1988", "crfb"),
         law_number_patterns=(
-            r"constitui[çc][ãa]o(?:\s+federal|\s+da\s+rep[úu]blica)?"
-            r"(?!\s+(?:estadual|d[oe]\s+estado|anterior|de\s+(?:18\d\d|19[0-7]\d|198[0-7])))",
+            r"constitui[çc][ãa]o\s+(?:federal|da\s+rep[úu]blica|de\s+1988)"
+            r"(?!\s+(?:anterior|de\s+(?:18\d\d|19[0-7]\d|198[0-7])))",
+            r"(?-i:Constitui[çc][ãa]o)"
+            r"(?!\s+(?:estadual|d[oe]\s+estado|anterior|de\s+(?:18\d\d|19[0-7]\d|198[0-7])|d[oe]\s+cr[ée]dito))",
         ),
         enactment_year=1988,
     ),
@@ -521,9 +528,24 @@ EXTENDED_FEDERAL_ACTS: tuple[ActSpec, ...] = (
     ),
 )
 
+from brlaw.landmark_acts import build_landmark_75_acts
+
 CORE30_ACTS: tuple[ActSpec, ...] = MVP_ACTS + EXTENDED_FEDERAL_ACTS
+LANDMARK_75_ACTS: tuple[ActSpec, ...] = build_landmark_75_acts(ActSpec)
+CORE105_ACTS: tuple[ActSpec, ...] = CORE30_ACTS + LANDMARK_75_ACTS
+
+from brlaw.federative.capitals import CAPITAL_ACTS
+from brlaw.federative.state_constitutions import STATE_CONSTITUTIONS
+from brlaw.federative.top5_ufs import TOP5_UF_ACTS
+
+FEDERATIVO_ACTS: tuple[ActSpec, ...] = CORE105_ACTS + STATE_CONSTITUTIONS + TOP5_UF_ACTS + CAPITAL_ACTS
 PRESETS: dict[str, tuple[ActSpec, ...]] = {
     "mvp": MVP_ACTS,
     "core30": CORE30_ACTS,
+    "core105": CORE105_ACTS,
+    "estados27": STATE_CONSTITUTIONS,
+    "top5uf": TOP5_UF_ACTS,
+    "capitais": CAPITAL_ACTS,
+    "federativo": FEDERATIVO_ACTS,
 }
-ACT_BY_ID: dict[str, ActSpec] = {spec.act_id: spec for spec in CORE30_ACTS}
+ACT_BY_ID: dict[str, ActSpec] = {spec.act_id: spec for spec in FEDERATIVO_ACTS}

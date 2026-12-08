@@ -12,6 +12,7 @@ from pathlib import Path
 
 import aiofiles
 import openpyxl
+from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
 from openpyxl.styles import Font
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -315,7 +316,7 @@ def _export_xlsx(path: Path, rows: list[dict[str, object]], summary: dict[str, o
                     [
                         r[col]
                         if isinstance(r[col], (bool, int)) or r[col] is None
-                        else safe_csv_cell(r[col])[:XLSX_MAX_CELL_LEN]
+                        else ILLEGAL_CHARACTERS_RE.sub("", safe_csv_cell(r[col]))[:XLSX_MAX_CELL_LEN]
                         for col in EXPORT_COLUMNS
                     ]
                 )
@@ -418,19 +419,55 @@ def build_summary(
     proved_count = sum(1 for f in faults if f.proved_in_lean)
 
     per_act = []
+    level_buckets: dict[str, dict[str, int]] = {}
+    uf_buckets: dict[str, dict[str, int]] = {}
     for act_id, doc in corpus.items():
+        art_count = len(doc.articles)
+        sub_count = sum(len(a.subdivisions) for a in doc.articles)
+        act_faults = by_act.get(act_id, 0)
+        act_proved = sum(1 for f in faults if f.act_id == act_id and f.proved_in_lean)
         per_act.append(
             {
                 "act_id": act_id,
                 "short_name": doc.short_name,
-                "articles": len(doc.articles),
-                "subdivisions": sum(len(a.subdivisions) for a in doc.articles),
+                "federative_level": doc.federative_level,
+                "uf": doc.uf,
+                "municipality": doc.municipality,
+                "articles": art_count,
+                "subdivisions": sub_count,
                 "revoked_articles": sum(1 for a in doc.articles if a.status == Status.REVOGADO),
                 "vetoed_articles": sum(1 for a in doc.articles if a.status == Status.VETADO),
-                "faults": by_act.get(act_id, 0),
-                "proved_faults": sum(1 for f in faults if f.act_id == act_id and f.proved_in_lean),
+                "faults": act_faults,
+                "proved_faults": act_proved,
             }
         )
+        lb = level_buckets.setdefault(
+            doc.federative_level,
+            {"acts": 0, "articles": 0, "provisions": 0, "faults": 0, "proved_faults": 0},
+        )
+        lb["acts"] += 1
+        lb["articles"] += art_count
+        lb["provisions"] += art_count + sub_count
+        lb["faults"] += act_faults
+        lb["proved_faults"] += act_proved
+
+        ub = uf_buckets.setdefault(
+            doc.uf,
+            {"acts": 0, "articles": 0, "provisions": 0, "faults": 0, "proved_faults": 0},
+        )
+        ub["acts"] += 1
+        ub["articles"] += art_count
+        ub["provisions"] += art_count + sub_count
+        ub["faults"] += act_faults
+        ub["proved_faults"] += act_proved
+
+    cross_federative_refs = sum(
+        1
+        for ref in valid_refs
+        if ref.src_act_id in corpus
+        and ref.dst_act_id in corpus
+        and corpus[ref.src_act_id].federative_level != corpus[ref.dst_act_id].federative_level
+    )
 
     result: dict[str, object] = {
         "corpus": {
@@ -442,8 +479,14 @@ def build_summary(
             "subdivisions": total_subdivisions,
             "provisions_total": total_articles + total_subdivisions,
         },
+        "federative": {
+            "by_level": level_buckets,
+            "by_uf": dict(sorted(uf_buckets.items())),
+            "cross_federative_refs": cross_federative_refs,
+        },
         "references": {
             "valid_live_proved": len(valid_refs),
+            "cross_federative_proved": cross_federative_refs,
             "external_out_of_mvp_skipped": external_unresolved_count,
         },
         "faults": {
@@ -501,7 +544,7 @@ def _render_markdown_report(
     rules = summary.get("rules")
 
     lines: list[str] = [
-        "# Relatório de Verificação Formal — `lean-br-law` (v2 + Fase 3)",
+        "# Relatório de Verificação Formal — `lean-br-law`",
         "",
         "## Resumo do Corpus",
         f"- **Atos analisados:** {corpus_info['acts']}",
@@ -578,12 +621,12 @@ def _render_markdown_report(
     lines.extend(
         [
             "",
-            "## Mudanças v1 → v2/Fase 3 (Paridade com `lexifina/lean-us-law`)",
-            "- **Parênteses (`pontuacao`):** removidas anotações editoriais mal-fechadas do Planalto e listas inline `1)`/`1º)`; mantidos apenas desbalanceamentos reais do texto normativo.",
-            "- **Remissões quebradas:** separador de sentenças imune a pontos de milhar (`Lei nº 8.069`), isolamento de blocos citados, preservação de dispositivos tachados revogados, expansão de faixas revogadas (`Arts. 187 a 196`) e listas plurais (`arts. X, Y e Z`).",
+            "## Arquitetura de Verificação (Paridade com `lexifina/lean-us-law`)",
+            "- **Escala federativa (3 esferas):** União (Portal do Planalto), 27 Constituições Estaduais + Top 5 UFs (Assembleias Legislativas / SINJ-DF) e 27 capitais (conector genérico REST SAPL/Interlegis e portais oficiais).",
+            "- **Kernel estrutural Lean 4 (`BrLaw.Kernel`):** `Index.ok`, `Ref.ok`, `Fault.ok`, `chars!` e `countedBool` para parênteses e provas estruturais sem `sorry`, `native_decide` ou axiomas extras.",
             "- **Camada `BrLaw.Rules` (`Coverage.ok && Coverage.complete`):** normas Hohfeldianas tipadas verificadas no kernel do Lean 4.",
             "- **Módulo constitucional `ClausulasPetreas/`:** formalização da Brecha de Gödel na CF/88 (Art. 60 §§ 1º, 2º e 4º — leitura literal vs. autoprotegida do STF).",
-            "- **Fase 3 (Leitura Dupla LLM OpenRouter/Ollama):** pipeline assíncrono resumível (Passo 1 + Passo 2 adversarial + `screen_logic.py` determinístico).",
+            "- **Leitura Dupla Semântica (NVIDIA NIM / OpenRouter / Ollama):** pipeline assíncrono resumível (Passo 1 + Passo 2 adversarial + `screen_logic.py` determinístico).",
             "- **Exports multi-formato:** `faults.sqlite`, `faults.xlsx`, `faults.parquet`, `logical.csv`, `proved.csv`, `by-family/*.csv`.",
             "",
             f"## Amostra de Falhas Provadas em Lean 4 (primeiras {SAMPLE_PROVED_REPORT_LIMIT})",
@@ -616,7 +659,7 @@ Todos os achados do `lean-br-law` são exportados nos mesmos formatos do `lexifi
 - `results/faults.csv` — tabela completa.
 - `results/proved.csv` — subconjunto **estritamente provado no kernel do Lean 4** (`proved_in_lean=true`).
 - `results/mechanical.csv` — subconjunto de checagens mecânicas, definições, STF e segunda leitura.
-- `results/logical.csv` e `results/logical.jsonl` — falhas da família `logica` + achados da Fase 3 (`second_read`).
+- `results/logical.csv` e `results/logical.jsonl` — falhas da família `logica` + achados da leitura dupla semântica (`second_read`).
 - `results/by-family/<familia>.csv` — tabelas separadas (`referencia`, `numeracao`, `redacao`, `logica`, `obsolescencia`).
 - `results/summary.json` — agregados do corpus, proveniência, definições, regras Hohfeldianas e ciclos Tarjan SCC.
 - `results/pl_lint_results.json` — resultados do linter legislativo `PlLint` sobre PLs ativos da Câmara.
@@ -661,35 +704,38 @@ powershell -ExecutionPolicy Bypass -File tools/audit.ps1
 uv run python tools/mutation_test.py
 ```
 
-## 2. Reexecutar o pipeline determinístico (Core-30 + PlLint + SQLite/XLSX/Parquet)
+## 2. Reexecutar o pipeline determinístico (182 leis federativas + PlLint + SQLite/XLSX/Parquet)
 ```powershell
 uv sync
 uv run pytest -v
-uv run python -m brlaw.cli --preset core30
+uv run python -m brlaw.cli --preset federativo
+uv run python -m brlaw.cli --preset core105
+uv run python -m brlaw.cli --preset estados27
+uv run python -m brlaw.cli --preset top5uf
+uv run python -m brlaw.cli --preset capitais
 uv run python -m brlaw.cli --preset core30 --lint-bills --bill-year 2025 --bills-per-keyword 5
 lake build BrLaw PlLint ClausulasPetreas
+powershell -ExecutionPolicy Bypass -File tools/audit.ps1
 uv run python tools/mutation_test.py
 uv run python -m brlaw.site_export
 ```
 
-## 3. Rodar a Fase 3 — Leitura Dupla Semântica (OpenRouter ou Ollama local)
-Configure `.env` a partir de `.env.example`:
-- **OpenRouter:** `LLM_BASE_URL=https://openrouter.ai/api/v1`, `LLM_API_KEY=sk-or-...`, `LLM_MODEL_PASS1=google/gemini-2.5-flash`, `LLM_MODEL_PASS2=anthropic/claude-sonnet-4`
-- **Ollama local:** `LLM_BASE_URL=http://localhost:11434/v1`, `LLM_API_KEY=`, `LLM_MODEL_PASS1=qwen2.5:14b`, `LLM_MODEL_PASS2=llama3.1:70b`
+## 3. Rodar a Leitura Dupla Semântica (NVIDIA NIM, OpenRouter ou Ollama local)
+Configure `.env` a partir de `.env.example` (chaves nunca versionadas).
 
 ```powershell
 # Teste rápido em 50 artigos (resumível via checkpoint JSONL em build/semantic/):
 uv run python -m brlaw.cli --preset core30 --phase3-llm --limit-articles 50
 
-# Rodada completa no Core-30 (retoma automaticamente do último artigo concluído):
+# Rodada completa (retoma automaticamente do último artigo concluído):
 uv run python -m brlaw.cli --preset core30 --phase3-llm
 lake build BrLaw PlLint ClausulasPetreas
 ```
 
-## 4. Expandir o corpus além das 30 leis centrais
+## 4. Expandir ainda mais o corpus federal
 ```powershell
 # Resolve +50 leis federais oficiais do catálogo do Senado no Planalto:
-uv run python -m brlaw.cli --preset core30 --expand-senado 50
+uv run python -m brlaw.cli --preset federativo --expand-senado 50
 ```
 """
 

@@ -43,6 +43,34 @@ PLANALTO_ERA_PATHS: tuple[tuple[int, str], ...] = (
 )
 YEAR_DIR_MIN = 2001
 
+NON_SUBSTANTIVE_EMENTA_RE = re.compile(
+    r"^\s*(?:"
+    r"abre\s+ao\s+or[çc]amento|"
+    r"abre\s+cr[ée]dito\s+(?:suplementar|especial|extraordin[áa]rio)|"
+    r"autoriza\s+o\s+poder\s+executivo\s+a\s+abrir\s+cr[ée]dito|"
+    r"denomina\s+|"
+    r"d[áa]\s+a\s+denomina[çc][ãa]o|"
+    r"institui\s+o\s+(?:dia|m[êe]s|ano|semana)\s+nacional|"
+    r"inscreve\s+o\s+nome|"
+    r"confere\s+(?:o\s+t[íi]tulo|ao\s+munic[íi]pio)|"
+    r"concede\s+o\s+t[íi]tulo\s+de\s+capital\s+nacional|"
+    r"declara\s+patrono|"
+    r"reconhece\s+como\s+manifesta[çc][ãa]o\s+da\s+cultura\s+nacional|"
+    r"estima\s+a\s+receita\s+e\s+fixa\s+a\s+despesa"
+    r")",
+    re.IGNORECASE,
+)
+
+
+def is_substantive_federal_law(entry: SenadoNormEntry) -> bool:
+    """Filter out budgetary credit openings, road namings, and commemorative-day statutes."""
+    if entry.tipo.upper() == "EMC":
+        return False
+    ementa = (entry.ementa or "").strip()
+    if not ementa:
+        return True
+    return NON_SUBSTANTIVE_EMENTA_RE.search(ementa) is None
+
 
 @dataclass(frozen=True)
 class SenadoNormEntry:
@@ -77,22 +105,37 @@ def planalto_url_candidates(tipo: str, numero: str, ano: int) -> list[str]:
         ]
 
     if kind == "LCP":
-        return [
+        urls = [
             f"{base}/leis/lcp/lcp{digits}compilado.htm",
             f"{base}/leis/lcp/lcp{digits}.htm",
         ]
+        for min_year, era_dir in PLANALTO_ERA_PATHS:
+            if ano >= min_year:
+                urls.append(f"{base}/{era_dir}/{ano}/lei/lcp{digits}.htm")
+                break
+        return urls
 
+    dotted = f"{digits[:-3]}.{digits[-3:]}" if len(digits) > 3 else digits
     candidates: list[str] = []
     for min_year, era_dir in PLANALTO_ERA_PATHS:
         if ano >= min_year:
-            candidates.append(f"{base}/{era_dir}/{ano}/lei/l{digits}.htm")
+            candidates.extend(
+                [
+                    f"{base}/{era_dir}/{ano}/lei/l{digits}compilado.htm",
+                    f"{base}/{era_dir}/{ano}/lei/l{digits}compilada.htm",
+                    f"{base}/{era_dir}/{ano}/lei/l{digits}.htm",
+                ]
+            )
             break
     else:
         if ano >= YEAR_DIR_MIN:
             candidates.extend(
                 [
                     f"{base}/leis/{ano}/l{digits}compilada.htm",
+                    f"{base}/leis/{ano}/l{digits}compilado.htm",
+                    f"{base}/leis/{ano}/l{dotted}compilado.htm",
                     f"{base}/leis/{ano}/l{digits}.htm",
+                    f"{base}/leis/{ano}/l{dotted}.htm",
                 ]
             )
 
@@ -100,6 +143,7 @@ def planalto_url_candidates(tipo: str, numero: str, ano: int) -> list[str]:
         [
             f"{base}/leis/l{digits}compilado.htm",
             f"{base}/leis/l{digits}compilada.htm",
+            f"{base}/leis/l{digits}consol.htm",
             f"{base}/leis/l{digits}.htm",
         ]
     )
@@ -234,11 +278,13 @@ async def sync_senado_catalog(
 async def resolve_planalto_specs_from_catalog(
     entries: list[SenadoNormEntry],
     limit: int = 50,
+    substantive_only: bool = True,
 ) -> list[ActSpec]:
     """Probe Planalto candidate URLs concurrently via semaphore and emit valid ActSpecs."""
     semaphore = asyncio.Semaphore(HTTP_MAX_CONCURRENCY)
     timeout = httpx.Timeout(HTTP_TIMEOUT_SECONDS)
-    subset = entries[:limit]
+    filtered = [e for e in entries if is_substantive_federal_law(e)] if substantive_only else list(entries)
+    subset = filtered[:limit]
 
     async with httpx.AsyncClient(
         headers=PLANALTO_REQUEST_HEADERS,

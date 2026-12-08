@@ -1,5 +1,4 @@
 import BrLaw.Kernel.Basic
-import BrLaw.Acts.Cf1988
 import BrLaw.Acts.DireitosAutorais
 
 set_option maxRecDepth 8192
@@ -23,7 +22,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.DireitosAutorais.art_98_A, path := "II/i", idx := some 10 }, dst := { art := BrLaw.Acts.DireitosAutorais.art_100, path := "", idx := none } },
   { src := { art := BrLaw.Acts.DireitosAutorais.art_98_A, path := "p-2", idx := some 15 }, dst := { art := BrLaw.Acts.DireitosAutorais.art_98, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.DireitosAutorais.art_98_A, path := "p-3", idx := some 16 }, dst := { art := BrLaw.Acts.DireitosAutorais.art_98, path := "p-1", idx := some 0 } },
-  { src := { art := BrLaw.Acts.DireitosAutorais.art_98_A, path := "p-4", idx := some 17 }, dst := { art := BrLaw.Acts.Cf1988.art_68, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DireitosAutorais.art_98_A, path := "p-4", idx := some 17 }, dst := { art := BrLaw.Acts.DireitosAutorais.art_68, path := "", idx := none } },
   { src := { art := BrLaw.Acts.DireitosAutorais.art_98_A, path := "p-4", idx := some 17 }, dst := { art := BrLaw.Acts.DireitosAutorais.art_98_A, path := "p-2", idx := some 15 } },
   { src := { art := BrLaw.Acts.DireitosAutorais.art_98_A, path := "p-5", idx := some 18 }, dst := { art := BrLaw.Acts.DireitosAutorais.art_100_A, path := "", idx := none } },
   { src := { art := BrLaw.Acts.DireitosAutorais.art_99, path := "", idx := none }, dst := { art := BrLaw.Acts.DireitosAutorais.art_98_A, path := "", idx := none } },
@@ -46,8 +45,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.DireitosAutorais.art_109_A, path := "", idx := none }, dst := { art := BrLaw.Acts.DireitosAutorais.art_68, path := "p-6", idx := some 5 } },
   { src := { art := BrLaw.Acts.DireitosAutorais.art_109_A, path := "", idx := none }, dst := { art := BrLaw.Acts.DireitosAutorais.art_98, path := "p-9", idx := some 8 } },
   { src := { art := BrLaw.Acts.DireitosAutorais.art_110, path := "", idx := none }, dst := { art := BrLaw.Acts.DireitosAutorais.art_68, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.DireitosAutorais.art_112, path := "", idx := none }, dst := { art := BrLaw.Acts.DireitosAutorais.art_41, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.DireitosAutorais.art_115, path := "", idx := none }, dst := { art := BrLaw.Acts.DireitosAutorais.art_17, path := "", idx := none } }
+  { src := { art := BrLaw.Acts.DireitosAutorais.art_112, path := "", idx := none }, dst := { art := BrLaw.Acts.DireitosAutorais.art_41, path := "", idx := none } }
 ]
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide
 

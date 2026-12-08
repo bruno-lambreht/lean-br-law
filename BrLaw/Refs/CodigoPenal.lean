@@ -2,6 +2,7 @@ import BrLaw.Kernel.Basic
 import BrLaw.Acts.Cf1988
 import BrLaw.Acts.CodigoPenal
 import BrLaw.Acts.Eca
+import BrLaw.Acts.CrimesAmbientais
 import BrLaw.Acts.MariaDaPenha
 
 set_option maxRecDepth 8192
@@ -36,7 +37,6 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoPenal.art_77, path := "III", idx := some 2 }, dst := { art := BrLaw.Acts.CodigoPenal.art_44, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_78, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.CodigoPenal.art_59, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_81, path := "III", idx := some 2 }, dst := { art := BrLaw.Acts.CodigoPenal.art_78, path := "p-1", idx := some 0 } },
-  { src := { art := BrLaw.Acts.CodigoPenal.art_86, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.CodigoPenal.art_84, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_92, path := "II", idx := some 3 }, dst := { art := BrLaw.Acts.CodigoPenal.art_121_A, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_92, path := "IV", idx := some 5 }, dst := { art := BrLaw.Acts.CodigoPenal.art_180, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_92, path := "p-1", idx := some 6 }, dst := { art := BrLaw.Acts.CodigoPenal.art_92, path := "p-2", idx := some 7 } },
@@ -123,6 +123,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoPenal.art_276, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_275, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_282, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.CodigoPenal.art_129, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_282, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.CodigoPenal.art_121, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CodigoPenal.art_282, path := "p-4", idx := some 3 }, dst := { art := BrLaw.Acts.CrimesAmbientais.art_32, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_285, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_258, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_285, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenal.art_267, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoPenal.art_311, path := "p-3", idx := some 5 }, dst := { art := BrLaw.Acts.CodigoPenal.art_311, path := "p-2", idx := some 1 } },
