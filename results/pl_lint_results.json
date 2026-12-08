@@ -1,0 +1,250 @@
+[
+  {
+    "label": "PL 7171/2025",
+    "proposicao_id": 2599780,
+    "ementa": "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para tipificar e agravar a pena do crime de adulteração de bebidas alcoólicas com substâncias nocivas ao ser humano.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072718",
+    "lean_module": "PlLint.Proposicoes.PL_7171_2025",
+    "amendments_count": 3,
+    "lean_findings": [],
+    "drafting_warnings": [
+      "PL 7171/2025 (Art. 1): parágrafos (§ 1º...) aparecem fora das aspas de fechamento do art. 272-A."
+    ],
+    "status": "FINDINGS"
+  },
+  {
+    "label": "PL 6986/2025",
+    "proposicao_id": 2599590,
+    "ementa": "Torna mais gravoso o tratamento penal destinado ao autor do crime de favorecimento da prostituição ou de outra forma de exploração sexual de criança ou adolescente ou de vulnerável praticado em faixa de fronteira.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072511",
+    "lean_module": "PlLint.Proposicoes.PL_6986_2025",
+    "amendments_count": 1,
+    "lean_findings": [],
+    "drafting_warnings": [],
+    "status": "CLEAN"
+  },
+  {
+    "label": "PL 6985/2025",
+    "proposicao_id": 2599589,
+    "ementa": "Altera o art. 129 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para criar nova causa de aumento de pena para o crime de lesão corporal, quando praticado contra a mulher no local de trabalho.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072510",
+    "lean_module": "PlLint.Proposicoes.PL_6985_2025",
+    "amendments_count": 1,
+    "lean_findings": [],
+    "drafting_warnings": [],
+    "status": "CLEAN"
+  },
+  {
+    "label": "PL 6971/2025",
+    "proposicao_id": 2599575,
+    "ementa": "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para tipificar o crime de vazamento ou uso indevido de dados pessoais por agente público, e dá outras providências.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072494",
+    "lean_module": "PlLint.Proposicoes.PL_6971_2025",
+    "amendments_count": 3,
+    "lean_findings": [
+      {
+        "kind": "designacaoDuplicada",
+        "site": "dl-1940-2848:92/IV",
+        "detail": "Subdivisao proposta para acrescimo ja existe no artigo."
+      }
+    ],
+    "drafting_warnings": [],
+    "status": "FINDINGS"
+  },
+  {
+    "label": "PL 6952/2025",
+    "proposicao_id": 2599556,
+    "ementa": "Dispõe sobre a criminalização da conduta de fotografar, filmar ou divulgar, por qualquer meio, imagem de pessoas acidentadas, feridas, vítimas de tragédias ou em situação vexatória ou vulnerável, sem a sua autorização, e dá outras providências.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072473",
+    "lean_module": "PlLint.Proposicoes.PL_6952_2025",
+    "amendments_count": 1,
+    "lean_findings": [],
+    "drafting_warnings": [],
+    "status": "CLEAN"
+  },
+  {
+    "label": "PL 6809/2025",
+    "proposicao_id": 2599412,
+    "ementa": "Acrescenta o inciso IV e o Parágrafo único ao art. 1.814 da Lei nº 10.406, de 10 de janeiro de 2002 – Código Civil, para incluir como causa de exclusão da sucessão a falta de assistência material ou afetiva ao autor da herança.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072325",
+    "lean_module": "PlLint.Proposicoes.PL_6809_2025",
+    "amendments_count": 1,
+    "lean_findings": [],
+    "drafting_warnings": [],
+    "status": "CLEAN"
+  },
+  {
+    "label": "PL 6622/2025",
+    "proposicao_id": 2598989,
+    "ementa": "Altera a Lei n.º 8.069, de 13 de julho de 1990 (Estatuto da Criança e do Adolescente), e a Lei n.º 10.406, de 10 de janeiro de 2002 (Código Civil), para instituir a Diretriz Nacional de Prevenção ao Casamento Infantil.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071619",
+    "lean_module": "PlLint.Proposicoes.PL_6622_2025",
+    "amendments_count": 2,
+    "lean_findings": [],
+    "drafting_warnings": [],
+    "status": "CLEAN"
+  },
+  {
+    "label": "PL 6561/2025",
+    "proposicao_id": 2598564,
+    "ementa": "Altera a Lei nº 10.406, de 10 de janeiro de 2002 (Código Civil), para instituir o regime de reparação integral e indenização punitiva em casos de esbulho ou turbação possessória de imóveis rurais e urbanos.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070690",
+    "lean_module": "PlLint.Proposicoes.PL_6561_2025",
+    "amendments_count": 1,
+    "lean_findings": [],
+    "drafting_warnings": [],
+    "status": "CLEAN"
+  },
+  {
+    "label": "PL 6329/2025",
+    "proposicao_id": 2595661,
+    "ementa": "Institui a Sociedade Anônima Desportiva S.A.D e dá outras providências.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3065525",
+    "lean_module": "PlLint.Proposicoes.PL_6329_2025",
+    "amendments_count": 1,
+    "lean_findings": [
+      {
+        "kind": "designacaoDuplicada",
+        "site": "lei-2002-10406:971/p-unico",
+        "detail": "Subdivisao proposta para acrescimo ja existe no artigo."
+      }
+    ],
+    "drafting_warnings": [
+      "PL 6329/2025: salto de numeração nos artigos do próprio projeto (Art. 14 -> Art. 17)."
+    ],
+    "status": "FINDINGS"
+  },
+  {
+    "label": "PL 6304/2025",
+    "proposicao_id": 2594593,
+    "ementa": "Altera o Código Civil e o Código de Processo Civil para dispor sobre o acesso a dados fiscais e financeiros do alimentante com o fim de apuração da real capacidade econômica para fixação e revisão de alimentos.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3064019",
+    "lean_module": "PlLint.Proposicoes.PL_6304_2025",
+    "amendments_count": 2,
+    "lean_findings": [],
+    "drafting_warnings": [],
+    "status": "CLEAN"
+  },
+  {
+    "label": "PL 2864/2025",
+    "proposicao_id": 2642367,
+    "ementa": "Altera a Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, para dispor sobre a aplicação do afastamento remunerado na hipótese de perda gestacional, inclusive natimorto, ao empregado que seja o outro genitor do filho, bem como ao que seja cônjuge ou companheiro(a) da gestante.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169648",
+    "lean_module": "PlLint.Proposicoes.PL_2864_2025",
+    "amendments_count": 2,
+    "lean_findings": [],
+    "drafting_warnings": [],
+    "status": "CLEAN"
+  },
+  {
+    "label": "PL 3420/2025",
+    "proposicao_id": 2638806,
+    "ementa": "Altera a Consolidação das Leis do Trabalho (CLT), aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, para conceder ausência remunerada de 3 (três) dias consecutivos ao empregado em razão de acolhimento familiar de criança ou adolescente.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3160611",
+    "lean_module": "PlLint.Proposicoes.PL_3420_2025",
+    "amendments_count": 2,
+    "lean_findings": [],
+    "drafting_warnings": [],
+    "status": "CLEAN"
+  },
+  {
+    "label": "PL 2865/2025",
+    "proposicao_id": 2609000,
+    "ementa": "Altera a Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, para dispor sobre a ausência no trabalho do responsável por acompanhar criança ou adolescente em tratamento oncológico.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3097815",
+    "lean_module": "PlLint.Proposicoes.PL_2865_2025",
+    "amendments_count": 1,
+    "lean_findings": [],
+    "drafting_warnings": [],
+    "status": "CLEAN"
+  },
+  {
+    "label": "PL 7203/2025",
+    "proposicao_id": 2599812,
+    "ementa": "Acrescenta o Art. 473-A ao Decreto-Lei nº 5.452, de 1º de maio de 1943 (Consolidação das Leis do Trabalho - CLT), para dispor sobre a Estabilidade Provisória e Prioridade de Recontratação de empregadas vítimas de violência doméstica e familiar.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072751",
+    "lean_module": "PlLint.Proposicoes.PL_7203_2025",
+    "amendments_count": 1,
+    "lean_findings": [],
+    "drafting_warnings": [],
+    "status": "CLEAN"
+  },
+  {
+    "label": "PL 7194/2025",
+    "proposicao_id": 2599803,
+    "ementa": "Altera a Consolidação das Leis do Trabalho (CLT), aprovada pelo Decreto-Lei n.º 5.452, de 1º de maio de 1943, e a Lei n.º 9.249, de 26 de dezembro de 1995, para incentivar a implementação voluntária de Programas de Saúde Mental e Apoio Psicossocial nas empresas, e dispor sobre benefícios fiscais e licença específica para tratamento.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072742",
+    "lean_module": "PlLint.Proposicoes.PL_7194_2025",
+    "amendments_count": 3,
+    "lean_findings": [
+      {
+        "kind": "designacaoDuplicada",
+        "site": "dl-1943-5452:473/II",
+        "detail": "Subdivisao proposta para acrescimo ja existe no artigo."
+      }
+    ],
+    "drafting_warnings": [
+      "Aspas tipográficas desbalanceadas no corpo normativo do PL 7194/2025 (abertas=3, fechadas=2)."
+    ],
+    "status": "FINDINGS"
+  },
+  {
+    "label": "PL 7207/2025",
+    "proposicao_id": 2599816,
+    "ementa": "Altera o Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal), para estabelecer rito e competência diferenciados para a investigação de crimes resultantes de intervenção de agente de segurança pública.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072756",
+    "lean_module": "PlLint.Proposicoes.PL_7207_2025",
+    "amendments_count": 1,
+    "lean_findings": [],
+    "drafting_warnings": [
+      "Aspas tipográficas desbalanceadas no corpo normativo do PL 7207/2025 (abertas=1, fechadas=0)."
+    ],
+    "status": "FINDINGS"
+  },
+  {
+    "label": "PL 6771/2025",
+    "proposicao_id": 2599374,
+    "ementa": "Estabelece que a oitiva de vítima ou testemunha não poderá ser realizada por videoconferência quando não for possível assegurar sua realização de forma livre e segura.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072286",
+    "lean_module": "PlLint.Proposicoes.PL_6771_2025",
+    "amendments_count": 1,
+    "lean_findings": [],
+    "drafting_warnings": [],
+    "status": "CLEAN"
+  },
+  {
+    "label": "PL 6565/2025",
+    "proposicao_id": 2598570,
+    "ementa": "Altera o Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal), para vedar a instauração, a presidência ou a condução, de ofício, de inquérito policial ou de procedimento investigatório criminal por membros do Poder Judiciário.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070700",
+    "lean_module": "PlLint.Proposicoes.PL_6565_2025",
+    "amendments_count": 1,
+    "lean_findings": [],
+    "drafting_warnings": [],
+    "status": "CLEAN"
+  },
+  {
+    "label": "PL 6523/2025",
+    "proposicao_id": 2598443,
+    "ementa": "Altera o Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal) e a Lei nº 14.601, de 19 de junho de 2023, para vedar a inscrição, como responsável familiar no Programa Bolsa Família, de pessoa condenada, pela prática de crime hediondo previsto na Lei nº 8.072, de 25 de julho de 1990.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070440",
+    "lean_module": "PlLint.Proposicoes.PL_6523_2025",
+    "amendments_count": 2,
+    "lean_findings": [],
+    "drafting_warnings": [],
+    "status": "CLEAN"
+  },
+  {
+    "label": "PL 6521/2025",
+    "proposicao_id": 2598441,
+    "ementa": "Altera o Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal), para proibir a concessão de fiança a presos que apresentem histórico de reiteração delitiva ou habitualidade criminosa.",
+    "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070438",
+    "lean_module": "PlLint.Proposicoes.PL_6521_2025",
+    "amendments_count": 1,
+    "lean_findings": [],
+    "drafting_warnings": [
+      "Aspas tipográficas desbalanceadas no corpo normativo do PL 6521/2025 (abertas=1, fechadas=0)."
+    ],
+    "status": "FINDINGS"
+  }
+]

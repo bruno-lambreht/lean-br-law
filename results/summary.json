@@ -1,0 +1,344 @@
+{
+  "corpus": {
+    "acts": 30,
+    "articles": 9576,
+    "articles_vigente": 9171,
+    "articles_revogado": 318,
+    "articles_vetado": 87,
+    "subdivisions": 22604,
+    "provisions_total": 32180
+  },
+  "references": {
+    "valid_live_proved": 2740,
+    "external_out_of_mvp_skipped": 291
+  },
+  "faults": {
+    "total": 335,
+    "proved_in_lean": 288,
+    "mechanical_or_recorded": 47,
+    "by_kind": {
+      "pontuacao": 97,
+      "remissaoInexistente": 80,
+      "remissaoInativa": 45,
+      "saltoNumeracao": 32,
+      "moedaExtinta": 25,
+      "remissaoErrada": 18,
+      "prazoVencido": 17,
+      "designacaoDuplicada": 16,
+      "inconstitucionalSTFNoTexto": 5
+    },
+    "by_evidence": {
+      "parenteses": 97,
+      "foraDoIndice": 51,
+      "inativo": 45,
+      "mecanico": 42,
+      "salto": 32,
+      "ausente": 29,
+      "nivelErrado": 18,
+      "duplicado": 16,
+      "inconstitucionalSTF": 5
+    }
+  },
+  "per_act": [
+    {
+      "act_id": "cf-1988",
+      "short_name": "CF/88",
+      "articles": 428,
+      "subdivisions": 2976,
+      "revoked_articles": 10,
+      "vetoed_articles": 0,
+      "faults": 28,
+      "proved_faults": 16
+    },
+    {
+      "act_id": "lei-2002-10406",
+      "short_name": "CC",
+      "articles": 2083,
+      "subdivisions": 1774,
+      "revoked_articles": 19,
+      "vetoed_articles": 1,
+      "faults": 5,
+      "proved_faults": 4
+    },
+    {
+      "act_id": "dl-1940-2848",
+      "short_name": "CP",
+      "articles": 424,
+      "subdivisions": 933,
+      "revoked_articles": 17,
+      "vetoed_articles": 4,
+      "faults": 21,
+      "proved_faults": 20
+    },
+    {
+      "act_id": "lei-2015-13105",
+      "short_name": "CPC",
+      "articles": 1073,
+      "subdivisions": 2870,
+      "revoked_articles": 0,
+      "vetoed_articles": 3,
+      "faults": 5,
+      "proved_faults": 5
+    },
+    {
+      "act_id": "dl-1941-3689",
+      "short_name": "CPP",
+      "articles": 846,
+      "subdivisions": 1282,
+      "revoked_articles": 35,
+      "vetoed_articles": 0,
+      "faults": 23,
+      "proved_faults": 23
+    },
+    {
+      "act_id": "lei-1966-5172",
+      "short_name": "CTN",
+      "articles": 229,
+      "subdivisions": 569,
+      "revoked_articles": 3,
+      "vetoed_articles": 1,
+      "faults": 10,
+      "proved_faults": 10
+    },
+    {
+      "act_id": "dl-1943-5452",
+      "short_name": "CLT",
+      "articles": 1012,
+      "subdivisions": 1913,
+      "revoked_articles": 182,
+      "vetoed_articles": 2,
+      "faults": 86,
+      "proved_faults": 62
+    },
+    {
+      "act_id": "lei-1990-8078",
+      "short_name": "CDC",
+      "articles": 130,
+      "subdivisions": 344,
+      "revoked_articles": 0,
+      "vetoed_articles": 12,
+      "faults": 2,
+      "proved_faults": 2
+    },
+    {
+      "act_id": "lei-1964-4595",
+      "short_name": "Lei 4.595/1964",
+      "articles": 65,
+      "subdivisions": 203,
+      "revoked_articles": 13,
+      "vetoed_articles": 0,
+      "faults": 7,
+      "proved_faults": 7
+    },
+    {
+      "act_id": "lei-2017-13506",
+      "short_name": "Lei 13.506/2017",
+      "articles": 63,
+      "subdivisions": 298,
+      "revoked_articles": 0,
+      "vetoed_articles": 0,
+      "faults": 13,
+      "proved_faults": 13
+    },
+    {
+      "act_id": "dl-1942-4657",
+      "short_name": "LINDB",
+      "articles": 30,
+      "subdivisions": 59,
+      "revoked_articles": 0,
+      "vetoed_articles": 1,
+      "faults": 0,
+      "proved_faults": 0
+    },
+    {
+      "act_id": "lei-1990-8069",
+      "short_name": "ECA",
+      "articles": 329,
+      "subdivisions": 927,
+      "revoked_articles": 1,
+      "vetoed_articles": 0,
+      "faults": 16,
+      "proved_faults": 14
+    },
+    {
+      "act_id": "lei-1990-8112",
+      "short_name": "Lei 8.112/1990",
+      "articles": 259,
+      "subdivisions": 600,
+      "revoked_articles": 10,
+      "vetoed_articles": 2,
+      "faults": 19,
+      "proved_faults": 17
+    },
+    {
+      "act_id": "lei-1992-8429",
+      "short_name": "LIA (8.429/1992)",
+      "articles": 35,
+      "subdivisions": 220,
+      "revoked_articles": 4,
+      "vetoed_articles": 1,
+      "faults": 1,
+      "proved_faults": 1
+    },
+    {
+      "act_id": "lei-1995-9099",
+      "short_name": "Lei 9.099/1995",
+      "articles": 99,
+      "subdivisions": 142,
+      "revoked_articles": 0,
+      "vetoed_articles": 1,
+      "faults": 3,
+      "proved_faults": 2
+    },
+    {
+      "act_id": "lei-1997-9503",
+      "short_name": "CTB",
+      "articles": 391,
+      "subdivisions": 1272,
+      "revoked_articles": 3,
+      "vetoed_articles": 24,
+      "faults": 13,
+      "proved_faults": 10
+    },
+    {
+      "act_id": "lei-1999-9784",
+      "short_name": "Lei 9.784/1999",
+      "articles": 80,
+      "subdivisions": 142,
+      "revoked_articles": 0,
+      "vetoed_articles": 1,
+      "faults": 0,
+      "proved_faults": 0
+    },
+    {
+      "act_id": "lc-2000-101",
+      "short_name": "LRF (LC 101/2000)",
+      "articles": 83,
+      "subdivisions": 454,
+      "revoked_articles": 0,
+      "vetoed_articles": 3,
+      "faults": 13,
+      "proved_faults": 13
+    },
+    {
+      "act_id": "lei-2003-10741",
+      "short_name": "Estatuto do Idoso",
+      "articles": 118,
+      "subdivisions": 215,
+      "revoked_articles": 0,
+      "vetoed_articles": 1,
+      "faults": 12,
+      "proved_faults": 12
+    },
+    {
+      "act_id": "lei-2005-11101",
+      "short_name": "Lei 11.101/2005",
+      "articles": 260,
+      "subdivisions": 876,
+      "revoked_articles": 0,
+      "vetoed_articles": 1,
+      "faults": 4,
+      "proved_faults": 4
+    },
+    {
+      "act_id": "lei-2006-11340",
+      "short_name": "Lei Maria da Penha",
+      "articles": 57,
+      "subdivisions": 148,
+      "revoked_articles": 0,
+      "vetoed_articles": 1,
+      "faults": 4,
+      "proved_faults": 4
+    },
+    {
+      "act_id": "lei-2006-11343",
+      "short_name": "Lei de Drogas",
+      "articles": 100,
+      "subdivisions": 293,
+      "revoked_articles": 0,
+      "vetoed_articles": 16,
+      "faults": 1,
+      "proved_faults": 1
+    },
+    {
+      "act_id": "lei-2014-12965",
+      "short_name": "Marco Civil",
+      "articles": 32,
+      "subdivisions": 109,
+      "revoked_articles": 0,
+      "vetoed_articles": 0,
+      "faults": 1,
+      "proved_faults": 1
+    },
+    {
+      "act_id": "lei-2018-13709",
+      "short_name": "LGPD",
+      "articles": 79,
+      "subdivisions": 376,
+      "revoked_articles": 0,
+      "vetoed_articles": 6,
+      "faults": 2,
+      "proved_faults": 2
+    },
+    {
+      "act_id": "lei-2021-14133",
+      "short_name": "Lei 14.133/2021",
+      "articles": 208,
+      "subdivisions": 1252,
+      "revoked_articles": 0,
+      "vetoed_articles": 2,
+      "faults": 2,
+      "proved_faults": 1
+    },
+    {
+      "act_id": "lei-1984-7210",
+      "short_name": "LEP (7.210/1984)",
+      "articles": 219,
+      "subdivisions": 507,
+      "revoked_articles": 2,
+      "vetoed_articles": 1,
+      "faults": 0,
+      "proved_faults": 0
+    },
+    {
+      "act_id": "lei-1973-6015",
+      "short_name": "LRP (6.015/1973)",
+      "articles": 321,
+      "subdivisions": 628,
+      "revoked_articles": 4,
+      "vetoed_articles": 0,
+      "faults": 18,
+      "proved_faults": 18
+    },
+    {
+      "act_id": "lei-1965-4737",
+      "short_name": "Código Eleitoral",
+      "articles": 382,
+      "subdivisions": 917,
+      "revoked_articles": 15,
+      "vetoed_articles": 0,
+      "faults": 18,
+      "proved_faults": 18
+    },
+    {
+      "act_id": "lei-1990-8072",
+      "short_name": "Lei 8.072/1990",
+      "articles": 19,
+      "subdivisions": 47,
+      "revoked_articles": 0,
+      "vetoed_articles": 2,
+      "faults": 8,
+      "proved_faults": 8
+    },
+    {
+      "act_id": "lei-1998-9610",
+      "short_name": "LDA (9.610/1998)",
+      "articles": 122,
+      "subdivisions": 258,
+      "revoked_articles": 0,
+      "vetoed_articles": 1,
+      "faults": 0,
+      "proved_faults": 0
+    }
+  ]
+}

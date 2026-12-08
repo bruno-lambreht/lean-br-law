@@ -1,0 +1,163 @@
+from __future__ import annotations
+
+import asyncio
+import logging
+import re
+from pathlib import Path
+
+import aiofiles
+import httpx
+
+from brlaw.config import (
+    ACT_BY_ID,
+    DATA_RAW_DIR,
+    HTTP_MAX_CONCURRENCY,
+    HTTP_TIMEOUT_SECONDS,
+    MAX_HTTP_RETRIES,
+    MVP_ACTS,
+    PLANALTO_CRAWL_DELAY_SECONDS,
+    PLANALTO_REQUEST_HEADERS,
+    RETRY_BACKOFF_BASE_SECONDS,
+    ActSpec,
+)
+
+logger = logging.getLogger(__name__)
+
+META_CHARSET_RE = re.compile(rb"charset\s*=\s*['\"]?([a-zA-Z0-9_\-]+)", re.IGNORECASE)
+FALLBACK_ENCODINGS: tuple[str, ...] = ("cp1252", "iso-8859-1", "utf-8")
+
+
+def decode_planalto_html(raw_bytes: bytes) -> str:
+    """Decode Planalto HTML honoring UTF BOMs and declared meta charset with cp1252 fallback."""
+    if raw_bytes.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return raw_bytes.decode("utf-16", errors="replace")
+    if raw_bytes.startswith(b"\xef\xbb\xbf"):
+        return raw_bytes.decode("utf-8-sig", errors="replace")
+
+    match = META_CHARSET_RE.search(raw_bytes[:4096])
+    candidates: list[str] = []
+    if match:
+        declared = match.group(1).decode("ascii", errors="ignore").lower()
+        if declared in {"iso-8859-1", "latin1", "latin-1"}:
+            candidates.append("cp1252")
+        else:
+            candidates.append(declared)
+    for encoding in FALLBACK_ENCODINGS:
+        if encoding not in candidates:
+            candidates.append(encoding)
+
+    for encoding in candidates:
+        try:
+            return raw_bytes.decode(encoding)
+        except (LookupError, UnicodeDecodeError):
+            continue
+
+    return raw_bytes.decode("cp1252", errors="replace")
+
+
+def raw_html_path(act_id: str) -> Path:
+    return DATA_RAW_DIR / f"{act_id}.htm"
+
+
+async def read_cached_html(act_id: str) -> str | None:
+    cache_path = raw_html_path(act_id)
+    if not cache_path.exists():
+        return None
+    try:
+        async with aiofiles.open(cache_path, mode="rb") as handle:
+            raw_bytes = await handle.read()
+        return decode_planalto_html(raw_bytes)
+    except OSError as exc:
+        logger.error("Failed reading cached HTML for %s at %s: %s", act_id, cache_path, exc)
+        raise
+
+
+async def write_cached_html(act_id: str, raw_bytes: bytes) -> Path:
+    DATA_RAW_DIR.mkdir(parents=True, exist_ok=True)
+    cache_path = raw_html_path(act_id)
+    try:
+        async with aiofiles.open(cache_path, mode="wb") as handle:
+            await handle.write(raw_bytes)
+        return cache_path
+    except OSError as exc:
+        logger.error("Failed writing cached HTML for %s to %s: %s", act_id, cache_path, exc)
+        raise
+
+
+async def fetch_act_html(
+    client: httpx.AsyncClient,
+    spec: ActSpec,
+    semaphore: asyncio.Semaphore,
+    force_refresh: bool = False,
+) -> str:
+    if not force_refresh:
+        cached = await read_cached_html(spec.act_id)
+        if cached is not None:
+            logger.info("Loaded %s from local cache (%d chars)", spec.act_id, len(cached))
+            return cached
+
+    async with semaphore:
+        last_error: Exception | None = None
+        for attempt in range(1, MAX_HTTP_RETRIES + 1):
+            try:
+                await asyncio.sleep(PLANALTO_CRAWL_DELAY_SECONDS)
+                response = await client.get(spec.planalto_url)
+                response.raise_for_status()
+                raw_bytes = response.content
+                await write_cached_html(spec.act_id, raw_bytes)
+                decoded = decode_planalto_html(raw_bytes)
+                logger.info(
+                    "Fetched %s from %s (%d bytes)",
+                    spec.act_id,
+                    spec.planalto_url,
+                    len(raw_bytes),
+                )
+                return decoded
+            except httpx.HTTPError as exc:
+                last_error = exc
+                backoff = RETRY_BACKOFF_BASE_SECONDS * attempt
+                logger.warning(
+                    "HTTP error fetching %s (%s) [attempt %d/%d]: %s — retrying in %.1fs",
+                    spec.act_id,
+                    spec.planalto_url,
+                    attempt,
+                    MAX_HTTP_RETRIES,
+                    exc,
+                    backoff,
+                )
+                await asyncio.sleep(backoff)
+
+        logger.error(
+            "Exhausted %d retries fetching %s from %s: %s",
+            MAX_HTTP_RETRIES,
+            spec.act_id,
+            spec.planalto_url,
+            last_error,
+        )
+        assert last_error is not None
+        raise last_error
+
+
+async def fetch_corpus_html(
+    specs: list[ActSpec] | None = None,
+    act_ids: list[str] | None = None,
+    force_refresh: bool = False,
+) -> dict[str, str]:
+    if specs is not None:
+        target_specs = specs
+    elif act_ids is not None:
+        target_specs = [ACT_BY_ID[act_id] for act_id in act_ids]
+    else:
+        target_specs = list(MVP_ACTS)
+    semaphore = asyncio.Semaphore(HTTP_MAX_CONCURRENCY)
+    timeout = httpx.Timeout(HTTP_TIMEOUT_SECONDS)
+
+    async with httpx.AsyncClient(
+        headers=PLANALTO_REQUEST_HEADERS,
+        timeout=timeout,
+        follow_redirects=True,
+    ) as client:
+        tasks = [fetch_act_html(client, spec, semaphore, force_refresh=force_refresh) for spec in target_specs]
+        results = await asyncio.gather(*tasks)
+
+    return {spec.act_id: html for spec, html in zip(target_specs, results, strict=True)}

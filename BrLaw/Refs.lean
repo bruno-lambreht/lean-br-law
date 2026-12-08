@@ -1,0 +1,34 @@
+import BrLaw.Refs.Cf1988
+import BrLaw.Refs.CodigoCivil
+import BrLaw.Refs.CodigoPenal
+import BrLaw.Refs.CodigoProcessoCivil
+import BrLaw.Refs.CodigoProcessoPenal
+import BrLaw.Refs.CodigoTributarioNacional
+import BrLaw.Refs.Clt
+import BrLaw.Refs.CodigoDefesaConsumidor
+import BrLaw.Refs.Lei4595
+import BrLaw.Refs.Lei13506
+import BrLaw.Refs.Lindb
+import BrLaw.Refs.Eca
+import BrLaw.Refs.Lei8112
+import BrLaw.Refs.LeiImprobidade
+import BrLaw.Refs.Lei9099
+import BrLaw.Refs.CodigoTransito
+import BrLaw.Refs.Lei9784
+import BrLaw.Refs.Lrf
+import BrLaw.Refs.EstatutoIdoso
+import BrLaw.Refs.LeiFalencias
+import BrLaw.Refs.MariaDaPenha
+import BrLaw.Refs.LeiDrogas
+import BrLaw.Refs.MarcoCivilInternet
+import BrLaw.Refs.Lgpd
+import BrLaw.Refs.LeiLicitacoes
+import BrLaw.Refs.Lep
+import BrLaw.Refs.LeiRegistrosPublicos
+import BrLaw.Refs.CodigoEleitoral
+import BrLaw.Refs.CrimesHediondos
+import BrLaw.Refs.DireitosAutorais
+
+namespace BrLaw.Refs
+def totalRefsCount : Nat := 2740
+end BrLaw.Refs
