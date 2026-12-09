@@ -5,6 +5,7 @@ from pathlib import Path
 
 from brlaw.checks.definitions import run_definition_checks
 from brlaw.checks.semantic_deterministic import run_deterministic_semantic_checks
+from brlaw.checks.stf_control import run_stf_control_checks
 from brlaw.models import ActDocument, Article, FaultKind, Status, Subdivision
 from brlaw.semantic.semantic_audit import (
     SemanticCandidate,
@@ -259,3 +260,46 @@ def test_deterministic_binding_constitutional_conflicts_and_dup_figures() -> Non
     assert FaultKind.VALOR_DIVERGENTE in kinds
     assert FaultKind.CONTRADICAO in kinds
     assert len(faults) == 3
+
+
+def test_stf_control_flags_live_unannotated_provisions_and_skips_already_flagged() -> None:
+    corpus = {
+        "lei-2002-10406": ActDocument(
+            act_id="lei-2002-10406",
+            lean_module="CodigoCivil",
+            short_name="CC",
+            title="Código Civil",
+            source_url="https://example.org/cc",
+            articles=[
+                Article(
+                    act_id="lei-2002-10406",
+                    num="1790",
+                    full_id="lei-2002-10406:1790",
+                    status=Status.VIGENTE,
+                    text="Art. 1.790. A companheira ou o companheiro participará da sucessão do outro.",
+                ),
+            ],
+        )
+    }
+    hits = run_stf_control_checks(corpus)
+    assert len(hits) == 1
+    assert hits[0].kind == FaultKind.INCONSTITUCIONAL_STF_NO_TEXTO
+    assert hits[0].evidence_kind == "inconstitucionalSTF"
+    assert "878.694" in hits[0].origin_law
+
+    dedup = run_stf_control_checks(corpus, existing_stf_sites={("lei-2002-10406", "1790", "")})
+    assert dedup == []
+
+
+def test_reference_scope_guard_stops_prose_clause_bleed_in_decrees() -> None:
+    from brlaw.parser.references import resolve_target_act
+
+    # RIR/2018 art. 356 cites its own art. 355, followed by an unrelated clause mentioning Lei 6.404/1976
+    trailing_bleed = ", a pessoa jurídica pode utilizar as contas do patrimônio líquido mensurado de acordo com as disposições da Lei nº 6.404, de 1976."
+    target_act, _ = resolve_target_act(trailing_bleed, current_act_id="dec-2018-9580")
+    assert target_act == "dec-2018-9580"
+
+    # Real coordinate cross-act citation MUST still bind cleanly to the external law
+    trailing_real = ", 224 e 225 também do Código Penal;"
+    target_cp, _ = resolve_target_act(trailing_real, current_act_id="lei-1990-8072")
+    assert target_cp == "dl-1940-2848"

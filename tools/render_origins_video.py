@@ -179,7 +179,7 @@ def _prepare_dataset() -> dict[str, object]:
         act_ids.append(aid)
         meta = per_act.get(aid, {})
         lvl = meta.get("federative_level", "federal")
-        is_federal[i] = lvl == "federal"
+        is_federal[i] = lvl in ("federal", "regulamento")
 
         fam = flt.get("family", "referencia")
         if flt.get("kind") in sem5_kinds:
@@ -300,7 +300,11 @@ def _prepare_dataset() -> dict[str, object]:
         meta = per_act.get(aid, {})
         lvl = meta.get("federative_level", "federal")
         uf = meta.get("uf", "BR")
-        key = "União (105 leis federais)" if lvl == "federal" else f"UF {uf}"
+        key = (
+            "União (105 leis federais)"
+            if lvl == "federal"
+            else ("Regulamentos Federais (26 decretos)" if lvl == "regulamento" else f"UF {uf}")
+        )
         uf_groups[key].append(i)
 
     uf_names = {
@@ -316,11 +320,15 @@ def _prepare_dataset() -> dict[str, object]:
         "PR": "Paraná (CE + Curitiba)",
     }
     sorted_non_fed = sorted(
-        [(k, v) for k, v in uf_groups.items() if not k.startswith("União")],
+        [(k, v) for k, v in uf_groups.items() if k.startswith("UF ")],
         key=lambda kv: -len(kv[1]),
     )
-    bar_rows: list[tuple[str, list[int]]] = [("União (105 leis federais)", uf_groups["União (105 leis federais)"])]
-    for k, idxs in sorted_non_fed[:7]:
+    bar_rows: list[tuple[str, list[int]]] = []
+    if uf_groups.get("União (105 leis federais)"):
+        bar_rows.append(("União (105 leis federais)", uf_groups["União (105 leis federais)"]))
+    if uf_groups.get("Regulamentos Federais (26 decretos)"):
+        bar_rows.append(("Regulamentos Federais (26 decretos)", uf_groups["Regulamentos Federais (26 decretos)"]))
+    for k, idxs in sorted_non_fed[: (8 - len(bar_rows))]:
         uf_code = k.replace("UF ", "")
         bar_rows.append((uf_names.get(uf_code, f"Estado {uf_code}"), idxs))
     bar_rows.sort(key=lambda kv: -len(kv[1]))
@@ -531,7 +539,7 @@ def _draw_overlay(
 
         if t >= 0.8:
             split_al = _smoothstep((t - 0.8) / 0.6) * tl_fade
-            draw.text((140, by - 32), "Leis Federais (União)", font=fonts["label"], fill=(210, 220, 236, _a(0.82 * split_al)))
+            draw.text((140, by - 32), "União (Leis e Regulamentos Federais)", font=fonts["label"], fill=(210, 220, 236, _a(0.82 * split_al)))
             draw.text((140, by + 12), "Estados, DF e Capitais", font=fonts["label"], fill=(185, 198, 220, _a(0.76 * split_al)))
 
     # ── Act 3 Cascade reform callout lines ──

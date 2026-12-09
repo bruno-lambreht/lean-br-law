@@ -91,6 +91,30 @@ import BrLaw.Rules.LeiMigracao
 import BrLaw.Rules.Lc95
 import BrLaw.Rules.CodigoAeronautica
 import BrLaw.Rules.LeiEsporte
+import BrLaw.Rules.DecRir2018
+import BrLaw.Rules.DecRps1999
+import BrLaw.Rules.DecRipi2010
+import BrLaw.Rules.DecAduaneiro2009
+import BrLaw.Rules.DecAmbiental2008
+import BrLaw.Rules.DecRiof2007
+import BrLaw.Rules.DecMigracao2017
+import BrLaw.Rules.DecMrosc2016
+import BrLaw.Rules.DecArmas2023
+import BrLaw.Rules.DecTrabalhista2021
+import BrLaw.Rules.DecMineracao2018
+import BrLaw.Rules.DecBpc2007
+import BrLaw.Rules.DecLai2012
+import BrLaw.Rules.DecTecnicaLeg2024
+import BrLaw.Rules.DecPaf1972
+import BrLaw.Rules.DecEstatais2016
+import BrLaw.Rules.DecAnticorrupcao2022
+import BrLaw.Rules.DecFgts1990
+import BrLaw.Rules.DecSrp2023
+import BrLaw.Rules.DecMarcoCivil2016
+import BrLaw.Rules.DecLindb2019
+import BrLaw.Rules.DecSus2011
+import BrLaw.Rules.DecSac2026
+import BrLaw.Rules.DecAssinaturas2020
 import BrLaw.Rules.CeAc1989
 import BrLaw.Rules.CeAl1989
 import BrLaw.Rules.CeAp1991
@@ -170,6 +194,6 @@ import BrLaw.Rules.LomToPalmas
 import BrLaw.Rules.CtmToPalmas
 
 namespace BrLaw.Rules
-def totalCoveredArticles : Nat := 4149
-def totalNormsCount : Nat := 7312
+def totalCoveredArticles : Nat := 4471
+def totalNormsCount : Nat := 7679
 end BrLaw.Rules

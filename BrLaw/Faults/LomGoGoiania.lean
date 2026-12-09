@@ -3,7 +3,6 @@ import BrLaw.Kernel.Chars
 import BrLaw.Kernel.Index
 import BrLaw.Kernel.Fault
 import BrLaw.Acts.CeGo1989
-import BrLaw.Acts.CodigoTransito
 import BrLaw.Acts.LomGoGoiania
 
 set_option maxRecDepth 8192
@@ -12,7 +11,7 @@ set_option maxHeartbeats 800000
 namespace BrLaw.Faults.LomGoGoiania
 open BrLaw
 
-def f_248964c692d8 : Fault := { id := "248964c692d8", kind := .remissaoInexistente, site := { art := BrLaw.Acts.LomGoGoiania.art_21_D, path := "II/a", idx := some 2 }, words := "a) O Agente Municipal de Trânsito especificado no inciso II deste artigo é o mesmo profissional mencionado na Constituição Federal, no artigo 144, § 10, em seu inciso II [Planalto], e na Lei federal nº 9.503, de 23 de setembro de 1997, C...", evidence := .ausente BrLaw.Acts.CodigoTransito.art_144 "p-10", note := "Cita 'artigo 144, § 10' (lei-1997-9503:144/p-10), subdivisão ausente no artigo alvo." }
+def f_785948065d58 : Fault := { id := "785948065d58", kind := .remissaoInexistente, site := { art := BrLaw.Acts.LomGoGoiania.art_21_D, path := "II/a", idx := some 2 }, words := "a) O Agente Municipal de Trânsito especificado no inciso II deste artigo é o mesmo profissional mencionado na Constituição Federal, no artigo 144, § 10, em seu inciso II [Planalto], e na Lei federal nº 9.503, de 23 de setembro de 1997, C...", evidence := .ausente BrLaw.Acts.LomGoGoiania.art_144 "p-10", note := "Cita 'artigo 144, § 10' (lom-go-goiania:144/p-10), subdivisão ausente no artigo alvo." }
 def f_a216c54fdd53 : Fault := { id := "a216c54fdd53", kind := .remissaoInexistente, site := { art := BrLaw.Acts.LomGoGoiania.art_28, path := "p-1", idx := some 9 }, words := "§ 1º A confirmação do estado de gravidez advindo no curso do contrato de trabalho, mesmo na hipótese de admissão mediante contrato por tempo determinado, garante à empregada a estabilidade provisória prevista na alínea “b” do inciso II d...", evidence := .ausente BrLaw.Acts.LomGoGoiania.art_10 "II/b", note := "Cita 'alínea “b” do inciso II do Art. 10' (lom-go-goiania:10/II/b), subdivisão ausente no artigo alvo." }
 def f_e7ca7176ab10 : Fault := { id := "e7ca7176ab10", kind := .remissaoInexistente, site := { art := BrLaw.Acts.LomGoGoiania.art_32_A, path := "", idx := none }, words := "Art. 32-A. A Administração Tributária, atividade essencial ao funcionamento do Município de Goiânia, a ser exercida por auditores tributários com carreira específica, terá sua competência, suas atribuições e seu quadro de pessoal definid...", evidence := .ausente BrLaw.Acts.CeGo1989.art_92 "XXIV", note := "Cita 'Art. 92, inciso XXIV' (ce-go-1989:92/XXIV), subdivisão ausente no artigo alvo." }
 def f_5f2ed02220e2 : Fault := { id := "5f2ed02220e2", kind := .remissaoInexistente, site := { art := BrLaw.Acts.LomGoGoiania.art_32_B, path := "", idx := none }, words := "Art. 32-B. Lei especial e específica regulará a organização e o funcionamento da Auditoria de Fiscalização de Atividade Urbana e Saúde Pública, essencial ao funcionamento do Município de Goiânia, caracterizada como carreira típica de Est...", evidence := .ausente BrLaw.Acts.CeGo1989.art_92 "II", note := "Cita 'Art. 92, II' (ce-go-1989:92/II), subdivisão ausente no artigo alvo." }
@@ -44,7 +43,7 @@ def f_ba5f2d76bf4f : Fault := { id := "ba5f2d76bf4f", kind := .saltoNumeracao, s
 def f_99b171b26e8f : Fault := { id := "99b171b26e8f", kind := .prazoVencido, site := { art := BrLaw.Acts.LomGoGoiania.art_adct_colon_22, path := "", idx := none }, words := "Art. 22. O mandato da Mesa Diretora eleita para o exercício de 1995 fica, automaticamente, prorrogado até 31 de dezembro de 1996. (Acrescido pela Emenda à Lei Orgânica nº 9 de 20/06/1995, DOM nº 1.442 de 29/06/1995 pág. 1 [287 KB|PDF]) G...", evidence := .mecanico "Prazo vencido em dispositivo vigente: até 31 de dezembro de 1996", note := "Dispositivo vigente ainda fixa prazo 'até 31 de dezembro de 1996'." }
 def f_0810ca2fbca2 : Fault := { id := "0810ca2fbca2", kind := .contradicao, site := { art := BrLaw.Acts.LomGoGoiania.art_108, path := "", idx := none }, words := "Art. 108. O Prefeito e o Vice-Prefeito serão eleitos pelo voto direto, universal e secreto, numa só chapa, em pleito simultâneo, dentre cidadãos maiores de vinte e um anos, no gozo dos direitos políticos, observadas as condições de elegi...", evidence := .mecanico "Proíbe reeleição de chefe do Executivo em contradição direta com CF/88 art. 14 § 5º (EC nº 16/1997).", note := "Regra conflitante com norma constitucional obrigatória (CF/88 art. 14, § 5º): proíbe a reeleição de Governador/Prefeito para período subsequente, autorizada desde a EC nº 16/1997." }
 
-def faults_0 : List Fault := [f_248964c692d8, f_a216c54fdd53, f_e7ca7176ab10, f_5f2ed02220e2, f_df0149b1ed56, f_95fcda44b62e, f_2c9bf654ad06, f_e5e0ecd26bd0, f_5b3653e06520, f_8795dcaee4c4, f_d33d78250430, f_6addfb5e9845]
+def faults_0 : List Fault := [f_785948065d58, f_a216c54fdd53, f_e7ca7176ab10, f_5f2ed02220e2, f_df0149b1ed56, f_95fcda44b62e, f_2c9bf654ad06, f_e5e0ecd26bd0, f_5b3653e06520, f_8795dcaee4c4, f_d33d78250430, f_6addfb5e9845]
 theorem faults_0_ok : faults_0.all Fault.ok = true := by decide
 
 def faults_1 : List Fault := [f_b35430c65126, f_4b6f6b44677d, f_2fd86aea9444, f_6ad7df7fb55b, f_7d96c3499eaf, f_c6692db0b379, f_19a835a699c6, f_c65fcf42ebe1, f_aeab6982b4b9, f_0d189fae3f2c, f_43559066b125, f_181fd03147ba]
@@ -53,7 +52,7 @@ theorem faults_1_ok : faults_1.all Fault.ok = true := by decide
 def faults_2 : List Fault := [f_38d92141fdda, f_4e69e735cead, f_fbaa8402add9, f_04672ad4a2fd, f_ba5f2d76bf4f, f_99b171b26e8f, f_0810ca2fbca2]
 theorem faults_2_ok : faults_2.all Fault.ok = true := by decide
 
-def provedFaults : List Fault := [f_248964c692d8, f_a216c54fdd53, f_e7ca7176ab10, f_5f2ed02220e2, f_38d92141fdda, f_4e69e735cead, f_fbaa8402add9, f_04672ad4a2fd, f_ba5f2d76bf4f]
+def provedFaults : List Fault := [f_785948065d58, f_a216c54fdd53, f_e7ca7176ab10, f_5f2ed02220e2, f_38d92141fdda, f_4e69e735cead, f_fbaa8402add9, f_04672ad4a2fd, f_ba5f2d76bf4f]
 theorem provedFaults_all_proved : provedFaults.all (fun f => f.evidence.proves) = true := by decide
 
 end BrLaw.Faults.LomGoGoiania

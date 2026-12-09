@@ -4,7 +4,7 @@
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-171614?style=flat-square)](lean-toolchain)
 [![Licença](https://img.shields.io/badge/Licença-CC0_1.0-5c574e?style=flat-square)](LICENSE)
 
-Formalização em **Lean 4** de **182 leis e códigos das três esferas da federação brasileira** — **105 leis federais estruturantes** (CF/88 + ADCT, códigos e leis centrais), **todas as 27 Constituições Estaduais** (26 Estados + Lei Orgânica do DF), **13 leis consolidadas dos Top 5 Estados** (`SP`, `MG`, `DF`, `RS`, `RJ`) e **37 normas municipais cobrindo todas as 27 capitais** (Leis Orgânicas e Códigos Tributários via conector genérico REST SAPL/Interlegis e portais oficiais) — com camada de normas Hohfeldianas (`BrLaw.Rules`), análise formal da Brecha de Gödel na CF/88 (`ClausulasPetreas/`), linter de projetos de lei (`PlLint`) e leitura dupla semântica (`screen_logic.py`), em paridade arquitetural com [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law).
+Formalização em **Lean 4** de **208 leis, códigos, constituições e regulamentos federais das três esferas da federação brasileira** — **105 leis federais estruturantes** (CF/88 + ADCT, códigos e leis centrais), **26 grandes decretos regulamentares federais** ("CFR brasileiro": RIR/2018, RPS, RIPI, Regulamento Aduaneiro, RIOF, PAF, Dec. Ambiental, Marco Trabalhista, Mineração, MROSC, LAI, SRP, SAC 2026 e outros), **todas as 27 Constituições Estaduais** (26 Estados + Lei Orgânica do DF), **13 leis consolidadas dos Top 5 Estados** (`SP`, `MG`, `DF`, `RS`, `RJ`) e **37 normas municipais cobrindo todas as 27 capitais** (Leis Orgânicas e Códigos Tributários via conector genérico REST SAPL/Interlegis e portais oficiais) — com camada de normas Hohfeldianas (`BrLaw.Rules`), cruzamento com controle concentrado do STF (`stf_control.py`), análise formal da Brecha de Gödel na CF/88 (`ClausulasPetreas/`), linter de projetos de lei (`PlLint`) e leitura dupla semântica (`screen_logic.py`), em paridade arquitetural com [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law).
 
 **[Acessar o relatório interativo no GitHub Pages →](https://bruno-lambreht.github.io/lean-br-law/)**
 
@@ -14,83 +14,85 @@ Formalização em **Lean 4** de **182 leis e códigos das três esferas da feder
 
 | Métrica | Valor verificado |
 |---|---:|
-| **Leis e códigos formalizados em Lean 4 (3 esferas federativas)** | **182** (`105` União · `40` Estados/DF · `37` Capitais) |
-| **Dispositivos modelados (LC 95/1998)** | **160.818** (`40.455` artigos · `120.363` subdivisões) |
-| **Remissões íntegras provadas em Lean (`Ref.ok`)** | **14.743** (`2.899` cruzadas entre leis · `2.051` interfederativas) |
-| **Falhas estruturais provadas no kernel Lean (`Fault.ok` + `Evidence.proves`)** | **3.267** (incl. **75** quebras interfederativas) |
-| **Falhas semânticas nas 5 categorias Lexifina** | **101** (`67` valores · `17` regras · `7` def. confl. · `7` circulares · `3` condições vazias) |
-| **Falhas mecânicas, definições, STF e leitura dupla registradas** | **901** (**4.168** falhas verificadas no total) |
-| **Normas Hohfeldianas verificadas (`BrLaw/Rules/*.lean`, `Coverage.ok && complete`)** | **7.312** em **4.149** artigos (**170** módulos) |
-| **Definições legais e ciclos no grafo de remissões (Tarjan SCC)** | **423** definições (`7` conflitos · `7` circulares, `4` multi-salto) · **107** ciclos SCC |
+| **Leis, códigos e regulamentos formalizados em Lean 4 (4 camadas)** | **208** (`105` Leis Federais · `26` Regulamentos Federais · `40` Estados/DF · `37` Capitais) |
+| **Dispositivos modelados (LC 95/1998)** | **183.624** (`45.387` artigos · `138.237` subdivisões) |
+| **Remissões íntegras provadas em Lean (`Ref.ok`)** | **18.700** (`3.411` cruzadas entre normas · `2.569` entre camadas federativas) |
+| **Falhas estruturais provadas no kernel Lean (`Fault.ok` + `Evidence.proves`)** | **3.394** (incl. **73** quebras entre camadas federativas e regulamentares) |
+| **Falhas semânticas nas 5 categorias Lexifina** | **106** (`67` valores · `17` regras · `10` def. confl. · `8` circulares · `4` condições vazias) |
+| **Falhas mecânicas, definições, STF e leitura dupla registradas** | **1.068** (**4.462** falhas verificadas no total) |
+| **Normas Hohfeldianas verificadas (`BrLaw/Rules/*.lean`, `Coverage.ok && complete`)** | **7.679** em **4.471** artigos (**194** módulos) |
+| **Definições legais e ciclos no grafo de remissões (Tarjan SCC)** | **494** definições (`10` conflitos · `8` circulares, `5` multi-salto) · **182** ciclos SCC |
 | **Teoremas da Brecha de Gödel na CF/88 (`ClausulasPetreas/`)** | **13** teoremas formais (dupla revisão vs. STF) |
-| **Teoremas e índices auditados (`tools/audit.ps1`, 0 axiomas extras)** | **1.211 / 1.211** em **705** arquivos `.lean` |
+| **Teoremas e índices auditados (`tools/audit.ps1`, 0 axiomas extras)** | **1.357 / 1.357** em **800** arquivos `.lean` |
 | **Mutações adversariais rejeitadas pelo kernel (`tools/mutation_test.py`)** | **24 / 24 (100%)** |
 | **PLs ativos de 2025 auditados ao vivo na Câmara (`PlLint`)** | **20** (**4** com falhas provadas em Lean · **8** erros totais) |
 | **Catálogo do Senado Federal sincronizado (1988–2026)** | **8.251** normas (`LEI`, `LCP`, `EMC`) |
 
 ---
 
-## Cobertura Federativa (União, 27 Estados e 27 Capitais)
+## Cobertura Federativa e Regulatória (4 Camadas)
 
-| Esfera federativa | Escopo oficial consolidado | Leis | Artigos | Dispositivos | Falhas provadas (Lean 4) | Falhas totais |
+| Camada normativa | Escopo oficial consolidado | Normas | Artigos | Dispositivos | Falhas provadas (Lean 4) | Falhas totais |
 |---|---|---:|---:|---:|---:|---:|
-| **União (Federal)** | CF/88 + ADCT, códigos, tributário, penal, administrativo, ambiental, financeiro e LC 214/2025 | 105 | 16.496 | 60.470 | 176 | 396 |
-| **Estados e DF** | 27/27 Constituições Estaduais (+ LODF) + 13 leis consolidadas de SP, MG, DF, RS e RJ | 40 | 11.465 | 51.065 | 1.511 | 1.832 |
+| **União — Leis Federais** | CF/88 + ADCT, códigos, tributário, penal, administrativo, ambiental, financeiro e LC 214/2025 | 105 | 16.496 | 60.470 | 182 | 421 |
+| **União — Regulamentos Federais** | 26 grandes decretos regulamentares (RIR/2018, RPS, RIPI, Reg. Aduaneiro, RIOF, PAF, Ambiental, Trabalhista, BPC, SAC 2026) | 26 | 4.932 | 22.806 | 108 | 256 |
+| **Estados e DF** | 27/27 Constituições Estaduais (+ LODF) + 13 leis consolidadas de SP, MG, DF, RS e RJ | 40 | 11.465 | 51.065 | 1.524 | 1.845 |
 | **Capitais (Municipal)** | Leis Orgânicas e Códigos Tributários de 27/27 capitais (conector SAPL/Interlegis + portais) | 37 | 12.494 | 49.283 | 1.580 | 1.940 |
-| **Total (3 esferas)** | **União + 27 UFs + 27 Capitais** | **182** | **40.455** | **160.818** | **3.267** | **4.168** |
+| **Total (4 camadas)** | **União (Leis + Regulamentos) + 27 UFs + 27 Capitais** | **208** | **45.387** | **183.624** | **3.394** | **4.462** |
 
 ---
 
-## Semântica — O que o texto diz não pode valer tudo ao mesmo tempo (`101` achados)
+## Semântica — O que o texto diz não pode valer tudo ao mesmo tempo (`106` achados)
 
-Espelhando as 5 categorias semânticas da Lexifina (`Conflicting figures`, `Conflicting rules`, `Conflicting definitions`, `Circular definition` e `Vacuous condition`) em verificadores determinísticos nas 182 leis e códigos + leitura dupla adversarial (`--semantic-5`, `minimax-m3.1-flash` / `nemotron-3.5` → juiz cético `nemotron-3-ultra-550b` + triagem literal contra o texto oficial):
+Espelhando as 5 categorias semânticas da Lexifina (`Conflicting figures`, `Conflicting rules`, `Conflicting definitions`, `Circular definition` e `Vacuous condition`) em verificadores determinísticos nas 208 normas + leitura dupla adversarial (`--semantic-5`, `minimax-m3.1-flash` / `nemotron-3.5` → juiz cético `nemotron-3-ultra-550b` + triagem literal contra o texto oficial):
 
 | Categoria Semântica (Lexifina) | Subtipo (`FaultKind`) | Qtd. | Casos emblemáticos verificados |
 |---|---|---:|---|
 | **Conflicting figures** | `valorDivergente` | **67** | **22** dispositivos vigentes fixando aposentadoria compulsória aos **70 anos** vs. `CF/88 art. 40 § 1º II` (**75 anos**, EC 88/2015 — incl. `Lei 8.112/1990 art. 186 II` + 10 CEs + 5 Capitais); **7** fixando estabilidade em **2 anos** vs. `CF/88 art. 41` (**3 anos**, EC 19/1998); `LOM Aracaju art. 162 § 8º` (`0,6%` vs. `1%`, confirmado na 2ª leitura); `RS LC 10.098 art. 103` (`"24 (cinco)"`), `CLT art. 592 § 2º` (`"20% (vinco)"`) |
 | **Conflicting rules** | `contradicao` | **17** | **10** Constituições Estaduais exigindo *"prévia licença da Assembleia"* para processar deputado vs. `CF/88 art. 53 § 3º` (EC 35/2001 — STF ADI 5824/5825); **7** Constituições Estaduais e LOMs proibindo reeleição de Governador/Prefeito vs. `CF/88 art. 14 § 5º` (EC 16/1997) |
-| **Conflicting definitions** | `definicaoConflitante` | **7** | `LC 214/2025` art. 149 § 1º vs. art. 150 (`"pessoa com deficiência"`); `CC art. 1.142` vs. `Lei 11.101/2005` vs. `PD Rio` (`"estabelecimento"`); `Lei 14.133/2021` vs. `MROSC` (`"Administração Pública"`) |
-| **Circular definition** | `definicaoCircular` | **7** | **4 ciclos indiretos multi-salto (Tarjan SCC)** em leis federais: `rejeitos ↔ disposição final ambientalmente adequada` (`Lei 12.305/2010 art. 3º`), `processo estrangeiro ↔ autoridade estrangeira` (`Lei 11.101/2005 art. 167-B`), `Administração ↔ Administração Pública` (`Lei 14.133/2021 art. 6º`) e `Biocombustível → Biodiesel / Biometano → Biocombustível` (`Lei 9.478/1997 art. 6º`) + 3 ciclos diretos |
-| **Vacuous condition** | `condicaoImpossivel` | **3** | Cláusulas condicionais permanentes vigentes na Lei do ICMS de SP (`sp-lei-1989-6374` arts. 4º e 6º) condicionadas a *"operações realizadas até 31/12/1987"* e *"desde que o devedor o requeira até 15/03/1989"* |
+| **Conflicting definitions** | `definicaoConflitante` | **10** | `Lei 14.133/2021 art. 6º XXXV` vs. `Reg. Aduaneiro (Dec. 6.759)` (`"licitação internacional"`); `CTN art. 51` vs. `RIPI/2010` (`"contribuinte autônomo"`); `LC 214/2025` art. 149 § 1º vs. art. 150 (`"pessoa com deficiência"`); `CC art. 1.142` vs. `Lei 11.101/2005` vs. `PD Rio` (`"estabelecimento"`); `Lei 14.133/2021` vs. `MROSC` (`"Administração Pública"`) |
+| **Circular definition** | `definicaoCircular` | **8** | **5 ciclos indiretos multi-salto (Tarjan SCC)** em normas federais: `rejeitos ↔ disposição final ambientalmente adequada` (`Lei 12.305/2010 art. 3º`), `processo estrangeiro ↔ autoridade estrangeira` (`Lei 11.101/2005 art. 167-B`), `Administração ↔ Administração Pública` (`Lei 14.133/2021 art. 6º`), `Biocombustível → Biodiesel / Biometano → Biocombustível` (`Lei 9.478/1997 art. 6º`) e `empresa tomadora ↔ substituição transitória de pessoal permanente` (`Dec. 10.854/2021 art. 43 II`) + 3 ciclos diretos |
+| **Vacuous condition** | `condicaoImpossivel` | **4** | `RPS (Dec. 3.048/1999) art. 188-G III` condicionando contagem a certidão requerida *"até 30 de setembro de 1975"* + 3 cláusulas permanentes vigentes na Lei do ICMS de SP (`sp-lei-1989-6374` arts. 4º e 6º) condicionadas a *"operações realizadas até 31/12/1987"* e *"até 15/03/1989"* |
 
 ### Animação Temporal de Origem das Falhas (`docs/media/br-law-error-origins.mp4`)
 
-Renderizada diretamente dos dados reais via [`tools/render_origins_video.py`](tools/render_origins_video.py) (`1920×1080`, `30fps`, `4.168` partículas individuais coloridas por família), animando o retorno de cada falha ao seu ano de entrada (1940–2026), efeito cascata de emendas, dispersão log-log por tamanho da lei, barras por esfera/UF e distribuições beeswarm por família com medianas — incorporada ao vivo em [bruno-lambreht.github.io/lean-br-law/#origens](https://bruno-lambreht.github.io/lean-br-law/#origens).
+Renderizada diretamente dos dados reais via [`tools/render_origins_video.py`](tools/render_origins_video.py) (`1920×1080`, `30fps`, `4.462` partículas individuais coloridas por família), animando o retorno de cada falha ao seu ano de entrada (1940–2026), efeito cascata de emendas, dispersão log-log por tamanho da norma, barras por camada/UF (incluindo barra dedicada aos 26 Regulamentos Federais) e distribuições beeswarm por família com medianas — incorporada ao vivo em [bruno-lambreht.github.io/lean-br-law/#origens](https://bruno-lambreht.github.io/lean-br-law/#origens).
 
-### Quebras Interfederativas Provadas em Lean 4
+### Quebras entre Camadas e Controle Concentrado do STF
 
-A modelagem simultânea das três esferas conecta **2.051 remissões interfederativas íntegras** (`Ref.ok`) e prova **75 quebras interfederativas** entre Estados/Municípios e a União (`54` Estadual → Federal, `19` Municipal → Federal, `2` Municipal → Estadual):
+A modelagem simultânea das quatro camadas conecta **2.569 remissões íntegras entre camadas** (`Ref.ok`) e prova **73 quebras entre camadas** (`52` Estadual → Federal, `15` Municipal → Federal, `4` Regulamento → Federal, `2` Municipal → Estadual), além de **232 dispositivos atingidos por controle de constitucionalidade do STF** ainda impressos sem tachado:
 
+- **Regulamento da Previdência Social (Dec. 3.048/1999) → CF/88 e Lei 8.213/1991 revogadas:** `art. 9º V "m"` segue citando `CF/88 arts. 111 § 1º` e `116 par. único` (juízes classistas, revogados pela EC nº 24/1999); `art. 181 par. único` cita `Lei 8.213/1991 art. 150` (revogado pela Lei nº 10.559/2002).
+- **Regulamento do BPC (Dec. 6.214/2007, art. 49 § 3º) → RPS art. 244 revogado:** cita o `art. 244` do Dec. 3.048/1999, revogado pelo Dec. 10.410/2020.
+- **STF Controle Concentrado sem tachado no Planalto (`stf_control.py`):** 17 dispositivos federais emblemáticos seguem impressos como texto vigente no Planalto apesar de declaração vinculante de inconstitucionalidade ou interpretação conforme — `CC art. 1.790` (RE 878.694), `Lei 8.072 art. 2º § 1º` (HC 111.840), `Lei 11.343 art. 44` (HC 104.339), `CPP art. 295 VII` (ADPF 334), `CLT art. 192` (SV 4), `CLT arts. 394-A II/III, 790-B, 791-A § 4º, 223-G § 1º` (ADIs 5.938, 5.766, 6.050), `Desarmamento arts. 14/15/21` (ADI 3.112), `ECA art. 254` (ADI 2.404), `Estatuto da OAB art. 1º I` (ADI 1.127), `CC arts. 1.723 e 1.641 II` (ADPF 132 / ARE 1.309.642).
 - **Constituição do Amazonas (art. 147, § 1º, V) → CF/88 art. 171, § 4º:** continua remetendo ao art. 171 da CF/88, revogado pela EC nº 6/1995.
 - **Constituições do Amapá (art. 170 IV), Bahia (art. 152 IV) e Ceará (art. 202 IV) → CF/88 art. 155, I, "b":** continuam citando a numeração anterior à EC nº 3/1993 (renumerada para `inciso II`).
-- **Constituições de AL, AM, CE, ES, GO e MT → `parágrafo único` da CF/88:** seguem remetendo a `parágrafo único` de artigos constitucionais (`134`, `158`, `160`, `169`, `198`) desdobrados em múltiplos parágrafos pelas ECs 19/1998, 29/2000, 45/2004 e 108/2020.
 - **Divergências numéricas literais (algarismo ≠ extenso):** Estatuto dos Servidores do RS (`LC 10.098/1994`, art. 103: `"24 (cinco)"`), CTM Cuiabá (`LC 43/1997`, art. 315 IV: `"50 (quarenta)"`) e Constituição do Piauí (`art. 21-A II`: `"100 (cem mil)"`).
-- **Conflitos de definição legal (`definicaoConflitante`):** **7** sobreposições verificadas, incluindo Reforma Tributária (`LC 214/2025` art. 149 § 1º vs. art. 150 em `"pessoa com deficiência"`), `CC art. 1.142` vs. `Lei 11.101/2005` vs. `Plano Diretor do Rio (LC 111/2011)` em `"estabelecimento"`, e `Lei 14.133/2021` vs. `MROSC (13.019/2014)` em `"Administração Pública"`.
 
 ---
 
-## Distribuição das 4.168 Falhas (5 Famílias)
+## Distribuição das 4.462 Falhas (5 Famílias)
 
 | Família | Subtipo (`FaultKind`) | Qtd. | Base de verificação |
 |---|---|---:|---|
-| **Numeração (2.037)** | `designacaoDuplicada` (duas subdivisões vigentes idênticas) | 1.783 | **Provado em Lean 4 (`.duplicado`)** |
-| | `saltoNumeracao` (salto sem registro de revogação/veto) | 254 | **Provado em Lean 4 (`.salto`)** |
-| **Referência (1.151)** | `remissaoInexistente` (artigo ou subdivisão ausente) | 898 | **Provado em Lean 4 (`.ausente` / `.foraDoIndice`)** |
-| | `remissaoInativa` (alvo revogado ou vetado) | 157 | **Provado em Lean 4 (`.inativo`)** |
-| | `remissaoErrada` (nível errado, § revogado ou grafia `§§ lo`) | 59 | **56 Lean 4 (`.nivelErrado`) + 3 leitura dupla** |
+| **Numeração (2.087)** | `designacaoDuplicada` (duas subdivisões vigentes idênticas) | 1.829 | **Provado em Lean 4 (`.duplicado`)** |
+| | `saltoNumeracao` (salto sem registro de revogação/veto) | 258 | **Provado em Lean 4 (`.salto`)** |
+| **Referência (1.222)** | `remissaoInexistente` (artigo ou subdivisão ausente) | 935 | **Provado em Lean 4 (`.ausente` / `.foraDoIndice`)** |
+| | `remissaoInativa` (alvo revogado ou vetado) | 186 | **Provado em Lean 4 (`.inativo`)** |
+| | `remissaoErrada` (nível errado, § revogado ou grafia `§§ lo`) | 64 | **61 Lean 4 (`.nivelErrado`) + 3 leitura dupla** |
 | | `autorreferencia` (dispositivo remetendo a si mesmo) | 37 | Mecânico determinístico |
-| **Obsolescência (695)** | `moedaExtinta` (`Cr$`, `cruzeiros`, `cruzados`, `mil-réis`, `UFIR`, `BTN`, `MVR`) | 346 | Mecânico determinístico |
-| | `inconstitucionalSTFNoTexto` (sem tachado no texto consolidado) | 215 | Controle STF / Senado |
-| | `prazoVencido` (prazos nominais expirados mantidos como vigentes) | 122 | Mecânico determinístico |
+| **Obsolescência (850)** | `moedaExtinta` (`Cr$`, `cruzeiros`, `cruzados`, `mil-réis`, `UFIR`, `BTN`, `MVR`) | 355 | Mecânico determinístico |
+| | `prazoVencido` (prazos nominais expirados mantidos como vigentes) | 251 | Mecânico determinístico |
+| | `inconstitucionalSTFNoTexto` (sem tachado no texto consolidado) | 232 | Controle concentrado STF / Senado |
 | | `orgaoExtinto` (`Tribunal Federal de Recursos`, `BNH`, etc.) | 12 | Mecânico determinístico |
-| **Redação (251)** | `pontuacao` (parênteses desbalanceados no texto normativo) | 119 | **Provado em Lean 4 (`.parenteses` + `chars!`)** |
+| **Redação (264)** | `pontuacao` (parênteses desbalanceados no texto normativo) | 125 | **Provado em Lean 4 (`.parenteses` + `chars!`)** |
 | | `valorDivergente` (70 vs 75 anos, 2 vs 3 anos, `0,6% vs 1%`, `24 (cinco)`, `20% (vinco)`) | 67 | **64 mecânico/constitucional + 3 leitura dupla** |
-| | `palavraRepetida` (palavra duplicada em dispositivo vigente) | 52 | Mecânico determinístico |
+| | `palavraRepetida` (palavra duplicada em dispositivo vigente) | 59 | Mecânico determinístico |
 | | `palavraFaltante` (`ode cujus`, `cotados`, `auisténcia`, `bibiotecas`, `s impugnações`) | 13 | **Leitura dupla (`.leituraDupla` + `screen_logic.py`)** |
-| **Lógica (34)** | `contradicao` (vedação de reeleição, prévia licença de deputado vs. CF/88) | 17 | Constitucional / semântico determinístico |
-| | `definicaoConflitante` (`estabelecimento`, `pessoa com deficiência`, `Administração Pública`, etc.) | 7 | Definições (`.sobreposicao`) |
-| | `definicaoCircular` (`rejeitos ↔ disposição final`, `processo ↔ autoridade estrangeira`, etc.) | 7 | Definições + Tarjan SCC multi-salto |
-| | `condicaoImpossivel` (cláusulas permanentes condicionadas a prazos exauridos) | 3 | Semântico determinístico |
+| **Lógica (39)** | `contradicao` (vedação de reeleição, prévia licença de deputado vs. CF/88) | 17 | Constitucional / semântico determinístico |
+| | `definicaoConflitante` (`estabelecimento`, `licitação internacional`, `pessoa com deficiência`, etc.) | 10 | Definições (`.sobreposicao`) |
+| | `definicaoCircular` (`rejeitos ↔ disposição final`, `empresa tomadora ↔ substituição transitória`, etc.) | 8 | Definições + Tarjan SCC multi-salto |
+| | `condicaoImpossivel` (cláusulas permanentes condicionadas a prazos exauridos) | 4 | Semântico determinístico |
 
 ---
 
@@ -135,7 +137,7 @@ O motor `PlLint` simula comandos da LC 95/1998 diretamente sobre os artigos reai
 ## Conector SAPL / Interlegis e Ingestão Multi-Formato (`src/brlaw/ingest/`)
 
 - **`src/brlaw/ingest/sapl.py` (`SaplClient`):** conector assíncrono genérico para qualquer portal Interlegis SAPL 3.1+ (usado por Assembleias Legislativas e centenas de Câmaras Municipais brasileiras), com descoberta por `/api/norma/tiponormajuridica/`, busca em `/api/norma/normajuridica/`, extração direta de Texto Articulado compilado (`/ta/{id}/text`) e download de `texto_integral`.
-- **`src/brlaw/ingest/federative.py`:** pipeline assíncrono unificado para Planalto HTML, portais estaduais/municipais (ALMG, ALESP, SINJ-DF, LeisMunicipais/portais oficiais), endpoints `sapl://host/norma/id` e PDFs oficiais com detecção automática de duas colunas / texto rotacionado e cache em disco.
+- **`src/brlaw/ingest/federative.py`:** pipeline assíncrono unificado para Planalto HTML (incluindo decretos com anexo regulamentar), portais estaduais/municipais (ALMG, ALESP, SINJ-DF, LeisMunicipais/portais oficiais), endpoints `sapl://host/norma/id` e PDFs oficiais com detecção automática de duas colunas / texto rotacionado e cache em disco.
 
 ---
 
@@ -144,14 +146,14 @@ O motor `PlLint` simula comandos da LC 95/1998 diretamente sobre os artigos reai
 | Recurso | `lean-us-law` | `lean-br-law` |
 |---|---|---|
 | Kernel Lean 4 (`Index.ok`, `Ref.ok`, `Fault.ok`, `chars!`, `countedBool`) | Sim | **Sim (+ teoremas `*_sound` e `compatibleWith`)** |
-| Camada de regras Hohfeldianas (`Rules/*.lean`, `Coverage.ok && complete`) | Sim | **Sim (`BrLaw/Rules/*.lean`: 170 módulos, 4.149 arts, 7.312 normas)** |
+| Camada de regras Hohfeldianas (`Rules/*.lean`, `Coverage.ok && complete`) | Sim | **Sim (`BrLaw/Rules/*.lean`: 194 módulos, 4.471 arts, 7.679 normas)** |
 | Formalização da Brecha de Gödel constitucional | `Godel/Loophole.lean` | **Sim (`ClausulasPetreas/Cf1988.lean`, 13 teoremas)** |
-| Auditoria de 100% dos teoremas (`#print axioms`) + mutação adversarial | Sim | **Sim (`tools/audit.ps1`: 1.211/1.211 teoremas · `mutation_test.py`: 24/24)** |
+| Auditoria de 100% dos teoremas (`#print axioms`) + mutação adversarial | Sim | **Sim (`tools/audit.ps1`: 1.357/1.357 teoremas · `mutation_test.py`: 24/24)** |
 | Linter legislativo (`BillLint` / `PlLint`) em projetos ativos | Sim (`H.R. 930`) | **Sim (`PL 6986/2025` + 20 PLs/2025 da Câmara)** |
-| Proveniência, ciclos Tarjan SCC e definições | Sim | **Sim (423 definições · 7 conflitos · 7 circulares · 107 ciclos SCC)** |
+| Proveniência, ciclos Tarjan SCC, definições e controle STF | Sim | **Sim (494 definições · 10 conflitos · 8 circulares · 182 ciclos SCC · 232 STF)** |
 | Downloads multi-formato (`csv`, `jsonl`, `sqlite`, `xlsx`, `parquet`, `logical.csv`) | Sim | **Sim (`results/`)** |
 | Leitura dupla semântica por LLM + `screen_logic.py` | Sim | **Sim (386 arts → 620 cand. → 18 verificados; checkpoints retomáveis)** |
-| Escala federativa multi-esfera | Federal + 50 estados | **3 esferas: 105 União + 27 UFs + Top 5 UFs + 27 Capitais via SAPL (`160.818` disp.)** |
+| Escala federativa e regulatória | US Code + CFR + 50 estados | **4 camadas: 105 Leis Federais + 26 Regulamentos Federais + 27 UFs + Top 5 UFs + 27 Capitais via SAPL (`183.624` disp.)** |
 
 ---
 
@@ -163,8 +165,9 @@ O motor `PlLint` simula comandos da LC 95/1998 diretamente sobre os artigos reai
 ```powershell
 uv sync
 uv run pytest -v
-uv run python -m brlaw.cli --preset federativo                    # 182 leis (Uniao + 27 UFs + Top 5 UFs + 27 capitais)
+uv run python -m brlaw.cli --preset federativo                    # 208 normas (105 leis + 26 regulamentos + 27 UFs + 27 capitais)
 uv run python -m brlaw.cli --preset core105                       # apenas 105 leis federais estruturantes
+uv run python -m brlaw.cli --preset regulamentos                  # apenas 26 grandes decretos regulamentares federais
 uv run python -m brlaw.cli --preset estados27                     # apenas as 27 Constituicoes Estaduais (+ LODF)
 uv run python -m brlaw.cli --preset top5uf                        # apenas leis consolidadas de SP, MG, DF, RS e RJ
 uv run python -m brlaw.cli --preset capitais                      # apenas normas das 27 capitais (SAPL + portais)

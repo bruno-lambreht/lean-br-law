@@ -13,7 +13,7 @@ open BrLaw
 def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CrimesFinanceiros.art_5, path := "", idx := none }, dst := { art := BrLaw.Acts.CrimesFinanceiros.art_25, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CrimesFinanceiros.art_5, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.CrimesFinanceiros.art_25, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.CrimesFinanceiros.art_17, path := "", idx := none }, dst := { art := BrLaw.Acts.Lei4595.art_25, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CrimesFinanceiros.art_17, path := "", idx := none }, dst := { art := BrLaw.Acts.CrimesFinanceiros.art_25, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CrimesFinanceiros.art_17, path := "", idx := none }, dst := { art := BrLaw.Acts.Lei4595.art_34, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CrimesFinanceiros.art_26, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoProcessoPenal.art_268, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CrimesFinanceiros.art_30, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoPenal.art_312, path := "", idx := none } },

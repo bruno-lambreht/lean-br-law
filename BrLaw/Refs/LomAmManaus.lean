@@ -24,6 +24,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LomAmManaus.art_54, path := "p-2", idx := some 8 }, dst := { art := BrLaw.Acts.LomAmManaus.art_54, path := "I", idx := some 0 } },
   { src := { art := BrLaw.Acts.LomAmManaus.art_55, path := "", idx := none }, dst := { art := BrLaw.Acts.LomAmManaus.art_54, path := "IV", idx := some 6 } },
   { src := { art := BrLaw.Acts.LomAmManaus.art_57, path := "III", idx := some 2 }, dst := { art := BrLaw.Acts.LomAmManaus.art_60, path := "p-1", idx := some 0 } },
+  { src := { art := BrLaw.Acts.LomAmManaus.art_57_A, path := "p-4", idx := some 3 }, dst := { art := BrLaw.Acts.LomAmManaus.art_57_A, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomAmManaus.art_77, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.Cf1988.art_38, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomAmManaus.art_77, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.LomAmManaus.art_77, path := "I", idx := some 0 } },
   { src := { art := BrLaw.Acts.LomAmManaus.art_80, path := "X", idx := some 9 }, dst := { art := BrLaw.Acts.LomAmManaus.art_28, path := "", idx := none } },
@@ -93,7 +94,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_10, path := "", idx := none }, dst := { art := BrLaw.Acts.LomAmManaus.art_235, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_12, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_57, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_13, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_169, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_16, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_41, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_16, path := "", idx := none }, dst := { art := BrLaw.Acts.LomAmManaus.art_41, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_19, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_adct_colon_40, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_22, path := "", idx := none }, dst := { art := BrLaw.Acts.LomAmManaus.art_135, path := "p-1", idx := some 3 } },
   { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_22, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.LomAmManaus.art_342, path := "", idx := none } },
@@ -157,12 +158,12 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_73, path := "p-3", idx := some 5 }, dst := { art := BrLaw.Acts.LomAmManaus.art_347, path := "II", idx := some 1 } },
   { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_73, path := "p-3", idx := some 5 }, dst := { art := BrLaw.Acts.LomAmManaus.art_261, path := "IV", idx := some 3 } },
   { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_73, path := "p-3", idx := some 5 }, dst := { art := BrLaw.Acts.LomAmManaus.art_442, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_73, path := "p-3", idx := some 5 }, dst := { art := BrLaw.Acts.LomAmManaus.art_443, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_73, path := "p-3", idx := some 5 }, dst := { art := BrLaw.Acts.LomAmManaus.art_444, path := "", idx := none } }
+  { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_73, path := "p-3", idx := some 5 }, dst := { art := BrLaw.Acts.LomAmManaus.art_443, path := "", idx := none } }
 ]
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide
 
 def refs_1 : List Ref := [
+  { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_73, path := "p-3", idx := some 5 }, dst := { art := BrLaw.Acts.LomAmManaus.art_444, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_73, path := "p-3", idx := some 5 }, dst := { art := BrLaw.Acts.LomAmManaus.art_445, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_73, path := "p-3", idx := some 5 }, dst := { art := BrLaw.Acts.LomAmManaus.art_446, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_73, path := "p-3", idx := some 5 }, dst := { art := BrLaw.Acts.LomAmManaus.art_131, path := "", idx := none } },

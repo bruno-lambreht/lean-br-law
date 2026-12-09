@@ -190,6 +190,7 @@ def refs_1 : List Ref := [
   { src := { art := BrLaw.Acts.CeMg1989.art_283_A, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.CeMg1989.art_284, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeMg1989.art_290, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.CeMg1989.art_31, path := "p-4", idx := some 3 } },
   { src := { art := BrLaw.Acts.CeMg1989.art_291, path := "", idx := none }, dst := { art := BrLaw.Acts.CeMg1989.art_203, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CeMg1989.art_292, path := "", idx := none }, dst := { art := BrLaw.Acts.CeMg1989.art_196, path := "V", idx := some 4 } },
   { src := { art := BrLaw.Acts.CeMg1989.art_294, path := "", idx := none }, dst := { art := BrLaw.Acts.CeMg1989.art_212, path := "p-unico", idx := some 0 } },
   { src := { art := BrLaw.Acts.CeMg1989.art_294, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.CeMg1989.art_212, path := "", idx := none } }
 ]

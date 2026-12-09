@@ -11,6 +11,7 @@ open BrLaw
 
 def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CtmMaSaoLuis.art_26, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.CtmMaSaoLuis.art_26, path := "p-1", idx := some 0 } },
+  { src := { art := BrLaw.Acts.CtmMaSaoLuis.art_26, path := "p-2/II", idx := some 3 }, dst := { art := BrLaw.Acts.CtmMaSaoLuis.art_26, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CtmMaSaoLuis.art_39, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_150, path := "p-6", idx := some 19 } },
   { src := { art := BrLaw.Acts.CtmMaSaoLuis.art_42, path := "III", idx := some 2 }, dst := { art := BrLaw.Acts.CtmMaSaoLuis.art_50, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CtmMaSaoLuis.art_53, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_134, path := "VI", idx := some 5 } },

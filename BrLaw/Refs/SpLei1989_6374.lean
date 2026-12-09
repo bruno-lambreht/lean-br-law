@@ -54,7 +54,6 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.SpLei1989_6374.art_28_C, path := "", idx := none }, dst := { art := BrLaw.Acts.SpLei1989_6374.art_28_B, path := "", idx := none } },
   { src := { art := BrLaw.Acts.SpLei1989_6374.art_28_C, path := "p-1", idx := some 2 }, dst := { art := BrLaw.Acts.SpLei1989_6374.art_28_B, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.SpLei1989_6374.art_33, path := "", idx := none }, dst := { art := BrLaw.Acts.SpLei1989_6374.art_2, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.SpLei1989_6374.art_33, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_33, path := "", idx := none } },
   { src := { art := BrLaw.Acts.SpLei1989_6374.art_33, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_150, path := "III", idx := some 2 } },
   { src := { art := BrLaw.Acts.SpLei1989_6374.art_34, path := "p-1/d/9", idx := some 22 }, dst := { art := BrLaw.Acts.SpLei1989_6374.art_2, path := "III", idx := some 2 } },
   { src := { art := BrLaw.Acts.SpLei1989_6374.art_34, path := "p-5", idx := some 103 }, dst := { art := BrLaw.Acts.Cf1988.art_150, path := "III", idx := some 2 } },

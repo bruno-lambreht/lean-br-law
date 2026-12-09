@@ -13,6 +13,7 @@ from brlaw.checks.graph_metrics import compute_graph_and_integrity_metrics
 from brlaw.checks.mechanical import run_mechanical_checks
 from brlaw.checks.provenance import annotate_and_summarize_provenance
 from brlaw.checks.semantic_deterministic import run_deterministic_semantic_checks
+from brlaw.checks.stf_control import run_stf_control_checks
 from brlaw.codegen.lean_gen import generate_lean_project
 from brlaw.codegen.rules_gen import generate_rules_modules
 from brlaw.config import (
@@ -210,6 +211,12 @@ async def run_pipeline(
 
     ref_result = extract_and_resolve_references(corpus, specs=specs_map)
     mech_faults = run_mechanical_checks(corpus)
+    existing_stf_sites = {
+        (f.act_id, f.art_num, f.sub_path)
+        for f in mech_faults
+        if f.evidence_kind == "inconstitucionalSTF"
+    }
+    stf_control_faults = run_stf_control_checks(corpus, existing_stf_sites=existing_stf_sites)
     det_sem_faults = run_deterministic_semantic_checks(corpus)
     def_result = run_definition_checks(corpus)
 
@@ -288,7 +295,7 @@ async def run_pipeline(
 
     seen_ids = {f.fault_id for f in ref_result.faults}
     all_faults = list(ref_result.faults)
-    for fault in mech_faults + det_sem_faults + def_result.faults + phase3_faults + sem5_faults:
+    for fault in mech_faults + stf_control_faults + det_sem_faults + def_result.faults + phase3_faults + sem5_faults:
         if fault.fault_id not in seen_ids:
             seen_ids.add(fault.fault_id)
             all_faults.append(fault)

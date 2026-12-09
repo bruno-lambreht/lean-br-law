@@ -41,6 +41,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LeiEstatais.art_34, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiEstatais.art_51, path := "I", idx := some 0 } },
   { src := { art := BrLaw.Acts.LeiEstatais.art_35, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiEstatais.art_34, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiEstatais.art_36, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiEstatais.art_64, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LeiEstatais.art_37, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiEstatais.art_83, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiEstatais.art_37, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiAnticorrupcao.art_23, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiEstatais.art_44, path := "p-4", idx := some 6 }, dst := { art := BrLaw.Acts.LeiEstatais.art_44, path := "p-3", idx := some 5 } },
   { src := { art := BrLaw.Acts.LeiEstatais.art_49, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.LeiEstatais.art_29, path := "", idx := none } },

@@ -99,6 +99,32 @@ import BrLaw.Refs.LeiMigracao
 import BrLaw.Refs.Lc95
 import BrLaw.Refs.CodigoAeronautica
 import BrLaw.Refs.LeiEsporte
+import BrLaw.Refs.DecRir2018
+import BrLaw.Refs.DecRps1999
+import BrLaw.Refs.DecRipi2010
+import BrLaw.Refs.DecAduaneiro2009
+import BrLaw.Refs.DecAmbiental2008
+import BrLaw.Refs.DecRiof2007
+import BrLaw.Refs.DecMigracao2017
+import BrLaw.Refs.DecMrosc2016
+import BrLaw.Refs.DecArmas2023
+import BrLaw.Refs.DecTrabalhista2021
+import BrLaw.Refs.DecMineracao2018
+import BrLaw.Refs.DecBpc2007
+import BrLaw.Refs.DecLai2012
+import BrLaw.Refs.DecTecnicaLeg2024
+import BrLaw.Refs.DecPaf1972
+import BrLaw.Refs.DecEstatais2016
+import BrLaw.Refs.DecAnticorrupcao2022
+import BrLaw.Refs.DecPnrs2022
+import BrLaw.Refs.DecFgts1990
+import BrLaw.Refs.DecSrp2023
+import BrLaw.Refs.DecMarcoCivil2016
+import BrLaw.Refs.DecAgentes2022
+import BrLaw.Refs.DecLindb2019
+import BrLaw.Refs.DecSus2011
+import BrLaw.Refs.DecSac2026
+import BrLaw.Refs.DecAssinaturas2020
 import BrLaw.Refs.CeAc1989
 import BrLaw.Refs.CeAl1989
 import BrLaw.Refs.CeAp1991
@@ -178,5 +204,5 @@ import BrLaw.Refs.LomToPalmas
 import BrLaw.Refs.CtmToPalmas
 
 namespace BrLaw.Refs
-def totalRefsCount : Nat := 14743
+def totalRefsCount : Nat := 18700
 end BrLaw.Refs

@@ -9,6 +9,8 @@ namespace BrLaw.Refs.LomPaBelem
 open BrLaw
 
 def refs_0 : List Ref := [
+  { src := { art := BrLaw.Acts.LomPaBelem.art_3, path := "p-2/I", idx := some 2 }, dst := { art := BrLaw.Acts.LomPaBelem.art_1, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LomPaBelem.art_3, path := "p-2/I", idx := some 2 }, dst := { art := BrLaw.Acts.LomPaBelem.art_2, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomPaBelem.art_7, path := "III", idx := some 2 }, dst := { art := BrLaw.Acts.LomPaBelem.art_3, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomPaBelem.art_8, path := "p-1/II", idx := some 2 }, dst := { art := BrLaw.Acts.LomPaBelem.art_8, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.LomPaBelem.art_8, path := "p-unico", idx := some 5 }, dst := { art := BrLaw.Acts.LomPaBelem.art_1, path := "", idx := none } },
@@ -91,7 +93,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LomPaBelem.art_219, path := "", idx := none }, dst := { art := BrLaw.Acts.LomPaBelem.art_42, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomPaBelem.art_221, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.Cf1988.art_208, path := "VII", idx := some 6 } },
   { src := { art := BrLaw.Acts.LomPaBelem.art_228, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.LomPaBelem.art_43, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.LomPaBelem.art_231, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_45, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LomPaBelem.art_231, path := "", idx := none }, dst := { art := BrLaw.Acts.LomPaBelem.art_45, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomPaBelem.art_231, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_44, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomPaBelem.art_241, path := "", idx := none }, dst := { art := BrLaw.Acts.LomPaBelem.art_48, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomPaBelem.art_241, path := "", idx := none }, dst := { art := BrLaw.Acts.LomPaBelem.art_49, path := "", idx := none } },

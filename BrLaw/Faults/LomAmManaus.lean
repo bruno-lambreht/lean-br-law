@@ -2,7 +2,6 @@ import BrLaw.Kernel.Basic
 import BrLaw.Kernel.Chars
 import BrLaw.Kernel.Index
 import BrLaw.Kernel.Fault
-import BrLaw.Acts.Cf1988
 import BrLaw.Acts.CtmMaSaoLuis
 import BrLaw.Acts.LomAmManaus
 
@@ -13,7 +12,6 @@ namespace BrLaw.Faults.LomAmManaus
 open BrLaw
 
 def f_915f9ea0fe7c : Fault := { id := "915f9ea0fe7c", kind := .remissaoInexistente, site := { art := BrLaw.Acts.LomAmManaus.art_57_A, path := "p-3", idx := some 2 }, words := "§ 3.º Para elaboração do anteprojeto de Emenda à Loma n, a Comissão Especial observará, no que couber, a Lei Complementar n. 95, de 26 de fevereiro de 1998, em especial seu art. 12, inciso I. (Inserido pela Emenda à Loman n. 088, de 2.9....", evidence := .ausente BrLaw.Acts.LomAmManaus.art_12 "I", note := "Cita 'art. 12, inciso I' (lom-am-manaus:12/I), subdivisão ausente no artigo alvo." }
-def f_9fd3c2cc5e31 : Fault := { id := "9fd3c2cc5e31", kind := .remissaoInexistente, site := { art := BrLaw.Acts.LomAmManaus.art_57_A, path := "p-4", idx := some 3 }, words := "§ 4.º Esgotado o prazo previsto no § 2.º do art. 57-A, o Projeto de Emenda à Loman retornará à Comissão Especial que o elaborou para análise das emendas, podendo esta, em caso de dúvida relacionada à legalidade e constitucionalidade da m...", evidence := .foraDoIndice "57-A" "cf-1988" BrLaw.Acts.Cf1988.index 2 1, note := "Cita 'art. 57-A' (cf-1988:57-A), artigo ausente no ato alvo." }
 def f_7876cd640ce8 : Fault := { id := "7876cd640ce8", kind := .remissaoErrada, site := { art := BrLaw.Acts.LomAmManaus.art_84, path := "p-unico/II", idx := some 12 }, words := "II – os presidentes ou diretores de Fundações, gestores de Organizações Não Governamentais (ONGs) e de Organização da Sociedade Civil de Interesse Público (OSCIP), que tenham contra si condenação com trânsito em julgado ou proferida por ...", evidence := .nivelErrado BrLaw.Acts.LomAmManaus.art_84 "I" "p-unico/I", note := "Cita 'inciso I deste artigo' (I), inexistente em lom-am-manaus:84; existe 'p-unico/I'." }
 def f_15866e55db4f : Fault := { id := "15866e55db4f", kind := .remissaoInativa, site := { art := BrLaw.Acts.LomAmManaus.art_135, path := "p-4", idx := some 11 }, words := "§ 4.º O Município poderá instituir contribuição, na forma da lei, para custeio do serviço de iluminação pública, observado o disposto no art. 134, I e IV, sendo facultada a cobrança da contribuição na fatura de consumo de energia elétrica.", evidence := .inativo BrLaw.Acts.LomAmManaus.art_134 "I", note := "Cita 'art. 134, I' (lom-am-manaus:134/I), mas o subdivisão está com status 'revogado'." }
 def f_5282602b0af6 : Fault := { id := "5282602b0af6", kind := .remissaoInexistente, site := { art := BrLaw.Acts.LomAmManaus.art_275, path := "", idx := none }, words := "Art. 275. A licença de que trata o artigo 174, I, desta Lei, será concedida mediante documentação formal e selo obrigatoriamente afixado no para-brisa dos veículos autorizados a operar, mediante o pagamento de taxa única mensal, correspo...", evidence := .ausente BrLaw.Acts.LomAmManaus.art_174 "I", note := "Cita 'artigo 174, I' (lom-am-manaus:174/I), subdivisão ausente no artigo alvo." }
@@ -61,19 +59,19 @@ def f_650e69f0c8de : Fault := { id := "650e69f0c8de", kind := .designacaoDuplica
 def f_040002f863fb : Fault := { id := "040002f863fb", kind := .saltoNumeracao, site := { art := BrLaw.Acts.LomAmManaus.art_adct_colon_73, path := "p-3", idx := some 5 }, words := "Art. 73. O Poder Executivo Municipal regulamentará, no prazo de 90 (noventa) dias, a contar da data da publicação desta Emenda, o disposto no § 8.º do art. 280 desta Lei, observado o disposto na Lei Federal n. 12.009, de 29 de julho de 2...", evidence := .salto BrLaw.Acts.LomAmManaus.art_adct_colon_73 "p-3" "p-4" "p-5", note := "Numeração pula de 'p-3' para 'p-5' sem 'p-4' em lom-am-manaus:adct:73." }
 def f_4352c37f65c2 : Fault := { id := "4352c37f65c2", kind := .definicaoConflitante, site := { art := BrLaw.Acts.LomAmManaus.art_428, path := "p-unico", idx := some 0 }, words := "Parágrafo único. Considera-se comércio ambulante aquele que é exercido por pessoa autônoma em vias, logradouros públicos ou de porta em porta.", evidence := .sobreposicao { art := BrLaw.Acts.CtmMaSaoLuis.art_221, path := "p-11/b", idx := some 38 } "comércio ambulante" "Termo 'comércio ambulante' recebe definição legal distinta em CTM São Luís art. 221 (p-11/b) (similaridade lexical 4%).", note := "Termo 'comércio ambulante' recebe definição legal distinta em CTM São Luís art. 221 (p-11/b) (similaridade lexical 4%)." }
 
-def faults_0 : List Fault := [f_915f9ea0fe7c, f_9fd3c2cc5e31, f_7876cd640ce8, f_15866e55db4f, f_5282602b0af6, f_44e84efb9102, f_7a27586b51b7, f_c7f46cc0ca16, f_e16353491e5f, f_2e8090ad7b36, f_54a4ec8ebf9f, f_98af42cac171]
+def faults_0 : List Fault := [f_915f9ea0fe7c, f_7876cd640ce8, f_15866e55db4f, f_5282602b0af6, f_44e84efb9102, f_7a27586b51b7, f_c7f46cc0ca16, f_e16353491e5f, f_2e8090ad7b36, f_54a4ec8ebf9f, f_98af42cac171, f_d7b84ad53a38]
 theorem faults_0_ok : faults_0.all Fault.ok = true := by decide
 
-def faults_1 : List Fault := [f_d7b84ad53a38, f_491b49f84fb1, f_97f419ef5d32, f_ecde54c001c3, f_4167afa97ec8, f_1091d926666e, f_13a454b5748b, f_923f364f7791, f_660ba5443ee3, f_e5470656393b, f_d302610d3048, f_4ce69fbb63d9]
+def faults_1 : List Fault := [f_491b49f84fb1, f_97f419ef5d32, f_ecde54c001c3, f_4167afa97ec8, f_1091d926666e, f_13a454b5748b, f_923f364f7791, f_660ba5443ee3, f_e5470656393b, f_d302610d3048, f_4ce69fbb63d9, f_f2e4ed809da7]
 theorem faults_1_ok : faults_1.all Fault.ok = true := by decide
 
-def faults_2 : List Fault := [f_f2e4ed809da7, f_166282c2cbd6, f_218c36794c3a, f_cdf19562e094, f_ffe9bbddead5, f_1d8824589a38, f_eece4305424c, f_24779ac83364, f_96d1a1d3e363, f_e8d20dcdac4f, f_fb2878d0f24d, f_a7e79029e149]
+def faults_2 : List Fault := [f_166282c2cbd6, f_218c36794c3a, f_cdf19562e094, f_ffe9bbddead5, f_1d8824589a38, f_eece4305424c, f_24779ac83364, f_96d1a1d3e363, f_e8d20dcdac4f, f_fb2878d0f24d, f_a7e79029e149, f_40c1be748c79]
 theorem faults_2_ok : faults_2.all Fault.ok = true := by decide
 
-def faults_3 : List Fault := [f_40c1be748c79, f_9e05e4518c16, f_e8fcb7333667, f_ff8b559ff32e, f_f983b8df5197, f_94fe0ca5cb3c, f_038dff66d123, f_7aa30b5c5c0a, f_23795cee9a4c, f_650e69f0c8de, f_040002f863fb, f_4352c37f65c2]
+def faults_3 : List Fault := [f_9e05e4518c16, f_e8fcb7333667, f_ff8b559ff32e, f_f983b8df5197, f_94fe0ca5cb3c, f_038dff66d123, f_7aa30b5c5c0a, f_23795cee9a4c, f_650e69f0c8de, f_040002f863fb, f_4352c37f65c2]
 theorem faults_3_ok : faults_3.all Fault.ok = true := by decide
 
-def provedFaults : List Fault := [f_915f9ea0fe7c, f_9fd3c2cc5e31, f_7876cd640ce8, f_15866e55db4f, f_5282602b0af6, f_44e84efb9102, f_7a27586b51b7, f_c7f46cc0ca16, f_e16353491e5f, f_2e8090ad7b36, f_54a4ec8ebf9f, f_98af42cac171, f_d7b84ad53a38, f_491b49f84fb1, f_ecde54c001c3, f_96d1a1d3e363, f_e8d20dcdac4f, f_650e69f0c8de, f_040002f863fb]
+def provedFaults : List Fault := [f_915f9ea0fe7c, f_7876cd640ce8, f_15866e55db4f, f_5282602b0af6, f_44e84efb9102, f_7a27586b51b7, f_c7f46cc0ca16, f_e16353491e5f, f_2e8090ad7b36, f_54a4ec8ebf9f, f_98af42cac171, f_d7b84ad53a38, f_491b49f84fb1, f_ecde54c001c3, f_96d1a1d3e363, f_e8d20dcdac4f, f_650e69f0c8de, f_040002f863fb]
 theorem provedFaults_all_proved : provedFaults.all (fun f => f.evidence.proves) = true := by decide
 
 end BrLaw.Faults.LomAmManaus

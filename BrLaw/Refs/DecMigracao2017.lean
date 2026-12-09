@@ -1,0 +1,108 @@
+import BrLaw.Kernel.Basic
+import BrLaw.Acts.Cf1988
+import BrLaw.Acts.DecMigracao2017
+import BrLaw.Acts.LeiRegistrosPublicos
+import BrLaw.Acts.CodigoCivil
+import BrLaw.Acts.CodigoProcessoCivil
+import BrLaw.Acts.LeiMigracao
+
+set_option maxRecDepth 8192
+set_option maxHeartbeats 800000
+
+namespace BrLaw.Refs.DecMigracao2017
+open BrLaw
+
+def refs_0 : List Ref := [
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_10, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_4, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_10, path := "p-1", idx := some 5 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_7, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_15, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_26, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_20, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_29, path := "p-7", idx := some 6 } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_23, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_20, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_23, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_20, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_26, path := "p-4", idx := some 6 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_7, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_29, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_20, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_29, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_20, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_29, path := "p-7/II", idx := some 8 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_38, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_29, path := "p-11", idx := some 17 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_10, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_38, path := "p-2/III", idx := some 6 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_29, path := "p-3", idx := some 2 } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_49, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_10, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_52, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_171, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_54, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_55, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_54, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_55, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_57, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_53, path := "p-2", idx := some 1 } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_64, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_307, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_66, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_307, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_73, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_307, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_76, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_75, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_84, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_82, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_84, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_83, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_88, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_87, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_91, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_132, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_91, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_171, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_94, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_87, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_97, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_307, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_99, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.LeiMigracao.art_65, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_102, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiMigracao.art_4, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_104, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_153, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_109, path := "p-3", idx := some 4 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_307, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_117, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_153, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_120, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_307, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_125, path := "p-4", idx := some 3 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_171, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_130, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_307, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_136, path := "III", idx := some 2 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_133, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_136, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_133, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_139, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_176, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_140, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_177, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_142, path := "II/h", idx := some 20 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_160, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_151, path := "p-6", idx := some 8 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_135, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_156, path := "p-8", idx := some 13 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_142, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_157, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.CodigoCivil.art_5, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_159, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_129, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_159, path := "p-4", idx := some 3 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_129, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_160, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_142, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_176, path := "p-7", idx := some 9 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_307, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_176, path := "p-8", idx := some 10 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_20, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_183, path := "p-3", idx := some 5 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_188, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_183, path := "p-3", idx := some 5 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_195, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_188, path := "p-1/I", idx := some 1 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_176, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_191, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.LeiMigracao.art_50, path := "p-6", idx := some 5 } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_193, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_192, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_195, path := "p-2/I", idx := some 5 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_192, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_195, path := "p-2/II", idx := some 6 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_192, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_195, path := "p-5", idx := some 13 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_196, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_200, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_195, path := "p-1", idx := some 0 } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_204, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_203, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_206, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_193, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_207, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiMigracao.art_45, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_211, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.Cf1988.art_5, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_213, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.CodigoProcessoCivil.art_721, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_216, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_29, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_217, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_32, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_221, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_244, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_222, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_233, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_222, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_241, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_235, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_233, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_236, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_233, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_237, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_12, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_248, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_12, path := "p-4/I", idx := some 18 } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_254, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_12, path := "p-4/II", idx := some 19 } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_254, path := "p-4", idx := some 5 }, dst := { art := BrLaw.Acts.Cf1988.art_12, path := "p-4/II", idx := some 19 } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_269, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_274, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_273, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_272, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_275, path := "p-6", idx := some 5 }, dst := { art := BrLaw.Acts.LeiMigracao.art_92, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_275, path := "p-6", idx := some 5 }, dst := { art := BrLaw.Acts.LeiMigracao.art_93, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_300, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_301, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_300, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.DecMigracao2017.art_171, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_302, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_307, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_304, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_307, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_310, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_176, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_316, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_315, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_318, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_34, path := "p-6", idx := some 5 } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_318, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_38, path := "p-9", idx := some 23 } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_318, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_42, path := "p-3", idx := some 5 } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_318, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_43, path := "p-3", idx := some 2 } },
+  { src := { art := BrLaw.Acts.DecMigracao2017.art_318, path := "", idx := none }, dst := { art := BrLaw.Acts.DecMigracao2017.art_46, path := "p-5", idx := some 4 } }
+]
+theorem refs_0_ok : refs_0.all Ref.ok = true := by decide
+
+end BrLaw.Refs.DecMigracao2017

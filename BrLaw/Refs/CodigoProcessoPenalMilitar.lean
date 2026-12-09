@@ -10,6 +10,7 @@ namespace BrLaw.Refs.CodigoProcessoPenalMilitar
 open BrLaw
 
 def refs_0 : List Ref := [
+  { src := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_5, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_711, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_7, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_8, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_10, path := "d", idx := some 3 }, dst := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_25, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_10, path := "p-1", idx := some 6 }, dst := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_7, path := "p-2", idx := some 9 } },
@@ -158,12 +159,12 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_635, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_630, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_636, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_639, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_642, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoPenalMilitar.art_97, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_642, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_618, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_646, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_645, path := "", idx := none } }
+  { src := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_642, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_618, path := "", idx := none } }
 ]
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide
 
 def refs_1 : List Ref := [
+  { src := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_646, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_645, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_647, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_646, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_660, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenalMilitar.art_48, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoProcessoPenalMilitar.art_663, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoPenalMilitar.art_112, path := "", idx := none } },

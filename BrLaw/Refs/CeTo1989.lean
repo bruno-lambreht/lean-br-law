@@ -9,9 +9,7 @@ namespace BrLaw.Refs.CeTo1989
 open BrLaw
 
 def refs_0 : List Ref := [
-  { src := { art := BrLaw.Acts.CeTo1989.art_4, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.Cf1988.art_5, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeTo1989.art_4, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.Cf1988.art_23, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.CeTo1989.art_6, path := "IX", idx := some 11 }, dst := { art := BrLaw.Acts.Cf1988.art_7, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeTo1989.art_11, path := "p-3", idx := some 5 }, dst := { art := BrLaw.Acts.Cf1988.art_7, path := "IV", idx := some 3 } },
   { src := { art := BrLaw.Acts.CeTo1989.art_11, path := "p-8", idx := some 10 }, dst := { art := BrLaw.Acts.CeTo1989.art_11, path := "p-4", idx := some 6 } },
   { src := { art := BrLaw.Acts.CeTo1989.art_13, path := "p-9", idx := some 8 }, dst := { art := BrLaw.Acts.Cf1988.art_42, path := "", idx := none } },
@@ -60,9 +58,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CeTo1989.art_81, path := "p-9", idx := some 18 }, dst := { art := BrLaw.Acts.CeTo1989.art_80, path := "p-8", idx := some 13 } },
   { src := { art := BrLaw.Acts.CeTo1989.art_81, path := "p-9", idx := some 18 }, dst := { art := BrLaw.Acts.CeTo1989.art_81, path := "p-11", idx := some 19 } },
   { src := { art := BrLaw.Acts.CeTo1989.art_81, path := "p-11", idx := some 19 }, dst := { art := BrLaw.Acts.CeTo1989.art_81, path := "p-4", idx := some 13 } },
-  { src := { art := BrLaw.Acts.CeTo1989.art_82, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.Cf1988.art_158, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.CeTo1989.art_82, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.Cf1988.art_159, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.CeTo1989.art_82, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.Cf1988.art_212, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CeTo1989.art_82, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.CeTo1989.art_159, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeTo1989.art_82, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.Cf1988.art_165, path := "p-8", idx := some 13 } },
   { src := { art := BrLaw.Acts.CeTo1989.art_83, path := "", idx := none }, dst := { art := BrLaw.Acts.CeTo1989.art_80, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeTo1989.art_84, path := "p-2/II", idx := some 3 }, dst := { art := BrLaw.Acts.Cf1988.art_169, path := "", idx := none } },

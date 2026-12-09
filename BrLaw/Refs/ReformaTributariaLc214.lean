@@ -620,23 +620,20 @@ def refs_3 : List Ref := [
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_345, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_369, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_347, path := "", idx := none }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_14, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_347, path := "p-2", idx := some 3 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_344, path := "p-unico/III", idx := some 3 } },
-  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_348, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.Cf1988.art_195, path := "I/b", idx := some 2 } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_348, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.Cf1988.art_239, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_348, path := "III", idx := some 4 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_343, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_348, path := "III", idx := some 4 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_346, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_348, path := "p-2", idx := some 9 }, dst := { art := BrLaw.Acts.Cf1988.art_195, path := "I/b", idx := some 2 } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_348, path := "p-2", idx := some 9 }, dst := { art := BrLaw.Acts.Cf1988.art_239, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_348, path := "p-3", idx := some 10 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_341_G, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_348, path := "p-4", idx := some 11 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_348, path := "p-3", idx := some 10 } },
-  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_349, path := "p-1/II", idx := some 8 }, dst := { art := BrLaw.Acts.Cf1988.art_150, path := "III/c", idx := some 5 } }
+  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_349, path := "p-1/II", idx := some 8 }, dst := { art := BrLaw.Acts.Cf1988.art_150, path := "III/c", idx := some 5 } },
+  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_349, path := "p-2/II", idx := some 11 }, dst := { art := BrLaw.Acts.Cf1988.art_150, path := "III/b", idx := some 4 } },
+  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_349, path := "p-13", idx := some 35 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_198, path := "", idx := none } }
 ]
 theorem refs_3_ok : refs_3.all Ref.ok = true := by decide
 
 def refs_4 : List Ref := [
-  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_349, path := "p-2/II", idx := some 11 }, dst := { art := BrLaw.Acts.Cf1988.art_150, path := "III/b", idx := some 4 } },
-  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_349, path := "p-13", idx := some 35 }, dst := { art := BrLaw.Acts.CodigoTributarioNacional.art_198, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_350, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_348, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_350, path := "I/a", idx := some 1 }, dst := { art := BrLaw.Acts.Cf1988.art_195, path := "I/b", idx := some 2 } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_350, path := "I/a", idx := some 1 }, dst := { art := BrLaw.Acts.Cf1988.art_239, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_350, path := "I/b", idx := some 2 }, dst := { art := BrLaw.Acts.Cf1988.art_153, path := "IV", idx := some 3 } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_350, path := "I/c", idx := some 3 }, dst := { art := BrLaw.Acts.Cf1988.art_153, path := "V", idx := some 4 } },
@@ -691,12 +688,9 @@ def refs_4 : List Ref := [
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_366, path := "", idx := none }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_369, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_367, path := "", idx := none }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_368, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_367, path := "", idx := none }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_369, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_367, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.Cf1988.art_153, path := "IV", idx := some 3 } },
-  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_367, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.Cf1988.art_195, path := "I/b", idx := some 2 } },
-  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_367, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.Cf1988.art_239, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_367, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_239, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_367, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.Cf1988.art_153, path := "V", idx := some 4 } },
-  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_367, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.Cf1988.art_195, path := "I/b", idx := some 2 } },
-  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_367, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.Cf1988.art_239, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_367, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_239, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_367, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.Cf1988.art_153, path := "V", idx := some 4 } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_367, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_350, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_368, path := "p-2", idx := some 4 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_349, path := "", idx := none } },
@@ -782,17 +776,17 @@ def refs_4 : List Ref := [
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_399, path := "", idx := none }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_389, path := "IV", idx := some 7 } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_400, path := "", idx := none }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_384, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_401, path := "", idx := none }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_384, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_404, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.Lrf.art_31, path := "p-1/II", idx := some 2 } }
-]
-theorem refs_4_ok : refs_4.all Ref.ok = true := by decide
-
-def refs_5 : List Ref := [
+  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_404, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.Lrf.art_31, path := "p-1/II", idx := some 2 } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_404, path := "p-unico", idx := some 0 }, dst := { art := BrLaw.Acts.Lrf.art_9, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_405, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_392, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_405, path := "p-2", idx := some 4 }, dst := { art := BrLaw.Acts.Cf1988.art_159_A, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_405, path := "p-2", idx := some 4 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_405, path := "p-3", idx := some 5 } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_406, path := "p-5", idx := some 19 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_380, path := "p-3", idx := some 6 } },
-  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_406, path := "p-5", idx := some 19 }, dst := { art := BrLaw.Acts.LeiKandir.art_20, path := "p-5/V", idx := some 11 } },
+  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_406, path := "p-5", idx := some 19 }, dst := { art := BrLaw.Acts.LeiKandir.art_20, path := "p-5/V", idx := some 11 } }
+]
+theorem refs_4_ok : refs_4.all Ref.ok = true := by decide
+
+def refs_5 : List Ref := [
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_407, path := "p-4", idx := some 7 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_406, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_407, path := "p-4/I/a", idx := some 9 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_406, path := "p-2/I", idx := some 6 } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_407, path := "p-4/II/a", idx := some 12 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_406, path := "p-4/I", idx := some 12 } },
@@ -936,17 +930,17 @@ def refs_5 : List Ref := [
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_472, path := "p-unico/II", idx := some 4 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_293, path := "p-4", idx := some 12 } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_472, path := "p-unico/II", idx := some 4 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_486, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_472, path := "p-unico/II", idx := some 4 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_487, path := "p-2", idx := some 5 } },
-  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_472, path := "p-unico/II", idx := some 4 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_294, path := "", idx := none } }
-]
-theorem refs_5_ok : refs_5.all Ref.ok = true := by decide
-
-def refs_6 : List Ref := [
+  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_472, path := "p-unico/II", idx := some 4 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_294, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_473, path := "p-1/I/b", idx := some 3 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_472, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_473, path := "p-1/II/b", idx := some 6 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_472, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_473, path := "p-1/III/b", idx := some 9 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_472, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_473, path := "p-1/IV/b", idx := some 12 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_472, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_473, path := "p-2", idx := some 13 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_473, path := "p-1", idx := some 0 } },
-  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_473, path := "p-4/I", idx := some 16 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_473, path := "p-1", idx := some 0 } },
+  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_473, path := "p-4/I", idx := some 16 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_473, path := "p-1", idx := some 0 } }
+]
+theorem refs_5_ok : refs_5.all Ref.ok = true := by decide
+
+def refs_6 : List Ref := [
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_473, path := "p-5", idx := some 19 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_473, path := "p-4", idx := some 15 } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_476, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_475, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_476, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_475, path := "", idx := none } },
@@ -979,6 +973,7 @@ def refs_6 : List Ref := [
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_484, path := "p-1/I", idx := some 5 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_483, path := "p-1/IV", idx := some 8 } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_484, path := "p-2", idx := some 7 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_483, path := "p-1/IV", idx := some 8 } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_484, path := "p-5/I", idx := some 11 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_484, path := "p-4", idx := some 9 } },
+  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_485, path := "", idx := none }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_1, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_485, path := "p-3", idx := some 4 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_257, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_485, path := "p-3", idx := some 4 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_259, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_485, path := "p-5", idx := some 6 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_258, path := "", idx := none } },
@@ -989,7 +984,6 @@ def refs_6 : List Ref := [
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_486, path := "p-13", idx := some 12 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_486, path := "p-1", idx := some 0 } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_487, path := "p-5", idx := some 8 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_260, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_487, path := "p-12", idx := some 15 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_487, path := "p-2", idx := some 5 } },
-  { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_488, path := "p-1/I", idx := some 1 }, dst := { art := BrLaw.Acts.Cf1988.art_155, path := "II", idx := some 1 } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_488, path := "p-1/I", idx := some 1 }, dst := { art := BrLaw.Acts.Cf1988.art_156, path := "III", idx := some 2 } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_488, path := "p-4", idx := some 11 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_257, path := "", idx := none } },
   { src := { art := BrLaw.Acts.ReformaTributariaLc214.art_488, path := "p-4", idx := some 11 }, dst := { art := BrLaw.Acts.ReformaTributariaLc214.art_259, path := "", idx := none } },

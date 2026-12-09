@@ -1,7 +1,6 @@
 import BrLaw.Kernel.Basic
 import BrLaw.Acts.Cf1988
 import BrLaw.Acts.Lei4320
-import BrLaw.Acts.Eca
 import BrLaw.Acts.LomPiTeresina
 
 set_option maxRecDepth 8192
@@ -117,7 +116,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LomPiTeresina.art_adct_colon_242, path := "p-unico/II", idx := some 2 }, dst := { art := BrLaw.Acts.LomPiTeresina.art_5, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomPiTeresina.art_adct_colon_242, path := "p-unico/II", idx := some 2 }, dst := { art := BrLaw.Acts.LomPiTeresina.art_6, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomPiTeresina.art_adct_colon_242, path := "p-unico/II", idx := some 2 }, dst := { art := BrLaw.Acts.LomPiTeresina.art_7, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.LomPiTeresina.art_adct_colon_242, path := "p-unico/II", idx := some 2 }, dst := { art := BrLaw.Acts.Eca.art_8, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LomPiTeresina.art_adct_colon_242, path := "p-unico/II", idx := some 2 }, dst := { art := BrLaw.Acts.LomPiTeresina.art_8, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomPiTeresina.art_adct_colon_242, path := "p-unico/II", idx := some 2 }, dst := { art := BrLaw.Acts.LomPiTeresina.art_9, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomPiTeresina.art_adct_colon_242, path := "p-unico/II", idx := some 2 }, dst := { art := BrLaw.Acts.LomPiTeresina.art_10, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomPiTeresina.art_adct_colon_11_hash_dup2, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_199, path := "", idx := none } },

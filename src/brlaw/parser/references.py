@@ -45,12 +45,12 @@ HISTORICAL_EXTERNAL_ACT_RE = re.compile(
 )
 ANAPHORIC_EXTERNAL_RE = re.compile(
     r"\bd[ao]\s+(?:referid[ao]|mesm[ao]|citad[ao]|mencionad[ao]|aludid[ao])\s+"
-    r"(?:Lei|Decreto-Lei|Decreto|C[óo]digo|Estatuto|Constitui[çc][ãa]o|Medida\s+Provis[óo]ria|Resolu[çc][ãa]o|"
+    r"(?:Lei|Decreto-Lei|Decreto|Regulamento|C[óo]digo|Estatuto|Constitui[çc][ãa]o|Medida\s+Provis[óo]ria|Resolu[çc][ãa]o|"
     r"diploma(?:\s+legal)?)\b",
     re.IGNORECASE,
 )
 SELF_ACT_SCOPE_RE = re.compile(
-    r"\bdest[ae]\s+(?:Lei(?:\s+Org[âa]nica|\s+Complementar)?|C[óo]digo|Constitui[çc][ãa]o|Decreto-Lei|Consolida[çc][ãa]o|Estatuto)\b",
+    r"\bdest[ae]\s+(?:Lei(?:\s+Org[âa]nica|\s+Complementar)?|C[óo]digo|Constitui[çc][ãa]o|Decreto(?:-Lei)?|Regulamento|Consolida[çc][ãa]o|Estatuto)\b",
     re.IGNORECASE,
 )
 STATE_CONST_SELF_RE = re.compile(
@@ -74,6 +74,44 @@ AMENDING_EXTERNAL_INTRO_RE = re.compile(
     r"revoga(?:m-se|-se)|altera(?:m-se|-se)\s+o)",
     re.IGNORECASE,
 )
+INTERVENING_CLAUSE_BREAK_RE = re.compile(
+    r"\b(?:de\s+acordo\s+com|nos\s+termos|na\s+forma|em\s+conformidade|de\s+que\s+trata|"
+    r"a\s+que\s+se\s+refere|previst[oa]s?\s+n[ao]|estabelecid[oa]s?\s+n[ao]|"
+    r"para\s+fins\s+d|se\s*,|quando\s+|caso\s+|entre\s+[oa]s?\s+\w+)\b",
+    re.IGNORECASE,
+)
+CITATION_BRIDGE_TOKENS = frozenset(
+    {
+        "art", "arts", "artigo", "artigos", "caput", "paragrafo", "paragrafos", "unico",
+        "inciso", "incisos", "alinea", "alineas", "item", "itens", "parte", "final",
+        "inicial", "todos", "todas", "ambos", "ambas", "tambem", "combinado", "combinados",
+        "seguintes", "seguinte", "anterior", "anteriores", "constante", "constantes",
+        "e", "ou", "a", "o", "os", "as", "de", "da", "do", "das", "dos", "no", "na", "nos", "nas",
+        "em", "com", "por", "pelo", "pela", "ao", "aos", "ate", "deste", "desta", "dessa", "desse",
+    }
+)
+MAX_INTERVENING_NON_CITATION_WORDS = 4
+
+
+def _is_attached_act_scope(intervening: str) -> bool:
+    """Return True only when an act name grammatically attaches to the reference rather than a later prose clause."""
+    if not intervening or not intervening.strip():
+        return True
+    if INTERVENING_CLAUSE_BREAK_RE.search(intervening):
+        return False
+    # Normalize Portuguese accents for lightweight bridge-token counting
+    low = (
+        intervening.lower()
+        .replace("á", "a").replace("à", "a").replace("â", "a").replace("ã", "a")
+        .replace("é", "e").replace("ê", "e").replace("í", "i")
+        .replace("ó", "o").replace("ô", "o").replace("õ", "o").replace("ú", "u").replace("ç", "c")
+    )
+    words = re.findall(r"[a-z]{2,}", low)
+    non_bridge = [
+        w for w in words
+        if w not in CITATION_BRIDGE_TOKENS and not is_valid_roman(w.upper())
+    ]
+    return len(non_bridge) <= MAX_INTERVENING_NON_CITATION_WORDS
 
 # Forward pattern: "art. 44, § 8º, inciso II, alínea a"
 FORWARD_ART_REF_RE = re.compile(
@@ -249,17 +287,19 @@ def resolve_target_act(
     if ext_match and explicit_adct_match and ext_match.start() <= explicit_adct_match.start() <= ext_match.end():
         ext_match = None
     candidates: list[tuple[int, str, str | None]] = []
-    if explicit_adct_match and (in_corpus_ids is None or "cf-1988" in in_corpus_ids):
+    if explicit_adct_match and _is_attached_act_scope(clause[: explicit_adct_match.start()]) and (
+        in_corpus_ids is None or "cf-1988" in in_corpus_ids
+    ):
         candidates.append((explicit_adct_match.start(), "adct", "cf-1988"))
-    if self_match:
+    if self_match and _is_attached_act_scope(clause[: self_match.start()]):
         candidates.append((self_match.start(), "self", current_act_id))
-    if hist_match:
+    if hist_match and _is_attached_act_scope(clause[: hist_match.start()]):
         candidates.append((hist_match.start(), "external", None))
-    if in_corpus_match:
+    if in_corpus_match and _is_attached_act_scope(clause[: in_corpus_match[0]]):
         candidates.append((in_corpus_match[0], "in_corpus", in_corpus_match[1]))
-    if ext_match:
+    if ext_match and _is_attached_act_scope(clause[: ext_match.start()]):
         candidates.append((ext_match.start(), "external", None))
-    if anaphoric_match:
+    if anaphoric_match and _is_attached_act_scope(clause[: anaphoric_match.start()]):
         candidates.append((anaphoric_match.start(), "anaphoric", None))
 
     # Inside a State Constitution, "Constituição Estadual" / "Constituição do Estado" refers to self,
@@ -302,10 +342,15 @@ def resolve_target_act(
     # Coordinate lists ending with a statute name ("nos arts. 240, 241 e 241-A da Lei nº 8.069/1990")
     tail_window = full_sentence_tail[:COORDINATE_TAIL_MAX_CHARS]
     if not SELF_ACT_SCOPE_RE.search(tail_window):
-        if HISTORICAL_EXTERNAL_ACT_RE.search(tail_window):
+        hist_tail = HISTORICAL_EXTERNAL_ACT_RE.search(tail_window)
+        if hist_tail and _is_attached_act_scope(tail_window[: hist_tail.start()]):
             return (None, False)
         tail_in = _nearest_in_corpus_match(tail_window, patterns_to_use, in_corpus_ids)
+        if tail_in is not None and not _is_attached_act_scope(tail_window[: tail_in[0]]):
+            tail_in = None
         tail_ext = EXTERNAL_UNRESOLVED_ACT_RE.search(tail_window)
+        if tail_ext is not None and not _is_attached_act_scope(tail_window[: tail_ext.start()]):
+            tail_ext = None
         if tail_ext and tail_in and tail_ext.start() <= tail_in[0] <= tail_ext.end():
             tail_ext = None
         if tail_in is not None and (tail_ext is None or tail_in[0] <= tail_ext.start()):

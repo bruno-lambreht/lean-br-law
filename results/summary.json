@@ -1,12 +1,12 @@
 {
   "corpus": {
-    "acts": 182,
-    "articles": 40455,
-    "articles_vigente": 38735,
-    "articles_revogado": 1431,
+    "acts": 208,
+    "articles": 45387,
+    "articles_vigente": 43488,
+    "articles_revogado": 1610,
     "articles_vetado": 289,
-    "subdivisions": 120363,
-    "provisions_total": 160818
+    "subdivisions": 138237,
+    "provisions_total": 183624
   },
   "federative": {
     "by_level": {
@@ -14,15 +14,22 @@
         "acts": 105,
         "articles": 16496,
         "provisions": 60470,
-        "faults": 396,
-        "proved_faults": 176
+        "faults": 421,
+        "proved_faults": 182
+      },
+      "regulamento": {
+        "acts": 26,
+        "articles": 4932,
+        "provisions": 22806,
+        "faults": 256,
+        "proved_faults": 108
       },
       "estadual": {
         "acts": 40,
         "articles": 11465,
         "provisions": 51065,
-        "faults": 1832,
-        "proved_faults": 1511
+        "faults": 1845,
+        "proved_faults": 1524
       },
       "municipal": {
         "acts": 37,
@@ -51,8 +58,8 @@
         "acts": 2,
         "articles": 917,
         "provisions": 4253,
-        "faults": 68,
-        "proved_faults": 27
+        "faults": 67,
+        "proved_faults": 26
       },
       "AP": {
         "acts": 2,
@@ -69,18 +76,18 @@
         "proved_faults": 239
       },
       "BR": {
-        "acts": 105,
-        "articles": 16496,
-        "provisions": 60470,
-        "faults": 396,
-        "proved_faults": 176
+        "acts": 131,
+        "articles": 21428,
+        "provisions": 83276,
+        "faults": 677,
+        "proved_faults": 290
       },
       "CE": {
         "acts": 3,
         "articles": 1117,
         "provisions": 4419,
-        "faults": 333,
-        "proved_faults": 326
+        "faults": 334,
+        "proved_faults": 327
       },
       "DF": {
         "acts": 4,
@@ -121,22 +128,22 @@
         "acts": 3,
         "articles": 812,
         "provisions": 2924,
-        "faults": 36,
-        "proved_faults": 25
+        "faults": 35,
+        "proved_faults": 24
       },
       "MT": {
         "acts": 3,
         "articles": 1150,
         "provisions": 4349,
-        "faults": 135,
-        "proved_faults": 95
+        "faults": 136,
+        "proved_faults": 96
       },
       "PA": {
         "acts": 2,
         "articles": 588,
         "provisions": 2867,
-        "faults": 339,
-        "proved_faults": 323
+        "faults": 340,
+        "proved_faults": 324
       },
       "PB": {
         "acts": 2,
@@ -149,8 +156,8 @@
         "acts": 2,
         "articles": 548,
         "provisions": 2563,
-        "faults": 24,
-        "proved_faults": 7
+        "faults": 25,
+        "proved_faults": 8
       },
       "PI": {
         "acts": 2,
@@ -177,8 +184,8 @@
         "acts": 2,
         "articles": 400,
         "provisions": 2051,
-        "faults": 76,
-        "proved_faults": 73
+        "faults": 77,
+        "proved_faults": 74
       },
       "RO": {
         "acts": 3,
@@ -191,8 +198,8 @@
         "acts": 2,
         "articles": 413,
         "provisions": 1624,
-        "faults": 151,
-        "proved_faults": 132
+        "faults": 153,
+        "proved_faults": 134
       },
       "RS": {
         "acts": 3,
@@ -205,8 +212,8 @@
         "acts": 2,
         "articles": 386,
         "provisions": 3045,
-        "faults": 120,
-        "proved_faults": 113
+        "faults": 123,
+        "proved_faults": 116
       },
       "SE": {
         "acts": 3,
@@ -219,83 +226,83 @@
         "acts": 7,
         "articles": 1476,
         "provisions": 5893,
-        "faults": 173,
-        "proved_faults": 109
+        "faults": 174,
+        "proved_faults": 110
       },
       "TO": {
         "acts": 3,
         "articles": 519,
         "provisions": 2596,
-        "faults": 104,
-        "proved_faults": 84
+        "faults": 108,
+        "proved_faults": 88
       }
     },
-    "cross_federative_refs": 2051
+    "cross_federative_refs": 2569
   },
   "references": {
-    "valid_live_proved": 14743,
-    "cross_federative_proved": 2051,
-    "external_out_of_mvp_skipped": 1828
+    "valid_live_proved": 18700,
+    "cross_federative_proved": 2569,
+    "external_out_of_mvp_skipped": 2153
   },
   "faults": {
-    "total": 4168,
-    "proved_in_lean": 3267,
-    "mechanical_or_recorded": 901,
+    "total": 4462,
+    "proved_in_lean": 3394,
+    "mechanical_or_recorded": 1068,
     "by_kind": {
-      "designacaoDuplicada": 1783,
-      "remissaoInexistente": 898,
-      "moedaExtinta": 346,
-      "saltoNumeracao": 254,
-      "inconstitucionalSTFNoTexto": 215,
-      "remissaoInativa": 157,
-      "prazoVencido": 122,
-      "pontuacao": 119,
+      "designacaoDuplicada": 1829,
+      "remissaoInexistente": 935,
+      "moedaExtinta": 355,
+      "saltoNumeracao": 258,
+      "prazoVencido": 251,
+      "inconstitucionalSTFNoTexto": 232,
+      "remissaoInativa": 186,
+      "pontuacao": 125,
       "valorDivergente": 67,
-      "remissaoErrada": 59,
-      "palavraRepetida": 52,
+      "remissaoErrada": 64,
+      "palavraRepetida": 59,
       "autorreferencia": 37,
       "contradicao": 17,
       "palavraFaltante": 13,
       "orgaoExtinto": 12,
-      "definicaoConflitante": 7,
-      "definicaoCircular": 7,
-      "condicaoImpossivel": 3
+      "definicaoConflitante": 10,
+      "definicaoCircular": 8,
+      "condicaoImpossivel": 4
     },
     "by_family": {
-      "numeracao": 2037,
-      "referencia": 1151,
-      "obsolescencia": 695,
-      "redacao": 251,
-      "logica": 34
+      "numeracao": 2087,
+      "referencia": 1222,
+      "obsolescencia": 850,
+      "redacao": 264,
+      "logica": 39
     },
     "by_basis": {
-      "proved_in_lean": 3267,
-      "mechanical": 653,
-      "stf_note": 215,
+      "proved_in_lean": 3394,
+      "mechanical": 799,
+      "stf_note": 232,
       "second_read": 19,
-      "definition_check": 14
+      "definition_check": 18
     },
     "by_evidence": {
-      "duplicado": 1783,
-      "mecanico": 660,
-      "foraDoIndice": 470,
-      "ausente": 428,
-      "salto": 254,
-      "inconstitucionalSTF": 215,
-      "inativo": 157,
-      "parenteses": 119,
-      "nivelErrado": 56,
+      "duplicado": 1829,
+      "mecanico": 807,
+      "foraDoIndice": 479,
+      "ausente": 456,
+      "salto": 258,
+      "inconstitucionalSTF": 232,
+      "inativo": 186,
+      "parenteses": 125,
+      "nivelErrado": 61,
       "leituraDupla": 19,
-      "sobreposicao": 7
+      "sobreposicao": 10
     }
   },
   "semantic": {
-    "total": 101,
+    "total": 106,
     "conflicting_figures": 67,
     "conflicting_rules": 17,
-    "conflicting_definitions": 7,
-    "circular_definition": 7,
-    "vacuous_condition": 3
+    "conflicting_definitions": 10,
+    "circular_definition": 8,
+    "vacuous_condition": 4
   },
   "per_act": [
     {
@@ -321,7 +328,7 @@
       "subdivisions": 1774,
       "revoked_articles": 65,
       "vetoed_articles": 1,
-      "faults": 5,
+      "faults": 8,
       "proved_faults": 2
     },
     {
@@ -360,7 +367,7 @@
       "subdivisions": 1288,
       "revoked_articles": 35,
       "vetoed_articles": 0,
-      "faults": 25,
+      "faults": 26,
       "proved_faults": 16
     },
     {
@@ -373,7 +380,7 @@
       "subdivisions": 573,
       "revoked_articles": 22,
       "vetoed_articles": 1,
-      "faults": 12,
+      "faults": 13,
       "proved_faults": 12
     },
     {
@@ -386,7 +393,7 @@
       "subdivisions": 1918,
       "revoked_articles": 182,
       "vetoed_articles": 4,
-      "faults": 40,
+      "faults": 46,
       "proved_faults": 10
     },
     {
@@ -451,7 +458,7 @@
       "subdivisions": 921,
       "revoked_articles": 2,
       "vetoed_articles": 0,
-      "faults": 15,
+      "faults": 16,
       "proved_faults": 2
     },
     {
@@ -581,7 +588,7 @@
       "subdivisions": 296,
       "revoked_articles": 0,
       "vetoed_articles": 16,
-      "faults": 0,
+      "faults": 1,
       "proved_faults": 0
     },
     {
@@ -620,7 +627,7 @@
       "subdivisions": 1240,
       "revoked_articles": 0,
       "vetoed_articles": 2,
-      "faults": 5,
+      "faults": 6,
       "proved_faults": 1
     },
     {
@@ -672,7 +679,7 @@
       "subdivisions": 39,
       "revoked_articles": 0,
       "vetoed_articles": 2,
-      "faults": 3,
+      "faults": 4,
       "proved_faults": 2
     },
     {
@@ -776,8 +783,8 @@
       "subdivisions": 518,
       "revoked_articles": 0,
       "vetoed_articles": 1,
-      "faults": 1,
-      "proved_faults": 1
+      "faults": 0,
+      "proved_faults": 0
     },
     {
       "act_id": "lei-2019-13874",
@@ -997,7 +1004,7 @@
       "subdivisions": 124,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 2,
+      "faults": 5,
       "proved_faults": 0
     },
     {
@@ -1127,8 +1134,8 @@
       "subdivisions": 3708,
       "revoked_articles": 1,
       "vetoed_articles": 4,
-      "faults": 8,
-      "proved_faults": 4
+      "faults": 15,
+      "proved_faults": 11
     },
     {
       "act_id": "lei-1964-4591",
@@ -1205,7 +1212,7 @@
       "subdivisions": 397,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 0,
+      "faults": 1,
       "proved_faults": 0
     },
     {
@@ -1664,6 +1671,344 @@
       "proved_faults": 6
     },
     {
+      "act_id": "dec-2018-9580",
+      "short_name": "RIR/2018 (Dec. 9.580)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 1049,
+      "subdivisions": 3886,
+      "revoked_articles": 0,
+      "vetoed_articles": 0,
+      "faults": 51,
+      "proved_faults": 10
+    },
+    {
+      "act_id": "dec-1999-3048",
+      "short_name": "RPS (Dec. 3.048/1999)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 470,
+      "subdivisions": 2651,
+      "revoked_articles": 53,
+      "vetoed_articles": 0,
+      "faults": 108,
+      "proved_faults": 61
+    },
+    {
+      "act_id": "dec-2010-7212",
+      "short_name": "RIPI/2010 (Dec. 7.212)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 657,
+      "subdivisions": 2205,
+      "revoked_articles": 51,
+      "vetoed_articles": 0,
+      "faults": 29,
+      "proved_faults": 16
+    },
+    {
+      "act_id": "dec-2009-6759",
+      "short_name": "Reg. Aduaneiro (Dec. 6.759)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 861,
+      "subdivisions": 2276,
+      "revoked_articles": 27,
+      "vetoed_articles": 0,
+      "faults": 29,
+      "proved_faults": 7
+    },
+    {
+      "act_id": "dec-2008-6514",
+      "short_name": "Dec. Ambiental (6.514/2008)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 183,
+      "subdivisions": 469,
+      "revoked_articles": 10,
+      "vetoed_articles": 0,
+      "faults": 3,
+      "proved_faults": 1
+    },
+    {
+      "act_id": "dec-2007-6306",
+      "short_name": "RIOF (Dec. 6.306/2007)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 75,
+      "subdivisions": 522,
+      "revoked_articles": 3,
+      "vetoed_articles": 0,
+      "faults": 1,
+      "proved_faults": 1
+    },
+    {
+      "act_id": "dec-2017-9199",
+      "short_name": "Reg. Migração (Dec. 9.199)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 318,
+      "subdivisions": 992,
+      "revoked_articles": 1,
+      "vetoed_articles": 0,
+      "faults": 5,
+      "proved_faults": 0
+    },
+    {
+      "act_id": "dec-2016-8726",
+      "short_name": "Reg. MROSC (Dec. 8.726)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 102,
+      "subdivisions": 523,
+      "revoked_articles": 5,
+      "vetoed_articles": 0,
+      "faults": 3,
+      "proved_faults": 2
+    },
+    {
+      "act_id": "dec-2023-11615",
+      "short_name": "Reg. Armas (Dec. 11.615)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 94,
+      "subdivisions": 522,
+      "revoked_articles": 0,
+      "vetoed_articles": 0,
+      "faults": 3,
+      "proved_faults": 3
+    },
+    {
+      "act_id": "dec-2021-10854",
+      "short_name": "Marco Trabalhista (Dec. 10.854)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 197,
+      "subdivisions": 504,
+      "revoked_articles": 2,
+      "vetoed_articles": 0,
+      "faults": 1,
+      "proved_faults": 0
+    },
+    {
+      "act_id": "dec-2018-9406",
+      "short_name": "Reg. Mineração (Dec. 9.406)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 88,
+      "subdivisions": 296,
+      "revoked_articles": 17,
+      "vetoed_articles": 0,
+      "faults": 2,
+      "proved_faults": 2
+    },
+    {
+      "act_id": "dec-2007-6214",
+      "short_name": "Reg. BPC (Dec. 6.214)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 60,
+      "subdivisions": 245,
+      "revoked_articles": 2,
+      "vetoed_articles": 0,
+      "faults": 4,
+      "proved_faults": 3
+    },
+    {
+      "act_id": "dec-2012-7724",
+      "short_name": "Reg. LAI (Dec. 7.724)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 80,
+      "subdivisions": 286,
+      "revoked_articles": 2,
+      "vetoed_articles": 0,
+      "faults": 1,
+      "proved_faults": 1
+    },
+    {
+      "act_id": "dec-2024-12002",
+      "short_name": "Técnica Leg. (Dec. 12.002/2024)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 78,
+      "subdivisions": 465,
+      "revoked_articles": 0,
+      "vetoed_articles": 0,
+      "faults": 0,
+      "proved_faults": 0
+    },
+    {
+      "act_id": "dec-1972-70235",
+      "short_name": "PAF (Dec. 70.235/1972)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 75,
+      "subdivisions": 219,
+      "revoked_articles": 2,
+      "vetoed_articles": 0,
+      "faults": 0,
+      "proved_faults": 0
+    },
+    {
+      "act_id": "dec-2016-8945",
+      "short_name": "Reg. Estatais (Dec. 8.945)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 79,
+      "subdivisions": 349,
+      "revoked_articles": 1,
+      "vetoed_articles": 0,
+      "faults": 6,
+      "proved_faults": 0
+    },
+    {
+      "act_id": "dec-2022-11129",
+      "short_name": "Reg. Anticorrupção (Dec. 11.129)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 71,
+      "subdivisions": 266,
+      "revoked_articles": 0,
+      "vetoed_articles": 0,
+      "faults": 0,
+      "proved_faults": 0
+    },
+    {
+      "act_id": "dec-2022-10936",
+      "short_name": "Reg. Resíduos (Dec. 10.936)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 92,
+      "subdivisions": 302,
+      "revoked_articles": 0,
+      "vetoed_articles": 0,
+      "faults": 0,
+      "proved_faults": 0
+    },
+    {
+      "act_id": "dec-1990-99684",
+      "short_name": "Reg. FGTS (Dec. 99.684)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 79,
+      "subdivisions": 207,
+      "revoked_articles": 1,
+      "vetoed_articles": 0,
+      "faults": 7,
+      "proved_faults": 0
+    },
+    {
+      "act_id": "dec-2023-11462",
+      "short_name": "Reg. SRP (Dec. 11.462)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 41,
+      "subdivisions": 165,
+      "revoked_articles": 0,
+      "vetoed_articles": 0,
+      "faults": 1,
+      "proved_faults": 0
+    },
+    {
+      "act_id": "dec-2016-8771",
+      "short_name": "Reg. Marco Civil (Dec. 8.771)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 41,
+      "subdivisions": 112,
+      "revoked_articles": 0,
+      "vetoed_articles": 0,
+      "faults": 0,
+      "proved_faults": 0
+    },
+    {
+      "act_id": "dec-2022-11246",
+      "short_name": "Agentes Contr. (Dec. 11.246)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 32,
+      "subdivisions": 104,
+      "revoked_articles": 0,
+      "vetoed_articles": 0,
+      "faults": 0,
+      "proved_faults": 0
+    },
+    {
+      "act_id": "dec-2019-9830",
+      "short_name": "Reg. LINDB (Dec. 9.830)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 25,
+      "subdivisions": 81,
+      "revoked_articles": 1,
+      "vetoed_articles": 0,
+      "faults": 1,
+      "proved_faults": 1
+    },
+    {
+      "act_id": "dec-2011-7508",
+      "short_name": "Reg. SUS (Dec. 7.508)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 45,
+      "subdivisions": 82,
+      "revoked_articles": 0,
+      "vetoed_articles": 0,
+      "faults": 0,
+      "proved_faults": 0
+    },
+    {
+      "act_id": "dec-2026-13135",
+      "short_name": "Reg. SAC (Dec. 13.135/2026)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 25,
+      "subdivisions": 79,
+      "revoked_articles": 0,
+      "vetoed_articles": 0,
+      "faults": 0,
+      "proved_faults": 0
+    },
+    {
+      "act_id": "dec-2020-10543",
+      "short_name": "Assinaturas (Dec. 10.543)",
+      "federative_level": "regulamento",
+      "uf": "BR",
+      "municipality": "",
+      "articles": 15,
+      "subdivisions": 66,
+      "revoked_articles": 1,
+      "vetoed_articles": 0,
+      "faults": 1,
+      "proved_faults": 0
+    },
+    {
       "act_id": "ce-ac-1989",
       "short_name": "CE/AC",
       "federative_level": "estadual",
@@ -1738,8 +2083,8 @@
       "subdivisions": 1274,
       "revoked_articles": 17,
       "vetoed_articles": 0,
-      "faults": 176,
-      "proved_faults": 173
+      "faults": 177,
+      "proved_faults": 174
     },
     {
       "act_id": "ce-df-1993",
@@ -1803,8 +2148,8 @@
       "subdivisions": 1335,
       "revoked_articles": 1,
       "vetoed_articles": 0,
-      "faults": 79,
-      "proved_faults": 61
+      "faults": 80,
+      "proved_faults": 62
     },
     {
       "act_id": "ce-ms-1989",
@@ -1829,8 +2174,8 @@
       "subdivisions": 1547,
       "revoked_articles": 7,
       "vetoed_articles": 0,
-      "faults": 6,
-      "proved_faults": 4
+      "faults": 5,
+      "proved_faults": 3
     },
     {
       "act_id": "ce-pa-1989",
@@ -1881,8 +2226,8 @@
       "subdivisions": 1248,
       "revoked_articles": 69,
       "vetoed_articles": 0,
-      "faults": 18,
-      "proved_faults": 3
+      "faults": 19,
+      "proved_faults": 4
     },
     {
       "act_id": "ce-pi-1989",
@@ -1920,8 +2265,8 @@
       "subdivisions": 1062,
       "revoked_articles": 6,
       "vetoed_articles": 0,
-      "faults": 73,
-      "proved_faults": 70
+      "faults": 74,
+      "proved_faults": 71
     },
     {
       "act_id": "ce-rs-1989",
@@ -1959,8 +2304,8 @@
       "subdivisions": 874,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 136,
-      "proved_faults": 118
+      "faults": 138,
+      "proved_faults": 120
     },
     {
       "act_id": "ce-sc-1989",
@@ -1972,8 +2317,8 @@
       "subdivisions": 1359,
       "revoked_articles": 9,
       "vetoed_articles": 0,
-      "faults": 103,
-      "proved_faults": 97
+      "faults": 106,
+      "proved_faults": 100
     },
     {
       "act_id": "ce-sp-1989",
@@ -2011,8 +2356,8 @@
       "subdivisions": 845,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 68,
-      "proved_faults": 60
+      "faults": 72,
+      "proved_faults": 64
     },
     {
       "act_id": "sp-lei-1968-10261",
@@ -2076,8 +2421,8 @@
       "subdivisions": 444,
       "revoked_articles": 29,
       "vetoed_articles": 3,
-      "faults": 2,
-      "proved_faults": 0
+      "faults": 3,
+      "proved_faults": 1
     },
     {
       "act_id": "mg-lei-2002-14184",
@@ -2232,8 +2577,8 @@
       "subdivisions": 1547,
       "revoked_articles": 12,
       "vetoed_articles": 0,
-      "faults": 48,
-      "proved_faults": 19
+      "faults": 47,
+      "proved_faults": 18
     },
     {
       "act_id": "lom-ba-salvador",
@@ -2375,8 +2720,8 @@
       "subdivisions": 789,
       "revoked_articles": 5,
       "vetoed_articles": 0,
-      "faults": 3,
-      "proved_faults": 3
+      "faults": 2,
+      "proved_faults": 2
     },
     {
       "act_id": "ctm-ms-campogrande",
@@ -2414,8 +2759,8 @@
       "subdivisions": 757,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 149,
-      "proved_faults": 147
+      "faults": 150,
+      "proved_faults": 148
     },
     {
       "act_id": "lom-pb-joaopessoa",
@@ -2609,8 +2954,8 @@
       "subdivisions": 715,
       "revoked_articles": 107,
       "vetoed_articles": 0,
-      "faults": 88,
-      "proved_faults": 49
+      "faults": 89,
+      "proved_faults": 50
     },
     {
       "act_id": "lom-se-aracaju",
@@ -2667,13 +3012,13 @@
   ],
   "provenance": {
     "by_category": {
-      "original": 3358,
-      "reforma": 595,
-      "stf": 215
+      "original": 3626,
+      "reforma": 604,
+      "stf": 232
     },
     "proved_by_category": {
-      "original": 2769,
-      "reforma": 498,
+      "original": 2891,
+      "reforma": 503,
       "stf": 0
     },
     "top_origin_laws": [
@@ -2714,12 +3059,12 @@
         "faults": 11
       },
       {
-        "law": "Lei nº 9.384/1981",
+        "law": "Lei nº 10.423/1987",
         "faults": 10
       },
       {
-        "law": "Lei nº 10.423/1987",
-        "faults": 9
+        "law": "Lei nº 9.384/1981",
+        "faults": 10
       },
       {
         "law": "Lei nº 8.809/1978",
@@ -2761,7 +3106,7 @@
         "kind": "remissaoInativa",
         "origin_law": "Lei nº 10.423/1987",
         "origin_year": 1987,
-        "citing_faults": 9
+        "citing_faults": 10
       },
       {
         "target_id": "lom-ce-fortaleza:17",
@@ -2804,6 +3149,22 @@
         "citing_faults": 6
       },
       {
+        "target_id": "lc-2025-214:195/I/b",
+        "dst_short_name": "Reforma Tributária (LC 214/2025)",
+        "kind": "remissaoInexistente",
+        "origin_law": "Reforma Tributária (LC 214/2025)",
+        "origin_year": 2025,
+        "citing_faults": 5
+      },
+      {
+        "target_id": "lei-2011-12527:35",
+        "dst_short_name": "LAI (12.527/2011)",
+        "kind": "remissaoInativa",
+        "origin_law": "LAI (12.527/2011)",
+        "origin_year": 2011,
+        "citing_faults": 5
+      },
+      {
         "target_id": "cf-1988:155/I/b",
         "dst_short_name": "CF/88",
         "kind": "remissaoInexistente",
@@ -2842,22 +3203,6 @@
         "origin_law": "LRF (LC 101/2000)",
         "origin_year": 2000,
         "citing_faults": 4
-      },
-      {
-        "target_id": "lei-2011-12527:35",
-        "dst_short_name": "LAI (12.527/2011)",
-        "kind": "remissaoInativa",
-        "origin_law": "LAI (12.527/2011)",
-        "origin_year": 2011,
-        "citing_faults": 4
-      },
-      {
-        "target_id": "ce-ap-1991:42/XI",
-        "dst_short_name": "CE/AP",
-        "kind": "remissaoInexistente",
-        "origin_law": "Emenda Constitucional nº 14, de 20.12.1999",
-        "origin_year": 1999,
-        "citing_faults": 4
       }
     ],
     "by_decade": [
@@ -2867,11 +3212,11 @@
       },
       {
         "decade": "1950s",
-        "faults": 3
+        "faults": 4
       },
       {
         "decade": "1960s",
-        "faults": 83
+        "faults": 84
       },
       {
         "decade": "1970s",
@@ -2879,38 +3224,54 @@
       },
       {
         "decade": "1980s",
-        "faults": 1391
+        "faults": 1403
       },
       {
         "decade": "1990s",
-        "faults": 1243
+        "faults": 1359
       },
       {
         "decade": "2000s",
-        "faults": 536
+        "faults": 572
       },
       {
         "decade": "2010s",
-        "faults": 337
+        "faults": 434
       },
       {
         "decade": "2020s",
-        "faults": 180
-      },
-      {
-        "decade": "2200s",
-        "faults": 3
+        "faults": 194
       }
     ]
   },
   "definitions": {
-    "total_definitions_extracted": 423,
-    "unique_terms": 398,
-    "multi_defined_terms_count": 20,
-    "conflicting_definitions_flagged": 7,
-    "circular_definitions_flagged": 7,
-    "multihop_circular_cycles": 4,
+    "total_definitions_extracted": 494,
+    "unique_terms": 455,
+    "multi_defined_terms_count": 31,
+    "conflicting_definitions_flagged": 10,
+    "circular_definitions_flagged": 8,
+    "multihop_circular_cycles": 5,
     "top_multi_defined_terms": [
+      {
+        "term": "pessoa com deficiência",
+        "term_norm": "pessoa com deficiencia",
+        "count": 4,
+        "acts": [
+          "LBI / PcD (13.146/2015)",
+          "RPS (Dec. 3.048/1999)",
+          "Reforma Tributária (LC 214/2025)"
+        ]
+      },
+      {
+        "term": "companheira ou companheiro",
+        "term_norm": "companheira ou companheiro",
+        "count": 3,
+        "acts": [
+          "Benefícios Prev. (8.213/1991)",
+          "LOM Teresina",
+          "RPS (Dec. 3.048/1999)"
+        ]
+      },
       {
         "term": "estabelecimento",
         "term_norm": "estabelecimento",
@@ -2922,21 +3283,22 @@
         ]
       },
       {
+        "term": "exercício do direito de anular",
+        "term_norm": "exercicio do direito de anular",
+        "count": 3,
+        "acts": [
+          "Benefícios Prev. (8.213/1991)",
+          "Lei 9.784/1999",
+          "RPS (Dec. 3.048/1999)"
+        ]
+      },
+      {
         "term": "ocupação do solo",
         "term_norm": "ocupacao do solo",
         "count": 3,
         "acts": [
           "CTM Campo Grande",
           "CTM Cuiabá"
-        ]
-      },
-      {
-        "term": "pessoa com deficiência",
-        "term_norm": "pessoa com deficiencia",
-        "count": 3,
-        "acts": [
-          "LBI / PcD (13.146/2015)",
-          "Reforma Tributária (LC 214/2025)"
         ]
       },
       {
@@ -2978,21 +3340,21 @@
         ]
       },
       {
-        "term": "companheira ou companheiro",
-        "term_norm": "companheira ou companheiro",
-        "count": 2,
-        "acts": [
-          "Benefícios Prev. (8.213/1991)",
-          "LOM Teresina"
-        ]
-      },
-      {
         "term": "comércio ambulante",
         "term_norm": "comercio ambulante",
         "count": 2,
         "acts": [
           "CTM São Luís",
           "LOM Manaus"
+        ]
+      },
+      {
+        "term": "contribuinte autônomo",
+        "term_norm": "contribuinte autonomo",
+        "count": 2,
+        "acts": [
+          "CTN",
+          "RIPI/2010 (Dec. 7.212)"
         ]
       },
       {
@@ -3005,12 +3367,30 @@
         ]
       },
       {
+        "term": "dia útil",
+        "term_norm": "dia util",
+        "count": 2,
+        "acts": [
+          "Benefícios Prev. (8.213/1991)",
+          "RPS (Dec. 3.048/1999)"
+        ]
+      },
+      {
         "term": "distribuição",
         "term_norm": "distribuicao",
         "count": 2,
         "acts": [
           "LDA (9.610/1998)",
           "Lei do Petróleo (9.478/1997)"
+        ]
+      },
+      {
+        "term": "editor",
+        "term_norm": "editor",
+        "count": 2,
+        "acts": [
+          "LDA (9.610/1998)",
+          "RIR/2018 (Dec. 9.580)"
         ]
       },
       {
@@ -3023,21 +3403,20 @@
         ]
       },
       {
-        "term": "exercício do direito de anular",
-        "term_norm": "exercicio do direito de anular",
-        "count": 2,
-        "acts": [
-          "Benefícios Prev. (8.213/1991)",
-          "Lei 9.784/1999"
-        ]
-      },
-      {
         "term": "idoso",
         "term_norm": "idoso",
         "count": 2,
         "acts": [
           "LODF",
           "LOM Teresina"
+        ]
+      },
+      {
+        "term": "impedimento",
+        "term_norm": "impedimento",
+        "count": 2,
+        "acts": [
+          "RIPI/2010 (Dec. 7.212)"
         ]
       },
       {
@@ -3057,53 +3436,34 @@
           "CTM São Luís",
           "Incorporações (4.591/1964)"
         ]
-      },
-      {
-        "term": "lixo",
-        "term_norm": "lixo",
-        "count": 2,
-        "acts": [
-          "CTM Cuiabá",
-          "LOM Teresina"
-        ]
-      },
-      {
-        "term": "operação urbana consorciada",
-        "term_norm": "operacao urbana consorciada",
-        "count": 2,
-        "acts": [
-          "Estatuto da Cidade (10.257/2001)",
-          "PD Rio (LC 111)"
-        ]
-      },
-      {
-        "term": "processo administrativo fisc al",
-        "term_norm": "processo administrativo fisc al",
-        "count": 2,
-        "acts": [
-          "CTM Aracaju"
-        ]
-      },
-      {
-        "term": "violência contra",
-        "term_norm": "violencia contra",
-        "count": 2,
-        "acts": [
-          "Estatuto do Idoso",
-          "LBI / PcD (13.146/2015)"
-        ]
       }
     ]
   },
   "graph_metrics": {
     "graph": {
-      "total_valid_refs": 14743,
-      "cross_act_valid_refs": 2899,
-      "intra_act_valid_refs": 11844,
-      "scc_cycles_count": 107,
+      "total_valid_refs": 18700,
+      "cross_act_valid_refs": 3411,
+      "intra_act_valid_refs": 15289,
+      "scc_cycles_count": 182,
       "cross_act_cycles_count": 1,
-      "largest_cycle_size": 32,
+      "largest_cycle_size": 52,
       "sample_cycles": [
+        {
+          "size": 52,
+          "cross_act": false,
+          "nodes": [
+            "dec-1999-3048:101",
+            "dec-1999-3048:11",
+            "dec-1999-3048:114",
+            "dec-1999-3048:116",
+            "dec-1999-3048:117",
+            "dec-1999-3048:122",
+            "dec-1999-3048:123",
+            "dec-1999-3048:124",
+            "dec-1999-3048:125",
+            "dec-1999-3048:127"
+          ]
+        },
         {
           "size": 32,
           "cross_act": false,
@@ -3153,6 +3513,22 @@
           ]
         },
         {
+          "size": 24,
+          "cross_act": false,
+          "nodes": [
+            "dec-2018-9580:238",
+            "dec-2018-9580:239",
+            "dec-2018-9580:242",
+            "dec-2018-9580:248",
+            "dec-2018-9580:249",
+            "dec-2018-9580:250",
+            "dec-2018-9580:253",
+            "dec-2018-9580:254",
+            "dec-2018-9580:255",
+            "dec-2018-9580:260"
+          ]
+        },
+        {
           "size": 10,
           "cross_act": false,
           "nodes": [
@@ -3185,6 +3561,56 @@
           ]
         },
         {
+          "size": 8,
+          "cross_act": false,
+          "nodes": [
+            "dec-2018-9580:102",
+            "dec-2018-9580:104",
+            "dec-2018-9580:111",
+            "dec-2018-9580:80",
+            "dec-2018-9580:84",
+            "dec-2018-9580:93",
+            "dec-2018-9580:98",
+            "dec-2018-9580:99"
+          ]
+        },
+        {
+          "size": 6,
+          "cross_act": false,
+          "nodes": [
+            "dec-2016-8771:16-B",
+            "dec-2016-8771:16-C",
+            "dec-2016-8771:16-D",
+            "dec-2016-8771:16-G",
+            "dec-2016-8771:16-J",
+            "dec-2016-8771:16-O"
+          ]
+        },
+        {
+          "size": 6,
+          "cross_act": false,
+          "nodes": [
+            "dec-2018-9580:1002",
+            "dec-2018-9580:1003",
+            "dec-2018-9580:21",
+            "dec-2018-9580:9",
+            "dec-2018-9580:994",
+            "dec-2018-9580:997"
+          ]
+        },
+        {
+          "size": 6,
+          "cross_act": false,
+          "nodes": [
+            "dec-2023-11462:15",
+            "dec-2023-11462:18",
+            "dec-2023-11462:26",
+            "dec-2023-11462:27",
+            "dec-2023-11462:28",
+            "dec-2023-11462:29"
+          ]
+        },
+        {
           "size": 6,
           "cross_act": false,
           "nodes": [
@@ -3194,6 +3620,17 @@
             "lc-2025-214:370",
             "lc-2025-214:472",
             "lc-2025-214:473"
+          ]
+        },
+        {
+          "size": 5,
+          "cross_act": false,
+          "nodes": [
+            "dec-2007-6306:3",
+            "dec-2007-6306:45",
+            "dec-2007-6306:54",
+            "dec-2007-6306:7",
+            "dec-2007-6306:8"
           ]
         },
         {
@@ -3231,6 +3668,36 @@
           "size": 4,
           "cross_act": false,
           "nodes": [
+            "dec-1999-3048:205",
+            "dec-1999-3048:226",
+            "dec-1999-3048:228",
+            "dec-1999-3048:283"
+          ]
+        },
+        {
+          "size": 4,
+          "cross_act": false,
+          "nodes": [
+            "dec-2018-9580:217",
+            "dec-2018-9580:232",
+            "dec-2018-9580:919",
+            "dec-2018-9580:924"
+          ]
+        },
+        {
+          "size": 4,
+          "cross_act": false,
+          "nodes": [
+            "dec-2018-9580:431",
+            "dec-2018-9580:433",
+            "dec-2018-9580:436",
+            "dec-2018-9580:437"
+          ]
+        },
+        {
+          "size": 4,
+          "cross_act": false,
+          "nodes": [
             "lei-1998-9610:68",
             "lei-1998-9610:98",
             "lei-1998-9610:98-A",
@@ -3251,6 +3718,15 @@
           "size": 3,
           "cross_act": false,
           "nodes": [
+            "ce-sc-1989:123",
+            "ce-sc-1989:124",
+            "ce-sc-1989:125"
+          ]
+        },
+        {
+          "size": 3,
+          "cross_act": false,
+          "nodes": [
             "ce-sp-1989:115",
             "ce-sp-1989:126",
             "ce-sp-1989:129"
@@ -3260,117 +3736,18 @@
           "size": 3,
           "cross_act": false,
           "nodes": [
-            "dl-1941-3689:698",
-            "dl-1941-3689:718",
-            "dl-1941-3689:724"
+            "dec-2009-6759:376",
+            "dec-2009-6759:458",
+            "dec-2009-6759:461-A"
           ]
         },
         {
           "size": 3,
           "cross_act": false,
           "nodes": [
-            "dl-1969-1001:112",
-            "dl-1969-1001:113",
-            "dl-1969-1001:48"
-          ]
-        },
-        {
-          "size": 3,
-          "cross_act": false,
-          "nodes": [
-            "dl-1969-1002:10",
-            "dl-1969-1002:12",
-            "dl-1969-1002:25"
-          ]
-        },
-        {
-          "size": 3,
-          "cross_act": false,
-          "nodes": [
-            "lc-2025-214:138",
-            "lc-2025-214:168",
-            "lc-2025-214:271"
-          ]
-        },
-        {
-          "size": 3,
-          "cross_act": false,
-          "nodes": [
-            "lc-2025-214:39",
-            "lc-2025-214:40",
-            "lc-2025-214:41"
-          ]
-        },
-        {
-          "size": 3,
-          "cross_act": false,
-          "nodes": [
-            "lc-2025-214:393",
-            "lc-2025-214:394",
-            "lc-2025-214:395"
-          ]
-        },
-        {
-          "size": 3,
-          "cross_act": false,
-          "nodes": [
-            "lei-1991-8213:101",
-            "lei-1991-8213:43",
-            "lei-1991-8213:60"
-          ]
-        },
-        {
-          "size": 3,
-          "cross_act": false,
-          "nodes": [
-            "lei-1992-8429:1",
-            "lei-1992-8429:10",
-            "lei-1992-8429:9"
-          ]
-        },
-        {
-          "size": 3,
-          "cross_act": false,
-          "nodes": [
-            "lei-1997-9503:148-A",
-            "lei-1997-9503:165-B",
-            "lei-1997-9503:165-D"
-          ]
-        },
-        {
-          "size": 3,
-          "cross_act": false,
-          "nodes": [
-            "lei-1998-9613:10",
-            "lei-1998-9613:11",
-            "lei-1998-9613:9"
-          ]
-        },
-        {
-          "size": 3,
-          "cross_act": false,
-          "nodes": [
-            "lei-1998-9656:10",
-            "lei-1998-9656:10-D",
-            "lei-1998-9656:12"
-          ]
-        },
-        {
-          "size": 3,
-          "cross_act": false,
-          "nodes": [
-            "lei-2018-13709:18",
-            "lei-2018-13709:8",
-            "lei-2018-13709:9"
-          ]
-        },
-        {
-          "size": 3,
-          "cross_act": false,
-          "nodes": [
-            "mg-lei-1975-6763:53",
-            "mg-lei-1975-6763:54",
-            "mg-lei-1975-6763:55"
+            "dec-2009-6759:574",
+            "dec-2009-6759:728",
+            "dec-2009-6759:735"
           ]
         }
       ],
@@ -3386,7 +3763,7 @@
           "full_id": "cf-1988:37",
           "short_name": "CF/88",
           "art_num": "37",
-          "in_degree": 163,
+          "in_degree": 169,
           "out_degree": 6
         },
         {
@@ -3400,15 +3777,15 @@
           "full_id": "cf-1988:40",
           "short_name": "CF/88",
           "art_num": "40",
-          "in_degree": 120,
+          "in_degree": 125,
           "out_degree": 10
         },
         {
           "full_id": "cf-1988:159",
           "short_name": "CF/88",
           "art_num": "159",
-          "in_degree": 116,
-          "out_degree": 5
+          "in_degree": 113,
+          "out_degree": 6
         },
         {
           "full_id": "ce-pi-1989:2",
@@ -3421,8 +3798,15 @@
           "full_id": "cf-1988:155",
           "short_name": "CF/88",
           "art_num": "155",
-          "in_degree": 91,
+          "in_degree": 92,
           "out_degree": 3
+        },
+        {
+          "full_id": "cf-1988:201",
+          "short_name": "CF/88",
+          "art_num": "201",
+          "in_degree": 89,
+          "out_degree": 4
         },
         {
           "full_id": "cf-1988:153",
@@ -3432,25 +3816,11 @@
           "out_degree": 0
         },
         {
-          "full_id": "cf-1988:201",
-          "short_name": "CF/88",
-          "art_num": "201",
-          "in_degree": 88,
-          "out_degree": 4
-        },
-        {
           "full_id": "cf-1988:5",
           "short_name": "CF/88",
           "art_num": "5",
-          "in_degree": 78,
+          "in_degree": 81,
           "out_degree": 1
-        },
-        {
-          "full_id": "cf-1988:195",
-          "short_name": "CF/88",
-          "art_num": "195",
-          "in_degree": 73,
-          "out_degree": 4
         },
         {
           "full_id": "cf-1988:165",
@@ -3460,17 +3830,24 @@
           "out_degree": 5
         },
         {
+          "full_id": "cf-1988:195",
+          "short_name": "CF/88",
+          "art_num": "195",
+          "in_degree": 71,
+          "out_degree": 4
+        },
+        {
           "full_id": "cf-1988:150",
           "short_name": "CF/88",
           "art_num": "150",
-          "in_degree": 64,
+          "in_degree": 67,
           "out_degree": 1
         },
         {
           "full_id": "cf-1988:169",
           "short_name": "CF/88",
           "art_num": "169",
-          "in_degree": 63,
+          "in_degree": 64,
           "out_degree": 0
         },
         {
@@ -3481,18 +3858,18 @@
           "out_degree": 3
         },
         {
-          "full_id": "cf-1988:158",
-          "short_name": "CF/88",
-          "art_num": "158",
-          "in_degree": 57,
-          "out_degree": 2
-        },
-        {
           "full_id": "cf-1988:7",
           "short_name": "CF/88",
           "art_num": "7",
-          "in_degree": 52,
+          "in_degree": 55,
           "out_degree": 0
+        },
+        {
+          "full_id": "cf-1988:158",
+          "short_name": "CF/88",
+          "art_num": "158",
+          "in_degree": 54,
+          "out_degree": 2
         },
         {
           "full_id": "ctm-ro-portovelho:1",
@@ -3538,49 +3915,49 @@
         "act_id": "ce-rn-1989",
         "short_name": "CE/RN",
         "valid_refs": 44,
-        "broken_refs": 68,
-        "total_refs": 112,
-        "broken_rate_pct": 60.71
+        "broken_refs": 69,
+        "total_refs": 113,
+        "broken_rate_pct": 61.06
       },
       {
         "act_id": "ce-ce-1989",
         "short_name": "CE/CE",
         "valid_refs": 90,
-        "broken_refs": 98,
-        "total_refs": 188,
-        "broken_rate_pct": 52.13
+        "broken_refs": 99,
+        "total_refs": 189,
+        "broken_rate_pct": 52.38
       },
       {
         "act_id": "lom-pa-belem",
         "short_name": "LOM Belém",
-        "valid_refs": 89,
-        "broken_refs": 81,
-        "total_refs": 170,
-        "broken_rate_pct": 47.65
+        "valid_refs": 91,
+        "broken_refs": 82,
+        "total_refs": 173,
+        "broken_rate_pct": 47.4
       },
       {
         "act_id": "ctm-sp-saopaulo",
         "short_name": "CTM São Paulo",
-        "valid_refs": 28,
-        "broken_refs": 21,
-        "total_refs": 49,
-        "broken_rate_pct": 42.86
-      },
-      {
-        "act_id": "ce-pa-1989",
-        "short_name": "CE/PA",
-        "valid_refs": 162,
-        "broken_refs": 73,
-        "total_refs": 235,
-        "broken_rate_pct": 31.06
+        "valid_refs": 29,
+        "broken_refs": 22,
+        "total_refs": 51,
+        "broken_rate_pct": 43.14
       },
       {
         "act_id": "ce-to-1989",
         "short_name": "CE/TO",
-        "valid_refs": 79,
-        "broken_refs": 31,
+        "valid_refs": 75,
+        "broken_refs": 35,
         "total_refs": 110,
-        "broken_rate_pct": 28.18
+        "broken_rate_pct": 31.82
+      },
+      {
+        "act_id": "ce-pa-1989",
+        "short_name": "CE/PA",
+        "valid_refs": 164,
+        "broken_refs": 73,
+        "total_refs": 237,
+        "broken_rate_pct": 30.8
       },
       {
         "act_id": "lei-1997-9433",
@@ -3591,20 +3968,12 @@
         "broken_rate_pct": 25.0
       },
       {
-        "act_id": "lom-rr-boavista",
-        "short_name": "LOM Boa Vista",
-        "valid_refs": 3,
-        "broken_refs": 1,
-        "total_refs": 4,
-        "broken_rate_pct": 25.0
-      },
-      {
-        "act_id": "rj-dl-1975-220",
-        "short_name": "Estatuto RJ",
-        "valid_refs": 17,
-        "broken_refs": 5,
-        "total_refs": 22,
-        "broken_rate_pct": 22.73
+        "act_id": "ce-sc-1989",
+        "short_name": "CE/SC",
+        "valid_refs": 235,
+        "broken_refs": 68,
+        "total_refs": 303,
+        "broken_rate_pct": 22.44
       },
       {
         "act_id": "ce-se-1989",
@@ -3615,16 +3984,24 @@
         "broken_rate_pct": 21.78
       },
       {
-        "act_id": "ce-sc-1989",
-        "short_name": "CE/SC",
-        "valid_refs": 234,
-        "broken_refs": 65,
-        "total_refs": 299,
+        "act_id": "rj-dl-1975-220",
+        "short_name": "Estatuto RJ",
+        "valid_refs": 18,
+        "broken_refs": 5,
+        "total_refs": 23,
         "broken_rate_pct": 21.74
       },
       {
         "act_id": "lei-1989-7716",
         "short_name": "Lei do Racismo (7.716/1989)",
+        "valid_refs": 4,
+        "broken_refs": 1,
+        "total_refs": 5,
+        "broken_rate_pct": 20.0
+      },
+      {
+        "act_id": "lom-rr-boavista",
+        "short_name": "LOM Boa Vista",
         "valid_refs": 4,
         "broken_refs": 1,
         "total_refs": 5,
@@ -3649,10 +4026,10 @@
       {
         "act_id": "ce-go-1989",
         "short_name": "CE/GO",
-        "valid_refs": 242,
+        "valid_refs": 245,
         "broken_refs": 43,
-        "total_refs": 285,
-        "broken_rate_pct": 15.09
+        "total_refs": 288,
+        "broken_rate_pct": 14.93
       },
       {
         "act_id": "lom-pb-joaopessoa",
@@ -3737,10 +4114,10 @@
       {
         "act_id": "ctm-ma-saoluis",
         "short_name": "CTM São Luís",
-        "valid_refs": 44,
+        "valid_refs": 45,
         "broken_refs": 5,
-        "total_refs": 49,
-        "broken_rate_pct": 10.2
+        "total_refs": 50,
+        "broken_rate_pct": 10.0
       },
       {
         "act_id": "lei-1986-7565",
@@ -3753,10 +4130,10 @@
       {
         "act_id": "ce-al-1989",
         "short_name": "CE/AL",
-        "valid_refs": 81,
+        "valid_refs": 82,
         "broken_refs": 8,
-        "total_refs": 89,
-        "broken_rate_pct": 8.99
+        "total_refs": 90,
+        "broken_rate_pct": 8.89
       },
       {
         "act_id": "ctm-ba-salvador",
@@ -3769,10 +4146,10 @@
       {
         "act_id": "ce-pi-1989",
         "short_name": "CE/PI",
-        "valid_refs": 591,
+        "valid_refs": 590,
         "broken_refs": 54,
-        "total_refs": 645,
-        "broken_rate_pct": 8.37
+        "total_refs": 644,
+        "broken_rate_pct": 8.39
       },
       {
         "act_id": "lom-ce-fortaleza",
@@ -3807,6 +4184,22 @@
         "broken_rate_pct": 6.94
       },
       {
+        "act_id": "ce-ba-1989",
+        "short_name": "CE/BA",
+        "valid_refs": 54,
+        "broken_refs": 4,
+        "total_refs": 58,
+        "broken_rate_pct": 6.9
+      },
+      {
+        "act_id": "dec-2018-9406",
+        "short_name": "Reg. Mineração (Dec. 9.406)",
+        "valid_refs": 27,
+        "broken_refs": 2,
+        "total_refs": 29,
+        "broken_rate_pct": 6.9
+      },
+      {
         "act_id": "lei-1997-9503",
         "short_name": "CTB",
         "valid_refs": 177,
@@ -3815,19 +4208,19 @@
         "broken_rate_pct": 6.84
       },
       {
+        "act_id": "ce-ro-1989",
+        "short_name": "CE/RO",
+        "valid_refs": 178,
+        "broken_refs": 13,
+        "total_refs": 191,
+        "broken_rate_pct": 6.81
+      },
+      {
         "act_id": "dl-1941-3689",
         "short_name": "CPP",
         "valid_refs": 220,
         "broken_refs": 16,
         "total_refs": 236,
-        "broken_rate_pct": 6.78
-      },
-      {
-        "act_id": "ce-ba-1989",
-        "short_name": "CE/BA",
-        "valid_refs": 55,
-        "broken_refs": 4,
-        "total_refs": 59,
         "broken_rate_pct": 6.78
       },
       {
@@ -3847,14 +4240,6 @@
         "broken_rate_pct": 6.67
       },
       {
-        "act_id": "ce-ro-1989",
-        "short_name": "CE/RO",
-        "valid_refs": 184,
-        "broken_refs": 13,
-        "total_refs": 197,
-        "broken_rate_pct": 6.6
-      },
-      {
         "act_id": "ctm-mt-cuiaba",
         "short_name": "CTM Cuiabá",
         "valid_refs": 129,
@@ -3863,12 +4248,12 @@
         "broken_rate_pct": 6.52
       },
       {
-        "act_id": "lom-am-manaus",
-        "short_name": "LOM Manaus",
-        "valid_refs": 188,
-        "broken_refs": 13,
-        "total_refs": 201,
-        "broken_rate_pct": 6.47
+        "act_id": "ce-mt-1989",
+        "short_name": "CE/MT",
+        "valid_refs": 92,
+        "broken_refs": 6,
+        "total_refs": 98,
+        "broken_rate_pct": 6.12
       },
       {
         "act_id": "lom-go-goiania",
@@ -3877,6 +4262,14 @@
         "broken_refs": 4,
         "total_refs": 66,
         "broken_rate_pct": 6.06
+      },
+      {
+        "act_id": "lom-am-manaus",
+        "short_name": "LOM Manaus",
+        "valid_refs": 189,
+        "broken_refs": 12,
+        "total_refs": 201,
+        "broken_rate_pct": 5.97
       },
       {
         "act_id": "lc-rj-rio-111",
@@ -3921,10 +4314,10 @@
       {
         "act_id": "lc-2000-101",
         "short_name": "LRF (LC 101/2000)",
-        "valid_refs": 164,
+        "valid_refs": 165,
         "broken_refs": 9,
-        "total_refs": 173,
-        "broken_rate_pct": 5.2
+        "total_refs": 174,
+        "broken_rate_pct": 5.17
       },
       {
         "act_id": "ce-es-1989",
@@ -3935,20 +4328,20 @@
         "broken_rate_pct": 5.15
       },
       {
-        "act_id": "ce-mt-1989",
-        "short_name": "CE/MT",
-        "valid_refs": 93,
-        "broken_refs": 5,
-        "total_refs": 98,
-        "broken_rate_pct": 5.1
-      },
-      {
         "act_id": "ce-ac-1989",
         "short_name": "CE/AC",
         "valid_refs": 56,
         "broken_refs": 3,
         "total_refs": 59,
         "broken_rate_pct": 5.08
+      },
+      {
+        "act_id": "ce-rr-1991",
+        "short_name": "CE/RR",
+        "valid_refs": 57,
+        "broken_refs": 3,
+        "total_refs": 60,
+        "broken_rate_pct": 5.0
       },
       {
         "act_id": "lom-to-palmas",
@@ -3977,18 +4370,18 @@
       {
         "act_id": "ctm-se-aracaju",
         "short_name": "CTM Aracaju",
-        "valid_refs": 85,
+        "valid_refs": 86,
         "broken_refs": 4,
-        "total_refs": 89,
-        "broken_rate_pct": 4.49
+        "total_refs": 90,
+        "broken_rate_pct": 4.44
       },
       {
         "act_id": "ce-sp-1989",
         "short_name": "CE/SP",
-        "valid_refs": 158,
+        "valid_refs": 160,
         "broken_refs": 7,
-        "total_refs": 165,
-        "broken_rate_pct": 4.24
+        "total_refs": 167,
+        "broken_rate_pct": 4.19
       },
       {
         "act_id": "lom-se-aracaju",
@@ -4001,10 +4394,10 @@
       {
         "act_id": "dl-1943-5452",
         "short_name": "CLT",
-        "valid_refs": 236,
+        "valid_refs": 238,
         "broken_refs": 10,
-        "total_refs": 246,
-        "broken_rate_pct": 4.07
+        "total_refs": 248,
+        "broken_rate_pct": 4.03
       },
       {
         "act_id": "lom-pe-recife",
@@ -4031,12 +4424,12 @@
         "broken_rate_pct": 3.85
       },
       {
-        "act_id": "lom-ms-campogrande",
-        "short_name": "LOM Campo Grande",
-        "valid_refs": 77,
-        "broken_refs": 3,
-        "total_refs": 80,
-        "broken_rate_pct": 3.75
+        "act_id": "mg-lei-1952-869",
+        "short_name": "Estatuto MG",
+        "valid_refs": 27,
+        "broken_refs": 1,
+        "total_refs": 28,
+        "broken_rate_pct": 3.57
       },
       {
         "act_id": "ce-pb-1989",
@@ -4053,6 +4446,14 @@
         "broken_refs": 4,
         "total_refs": 119,
         "broken_rate_pct": 3.36
+      },
+      {
+        "act_id": "dec-2007-6214",
+        "short_name": "Reg. BPC (Dec. 6.214)",
+        "valid_refs": 30,
+        "broken_refs": 1,
+        "total_refs": 31,
+        "broken_rate_pct": 3.23
       },
       {
         "act_id": "ctm-ms-campogrande",
@@ -4103,12 +4504,20 @@
         "broken_rate_pct": 2.7
       },
       {
+        "act_id": "dec-2007-6306",
+        "short_name": "RIOF (Dec. 6.306/2007)",
+        "valid_refs": 36,
+        "broken_refs": 1,
+        "total_refs": 37,
+        "broken_rate_pct": 2.7
+      },
+      {
         "act_id": "ce-am-1989",
         "short_name": "CE/AM",
-        "valid_refs": 181,
+        "valid_refs": 184,
         "broken_refs": 5,
-        "total_refs": 186,
-        "broken_rate_pct": 2.69
+        "total_refs": 189,
+        "broken_rate_pct": 2.65
       },
       {
         "act_id": "lei-1965-4737",
@@ -4117,6 +4526,22 @@
         "broken_refs": 2,
         "total_refs": 80,
         "broken_rate_pct": 2.5
+      },
+      {
+        "act_id": "lom-ms-campogrande",
+        "short_name": "LOM Campo Grande",
+        "valid_refs": 78,
+        "broken_refs": 2,
+        "total_refs": 80,
+        "broken_rate_pct": 2.5
+      },
+      {
+        "act_id": "dec-2010-7212",
+        "short_name": "RIPI/2010 (Dec. 7.212)",
+        "valid_refs": 511,
+        "broken_refs": 13,
+        "total_refs": 524,
+        "broken_rate_pct": 2.48
       },
       {
         "act_id": "lei-2011-12529",
@@ -4137,18 +4562,26 @@
       {
         "act_id": "sp-lei-1989-6374",
         "short_name": "ICMS SP",
-        "valid_refs": 131,
+        "valid_refs": 130,
         "broken_refs": 3,
-        "total_refs": 134,
-        "broken_rate_pct": 2.24
+        "total_refs": 133,
+        "broken_rate_pct": 2.26
+      },
+      {
+        "act_id": "dec-1999-3048",
+        "short_name": "RPS (Dec. 3.048/1999)",
+        "valid_refs": 653,
+        "broken_refs": 15,
+        "total_refs": 668,
+        "broken_rate_pct": 2.25
       },
       {
         "act_id": "lei-1997-9472",
         "short_name": "LGT (9.472/1997)",
-        "valid_refs": 45,
+        "valid_refs": 46,
         "broken_refs": 1,
-        "total_refs": 46,
-        "broken_rate_pct": 2.17
+        "total_refs": 47,
+        "broken_rate_pct": 2.13
       },
       {
         "act_id": "lei-1990-8078",
@@ -4167,12 +4600,28 @@
         "broken_rate_pct": 2.04
       },
       {
+        "act_id": "dec-2016-8726",
+        "short_name": "Reg. MROSC (Dec. 8.726)",
+        "valid_refs": 96,
+        "broken_refs": 2,
+        "total_refs": 98,
+        "broken_rate_pct": 2.04
+      },
+      {
         "act_id": "lei-1991-8213",
         "short_name": "Benefícios Prev. (8.213/1991)",
         "valid_refs": 150,
         "broken_refs": 3,
         "total_refs": 153,
         "broken_rate_pct": 1.96
+      },
+      {
+        "act_id": "ce-pe-1989",
+        "short_name": "CE/PE",
+        "valid_refs": 101,
+        "broken_refs": 2,
+        "total_refs": 103,
+        "broken_rate_pct": 1.94
       },
       {
         "act_id": "lom-rs-portoalegre",
@@ -4183,14 +4632,6 @@
         "broken_rate_pct": 1.85
       },
       {
-        "act_id": "lei-2016-13303",
-        "short_name": "Lei das Estatais (13.303/2016)",
-        "valid_refs": 55,
-        "broken_refs": 1,
-        "total_refs": 56,
-        "broken_rate_pct": 1.79
-      },
-      {
         "act_id": "df-lei-2011-4567",
         "short_name": "PAF DF",
         "valid_refs": 56,
@@ -4199,36 +4640,20 @@
         "broken_rate_pct": 1.75
       },
       {
-        "act_id": "ce-rr-1991",
-        "short_name": "CE/RR",
-        "valid_refs": 57,
+        "act_id": "dec-2012-7724",
+        "short_name": "Reg. LAI (Dec. 7.724)",
+        "valid_refs": 60,
         "broken_refs": 1,
-        "total_refs": 58,
-        "broken_rate_pct": 1.72
+        "total_refs": 61,
+        "broken_rate_pct": 1.64
       },
       {
         "act_id": "lom-sp-saopaulo",
         "short_name": "LOM São Paulo",
-        "valid_refs": 58,
+        "valid_refs": 60,
         "broken_refs": 1,
-        "total_refs": 59,
-        "broken_rate_pct": 1.69
-      },
-      {
-        "act_id": "cf-1988",
-        "short_name": "CF/88",
-        "valid_refs": 596,
-        "broken_refs": 10,
-        "total_refs": 606,
-        "broken_rate_pct": 1.65
-      },
-      {
-        "act_id": "ce-mg-1989",
-        "short_name": "CE/MG",
-        "valid_refs": 179,
-        "broken_refs": 3,
-        "total_refs": 182,
-        "broken_rate_pct": 1.65
+        "total_refs": 61,
+        "broken_rate_pct": 1.64
       },
       {
         "act_id": "dl-1940-2848",
@@ -4237,6 +4662,14 @@
         "broken_refs": 2,
         "total_refs": 123,
         "broken_rate_pct": 1.63
+      },
+      {
+        "act_id": "cf-1988",
+        "short_name": "CF/88",
+        "valid_refs": 607,
+        "broken_refs": 10,
+        "total_refs": 617,
+        "broken_rate_pct": 1.62
       },
       {
         "act_id": "lom-ro-portovelho",
@@ -4279,6 +4712,22 @@
         "broken_rate_pct": 1.43
       },
       {
+        "act_id": "dec-2008-6514",
+        "short_name": "Dec. Ambiental (6.514/2008)",
+        "valid_refs": 69,
+        "broken_refs": 1,
+        "total_refs": 70,
+        "broken_rate_pct": 1.43
+      },
+      {
+        "act_id": "dec-2009-6759",
+        "short_name": "Reg. Aduaneiro (Dec. 6.759)",
+        "valid_refs": 491,
+        "broken_refs": 7,
+        "total_refs": 498,
+        "broken_rate_pct": 1.41
+      },
+      {
         "act_id": "sp-lei-1968-10261",
         "short_name": "Estatuto SP",
         "valid_refs": 70,
@@ -4289,10 +4738,10 @@
       {
         "act_id": "lei-2012-12651",
         "short_name": "Código Florestal (12.651/2012)",
-        "valid_refs": 76,
+        "valid_refs": 77,
         "broken_refs": 1,
-        "total_refs": 77,
-        "broken_rate_pct": 1.3
+        "total_refs": 78,
+        "broken_rate_pct": 1.28
       },
       {
         "act_id": "lei-1990-8069",
@@ -4319,20 +4768,28 @@
         "broken_rate_pct": 1.12
       },
       {
-        "act_id": "lei-2015-13105",
-        "short_name": "CPC",
-        "valid_refs": 276,
-        "broken_refs": 3,
-        "total_refs": 279,
-        "broken_rate_pct": 1.08
+        "act_id": "ce-mg-1989",
+        "short_name": "CE/MG",
+        "valid_refs": 180,
+        "broken_refs": 2,
+        "total_refs": 182,
+        "broken_rate_pct": 1.1
       },
       {
-        "act_id": "ce-pe-1989",
-        "short_name": "CE/PE",
-        "valid_refs": 101,
-        "broken_refs": 1,
-        "total_refs": 102,
-        "broken_rate_pct": 0.98
+        "act_id": "lei-2015-13105",
+        "short_name": "CPC",
+        "valid_refs": 277,
+        "broken_refs": 3,
+        "total_refs": 280,
+        "broken_rate_pct": 1.07
+      },
+      {
+        "act_id": "lc-2025-214",
+        "short_name": "Reforma Tributária (LC 214/2025)",
+        "valid_refs": 952,
+        "broken_refs": 9,
+        "total_refs": 961,
+        "broken_rate_pct": 0.94
       },
       {
         "act_id": "dl-1969-1001",
@@ -4345,9 +4802,9 @@
       {
         "act_id": "lei-1997-9478",
         "short_name": "Lei do Petróleo (9.478/1997)",
-        "valid_refs": 106,
+        "valid_refs": 107,
         "broken_refs": 1,
-        "total_refs": 107,
+        "total_refs": 108,
         "broken_rate_pct": 0.93
       },
       {
@@ -4367,6 +4824,14 @@
         "broken_rate_pct": 0.79
       },
       {
+        "act_id": "dec-2018-9580",
+        "short_name": "RIR/2018 (Dec. 9.580)",
+        "valid_refs": 1230,
+        "broken_refs": 9,
+        "total_refs": 1239,
+        "broken_rate_pct": 0.73
+      },
+      {
         "act_id": "ce-df-1993",
         "short_name": "LODF",
         "valid_refs": 139,
@@ -4381,14 +4846,6 @@
         "broken_refs": 2,
         "total_refs": 305,
         "broken_rate_pct": 0.66
-      },
-      {
-        "act_id": "lc-2025-214",
-        "short_name": "Reforma Tributária (LC 214/2025)",
-        "valid_refs": 958,
-        "broken_refs": 2,
-        "total_refs": 960,
-        "broken_rate_pct": 0.21
       },
       {
         "act_id": "lei-2017-13506",
@@ -4465,9 +4922,9 @@
       {
         "act_id": "lei-1973-6015",
         "short_name": "LRP (6.015/1973)",
-        "valid_refs": 105,
+        "valid_refs": 106,
         "broken_refs": 0,
-        "total_refs": 105,
+        "total_refs": 106,
         "broken_rate_pct": 0.0
       },
       {
@@ -4516,6 +4973,14 @@
         "valid_refs": 10,
         "broken_refs": 0,
         "total_refs": 10,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "lei-2016-13303",
+        "short_name": "Lei das Estatais (13.303/2016)",
+        "valid_refs": 56,
+        "broken_refs": 0,
+        "total_refs": 56,
         "broken_rate_pct": 0.0
       },
       {
@@ -4569,9 +5034,9 @@
       {
         "act_id": "dl-1969-1002",
         "short_name": "CPPM (DL 1.002/1969)",
-        "valid_refs": 164,
+        "valid_refs": 165,
         "broken_refs": 0,
-        "total_refs": 164,
+        "total_refs": 165,
         "broken_rate_pct": 0.0
       },
       {
@@ -4697,9 +5162,9 @@
       {
         "act_id": "lei-1964-4591",
         "short_name": "Incorporações (4.591/1964)",
-        "valid_refs": 93,
+        "valid_refs": 94,
         "broken_refs": 0,
-        "total_refs": 93,
+        "total_refs": 94,
         "broken_rate_pct": 0.0
       },
       {
@@ -4871,6 +5336,134 @@
         "broken_rate_pct": 0.0
       },
       {
+        "act_id": "dec-2017-9199",
+        "short_name": "Reg. Migração (Dec. 9.199)",
+        "valid_refs": 89,
+        "broken_refs": 0,
+        "total_refs": 89,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "dec-2023-11615",
+        "short_name": "Reg. Armas (Dec. 11.615)",
+        "valid_refs": 93,
+        "broken_refs": 0,
+        "total_refs": 93,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "dec-2021-10854",
+        "short_name": "Marco Trabalhista (Dec. 10.854)",
+        "valid_refs": 100,
+        "broken_refs": 0,
+        "total_refs": 100,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "dec-2024-12002",
+        "short_name": "Técnica Leg. (Dec. 12.002/2024)",
+        "valid_refs": 17,
+        "broken_refs": 0,
+        "total_refs": 17,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "dec-1972-70235",
+        "short_name": "PAF (Dec. 70.235/1972)",
+        "valid_refs": 27,
+        "broken_refs": 0,
+        "total_refs": 27,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "dec-2016-8945",
+        "short_name": "Reg. Estatais (Dec. 8.945)",
+        "valid_refs": 38,
+        "broken_refs": 0,
+        "total_refs": 38,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "dec-2022-11129",
+        "short_name": "Reg. Anticorrupção (Dec. 11.129)",
+        "valid_refs": 60,
+        "broken_refs": 0,
+        "total_refs": 60,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "dec-2022-10936",
+        "short_name": "Reg. Resíduos (Dec. 10.936)",
+        "valid_refs": 67,
+        "broken_refs": 0,
+        "total_refs": 67,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "dec-1990-99684",
+        "short_name": "Reg. FGTS (Dec. 99.684)",
+        "valid_refs": 30,
+        "broken_refs": 0,
+        "total_refs": 30,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "dec-2023-11462",
+        "short_name": "Reg. SRP (Dec. 11.462)",
+        "valid_refs": 54,
+        "broken_refs": 0,
+        "total_refs": 54,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "dec-2016-8771",
+        "short_name": "Reg. Marco Civil (Dec. 8.771)",
+        "valid_refs": 64,
+        "broken_refs": 0,
+        "total_refs": 64,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "dec-2022-11246",
+        "short_name": "Agentes Contr. (Dec. 11.246)",
+        "valid_refs": 46,
+        "broken_refs": 0,
+        "total_refs": 46,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "dec-2019-9830",
+        "short_name": "Reg. LINDB (Dec. 9.830)",
+        "valid_refs": 24,
+        "broken_refs": 0,
+        "total_refs": 24,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "dec-2011-7508",
+        "short_name": "Reg. SUS (Dec. 7.508)",
+        "valid_refs": 5,
+        "broken_refs": 0,
+        "total_refs": 5,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "dec-2026-13135",
+        "short_name": "Reg. SAC (Dec. 13.135/2026)",
+        "valid_refs": 7,
+        "broken_refs": 0,
+        "total_refs": 7,
+        "broken_rate_pct": 0.0
+      },
+      {
+        "act_id": "dec-2020-10543",
+        "short_name": "Assinaturas (Dec. 10.543)",
+        "valid_refs": 3,
+        "broken_refs": 0,
+        "total_refs": 3,
+        "broken_rate_pct": 0.0
+      },
+      {
         "act_id": "ce-rs-1989",
         "short_name": "CE/RS",
         "valid_refs": 72,
@@ -4892,14 +5485,6 @@
         "valid_refs": 11,
         "broken_refs": 0,
         "total_refs": 11,
-        "broken_rate_pct": 0.0
-      },
-      {
-        "act_id": "mg-lei-1952-869",
-        "short_name": "Estatuto MG",
-        "valid_refs": 27,
-        "broken_refs": 0,
-        "total_refs": 27,
         "broken_rate_pct": 0.0
       },
       {
@@ -4929,9 +5514,9 @@
       {
         "act_id": "rs-lc-1994-10098",
         "short_name": "Estatuto RS",
-        "valid_refs": 88,
+        "valid_refs": 91,
         "broken_refs": 0,
-        "total_refs": 88,
+        "total_refs": 91,
         "broken_rate_pct": 0.0
       },
       {
@@ -4961,9 +5546,9 @@
       {
         "act_id": "lom-rj-tcm-289",
         "short_name": "LOTCM Rio",
-        "valid_refs": 28,
+        "valid_refs": 29,
         "broken_refs": 0,
-        "total_refs": 28,
+        "total_refs": 29,
         "broken_rate_pct": 0.0
       },
       {
@@ -4976,22 +5561,15 @@
       }
     ],
     "uncited": {
-      "total_vigente_articles": 38735,
-      "total_uncited_articles": 33485,
-      "uncited_pct": 86.4,
+      "total_vigente_articles": 43488,
+      "total_uncited_articles": 36647,
+      "uncited_pct": 84.3,
       "by_act": [
         {
           "act_id": "ce-rn-1989",
           "short_name": "CE/RN",
           "vigente_articles": 193,
           "uncited_articles": 193,
-          "uncited_pct": 100.0
-        },
-        {
-          "act_id": "lom-rr-boavista",
-          "short_name": "LOM Boa Vista",
-          "vigente_articles": 69,
-          "uncited_articles": 69,
           "uncited_pct": 100.0
         },
         {
@@ -5072,6 +5650,13 @@
           "uncited_pct": 98.9
         },
         {
+          "act_id": "lom-rr-boavista",
+          "short_name": "LOM Boa Vista",
+          "vigente_articles": 69,
+          "uncited_articles": 68,
+          "uncited_pct": 98.6
+        },
+        {
           "act_id": "lom-pr-curitiba",
           "short_name": "LOM Curitiba",
           "vigente_articles": 331,
@@ -5107,13 +5692,6 @@
           "uncited_pct": 97.0
         },
         {
-          "act_id": "dl-1942-4657",
-          "short_name": "LINDB",
-          "vigente_articles": 29,
-          "uncited_articles": 28,
-          "uncited_pct": 96.6
-        },
-        {
           "act_id": "lom-ac-riobranco",
           "short_name": "LOM Rio Branco",
           "vigente_articles": 329,
@@ -5128,10 +5706,10 @@
           "uncited_pct": 96.2
         },
         {
-          "act_id": "lei-1999-9784",
-          "short_name": "Lei 9.784/1999",
-          "vigente_articles": 79,
-          "uncited_articles": 76,
+          "act_id": "dec-2024-12002",
+          "short_name": "Técnica Leg. (Dec. 12.002/2024)",
+          "vigente_articles": 78,
+          "uncited_articles": 75,
           "uncited_pct": 96.2
         },
         {
@@ -5219,13 +5797,6 @@
           "uncited_pct": 94.9
         },
         {
-          "act_id": "lom-ms-campogrande",
-          "short_name": "LOM Campo Grande",
-          "vigente_articles": 228,
-          "uncited_articles": 216,
-          "uncited_pct": 94.7
-        },
-        {
           "act_id": "lei-1999-9868",
           "short_name": "Lei da ADI/ADC (9.868/1999)",
           "vigente_articles": 38,
@@ -5240,11 +5811,11 @@
           "uncited_pct": 94.6
         },
         {
-          "act_id": "lei-2006-11340",
-          "short_name": "Lei Maria da Penha",
-          "vigente_articles": 56,
-          "uncited_articles": 53,
-          "uncited_pct": 94.6
+          "act_id": "lom-ms-campogrande",
+          "short_name": "LOM Campo Grande",
+          "vigente_articles": 228,
+          "uncited_articles": 215,
+          "uncited_pct": 94.3
         },
         {
           "act_id": "lei-1985-7357",
@@ -5282,13 +5853,6 @@
           "uncited_pct": 93.7
         },
         {
-          "act_id": "ce-ac-1989",
-          "short_name": "CE/AC",
-          "vigente_articles": 268,
-          "uncited_articles": 251,
-          "uncited_pct": 93.7
-        },
-        {
           "act_id": "ce-se-1989",
           "short_name": "CE/SE",
           "vigente_articles": 343,
@@ -5301,6 +5865,13 @@
           "vigente_articles": 368,
           "uncited_articles": 344,
           "uncited_pct": 93.5
+        },
+        {
+          "act_id": "ce-ac-1989",
+          "short_name": "CE/AC",
+          "vigente_articles": 268,
+          "uncited_articles": 250,
+          "uncited_pct": 93.3
         },
         {
           "act_id": "lc-rj-rio-111",
@@ -5317,8 +5888,22 @@
           "uncited_pct": 93.1
         },
         {
+          "act_id": "lei-2006-11340",
+          "short_name": "Lei Maria da Penha",
+          "vigente_articles": 56,
+          "uncited_articles": 52,
+          "uncited_pct": 92.9
+        },
+        {
           "act_id": "lei-1996-9296",
           "short_name": "Interceptação (9.296/1996)",
+          "vigente_articles": 14,
+          "uncited_articles": 13,
+          "uncited_pct": 92.9
+        },
+        {
+          "act_id": "dec-2020-10543",
+          "short_name": "Assinaturas (Dec. 10.543)",
           "vigente_articles": 14,
           "uncited_articles": 13,
           "uncited_pct": 92.9
@@ -5366,13 +5951,6 @@
           "uncited_pct": 92.2
         },
         {
-          "act_id": "lei-2002-10406",
-          "short_name": "CC",
-          "vigente_articles": 2017,
-          "uncited_articles": 1855,
-          "uncited_pct": 92.0
-        },
-        {
           "act_id": "lom-ro-portovelho",
           "short_name": "LOM Porto Velho",
           "vigente_articles": 288,
@@ -5394,18 +5972,18 @@
           "uncited_pct": 91.9
         },
         {
-          "act_id": "lei-2017-13445",
-          "short_name": "Lei de Migração (13.445/2017)",
-          "vigente_articles": 121,
-          "uncited_articles": 111,
-          "uncited_pct": 91.7
-        },
-        {
           "act_id": "mg-lei-1952-869",
           "short_name": "Estatuto MG",
           "vigente_articles": 263,
           "uncited_articles": 241,
           "uncited_pct": 91.6
+        },
+        {
+          "act_id": "lei-2002-10406",
+          "short_name": "CC",
+          "vigente_articles": 2017,
+          "uncited_articles": 1845,
+          "uncited_pct": 91.5
         },
         {
           "act_id": "ctm-ap-macapa",
@@ -5429,13 +6007,6 @@
           "uncited_pct": 91.4
         },
         {
-          "act_id": "lom-sp-saopaulo",
-          "short_name": "LOM São Paulo",
-          "vigente_articles": 265,
-          "uncited_articles": 242,
-          "uncited_pct": 91.3
-        },
-        {
           "act_id": "lei-1997-9492",
           "short_name": "Lei de Protesto (9.492/1997)",
           "vigente_articles": 46,
@@ -5450,6 +6021,13 @@
           "uncited_pct": 91.2
         },
         {
+          "act_id": "dec-2011-7508",
+          "short_name": "Reg. SUS (Dec. 7.508)",
+          "vigente_articles": 45,
+          "uncited_articles": 41,
+          "uncited_pct": 91.1
+        },
+        {
           "act_id": "ce-pe-1989",
           "short_name": "CE/PE",
           "vigente_articles": 268,
@@ -5457,17 +6035,17 @@
           "uncited_pct": 91.0
         },
         {
+          "act_id": "lom-sp-saopaulo",
+          "short_name": "LOM São Paulo",
+          "vigente_articles": 265,
+          "uncited_articles": 241,
+          "uncited_pct": 90.9
+        },
+        {
           "act_id": "lei-1965-4717",
           "short_name": "Ação Popular (4.717/1965)",
           "vigente_articles": 22,
           "uncited_articles": 20,
-          "uncited_pct": 90.9
-        },
-        {
-          "act_id": "lei-1990-8072",
-          "short_name": "Lei 8.072/1990",
-          "vigente_articles": 11,
-          "uncited_articles": 10,
           "uncited_pct": 90.9
         },
         {
@@ -5478,13 +6056,6 @@
           "uncited_pct": 90.8
         },
         {
-          "act_id": "ce-pa-1989",
-          "short_name": "CE/PA",
-          "vigente_articles": 365,
-          "uncited_articles": 331,
-          "uncited_pct": 90.7
-        },
-        {
           "act_id": "lei-2021-14129",
           "short_name": "Governo Digital (14.129/2021)",
           "vigente_articles": 54,
@@ -5492,17 +6063,24 @@
           "uncited_pct": 90.7
         },
         {
-          "act_id": "ce-rs-1989",
-          "short_name": "CE/RS",
-          "vigente_articles": 339,
-          "uncited_articles": 307,
-          "uncited_pct": 90.6
+          "act_id": "ce-pa-1989",
+          "short_name": "CE/PA",
+          "vigente_articles": 365,
+          "uncited_articles": 330,
+          "uncited_pct": 90.4
         },
         {
           "act_id": "ce-df-1993",
           "short_name": "LODF",
           "vigente_articles": 424,
           "uncited_articles": 383,
+          "uncited_pct": 90.3
+        },
+        {
+          "act_id": "ce-rs-1989",
+          "short_name": "CE/RS",
+          "vigente_articles": 339,
+          "uncited_articles": 306,
           "uncited_pct": 90.3
         },
         {
@@ -5520,25 +6098,18 @@
           "uncited_pct": 90.3
         },
         {
+          "act_id": "lei-2017-13445",
+          "short_name": "Lei de Migração (13.445/2017)",
+          "vigente_articles": 121,
+          "uncited_articles": 109,
+          "uncited_pct": 90.1
+        },
+        {
           "act_id": "ctm-to-palmas",
           "short_name": "CTM Palmas",
           "vigente_articles": 160,
           "uncited_articles": 144,
           "uncited_pct": 90.0
-        },
-        {
-          "act_id": "ce-pr-1989",
-          "short_name": "CE/PR",
-          "vigente_articles": 328,
-          "uncited_articles": 295,
-          "uncited_pct": 89.9
-        },
-        {
-          "act_id": "lei-1998-9605",
-          "short_name": "Crimes Ambientais (9.605/1998)",
-          "vigente_articles": 79,
-          "uncited_articles": 71,
-          "uncited_pct": 89.9
         },
         {
           "act_id": "ctm-pr-curitiba",
@@ -5569,13 +6140,6 @@
           "uncited_pct": 89.7
         },
         {
-          "act_id": "ce-sp-1989",
-          "short_name": "CE/SP",
-          "vigente_articles": 366,
-          "uncited_articles": 328,
-          "uncited_pct": 89.6
-        },
-        {
           "act_id": "lom-mg-bh",
           "short_name": "LOM BH",
           "vigente_articles": 308,
@@ -5590,11 +6154,25 @@
           "uncited_pct": 89.5
         },
         {
-          "act_id": "ce-ro-1989",
-          "short_name": "CE/RO",
+          "act_id": "ce-sp-1989",
+          "short_name": "CE/SP",
           "vigente_articles": 366,
           "uncited_articles": 327,
           "uncited_pct": 89.3
+        },
+        {
+          "act_id": "ce-pr-1989",
+          "short_name": "CE/PR",
+          "vigente_articles": 328,
+          "uncited_articles": 292,
+          "uncited_pct": 89.0
+        },
+        {
+          "act_id": "ce-ro-1989",
+          "short_name": "CE/RO",
+          "vigente_articles": 366,
+          "uncited_articles": 325,
+          "uncited_pct": 88.8
         },
         {
           "act_id": "lei-2023-14597",
@@ -5604,25 +6182,25 @@
           "uncited_pct": 88.3
         },
         {
-          "act_id": "ce-to-1989",
-          "short_name": "CE/TO",
-          "vigente_articles": 153,
-          "uncited_articles": 135,
-          "uncited_pct": 88.2
-        },
-        {
-          "act_id": "lei-2015-13146",
-          "short_name": "LBI / PcD (13.146/2015)",
-          "vigente_articles": 127,
-          "uncited_articles": 112,
-          "uncited_pct": 88.2
-        },
-        {
           "act_id": "sp-lei-1968-10261",
           "short_name": "Estatuto SP",
           "vigente_articles": 335,
           "uncited_articles": 295,
           "uncited_pct": 88.1
+        },
+        {
+          "act_id": "dec-1972-70235",
+          "short_name": "PAF (Dec. 70.235/1972)",
+          "vigente_articles": 73,
+          "uncited_articles": 64,
+          "uncited_pct": 87.7
+        },
+        {
+          "act_id": "ce-to-1989",
+          "short_name": "CE/TO",
+          "vigente_articles": 153,
+          "uncited_articles": 134,
+          "uncited_pct": 87.6
         },
         {
           "act_id": "lei-1998-9610",
@@ -5639,39 +6217,46 @@
           "uncited_pct": 87.5
         },
         {
+          "act_id": "lei-2015-13146",
+          "short_name": "LBI / PcD (13.146/2015)",
+          "vigente_articles": 127,
+          "uncited_articles": 111,
+          "uncited_pct": 87.4
+        },
+        {
+          "act_id": "lei-1999-9784",
+          "short_name": "Lei 9.784/1999",
+          "vigente_articles": 79,
+          "uncited_articles": 69,
+          "uncited_pct": 87.3
+        },
+        {
+          "act_id": "dec-2016-8945",
+          "short_name": "Reg. Estatais (Dec. 8.945)",
+          "vigente_articles": 78,
+          "uncited_articles": 68,
+          "uncited_pct": 87.2
+        },
+        {
           "act_id": "dl-1969-1002",
           "short_name": "CPPM (DL 1.002/1969)",
           "vigente_articles": 715,
-          "uncited_articles": 624,
-          "uncited_pct": 87.3
+          "uncited_articles": 623,
+          "uncited_pct": 87.1
+        },
+        {
+          "act_id": "dec-2017-9199",
+          "short_name": "Reg. Migração (Dec. 9.199)",
+          "vigente_articles": 317,
+          "uncited_articles": 276,
+          "uncited_pct": 87.1
         },
         {
           "act_id": "ce-am-1989",
           "short_name": "CE/AM",
           "vigente_articles": 358,
-          "uncited_articles": 312,
-          "uncited_pct": 87.2
-        },
-        {
-          "act_id": "lei-1989-7716",
-          "short_name": "Lei do Racismo (7.716/1989)",
-          "vigente_articles": 23,
-          "uncited_articles": 20,
-          "uncited_pct": 87.0
-        },
-        {
-          "act_id": "ce-go-1989",
-          "short_name": "CE/GO",
-          "vigente_articles": 286,
-          "uncited_articles": 248,
-          "uncited_pct": 86.7
-        },
-        {
-          "act_id": "ce-pi-1989",
-          "short_name": "CE/PI",
-          "vigente_articles": 324,
-          "uncited_articles": 280,
-          "uncited_pct": 86.4
+          "uncited_articles": 310,
+          "uncited_pct": 86.6
         },
         {
           "act_id": "lei-1997-9472",
@@ -5681,6 +6266,20 @@
           "uncited_pct": 86.2
         },
         {
+          "act_id": "dl-1942-4657",
+          "short_name": "LINDB",
+          "vigente_articles": 29,
+          "uncited_articles": 25,
+          "uncited_pct": 86.2
+        },
+        {
+          "act_id": "ce-pi-1989",
+          "short_name": "CE/PI",
+          "vigente_articles": 324,
+          "uncited_articles": 279,
+          "uncited_pct": 86.1
+        },
+        {
           "act_id": "lei-2013-12850",
           "short_name": "Org. Criminosas (12.850/2013)",
           "vigente_articles": 36,
@@ -5688,17 +6287,24 @@
           "uncited_pct": 86.1
         },
         {
+          "act_id": "ce-go-1989",
+          "short_name": "CE/GO",
+          "vigente_articles": 286,
+          "uncited_articles": 246,
+          "uncited_pct": 86.0
+        },
+        {
+          "act_id": "dec-1990-99684",
+          "short_name": "Reg. FGTS (Dec. 99.684)",
+          "vigente_articles": 78,
+          "uncited_articles": 67,
+          "uncited_pct": 85.9
+        },
+        {
           "act_id": "dl-1941-3365",
           "short_name": "Desapropriações (DL 3.365/1941)",
           "vigente_articles": 49,
           "uncited_articles": 42,
-          "uncited_pct": 85.7
-        },
-        {
-          "act_id": "lei-2009-12153",
-          "short_name": "JEFP (12.153/2009)",
-          "vigente_articles": 28,
-          "uncited_articles": 24,
           "uncited_pct": 85.7
         },
         {
@@ -5723,18 +6329,11 @@
           "uncited_pct": 85.6
         },
         {
-          "act_id": "lei-2015-13140",
-          "short_name": "Lei de Mediação (13.140/2015)",
-          "vigente_articles": 48,
-          "uncited_articles": 41,
-          "uncited_pct": 85.4
-        },
-        {
-          "act_id": "lei-1973-6015",
-          "short_name": "LRP (6.015/1973)",
-          "vigente_articles": 311,
-          "uncited_articles": 263,
-          "uncited_pct": 84.6
+          "act_id": "lei-2001-10259",
+          "short_name": "JEF (10.259/2001)",
+          "vigente_articles": 27,
+          "uncited_articles": 23,
+          "uncited_pct": 85.2
         },
         {
           "act_id": "dl-1941-3689",
@@ -5744,18 +6343,32 @@
           "uncited_pct": 84.5
         },
         {
-          "act_id": "ce-mg-1989",
-          "short_name": "CE/MG",
-          "vigente_articles": 304,
-          "uncited_articles": 257,
-          "uncited_pct": 84.5
-        },
-        {
           "act_id": "ce-rj-1989",
           "short_name": "CE/RJ",
           "vigente_articles": 462,
           "uncited_articles": 390,
           "uncited_pct": 84.4
+        },
+        {
+          "act_id": "ce-mg-1989",
+          "short_name": "CE/MG",
+          "vigente_articles": 304,
+          "uncited_articles": 256,
+          "uncited_pct": 84.2
+        },
+        {
+          "act_id": "dec-2026-13135",
+          "short_name": "Reg. SAC (Dec. 13.135/2026)",
+          "vigente_articles": 25,
+          "uncited_articles": 21,
+          "uncited_pct": 84.0
+        },
+        {
+          "act_id": "lei-1973-6015",
+          "short_name": "LRP (6.015/1973)",
+          "vigente_articles": 311,
+          "uncited_articles": 261,
+          "uncited_pct": 83.9
         },
         {
           "act_id": "mg-lei-1975-6763",
@@ -5793,10 +6406,24 @@
           "uncited_pct": 83.8
         },
         {
-          "act_id": "rs-lc-1994-10098",
-          "short_name": "Estatuto RS",
-          "vigente_articles": 324,
-          "uncited_articles": 270,
+          "act_id": "dec-2022-10936",
+          "short_name": "Reg. Resíduos (Dec. 10.936)",
+          "vigente_articles": 92,
+          "uncited_articles": 77,
+          "uncited_pct": 83.7
+        },
+        {
+          "act_id": "lei-1998-9605",
+          "short_name": "Crimes Ambientais (9.605/1998)",
+          "vigente_articles": 79,
+          "uncited_articles": 66,
+          "uncited_pct": 83.5
+        },
+        {
+          "act_id": "lei-2015-13140",
+          "short_name": "Lei de Mediação (13.140/2015)",
+          "vigente_articles": 48,
+          "uncited_articles": 40,
           "uncited_pct": 83.3
         },
         {
@@ -5807,25 +6434,18 @@
           "uncited_pct": 83.2
         },
         {
-          "act_id": "dl-1943-5452",
-          "short_name": "CLT",
-          "vigente_articles": 841,
-          "uncited_articles": 697,
-          "uncited_pct": 82.9
+          "act_id": "rs-lc-1994-10098",
+          "short_name": "Estatuto RS",
+          "vigente_articles": 324,
+          "uncited_articles": 268,
+          "uncited_pct": 82.7
         },
         {
-          "act_id": "lei-2007-11445",
-          "short_name": "Saneamento (11.445/2007)",
-          "vigente_articles": 70,
-          "uncited_articles": 58,
-          "uncited_pct": 82.9
-        },
-        {
-          "act_id": "lei-2015-13105",
-          "short_name": "CPC",
-          "vigente_articles": 1070,
-          "uncited_articles": 881,
-          "uncited_pct": 82.3
+          "act_id": "dec-2021-10854",
+          "short_name": "Marco Trabalhista (Dec. 10.854)",
+          "vigente_articles": 195,
+          "uncited_articles": 160,
+          "uncited_pct": 82.1
         },
         {
           "act_id": "lei-1996-9394",
@@ -5835,32 +6455,39 @@
           "uncited_pct": 82.1
         },
         {
-          "act_id": "lei-1991-8212",
-          "short_name": "Custeio Prev. (8.212/1991)",
-          "vigente_articles": 92,
-          "uncited_articles": 75,
-          "uncited_pct": 81.5
+          "act_id": "lei-2009-12153",
+          "short_name": "JEFP (12.153/2009)",
+          "vigente_articles": 28,
+          "uncited_articles": 23,
+          "uncited_pct": 82.1
         },
         {
-          "act_id": "lei-2001-10259",
-          "short_name": "JEF (10.259/2001)",
-          "vigente_articles": 27,
-          "uncited_articles": 22,
-          "uncited_pct": 81.5
+          "act_id": "lei-2015-13105",
+          "short_name": "CPC",
+          "vigente_articles": 1070,
+          "uncited_articles": 877,
+          "uncited_pct": 82.0
         },
         {
-          "act_id": "lei-2021-14133",
-          "short_name": "Lei 14.133/2021",
-          "vigente_articles": 194,
-          "uncited_articles": 158,
+          "act_id": "lei-1990-8072",
+          "short_name": "Lei 8.072/1990",
+          "vigente_articles": 11,
+          "uncited_articles": 9,
+          "uncited_pct": 81.8
+        },
+        {
+          "act_id": "dec-2022-11129",
+          "short_name": "Reg. Anticorrupção (Dec. 11.129)",
+          "vigente_articles": 71,
+          "uncited_articles": 58,
+          "uncited_pct": 81.7
+        },
+        {
+          "act_id": "lei-2007-11445",
+          "short_name": "Saneamento (11.445/2007)",
+          "vigente_articles": 70,
+          "uncited_articles": 57,
           "uncited_pct": 81.4
-        },
-        {
-          "act_id": "lom-am-manaus",
-          "short_name": "LOM Manaus",
-          "vigente_articles": 534,
-          "uncited_articles": 434,
-          "uncited_pct": 81.3
         },
         {
           "act_id": "lei-2004-11079",
@@ -5870,10 +6497,31 @@
           "uncited_pct": 81.2
         },
         {
+          "act_id": "dl-1943-5452",
+          "short_name": "CLT",
+          "vigente_articles": 841,
+          "uncited_articles": 682,
+          "uncited_pct": 81.1
+        },
+        {
+          "act_id": "lom-am-manaus",
+          "short_name": "LOM Manaus",
+          "vigente_articles": 534,
+          "uncited_articles": 433,
+          "uncited_pct": 81.1
+        },
+        {
           "act_id": "lei-2006-11343",
           "short_name": "Lei de Drogas",
           "vigente_articles": 84,
           "uncited_articles": 68,
+          "uncited_pct": 81.0
+        },
+        {
+          "act_id": "dec-2007-6214",
+          "short_name": "Reg. BPC (Dec. 6.214)",
+          "vigente_articles": 58,
+          "uncited_articles": 47,
           "uncited_pct": 81.0
         },
         {
@@ -5884,18 +6532,18 @@
           "uncited_pct": 80.9
         },
         {
-          "act_id": "lei-2011-12527",
-          "short_name": "LAI (12.527/2011)",
-          "vigente_articles": 47,
-          "uncited_articles": 38,
-          "uncited_pct": 80.9
-        },
-        {
           "act_id": "df-lei-2011-4567",
           "short_name": "PAF DF",
           "vigente_articles": 125,
           "uncited_articles": 101,
           "uncited_pct": 80.8
+        },
+        {
+          "act_id": "lei-1991-8212",
+          "short_name": "Custeio Prev. (8.212/1991)",
+          "vigente_articles": 92,
+          "uncited_articles": 74,
+          "uncited_pct": 80.4
         },
         {
           "act_id": "lei-1990-8069",
@@ -5919,11 +6567,11 @@
           "uncited_pct": 79.8
         },
         {
-          "act_id": "dl-1940-2848",
-          "short_name": "CP",
-          "vigente_articles": 403,
-          "uncited_articles": 321,
-          "uncited_pct": 79.7
+          "act_id": "dec-2008-6514",
+          "short_name": "Dec. Ambiental (6.514/2008)",
+          "vigente_articles": 173,
+          "uncited_articles": 138,
+          "uncited_pct": 79.8
         },
         {
           "act_id": "dl-1969-1001",
@@ -5961,13 +6609,6 @@
           "uncited_pct": 78.5
         },
         {
-          "act_id": "lei-1990-8112",
-          "short_name": "Lei 8.112/1990",
-          "vigente_articles": 245,
-          "uncited_articles": 192,
-          "uncited_pct": 78.4
-        },
-        {
           "act_id": "ctm-ce-fortaleza",
           "short_name": "CTM Fortaleza",
           "vigente_articles": 416,
@@ -5975,11 +6616,11 @@
           "uncited_pct": 78.1
         },
         {
-          "act_id": "lei-2014-12965",
-          "short_name": "Marco Civil",
-          "vigente_articles": 32,
-          "uncited_articles": 25,
-          "uncited_pct": 78.1
+          "act_id": "lei-1990-8112",
+          "short_name": "Lei 8.112/1990",
+          "vigente_articles": 245,
+          "uncited_articles": 191,
+          "uncited_pct": 78.0
         },
         {
           "act_id": "lei-1990-8137",
@@ -5989,17 +6630,10 @@
           "uncited_pct": 77.8
         },
         {
-          "act_id": "ctm-sp-saopaulo",
-          "short_name": "CTM São Paulo",
-          "vigente_articles": 99,
-          "uncited_articles": 76,
-          "uncited_pct": 76.8
-        },
-        {
-          "act_id": "lei-1997-9503",
-          "short_name": "CTB",
-          "vigente_articles": 364,
-          "uncited_articles": 278,
+          "act_id": "dl-1940-2848",
+          "short_name": "CP",
+          "vigente_articles": 403,
+          "uncited_articles": 308,
           "uncited_pct": 76.4
         },
         {
@@ -6010,11 +6644,11 @@
           "uncited_pct": 76.2
         },
         {
-          "act_id": "ce-sc-1989",
-          "short_name": "CE/SC",
-          "vigente_articles": 241,
-          "uncited_articles": 183,
-          "uncited_pct": 75.9
+          "act_id": "dec-2018-9406",
+          "short_name": "Reg. Mineração (Dec. 9.406)",
+          "vigente_articles": 71,
+          "uncited_articles": 54,
+          "uncited_pct": 76.1
         },
         {
           "act_id": "ctm-go-goiania",
@@ -6024,18 +6658,39 @@
           "uncited_pct": 75.8
         },
         {
-          "act_id": "lei-2014-13019",
-          "short_name": "MROSC (13.019/2014)",
-          "vigente_articles": 82,
-          "uncited_articles": 62,
-          "uncited_pct": 75.6
+          "act_id": "lei-2021-14133",
+          "short_name": "Lei 14.133/2021",
+          "vigente_articles": 194,
+          "uncited_articles": 147,
+          "uncited_pct": 75.8
         },
         {
-          "act_id": "lei-1997-9478",
-          "short_name": "Lei do Petróleo (9.478/1997)",
-          "vigente_articles": 103,
-          "uncited_articles": 77,
-          "uncited_pct": 74.8
+          "act_id": "ctm-sp-saopaulo",
+          "short_name": "CTM São Paulo",
+          "vigente_articles": 99,
+          "uncited_articles": 75,
+          "uncited_pct": 75.8
+        },
+        {
+          "act_id": "lei-1997-9503",
+          "short_name": "CTB",
+          "vigente_articles": 364,
+          "uncited_articles": 275,
+          "uncited_pct": 75.5
+        },
+        {
+          "act_id": "lei-1964-4595",
+          "short_name": "Lei 4.595/1964",
+          "vigente_articles": 52,
+          "uncited_articles": 39,
+          "uncited_pct": 75.0
+        },
+        {
+          "act_id": "ce-sc-1989",
+          "short_name": "CE/SC",
+          "vigente_articles": 241,
+          "uncited_articles": 180,
+          "uncited_pct": 74.7
         },
         {
           "act_id": "lei-1976-6385",
@@ -6052,13 +6707,6 @@
           "uncited_pct": 74.2
         },
         {
-          "act_id": "lei-2013-12846",
-          "short_name": "Lei Anticorrupção (12.846/2013)",
-          "vigente_articles": 31,
-          "uncited_articles": 23,
-          "uncited_pct": 74.2
-        },
-        {
           "act_id": "lei-1996-9307",
           "short_name": "Arbitragem (9.307/1996)",
           "vigente_articles": 46,
@@ -6066,11 +6714,18 @@
           "uncited_pct": 73.9
         },
         {
-          "act_id": "lei-2010-12305",
-          "short_name": "Resíduos Sólidos (12.305/2010)",
-          "vigente_articles": 57,
-          "uncited_articles": 42,
-          "uncited_pct": 73.7
+          "act_id": "lei-1989-7716",
+          "short_name": "Lei do Racismo (7.716/1989)",
+          "vigente_articles": 23,
+          "uncited_articles": 17,
+          "uncited_pct": 73.9
+        },
+        {
+          "act_id": "lei-1997-9478",
+          "short_name": "Lei do Petróleo (9.478/1997)",
+          "vigente_articles": 103,
+          "uncited_articles": 76,
+          "uncited_pct": 73.8
         },
         {
           "act_id": "sp-lei-1989-6374",
@@ -6087,11 +6742,32 @@
           "uncited_pct": 73.5
         },
         {
-          "act_id": "lei-1964-4595",
-          "short_name": "Lei 4.595/1964",
-          "vigente_articles": 52,
-          "uncited_articles": 38,
-          "uncited_pct": 73.1
+          "act_id": "dec-2023-11615",
+          "short_name": "Reg. Armas (Dec. 11.615)",
+          "vigente_articles": 94,
+          "uncited_articles": 69,
+          "uncited_pct": 73.4
+        },
+        {
+          "act_id": "dec-2016-8726",
+          "short_name": "Reg. MROSC (Dec. 8.726)",
+          "vigente_articles": 97,
+          "uncited_articles": 71,
+          "uncited_pct": 73.2
+        },
+        {
+          "act_id": "dec-2009-6759",
+          "short_name": "Reg. Aduaneiro (Dec. 6.759)",
+          "vigente_articles": 834,
+          "uncited_articles": 607,
+          "uncited_pct": 72.8
+        },
+        {
+          "act_id": "dec-2007-6306",
+          "short_name": "RIOF (Dec. 6.306/2007)",
+          "vigente_articles": 72,
+          "uncited_articles": 52,
+          "uncited_pct": 72.2
         },
         {
           "act_id": "lc-1998-95",
@@ -6101,18 +6777,18 @@
           "uncited_pct": 72.2
         },
         {
-          "act_id": "lei-1991-8213",
-          "short_name": "Benefícios Prev. (8.213/1991)",
-          "vigente_articles": 153,
-          "uncited_articles": 110,
-          "uncited_pct": 71.9
-        },
-        {
           "act_id": "lei-1995-8987",
           "short_name": "Concessões (8.987/1995)",
           "vigente_articles": 49,
           "uncited_articles": 35,
           "uncited_pct": 71.4
+        },
+        {
+          "act_id": "dec-2019-9830",
+          "short_name": "Reg. LINDB (Dec. 9.830)",
+          "vigente_articles": 24,
+          "uncited_articles": 17,
+          "uncited_pct": 70.8
         },
         {
           "act_id": "lei-1992-8429",
@@ -6129,6 +6805,13 @@
           "uncited_pct": 69.6
         },
         {
+          "act_id": "lei-1991-8213",
+          "short_name": "Benefícios Prev. (8.213/1991)",
+          "vigente_articles": 153,
+          "uncited_articles": 105,
+          "uncited_pct": 68.6
+        },
+        {
           "act_id": "lei-1998-9656",
           "short_name": "Planos de Saúde (9.656/1998)",
           "vigente_articles": 51,
@@ -6143,18 +6826,25 @@
           "uncited_pct": 68.3
         },
         {
-          "act_id": "lei-2016-13303",
-          "short_name": "Lei das Estatais (13.303/2016)",
-          "vigente_articles": 97,
-          "uncited_articles": 66,
-          "uncited_pct": 68.0
+          "act_id": "dec-2016-8771",
+          "short_name": "Reg. Marco Civil (Dec. 8.771)",
+          "vigente_articles": 41,
+          "uncited_articles": 28,
+          "uncited_pct": 68.3
         },
         {
-          "act_id": "lei-1976-6404",
-          "short_name": "Lei das S.A. (6.404/1976)",
-          "vigente_articles": 305,
-          "uncited_articles": 205,
-          "uncited_pct": 67.2
+          "act_id": "lei-2011-12527",
+          "short_name": "LAI (12.527/2011)",
+          "vigente_articles": 47,
+          "uncited_articles": 32,
+          "uncited_pct": 68.1
+        },
+        {
+          "act_id": "dec-2012-7724",
+          "short_name": "Reg. LAI (Dec. 7.724)",
+          "vigente_articles": 78,
+          "uncited_articles": 53,
+          "uncited_pct": 67.9
         },
         {
           "act_id": "lc-2021-182",
@@ -6167,8 +6857,15 @@
           "act_id": "lei-1966-5172",
           "short_name": "CTN",
           "vigente_articles": 222,
-          "uncited_articles": 145,
-          "uncited_pct": 65.3
+          "uncited_articles": 146,
+          "uncited_pct": 65.8
+        },
+        {
+          "act_id": "lei-2014-12965",
+          "short_name": "Marco Civil",
+          "vigente_articles": 32,
+          "uncited_articles": 21,
+          "uncited_pct": 65.6
         },
         {
           "act_id": "ctm-ro-portovelho",
@@ -6178,18 +6875,39 @@
           "uncited_pct": 65.2
         },
         {
+          "act_id": "lei-1976-6404",
+          "short_name": "Lei das S.A. (6.404/1976)",
+          "vigente_articles": 305,
+          "uncited_articles": 199,
+          "uncited_pct": 65.2
+        },
+        {
+          "act_id": "dec-1999-3048",
+          "short_name": "RPS (Dec. 3.048/1999)",
+          "vigente_articles": 417,
+          "uncited_articles": 271,
+          "uncited_pct": 65.0
+        },
+        {
+          "act_id": "lei-2010-12305",
+          "short_name": "Resíduos Sólidos (12.305/2010)",
+          "vigente_articles": 57,
+          "uncited_articles": 37,
+          "uncited_pct": 64.9
+        },
+        {
+          "act_id": "lei-2013-12846",
+          "short_name": "Lei Anticorrupção (12.846/2013)",
+          "vigente_articles": 31,
+          "uncited_articles": 20,
+          "uncited_pct": 64.5
+        },
+        {
           "act_id": "lei-2001-10257",
           "short_name": "Estatuto da Cidade (10.257/2001)",
           "vigente_articles": 55,
           "uncited_articles": 35,
           "uncited_pct": 63.6
-        },
-        {
-          "act_id": "lei-2003-10826",
-          "short_name": "Desarmamento (10.826/2003)",
-          "vigente_articles": 41,
-          "uncited_articles": 26,
-          "uncited_pct": 63.4
         },
         {
           "act_id": "lei-2005-11101",
@@ -6199,11 +6917,25 @@
           "uncited_pct": 63.3
         },
         {
+          "act_id": "dec-2010-7212",
+          "short_name": "RIPI/2010 (Dec. 7.212)",
+          "vigente_articles": 606,
+          "uncited_articles": 382,
+          "uncited_pct": 63.0
+        },
+        {
           "act_id": "lc-2025-214",
           "short_name": "Reforma Tributária (LC 214/2025)",
           "vigente_articles": 575,
-          "uncited_articles": 361,
-          "uncited_pct": 62.8
+          "uncited_articles": 359,
+          "uncited_pct": 62.4
+        },
+        {
+          "act_id": "lei-2016-13303",
+          "short_name": "Lei das Estatais (13.303/2016)",
+          "vigente_articles": 97,
+          "uncited_articles": 60,
+          "uncited_pct": 61.9
         },
         {
           "act_id": "lc-1996-87",
@@ -6213,18 +6945,25 @@
           "uncited_pct": 61.8
         },
         {
-          "act_id": "lei-1964-4591",
-          "short_name": "Incorporações (4.591/1964)",
-          "vigente_articles": 78,
-          "uncited_articles": 48,
-          "uncited_pct": 61.5
-        },
-        {
           "act_id": "lei-2017-13506",
           "short_name": "Lei 13.506/2017",
           "vigente_articles": 63,
           "uncited_articles": 37,
           "uncited_pct": 58.7
+        },
+        {
+          "act_id": "dec-2018-9580",
+          "short_name": "RIR/2018 (Dec. 9.580)",
+          "vigente_articles": 1049,
+          "uncited_articles": 594,
+          "uncited_pct": 56.6
+        },
+        {
+          "act_id": "lei-1964-4591",
+          "short_name": "Incorporações (4.591/1964)",
+          "vigente_articles": 78,
+          "uncited_articles": 44,
+          "uncited_pct": 56.4
         },
         {
           "act_id": "lei-2018-13709",
@@ -6234,11 +6973,32 @@
           "uncited_pct": 56.2
         },
         {
+          "act_id": "dec-2023-11462",
+          "short_name": "Reg. SRP (Dec. 11.462)",
+          "vigente_articles": 41,
+          "uncited_articles": 22,
+          "uncited_pct": 53.7
+        },
+        {
           "act_id": "lc-2000-101",
           "short_name": "LRF (LC 101/2000)",
           "vigente_articles": 79,
-          "uncited_articles": 44,
-          "uncited_pct": 55.7
+          "uncited_articles": 42,
+          "uncited_pct": 53.2
+        },
+        {
+          "act_id": "dec-2022-11246",
+          "short_name": "Agentes Contr. (Dec. 11.246)",
+          "vigente_articles": 32,
+          "uncited_articles": 17,
+          "uncited_pct": 53.1
+        },
+        {
+          "act_id": "lei-2014-13019",
+          "short_name": "MROSC (13.019/2014)",
+          "vigente_articles": 82,
+          "uncited_articles": 43,
+          "uncited_pct": 52.4
         },
         {
           "act_id": "lc-2003-116",
@@ -6248,35 +7008,42 @@
           "uncited_pct": 50.0
         },
         {
+          "act_id": "lei-2003-10826",
+          "short_name": "Desarmamento (10.826/2003)",
+          "vigente_articles": 41,
+          "uncited_articles": 20,
+          "uncited_pct": 48.8
+        },
+        {
           "act_id": "cf-1988",
           "short_name": "CF/88",
           "vigente_articles": 418,
-          "uncited_articles": 155,
-          "uncited_pct": 37.1
+          "uncited_articles": 154,
+          "uncited_pct": 36.8
         }
       ]
     },
     "integrity": {
-      "fault_sites_valid": 4168,
-      "fault_sites_total": 4168,
-      "parens_exact_match": 119,
-      "parens_total": 119,
-      "struck_revoked_stubs_preserved": 1438
+      "fault_sites_valid": 4462,
+      "fault_sites_total": 4462,
+      "parens_exact_match": 125,
+      "parens_total": 125,
+      "struck_revoked_stubs_preserved": 2369
     }
   },
   "rules": {
-    "rule_modules": 170,
-    "covered_articles": 4149,
-    "total_norms": 7312,
+    "rule_modules": 194,
+    "covered_articles": 4471,
+    "total_norms": 7679,
     "by_kind": {
-      "proibicao": 1569,
+      "proibicao": 1705,
       "sancao": 1147,
-      "direito": 968,
+      "direito": 985,
       "procedimento": 900,
-      "dever": 796,
-      "definicao": 774,
-      "competencia": 657,
-      "isencao": 264,
+      "definicao": 845,
+      "dever": 819,
+      "competencia": 724,
+      "isencao": 317,
       "permissao": 131,
       "outro": 77,
       "revogacao": 17,

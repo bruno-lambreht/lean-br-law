@@ -17,6 +17,8 @@ AMENDING_LAW_NOTE_RE = re.compile(
     re.IGNORECASE,
 )
 YEAR_RE = re.compile(r"\b(19\d{2}|20\d{2})\b")
+MIN_VALID_PROVENANCE_YEAR = 1889
+MAX_VALID_PROVENANCE_YEAR = 2026
 TOP_ITEMS_LIMIT = 15
 
 
@@ -31,6 +33,8 @@ def _extract_law_and_year_from_notes(notes: list[str]) -> tuple[str, int | None]
             ym = YEAR_RE.search(note)
             year_str = ym.group(1) if ym else None
         year = int(year_str) if year_str else None
+        if year is not None and not (MIN_VALID_PROVENANCE_YEAR <= year <= MAX_VALID_PROVENANCE_YEAR):
+            year = None
         return law_label, year
     return "", None
 

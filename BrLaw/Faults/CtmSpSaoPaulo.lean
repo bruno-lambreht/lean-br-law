@@ -11,6 +11,7 @@ namespace BrLaw.Faults.CtmSpSaoPaulo
 open BrLaw
 
 def f_a68a9743f1d0 : Fault := { id := "a68a9743f1d0", kind := .remissaoInativa, site := { art := BrLaw.Acts.CtmSpSaoPaulo.art_7, path := "p-unico", idx := some 0 }, words := "Parágrafo único - Para os efeitos de enquadramento na alíquota estabelecida no \"caput\" deste artigo, bem como nas faixas de desconto ou acréscimo de alíquotas previstas no artigo 7º-A, considera-se de uso residencial a vaga de garagem nã...", evidence := .inativo BrLaw.Acts.CtmSpSaoPaulo.art_7_A "", note := "Cita 'artigo 7º-A' (ctm-sp-saopaulo:7-A), mas o artigo alvo está com status 'revogado'." }
+def f_21ed1bc99f1b : Fault := { id := "21ed1bc99f1b", kind := .remissaoInativa, site := { art := BrLaw.Acts.CtmSpSaoPaulo.art_57, path := "", idx := none }, words := "Art. 57 - Sempre que os serviços a que se referem os itens I a VIII do artigo 49 forem prestados por sociedade, esta ficará sujeita ao imposto calculado em relação a cada profissional habilitado, sócio, empregado ou não, que presta servi...", evidence := .inativo BrLaw.Acts.CtmSpSaoPaulo.art_49 "", note := "Cita 'artigo 49' (ctm-sp-saopaulo:49), mas o artigo alvo está com status 'revogado'." }
 def f_7a9b79214998 : Fault := { id := "7a9b79214998", kind := .remissaoInativa, site := { art := BrLaw.Acts.CtmSpSaoPaulo.art_196, path := "", idx := none }, words := "Art. 196 - É facultada à Administração a cobrança, em conjunto, do imposto predial e do imposto territorial urbano com as taxas previstas nos artigos 86 e 91, observados os limites e valores mínimos consignados nos artigos 19 e 39.(Redaç...", evidence := .inativo BrLaw.Acts.CtmSpSaoPaulo.art_86 "", note := "Cita 'artigos 86 e 91 [art. 86]' (ctm-sp-saopaulo:86), mas o artigo alvo está com status 'revogado'." }
 def f_7d7df5d6c1e8 : Fault := { id := "7d7df5d6c1e8", kind := .remissaoInativa, site := { art := BrLaw.Acts.CtmSpSaoPaulo.art_196, path := "", idx := none }, words := "Art. 196 - É facultada à Administração a cobrança, em conjunto, do imposto predial e do imposto territorial urbano com as taxas previstas nos artigos 86 e 91, observados os limites e valores mínimos consignados nos artigos 19 e 39.(Redaç...", evidence := .inativo BrLaw.Acts.CtmSpSaoPaulo.art_91 "", note := "Cita 'artigos 86 e 91 [art. 91]' (ctm-sp-saopaulo:91), mas o artigo alvo está com status 'revogado'." }
 def f_de2a625784b6 : Fault := { id := "de2a625784b6", kind := .remissaoInativa, site := { art := BrLaw.Acts.CtmSpSaoPaulo.art_198, path := "II", idx := some 1 }, words := "II – com outros municípios, visando ao estabelecimento da alíquota uniforme para o imposto a que se refere o artigo 42 desta Lei.", evidence := .inativo BrLaw.Acts.CtmSpSaoPaulo.art_42 "", note := "Cita 'artigo 42' (ctm-sp-saopaulo:42), mas o artigo alvo está com status 'revogado'." }
@@ -99,31 +100,31 @@ def f_b8592214997e : Fault := { id := "b8592214997e", kind := .moedaExtinta, sit
 def f_7aad8d5cf412 : Fault := { id := "7aad8d5cf412", kind := .moedaExtinta, site := { art := BrLaw.Acts.CtmSpSaoPaulo.art_201, path := "XII", idx := some 131 }, words := "XII - Termos de responsabilidade e outros não definidos nesta lei--Cr$ 1.800", evidence := .mecanico "Moeda ou indexador extinto em dispositivo vigente: Cr$", note := "Dispositivo vigente ainda expressa valor em 'Cr$'." }
 def f_065b6551b2d6 : Fault := { id := "065b6551b2d6", kind := .moedaExtinta, site := { art := BrLaw.Acts.CtmSpSaoPaulo.art_201, path := "XIII", idx := some 132 }, words := "XIII - Termos de praça e arrematação------------------------------Cr$ 1.800", evidence := .mecanico "Moeda ou indexador extinto em dispositivo vigente: Cr$", note := "Dispositivo vigente ainda expressa valor em 'Cr$'." }
 
-def faults_0 : List Fault := [f_a68a9743f1d0, f_7a9b79214998, f_7d7df5d6c1e8, f_de2a625784b6, f_a738dd985ed5, f_cbfd599efb5a, f_a65275e2e90e, f_c639ee211d8a, f_e3f2327313ec, f_8a60cbfded63, f_8d37a9abb734, f_624ad4c7a664]
+def faults_0 : List Fault := [f_a68a9743f1d0, f_21ed1bc99f1b, f_7a9b79214998, f_7d7df5d6c1e8, f_de2a625784b6, f_a738dd985ed5, f_cbfd599efb5a, f_a65275e2e90e, f_c639ee211d8a, f_e3f2327313ec, f_8a60cbfded63, f_8d37a9abb734]
 theorem faults_0_ok : faults_0.all Fault.ok = true := by decide
 
-def faults_1 : List Fault := [f_f478279f6f27, f_715b13fbdc5e, f_45fb8ff352f7, f_62d2bece131c, f_3b31d4f16522, f_210f64633a00, f_6d72c820359d, f_bcaf73e5cad2, f_2fb77a1ff948, f_6db8f9c98196, f_d4f21b5ec53d, f_fcd1914996c3]
+def faults_1 : List Fault := [f_624ad4c7a664, f_f478279f6f27, f_715b13fbdc5e, f_45fb8ff352f7, f_62d2bece131c, f_3b31d4f16522, f_210f64633a00, f_6d72c820359d, f_bcaf73e5cad2, f_2fb77a1ff948, f_6db8f9c98196, f_d4f21b5ec53d]
 theorem faults_1_ok : faults_1.all Fault.ok = true := by decide
 
-def faults_2 : List Fault := [f_ac4fed988f58, f_458d1e1dbe61, f_7261600e9e00, f_f4eb5d6e8042, f_e13121196de6, f_47c7740a1bcf, f_bec6dfda772c, f_f2cb89d6eadd, f_075e2abc7244, f_7fae0038af49, f_b73581d76521, f_5544ac0bd90e]
+def faults_2 : List Fault := [f_fcd1914996c3, f_ac4fed988f58, f_458d1e1dbe61, f_7261600e9e00, f_f4eb5d6e8042, f_e13121196de6, f_47c7740a1bcf, f_bec6dfda772c, f_f2cb89d6eadd, f_075e2abc7244, f_7fae0038af49, f_b73581d76521]
 theorem faults_2_ok : faults_2.all Fault.ok = true := by decide
 
-def faults_3 : List Fault := [f_ea1c88113e23, f_99d0694639ed, f_a193cf65d52e, f_33ba0414baab, f_d99dbd667f40, f_695465392736, f_c014eecf7412, f_f5b0ff8a9c3d, f_87cd7f19ab37, f_8b2673b53b53, f_e8cd64982519, f_de0f2f066540]
+def faults_3 : List Fault := [f_5544ac0bd90e, f_ea1c88113e23, f_99d0694639ed, f_a193cf65d52e, f_33ba0414baab, f_d99dbd667f40, f_695465392736, f_c014eecf7412, f_f5b0ff8a9c3d, f_87cd7f19ab37, f_8b2673b53b53, f_e8cd64982519]
 theorem faults_3_ok : faults_3.all Fault.ok = true := by decide
 
-def faults_4 : List Fault := [f_0312e6b456c6, f_31508ef01640, f_90d02ea94261, f_96cae42152bb, f_049e24a55b59, f_ec08ca2dd98a, f_b724eeac3884, f_42153dfec29e, f_739eba66a2a1, f_7e6b9b16177a, f_4dd511537374, f_e9bb99e388fb]
+def faults_4 : List Fault := [f_de0f2f066540, f_0312e6b456c6, f_31508ef01640, f_90d02ea94261, f_96cae42152bb, f_049e24a55b59, f_ec08ca2dd98a, f_b724eeac3884, f_42153dfec29e, f_739eba66a2a1, f_7e6b9b16177a, f_4dd511537374]
 theorem faults_4_ok : faults_4.all Fault.ok = true := by decide
 
-def faults_5 : List Fault := [f_f99e1d9a0a3a, f_80ef5980031c, f_374c81581849, f_8392846bb69d, f_e2e23886f799, f_a1cc62e7e525, f_5a52b60c8000, f_b378ad42ec49, f_f9e06785ab48, f_2d5faea67be3, f_a9a8fbc2ad38, f_97834364a380]
+def faults_5 : List Fault := [f_e9bb99e388fb, f_f99e1d9a0a3a, f_80ef5980031c, f_374c81581849, f_8392846bb69d, f_e2e23886f799, f_a1cc62e7e525, f_5a52b60c8000, f_b378ad42ec49, f_f9e06785ab48, f_2d5faea67be3, f_a9a8fbc2ad38]
 theorem faults_5_ok : faults_5.all Fault.ok = true := by decide
 
-def faults_6 : List Fault := [f_3536bb31e36b, f_c2bb1699fb09, f_b40b4069cde7, f_cd2500c40846, f_70ef24f0f6ca, f_f6c06886f665, f_07375532ac58, f_f11c678e1d1d, f_483555233f44, f_66ad54d49e73, f_ed4f4b8f1a37, f_b05c60df80ca]
+def faults_6 : List Fault := [f_97834364a380, f_3536bb31e36b, f_c2bb1699fb09, f_b40b4069cde7, f_cd2500c40846, f_70ef24f0f6ca, f_f6c06886f665, f_07375532ac58, f_f11c678e1d1d, f_483555233f44, f_66ad54d49e73, f_ed4f4b8f1a37]
 theorem faults_6_ok : faults_6.all Fault.ok = true := by decide
 
-def faults_7 : List Fault := [f_dabf5e06ff21, f_b8592214997e, f_7aad8d5cf412, f_065b6551b2d6]
+def faults_7 : List Fault := [f_b05c60df80ca, f_dabf5e06ff21, f_b8592214997e, f_7aad8d5cf412, f_065b6551b2d6]
 theorem faults_7_ok : faults_7.all Fault.ok = true := by decide
 
-def provedFaults : List Fault := [f_a68a9743f1d0, f_7a9b79214998, f_7d7df5d6c1e8, f_de2a625784b6, f_a738dd985ed5, f_cbfd599efb5a, f_a65275e2e90e, f_c639ee211d8a, f_e3f2327313ec, f_8a60cbfded63, f_8d37a9abb734, f_624ad4c7a664, f_f478279f6f27, f_715b13fbdc5e, f_45fb8ff352f7, f_62d2bece131c, f_3b31d4f16522, f_210f64633a00, f_6d72c820359d, f_bcaf73e5cad2, f_2fb77a1ff948, f_47c7740a1bcf, f_bec6dfda772c, f_f2cb89d6eadd, f_075e2abc7244, f_7fae0038af49, f_b73581d76521, f_5544ac0bd90e, f_ea1c88113e23, f_99d0694639ed, f_a193cf65d52e, f_33ba0414baab, f_d99dbd667f40, f_695465392736, f_c014eecf7412, f_f5b0ff8a9c3d, f_87cd7f19ab37, f_8b2673b53b53, f_e8cd64982519, f_de0f2f066540, f_0312e6b456c6, f_31508ef01640, f_90d02ea94261, f_96cae42152bb, f_049e24a55b59, f_ec08ca2dd98a, f_b724eeac3884, f_42153dfec29e, f_739eba66a2a1]
+def provedFaults : List Fault := [f_a68a9743f1d0, f_21ed1bc99f1b, f_7a9b79214998, f_7d7df5d6c1e8, f_de2a625784b6, f_a738dd985ed5, f_cbfd599efb5a, f_a65275e2e90e, f_c639ee211d8a, f_e3f2327313ec, f_8a60cbfded63, f_8d37a9abb734, f_624ad4c7a664, f_f478279f6f27, f_715b13fbdc5e, f_45fb8ff352f7, f_62d2bece131c, f_3b31d4f16522, f_210f64633a00, f_6d72c820359d, f_bcaf73e5cad2, f_2fb77a1ff948, f_47c7740a1bcf, f_bec6dfda772c, f_f2cb89d6eadd, f_075e2abc7244, f_7fae0038af49, f_b73581d76521, f_5544ac0bd90e, f_ea1c88113e23, f_99d0694639ed, f_a193cf65d52e, f_33ba0414baab, f_d99dbd667f40, f_695465392736, f_c014eecf7412, f_f5b0ff8a9c3d, f_87cd7f19ab37, f_8b2673b53b53, f_e8cd64982519, f_de0f2f066540, f_0312e6b456c6, f_31508ef01640, f_90d02ea94261, f_96cae42152bb, f_049e24a55b59, f_ec08ca2dd98a, f_b724eeac3884, f_42153dfec29e, f_739eba66a2a1]
 theorem provedFaults_all_proved : provedFaults.all (fun f => f.evidence.proves) = true := by decide
 
 end BrLaw.Faults.CtmSpSaoPaulo

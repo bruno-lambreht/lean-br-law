@@ -203,12 +203,13 @@
   setText("inline-mut-rate", `${muts.rejected}/${muts.total}`);
   setText("inline-catalog-total", fmt.format(data.meta.catalog?.total || 0));
 
-  // 1b. Federative 3-sphere table
+  // 1b. Federative 4-layer table
   const fedBody = document.getElementById("federative-table-body");
   if (fedBody && data.summary.federative?.by_level) {
     const byLvl = data.summary.federative.by_level;
     const rows = [
-      { key: "federal", name: "União (Federal)", scope: "CF/88, códigos e leis federais estruturantes (Planalto)" },
+      { key: "federal", name: "União — Leis e Códigos", scope: "CF/88 + ADCT, códigos e leis federais estruturantes (Planalto)" },
+      { key: "regulamento", name: "União — Regulamentos (Decretos)", scope: "RIR/2018, RPS, RIPI, Reg. Aduaneiro, RIOF, Ambiental, Trabalhista, PAF e decretos federais" },
       { key: "estadual", name: "Estados e DF", scope: "Todas as 27 Constituições Estaduais (+ LODF) e leis consolidadas de SP, MG, DF, RS e RJ" },
       { key: "municipal", name: "Capitais (Municipal)", scope: "Leis Orgânicas e Códigos Tributários das 27 capitais (SAPL/Interlegis e portais oficiais)" },
     ];

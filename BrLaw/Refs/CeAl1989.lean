@@ -57,6 +57,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CeAl1989.art_177, path := "p-12", idx := some 33 }, dst := { art := BrLaw.Acts.Cf1988.art_198, path := "p-2/II", idx := some 7 } },
   { src := { art := BrLaw.Acts.CeAl1989.art_177, path := "p-12", idx := some 33 }, dst := { art := BrLaw.Acts.CeAl1989.art_176, path := "p-9", idx := some 14 } },
   { src := { art := BrLaw.Acts.CeAl1989.art_177, path := "p-12", idx := some 33 }, dst := { art := BrLaw.Acts.Cf1988.art_169, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CeAl1989.art_177, path := "p-12", idx := some 33 }, dst := { art := BrLaw.Acts.CeAl1989.art_177, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeAl1989.art_177, path := "p-12", idx := some 33 }, dst := { art := BrLaw.Acts.Cf1988.art_165, path := "p-9", idx := some 14 } },
   { src := { art := BrLaw.Acts.CeAl1989.art_177, path := "p-12", idx := some 33 }, dst := { art := BrLaw.Acts.CeAl1989.art_176, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeAl1989.art_177, path := "p-12", idx := some 33 }, dst := { art := BrLaw.Acts.CeAl1989.art_177, path := "p-5", idx := some 14 } },

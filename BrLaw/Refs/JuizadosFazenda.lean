@@ -1,7 +1,6 @@
 import BrLaw.Kernel.Basic
 import BrLaw.Acts.Cf1988
 import BrLaw.Acts.Lei9099
-import BrLaw.Acts.JuizadosFederais
 import BrLaw.Acts.JuizadosFazenda
 
 set_option maxRecDepth 8192
@@ -20,7 +19,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.JuizadosFazenda.art_19, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.JuizadosFazenda.art_18, path := "p-3", idx := some 2 } },
   { src := { art := BrLaw.Acts.JuizadosFazenda.art_21, path := "", idx := none }, dst := { art := BrLaw.Acts.JuizadosFazenda.art_19, path := "", idx := none } },
   { src := { art := BrLaw.Acts.JuizadosFazenda.art_24, path := "", idx := none }, dst := { art := BrLaw.Acts.JuizadosFazenda.art_23, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.JuizadosFazenda.art_26, path := "", idx := none }, dst := { art := BrLaw.Acts.JuizadosFederais.art_16, path := "", idx := none } }
+  { src := { art := BrLaw.Acts.JuizadosFazenda.art_26, path := "", idx := none }, dst := { art := BrLaw.Acts.JuizadosFazenda.art_16, path := "", idx := none } }
 ]
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide
 

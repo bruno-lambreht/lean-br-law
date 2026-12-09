@@ -1,5 +1,6 @@
 import BrLaw.Kernel.Basic
 import BrLaw.Acts.Cf1988
+import BrLaw.Acts.DecAmbiental2008
 import BrLaw.Acts.CrimesAmbientais
 import BrLaw.Acts.CodigoFlorestal
 
@@ -45,6 +46,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CodigoFlorestal.art_41, path := "p-2", idx := some 23 }, dst := { art := BrLaw.Acts.CodigoFlorestal.art_12, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoFlorestal.art_41, path := "p-7", idx := some 28 }, dst := { art := BrLaw.Acts.CodigoFlorestal.art_3, path := "V", idx := some 4 } },
   { src := { art := BrLaw.Acts.CodigoFlorestal.art_41, path := "p-7", idx := some 28 }, dst := { art := BrLaw.Acts.CodigoFlorestal.art_41, path := "I", idx := some 0 } },
+  { src := { art := BrLaw.Acts.CodigoFlorestal.art_42, path := "", idx := none }, dst := { art := BrLaw.Acts.DecAmbiental2008.art_50, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoFlorestal.art_44, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.CodigoFlorestal.art_12, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CodigoFlorestal.art_44, path := "p-4", idx := some 7 }, dst := { art := BrLaw.Acts.CodigoFlorestal.art_3, path := "V", idx := some 4 } },
   { src := { art := BrLaw.Acts.CodigoFlorestal.art_45, path := "", idx := none }, dst := { art := BrLaw.Acts.CodigoFlorestal.art_44, path := "", idx := none } },

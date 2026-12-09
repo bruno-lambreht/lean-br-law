@@ -535,14 +535,19 @@ LANDMARK_75_ACTS: tuple[ActSpec, ...] = build_landmark_75_acts(ActSpec)
 CORE105_ACTS: tuple[ActSpec, ...] = CORE30_ACTS + LANDMARK_75_ACTS
 
 from brlaw.federative.capitals import CAPITAL_ACTS
+from brlaw.federative.regulatory_decrees import build_regulatory_decrees
 from brlaw.federative.state_constitutions import STATE_CONSTITUTIONS
 from brlaw.federative.top5_ufs import TOP5_UF_ACTS
 
-FEDERATIVO_ACTS: tuple[ActSpec, ...] = CORE105_ACTS + STATE_CONSTITUTIONS + TOP5_UF_ACTS + CAPITAL_ACTS
+REGULATORY_DECREES: tuple[ActSpec, ...] = build_regulatory_decrees(ActSpec)
+FEDERATIVO_ACTS: tuple[ActSpec, ...] = (
+    CORE105_ACTS + REGULATORY_DECREES + STATE_CONSTITUTIONS + TOP5_UF_ACTS + CAPITAL_ACTS
+)
 PRESETS: dict[str, tuple[ActSpec, ...]] = {
     "mvp": MVP_ACTS,
     "core30": CORE30_ACTS,
     "core105": CORE105_ACTS,
+    "regulamentos": REGULATORY_DECREES,
     "estados27": STATE_CONSTITUTIONS,
     "top5uf": TOP5_UF_ACTS,
     "capitais": CAPITAL_ACTS,

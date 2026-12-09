@@ -11,6 +11,7 @@ open BrLaw
 def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LeiTelecom.art_23, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_52, path := "III/f", idx := some 8 } },
   { src := { art := BrLaw.Acts.LeiTelecom.art_35, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.LeiTelecom.art_22, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LeiTelecom.art_48, path := "p-2", idx := some 5 }, dst := { art := BrLaw.Acts.LeiTelecom.art_81, path := "II", idx := some 1 } },
   { src := { art := BrLaw.Acts.LeiTelecom.art_49, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_165, path := "p-5", idx := some 7 } },
   { src := { art := BrLaw.Acts.LeiTelecom.art_49, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.LeiTelecom.art_81, path := "II", idx := some 1 } },
   { src := { art := BrLaw.Acts.LeiTelecom.art_58, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiTelecom.art_56, path := "", idx := none } },

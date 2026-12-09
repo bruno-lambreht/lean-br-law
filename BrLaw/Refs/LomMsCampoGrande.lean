@@ -30,6 +30,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LomMsCampoGrande.art_23, path := "VII", idx := some 6 }, dst := { art := BrLaw.Acts.LomMsCampoGrande.art_10, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomMsCampoGrande.art_23, path := "p-1", idx := some 22 }, dst := { art := BrLaw.Acts.LomMsCampoGrande.art_23, path := "VII", idx := some 6 } },
   { src := { art := BrLaw.Acts.LomMsCampoGrande.art_23, path := "p-2", idx := some 23 }, dst := { art := BrLaw.Acts.Cf1988.art_39, path := "p-3", idx := some 5 } },
+  { src := { art := BrLaw.Acts.LomMsCampoGrande.art_23, path := "p-2", idx := some 23 }, dst := { art := BrLaw.Acts.LomMsCampoGrande.art_18_A, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomMsCampoGrande.art_23, path := "p-2", idx := some 23 }, dst := { art := BrLaw.Acts.LomMsCampoGrande.art_23, path := "VII", idx := some 6 } },
   { src := { art := BrLaw.Acts.LomMsCampoGrande.art_37, path := "I", idx := some 0 }, dst := { art := BrLaw.Acts.Cf1988.art_166, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LomMsCampoGrande.art_68, path := "II", idx := some 1 }, dst := { art := BrLaw.Acts.Cf1988.art_38, path := "", idx := none } },

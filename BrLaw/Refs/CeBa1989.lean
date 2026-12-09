@@ -11,7 +11,6 @@ open BrLaw
 def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CeBa1989.art_4, path := "XVIII", idx := some 22 }, dst := { art := BrLaw.Acts.CeBa1989.art_4, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeBa1989.art_14, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.CeBa1989.art_14, path := "", idx := none } },
-  { src := { art := BrLaw.Acts.CeBa1989.art_26, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_26, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeBa1989.art_26, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_22, path := "XXVII", idx := some 26 } },
   { src := { art := BrLaw.Acts.CeBa1989.art_31, path := "p-unico/II", idx := some 2 }, dst := { art := BrLaw.Acts.Cf1988.art_5, path := "X", idx := some 9 } },
   { src := { art := BrLaw.Acts.CeBa1989.art_34, path := "p-1", idx := some 2 }, dst := { art := BrLaw.Acts.Cf1988.art_39, path := "p-4", idx := some 6 } },

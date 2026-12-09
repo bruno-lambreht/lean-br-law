@@ -30,6 +30,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LeiIncorporacoes.art_31_F, path := "p-2", idx := some 1 }, dst := { art := BrLaw.Acts.LeiIncorporacoes.art_43, path := "VI", idx := some 7 } },
   { src := { art := BrLaw.Acts.LeiIncorporacoes.art_31_F, path := "p-12", idx := some 11 }, dst := { art := BrLaw.Acts.LeiIncorporacoes.art_31_F, path := "p-11", idx := some 10 } },
   { src := { art := BrLaw.Acts.LeiIncorporacoes.art_31_F, path := "p-12/I", idx := some 12 }, dst := { art := BrLaw.Acts.LeiIncorporacoes.art_31_A, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LeiIncorporacoes.art_31_F, path := "p-12/II", idx := some 13 }, dst := { art := BrLaw.Acts.LeiIncorporacoes.art_63, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiIncorporacoes.art_31_F, path := "p-12/IV", idx := some 15 }, dst := { art := BrLaw.Acts.LeiIncorporacoes.art_44, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiIncorporacoes.art_31_F, path := "p-14", idx := some 17 }, dst := { art := BrLaw.Acts.LeiIncorporacoes.art_63, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiIncorporacoes.art_31_F, path := "p-15", idx := some 18 }, dst := { art := BrLaw.Acts.LeiIncorporacoes.art_39, path := "", idx := none } },

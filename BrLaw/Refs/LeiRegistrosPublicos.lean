@@ -89,6 +89,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_195_B, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_195_A, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_195_B, path := "p-1", idx := some 0 }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_195_A, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_195_B, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_176, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_195_B, path := "p-4", idx := some 3 }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_195_A, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_198, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_188, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_206, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_14, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiRegistrosPublicos.art_206_A, path := "p-6", idx := some 7 }, dst := { art := BrLaw.Acts.LeiRegistrosPublicos.art_206_A, path := "p-3", idx := some 4 } },

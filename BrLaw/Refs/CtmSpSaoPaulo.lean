@@ -22,6 +22,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CtmSpSaoPaulo.art_76, path := "", idx := none }, dst := { art := BrLaw.Acts.CtmSpSaoPaulo.art_57, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CtmSpSaoPaulo.art_84, path := "", idx := none }, dst := { art := BrLaw.Acts.CtmSpSaoPaulo.art_62, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CtmSpSaoPaulo.art_179, path := "", idx := none }, dst := { art := BrLaw.Acts.CtmSpSaoPaulo.art_177, path := "", idx := none } },
+  { src := { art := BrLaw.Acts.CtmSpSaoPaulo.art_189, path := "", idx := none }, dst := { art := BrLaw.Acts.CtmSpSaoPaulo.art_1, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CtmSpSaoPaulo.art_196, path := "", idx := none }, dst := { art := BrLaw.Acts.CtmSpSaoPaulo.art_19, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CtmSpSaoPaulo.art_196, path := "", idx := none }, dst := { art := BrLaw.Acts.CtmSpSaoPaulo.art_39, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CtmSpSaoPaulo.art_201, path := "XIV/b", idx := some 135 }, dst := { art := BrLaw.Acts.CtmSpSaoPaulo.art_28, path := "", idx := none } },

@@ -47,6 +47,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CeAm1989.art_103, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.CeAm1989.art_112, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeAm1989.art_105, path := "p-12/II", idx := some 18 }, dst := { art := BrLaw.Acts.CeAm1989.art_9, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeAm1989.art_105, path := "p-15", idx := some 25 }, dst := { art := BrLaw.Acts.CeAm1989.art_109, path := "X", idx := some 9 } },
+  { src := { art := BrLaw.Acts.CeAm1989.art_105, path := "p-17", idx := some 27 }, dst := { art := BrLaw.Acts.CeAm1989.art_45, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeAm1989.art_106, path := "", idx := none }, dst := { art := BrLaw.Acts.CeAm1989.art_39, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeAm1989.art_106, path := "", idx := none }, dst := { art := BrLaw.Acts.CeAm1989.art_157, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeAm1989.art_107, path := "p-2", idx := some 5 }, dst := { art := BrLaw.Acts.CeAm1989.art_105, path := "p-11", idx := some 15 } },
@@ -56,6 +57,7 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CeAm1989.art_109, path := "XV", idx := some 14 }, dst := { art := BrLaw.Acts.CeAm1989.art_109, path := "X", idx := some 9 } },
   { src := { art := BrLaw.Acts.CeAm1989.art_109, path := "XXII", idx := some 29 }, dst := { art := BrLaw.Acts.CeAm1989.art_111, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeAm1989.art_109, path := "XXII/c", idx := some 32 }, dst := { art := BrLaw.Acts.CeAm1989.art_109, path := "XXII", idx := some 29 } },
+  { src := { art := BrLaw.Acts.CeAm1989.art_109, path := "p-1", idx := some 36 }, dst := { art := BrLaw.Acts.CeAm1989.art_2, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeAm1989.art_110, path := "p-3", idx := some 5 }, dst := { art := BrLaw.Acts.Cf1988.art_7, path := "IV", idx := some 3 } },
   { src := { art := BrLaw.Acts.CeAm1989.art_110, path := "p-8", idx := some 20 }, dst := { art := BrLaw.Acts.Cf1988.art_37, path := "X", idx := some 9 } },
   { src := { art := BrLaw.Acts.CeAm1989.art_110, path := "p-9", idx := some 21 }, dst := { art := BrLaw.Acts.Cf1988.art_37, path := "XI", idx := some 10 } },
@@ -156,14 +158,15 @@ def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.CeAm1989.art_263, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.CeAm1989.art_238, path := "III", idx := some 2 } },
   { src := { art := BrLaw.Acts.CeAm1989.art_271, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_adct_colon_26, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeAm1989.art_280, path := "p-3", idx := some 2 }, dst := { art := BrLaw.Acts.CeAm1989.art_109, path := "X", idx := some 9 } },
-  { src := { art := BrLaw.Acts.CeAm1989.art_281, path := "", idx := none }, dst := { art := BrLaw.Acts.CeAm1989.art_111, path := "p-10", idx := some 19 } },
-  { src := { art := BrLaw.Acts.CeAm1989.art_282, path := "", idx := none }, dst := { art := BrLaw.Acts.CeAm1989.art_111, path := "p-16", idx := some 25 } },
-  { src := { art := BrLaw.Acts.CeAm1989.art_282, path := "p-1", idx := some 5 }, dst := { art := BrLaw.Acts.CeAm1989.art_281, path := "", idx := none } }
+  { src := { art := BrLaw.Acts.CeAm1989.art_281, path := "", idx := none }, dst := { art := BrLaw.Acts.CeAm1989.art_111, path := "p-10", idx := some 19 } }
 ]
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide
 
 def refs_1 : List Ref := [
+  { src := { art := BrLaw.Acts.CeAm1989.art_282, path := "", idx := none }, dst := { art := BrLaw.Acts.CeAm1989.art_111, path := "p-16", idx := some 25 } },
+  { src := { art := BrLaw.Acts.CeAm1989.art_282, path := "p-1", idx := some 5 }, dst := { art := BrLaw.Acts.CeAm1989.art_281, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeAm1989.art_282, path := "p-5", idx := some 13 }, dst := { art := BrLaw.Acts.CeAm1989.art_111, path := "p-1/III", idx := some 3 } },
+  { src := { art := BrLaw.Acts.CeAm1989.art_283, path := "", idx := none }, dst := { art := BrLaw.Acts.CeAm1989.art_111, path := "", idx := none } },
   { src := { art := BrLaw.Acts.CeAm1989.art_284, path := "", idx := none }, dst := { art := BrLaw.Acts.CeAm1989.art_105, path := "p-15", idx := some 25 } },
   { src := { art := BrLaw.Acts.CeAm1989.art_284, path := "", idx := none }, dst := { art := BrLaw.Acts.CeAm1989.art_109, path := "X", idx := some 9 } },
   { src := { art := BrLaw.Acts.CeAm1989.art_284, path := "", idx := none }, dst := { art := BrLaw.Acts.CeAm1989.art_111, path := "", idx := none } },

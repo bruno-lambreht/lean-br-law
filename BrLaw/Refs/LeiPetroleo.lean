@@ -11,6 +11,7 @@ open BrLaw
 
 def refs_0 : List Ref := [
   { src := { art := BrLaw.Acts.LeiPetroleo.art_1, path := "V", idx := some 4 }, dst := { art := BrLaw.Acts.Cf1988.art_177, path := "p-2", idx := some 6 } },
+  { src := { art := BrLaw.Acts.LeiPetroleo.art_2, path := "p-2-A", idx := some 21 }, dst := { art := BrLaw.Acts.LeiPetroleo.art_1, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiPetroleo.art_4, path := "", idx := none }, dst := { art := BrLaw.Acts.Cf1988.art_177, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiPetroleo.art_5, path := "", idx := none }, dst := { art := BrLaw.Acts.LeiPetroleo.art_4, path := "", idx := none } },
   { src := { art := BrLaw.Acts.LeiPetroleo.art_6, path := "IV", idx := some 3 }, dst := { art := BrLaw.Acts.Cf1988.art_177, path := "", idx := none } },

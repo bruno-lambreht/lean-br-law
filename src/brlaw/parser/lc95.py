@@ -13,6 +13,7 @@ logger = logging.getLogger(__name__)
 MAX_RANGE_EXPANSION = 50
 MAX_QUOTE_BLOCK_PARAGRAPHS = 80
 CLT_PREAMBLE_MAX_ARTICLES = 5
+DECREE_PREAMBLE_MAX_ARTICLES = 8
 BANNER_TABLE_SAMPLE_CHARS = 300
 
 BLOCK_TAGS = frozenset(
@@ -45,6 +46,7 @@ TYPO_ART_DOT_RE = re.compile(r"^(?:Art\.\s*\.|Ar\.)\s*(\d+)")
 SPACE_BEFORE_PARA_SUFFIX_RE = re.compile(r"^(§\s*\d+[º°o]?)\s+-([A-Z]{1,2})(?=\s*[\.\-–—:]|\s+)")
 OCR_ROMAN_PREFIX_RE = re.compile(r"^([IVXLC]*l[IVXLCl]*)\s*([-–—]\s*.*)$", re.DOTALL)
 CLT_BODY_START_RE = re.compile(r"^\s*CONSOLIDA[ÇC][ÃA]O\s+DAS\s+LEIS\s+DO\s+TRABALHO\s*$", re.IGNORECASE)
+REGULAMENTO_BODY_START_RE = re.compile(r"^\s*REGULAMENTO\s+(?:CONSOLIDADO\s+)?D[AOE]\s+", re.IGNORECASE)
 BARE_HEADER_TAIL_RE = re.compile(r"(?:^|\s)(?:Art\.?|Arts\.?|§|§§)$", re.IGNORECASE)
 
 ADCT_HEADING_RE = re.compile(
@@ -548,18 +550,29 @@ def parse_paragraph_items(spec: ActSpec, items: list[ParagraphItem]) -> ActDocum
     in_unquoted_amending_block = False
     quote_block_len = 0
     supports_adct = spec.act_id == "cf-1988" or spec.act_id.startswith(("ce-", "lom-"))
+    is_regulatory_decree = spec.federative_level == "regulamento"
+    saw_decree_preamble_sig = False
 
     for item in items:
         line = item.text
 
-        if spec.act_id == "dl-1943-5452" and CLT_BODY_START_RE.match(line) and len(raw_articles) <= CLT_PREAMBLE_MAX_ARTICLES:
-            # Drop the 2-article promulgating Decree-Law preamble so the CLT body starts cleanly at Art. 1.
+        if (
+            (spec.act_id == "dl-1943-5452" and CLT_BODY_START_RE.match(line) and len(raw_articles) <= CLT_PREAMBLE_MAX_ARTICLES)
+            or (
+                is_regulatory_decree
+                and saw_decree_preamble_sig
+                and REGULAMENTO_BODY_START_RE.match(line)
+                and len(raw_articles) <= DECREE_PREAMBLE_MAX_ARTICLES
+            )
+        ):
+            # Drop the short approving decree preamble so the annexed CLT / Regulation starts cleanly at Art. 1.
             raw_articles.clear()
             current_article = None
             current_para = None
             current_inciso = None
             current_alinea = None
             started_body = False
+            saw_decree_preamble_sig = False
             in_quote_block = False
             in_unquoted_amending_block = False
             quote_block_len = 0
@@ -578,6 +591,13 @@ def parse_paragraph_items(spec: ActSpec, items: list[ParagraphItem]) -> ActDocum
         if SIGNATURE_LINE_RE.match(line) and started_body:
             in_quote_block = False
             in_unquoted_amending_block = False
+            if is_regulatory_decree and len(raw_articles) <= DECREE_PREAMBLE_MAX_ARTICLES:
+                saw_decree_preamble_sig = True
+                current_article = None
+                current_para = None
+                current_inciso = None
+                current_alinea = None
+                continue
             if not supports_adct and spec.act_id != "dl-1943-5452":
                 break
             current_article = None
