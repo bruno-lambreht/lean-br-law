@@ -6,7 +6,7 @@
   <title>Verificação formal das leis brasileiras em Lean 4 | lean-br-law</title>
   <meta
     name="description"
-    content="Formalizamos 182 diplomas das três esferas da federação brasileira em Lean 4 (105 leis federais, 27 Constituições Estaduais, Top 5 UFs e 27 capitais; 160.818 dispositivos, 7.312 normas Hohfeldianas em BrLaw.Rules), provando 14.743 remissões (2.051 interfederativas), 101 erros semânticos nas 5 categorias Lexifina, a Brecha de Gödel na CF/88 e 24 mutações adversariais."
+    content="Formalizamos 182 leis e códigos das três esferas da federação brasileira em Lean 4 (105 leis federais, 27 Constituições Estaduais, Top 5 UFs e 27 capitais; 160.818 dispositivos, 7.312 normas Hohfeldianas em BrLaw.Rules), provando 14.743 remissões (2.051 interfederativas), 101 erros semânticos nas 5 categorias Lexifina, a Brecha de Gödel na CF/88 e 24 mutações adversariais."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,7 +53,7 @@
         <li><a href="#petreas">Brecha de Gödel (CF/88)</a></li>
         <li><a href="#casos">Casos verificados</a></li>
         <li><a href="#origens">De onde vieram os erros</a></li>
-        <li><a href="#corpus">Por diploma normativo</a></li>
+        <li><a href="#corpus">Por lei ou código</a></li>
         <li><a href="#explorador">Explorador de falhas</a></li>
         <li><a href="#pllint">Linter de PLs ativos</a></li>
         <li><a href="#testes">Testes mecânicos</a></li>
@@ -73,7 +73,7 @@
           </div>
           <h1>Verificação formal das leis brasileiras em Lean 4</h1>
           <p class="hero-lead">
-            Convertemos 182 diplomas das três esferas da federação — 105 leis federais estruturantes, todas as 27 Constituições Estaduais, leis consolidadas de SP, MG, DF, RS e RJ, e normas orgânicas e tributárias das 27 capitais — em valores verificáveis no provador de teoremas Lean 4, provando remissões quebradas intra e interfederativas, conflitos de definição e defeitos em projetos de lei ativos na Câmara dos Deputados.
+            Convertemos 182 leis e códigos das três esferas da federação — 105 leis federais estruturantes, todas as 27 Constituições Estaduais, leis consolidadas de SP, MG, DF, RS e RJ, e normas orgânicas e tributárias das 27 capitais — em valores verificáveis no provador de teoremas Lean 4, provando remissões quebradas intra e interfederativas, conflitos de definição e defeitos em projetos de lei ativos na Câmara dos Deputados.
           </p>
           <div class="hero-actions">
             <a class="btn-primary" href="#explorador">Explorar as <span id="cta-faults-total">4.168</span> falhas</a>
@@ -120,10 +120,10 @@
 
         <section class="prose-section">
           <p>
-            Inspirado na formalização do direito americano feita pela <a href="https://lexifina.com/blog/logical-errors-in-us-law" target="_blank" rel="noopener">Lexifina (<code>lean-us-law</code>)</a>, o projeto <code>lean-br-law</code> aplica verificação formal sobre textos oficiais consolidados da União (Portal do Planalto), dos 27 Estados e Distrito Federal (Assembleias Legislativas e SINJ-DF) e das 27 capitais brasileiras (conector genérico REST SAPL/Interlegis e portais municipais). O corpus reúne <span class="mono" id="inline-acts">182</span> diplomas, totalizando <span class="mono" id="inline-articles">40.455</span> artigos e <span class="mono" id="inline-provisions">160.818</span> dispositivos conforme a Lei Complementar nº 95/1998.
+            Inspirado na formalização do direito americano feita pela <a href="https://lexifina.com/blog/logical-errors-in-us-law" target="_blank" rel="noopener">Lexifina (<code>lean-us-law</code>)</a>, o projeto <code>lean-br-law</code> aplica verificação formal sobre textos oficiais consolidados da União (Portal do Planalto), dos 27 Estados e Distrito Federal (Assembleias Legislativas e SINJ-DF) e das 27 capitais brasileiras (conector genérico REST SAPL/Interlegis e portais municipais). O corpus reúne <span class="mono" id="inline-acts">182</span> leis e códigos, totalizando <span class="mono" id="inline-articles">40.455</span> artigos e <span class="mono" id="inline-provisions">160.818</span> dispositivos conforme a Lei Complementar nº 95/1998.
           </p>
           <p>
-            Cada artigo, parágrafo, inciso, alínea e item torna-se um valor tipado em Lean <span class="mono" id="inline-lean-ver">4.36.0</span> com seu estado de vigência (<code>vigente</code>, <code>revogado</code>, <code>vetado</code>, <code>renumerado</code>). Sem nenhum <code>sorry</code>, <code>native_decide</code>, <code>unsafe</code> ou axioma customizado, o compilador prova <span class="mono" id="inline-refs">14.743</span> remissões íntegras (<code>Ref.ok</code>) — das quais <span class="mono" id="inline-cross-refs">2.051</span> ligam normas estaduais e municipais diretamente a diplomas federais —, certifica <span class="mono" id="inline-proved">3.267</span> falhas estruturais (<code>Fault.ok</code> + <code>Evidence.proves</code>), verifica <span class="mono" id="inline-rules-norms">7.312</span> normas Hohfeldianas em <code>BrLaw.Rules</code> (<span class="mono" id="inline-rules-arts">4.149</span> artigos), formaliza a Brecha de Gödel na CF/88 em <code>ClausulasPetreas/</code> e rejeita <span class="mono" id="inline-mut-rate">24/24</span> mutações adversariais injetadas contra o próprio kernel.
+            Cada artigo, parágrafo, inciso, alínea e item torna-se um valor tipado em Lean <span class="mono" id="inline-lean-ver">4.36.0</span> com seu estado de vigência (<code>vigente</code>, <code>revogado</code>, <code>vetado</code>, <code>renumerado</code>). Sem nenhum <code>sorry</code>, <code>native_decide</code>, <code>unsafe</code> ou axioma customizado, o compilador prova <span class="mono" id="inline-refs">14.743</span> remissões íntegras (<code>Ref.ok</code>) — das quais <span class="mono" id="inline-cross-refs">2.051</span> ligam normas estaduais e municipais diretamente a leis federais —, certifica <span class="mono" id="inline-proved">3.267</span> falhas estruturais (<code>Fault.ok</code> + <code>Evidence.proves</code>), verifica <span class="mono" id="inline-rules-norms">7.312</span> normas Hohfeldianas em <code>BrLaw.Rules</code> (<span class="mono" id="inline-rules-arts">4.149</span> artigos), formaliza a Brecha de Gödel na CF/88 em <code>ClausulasPetreas/</code> e rejeita <span class="mono" id="inline-mut-rate">24/24</span> mutações adversariais injetadas contra o próprio kernel.
           </p>
           <p>
             Sobre 386 artigos federais de alta densidade normativa, executamos também a <strong>leitura dupla semântica</strong> por modelos independentes com triagem determinística contra o texto oficial (<code>screen_logic.py</code>) — revelando defeitos literais e omissões lógicas que escapam a verificadores sintáticos, como <code>"20% (vinco por cento)"</code> na CLT, <code>"§§ lo"</code> na Lei dos Crimes Hediondos, <code>"ode cujus"</code> na CF/88 (EC 132/2023), <code>CPC art. 1.037 § 6º</code> remetendo ao revogado <code>§ 5º</code> e <code>CLT art. 896 § 13</code> remetendo ao <code>§ 3º</code> revogado pela Reforma Trabalhista.
@@ -143,7 +143,7 @@
               <tr>
                 <th scope="col">Esfera federativa</th>
                 <th scope="col">Escopo coberto</th>
-                <th scope="col" style="text-align:right">Diplomas</th>
+                <th scope="col" style="text-align:right">Leis</th>
                 <th scope="col" style="text-align:right">Artigos</th>
                 <th scope="col" style="text-align:right">Dispositivos</th>
                 <th scope="col" style="text-align:right">Falhas Lean</th>
@@ -177,7 +177,7 @@
             Seguindo a taxonomia semântica da Lexifina, isolamos as cinco classes em que o próprio enunciado normativo vigente entra em colisão lógica — <strong>Valores conflitantes</strong> (<em>Conflicting figures</em>), <strong>Regras conflitantes</strong> (<em>Conflicting rules</em>), <strong>Definições conflitantes</strong> (<em>Conflicting definitions</em>), <strong>Definições circulares</strong> (<em>Circular definition</em>, incluindo ciclos indiretos multi-salto por Tarjan SCC) e <strong>Condições vazias / impossíveis</strong> (<em>Vacuous condition</em>).
           </p>
           <p>
-            Combinamos detecção determinística nos 182 diplomas com leitura dupla adversarial (<code>nemotron-3.5-super-vl-120b</code> → juiz cético independente <code>step-5-preview</code> + triagem literal contra o texto oficial) em três frentes: artigos de alta densidade lógica, pares de artigos do mesmo diploma e pares interfederativos entre Estados/Capitais e a legislação federal. Clique em qualquer linha abaixo para abrir os casos auditados no explorador.
+            Combinamos detecção determinística nas 182 leis e códigos com leitura dupla adversarial (<code>minimax-m3.1-flash</code> / <code>nemotron-3.5</code> → juiz cético independente <code>nemotron-3-ultra-550b</code> + triagem literal contra o texto oficial) em três frentes: artigos de alta densidade lógica, pares de artigos da mesma lei e pares interfederativos entre Estados/Capitais e a legislação federal. Clique em qualquer linha abaixo para abrir os casos auditados no explorador.
           </p>
         </section>
 
@@ -248,7 +248,7 @@
               <tr>
                 <td><strong>Amplitude federativa</strong></td>
                 <td>Federal + 50 estados (EUA)</td>
-                <td>182 diplomas nas 3 esferas (105 federais + 27 UFs + Top 5 UFs + 27 capitais via SAPL/Interlegis; 160.818 disp.)</td>
+                <td>182 leis e códigos nas 3 esferas (105 federais + 27 UFs + Top 5 UFs + 27 capitais via SAPL/Interlegis; 160.818 disp.)</td>
                 <td><span class="tag is-ok"><span class="dot"></span>3 Esferas</span></td>
               </tr>
             </tbody>
@@ -389,7 +389,7 @@
               <span class="case-id">lei-2002-10406:1142 ↔ lei-2005-11101:167-B/VI</span>
             </div>
             <p class="case-summary">
-              Conflito explícito de definição legal entre dois diplomas empresariais federais: o CC define <em>estabelecimento</em> como “complexo de bens organizado”, enquanto a Lei 11.101/2005 (reforma de 2020) o redefine como “qualquer local de operações com seres humanos e bens”.
+              Conflito explícito de definição legal entre duas leis empresariais federais: o CC define <em>estabelecimento</em> como “complexo de bens organizado”, enquanto a Lei 11.101/2005 (reforma de 2020) o redefine como “qualquer local de operações com seres humanos e bens”.
             </p>
             <blockquote class="case-quote">
               CC art. 1.142: “todo complexo de bens organizado...” vs. Lei 11.101 art. 167-B, VI: “qualquer local de operações...”
@@ -406,7 +406,7 @@
               <span class="case-id">lei-1990-8072:9 → dl-1940-2848:223, 224</span>
             </div>
             <p class="case-summary">
-              Prova cruzada entre dois diplomas: o art. 9º da Lei nº 8.072/1990 continua mandando agravar penas remetendo aos arts. 223 e 224 do Código Penal, ambos integralmente revogados pela Lei nº 12.015/2009.
+              Prova cruzada entre duas leis: o art. 9º da Lei nº 8.072/1990 continua mandando agravar penas remetendo aos arts. 223 e 224 do Código Penal, ambos integralmente revogados pela Lei nº 12.015/2009.
             </p>
             <blockquote class="case-quote">
               “...estando a vítima em qualquer das hipóteses referidas no art. 224 também do Código Penal [revogado em 2009].”
@@ -525,7 +525,7 @@
               <span class="case-id">lei-1990-8112:186/II · 10 CEs + 5 Capitais ↔ cf-1988:40, 41, 14, 53</span>
             </div>
             <p class="case-summary">
-              Mesmo após Emendas Constitucionais vinculantes (normas de reprodução obrigatória), a própria Lei Federal nº 8.112/1990 (art. 186 II), 10 Constituições Estaduais, 5 Leis Orgânicas de capitais e 3 Estatutos Estaduais ainda fixam aposentadoria compulsória aos <strong>70 anos</strong> (contra <strong>75 anos</strong> na EC 88/2015); 7 diplomas ainda gravam estabilidade em <strong>2 anos</strong> (contra <strong>3 anos</strong> na EC 19/1998); 7 proíbem a reeleição de Governador/Prefeito (EC 16/1997); e 10 Constituições Estaduais ainda exigem <em>“prévia licença da Assembleia”</em> para processar deputado (EC 35/2001, STF ADI 5824/5825).
+              Mesmo após Emendas Constitucionais vinculantes (normas de reprodução obrigatória), a própria Lei Federal nº 8.112/1990 (art. 186 II), 10 Constituições Estaduais, 5 Leis Orgânicas de capitais e 3 Estatutos Estaduais ainda fixam aposentadoria compulsória aos <strong>70 anos</strong> (contra <strong>75 anos</strong> na EC 88/2015); 7 normas ainda gravam estabilidade em <strong>2 anos</strong> (contra <strong>3 anos</strong> na EC 19/1998); 7 proíbem a reeleição de Governador/Prefeito (EC 16/1997); e 10 Constituições Estaduais ainda exigem <em>“prévia licença da Assembleia”</em> para processar deputado (EC 35/2001, STF ADI 5824/5825).
             </p>
             <blockquote class="case-quote">
               Lei 8.112/1990 art. 186 II: “compulsoriamente, aos setenta anos de idade” · CE/AP art. 118: “vedada a reeleição no período subsequente”
@@ -594,7 +594,7 @@
             </video>
           </div>
           <div class="origins-video-meta">
-            <span>Cada ponto é uma falha verificada em Lean 4 ou leitura dupla · 1940–2026 (182 diplomas)</span>
+            <span>Cada ponto é uma falha verificada em Lean 4 ou leitura dupla · 1940–2026 (182 leis e códigos)</span>
             <a href="media/br-law-error-origins.mp4" download>Baixar MP4 (1080p)</a>
           </div>
         </div>
@@ -640,16 +640,16 @@
           </div>
         </div>
 
-        <h2 id="corpus">Falhas por diploma normativo</h2>
+        <h2 id="corpus">Falhas por lei ou código</h2>
         <section class="prose-section">
           <p>
-            A densidade de defeitos acompanha a idade do diploma, o volume de emendas parciais e o descompasso entre reformas federais e consolidações estaduais e municipais. Use as abas abaixo para alternar entre União, Estados/DF e Capitais, ou clique em qualquer diploma para filtrar o explorador.
+            A densidade de defeitos acompanha a idade da lei, o volume de emendas parciais e o descompasso entre reformas federais e consolidações estaduais e municipais. Use as abas abaixo para alternar entre União, Estados/DF e Capitais, ou clique em qualquer lei para filtrar o explorador.
           </p>
         </section>
 
-        <div class="figure-block" aria-label="Gráfico por diploma normativo">
+        <div class="figure-block" aria-label="Gráfico por lei ou código">
           <div class="figure-head">
-            <h3 class="figure-title">Ranking de falhas entre os <span id="corpus-acts-heading">182</span> diplomas analisados</h3>
+            <h3 class="figure-title">Ranking de falhas entre as <span id="corpus-acts-heading">182</span> leis e códigos analisados</h3>
             <div class="legend-row">
               <span class="legend-swatch"><span class="swatch" style="background:var(--fault)"></span>Provadas em Lean 4</span>
               <span class="legend-swatch"><span class="swatch" style="background:var(--mech-bar)"></span>Mecânicas / Definições / STF</span>
@@ -1010,7 +1010,7 @@ theorem pl6986_revisado_passa_limpo :
                   <tr>
                     <th scope="col">Termo definido em múltiplas leis</th>
                     <th scope="col" style="text-align:right">Ocorrências</th>
-                    <th scope="col">Diplomas</th>
+                    <th scope="col">Leis</th>
                   </tr>
                 </thead>
                 <tbody id="definitions-body"></tbody>

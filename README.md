@@ -4,7 +4,7 @@
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-171614?style=flat-square)](lean-toolchain)
 [![Licença](https://img.shields.io/badge/Licença-CC0_1.0-5c574e?style=flat-square)](LICENSE)
 
-Formalização em **Lean 4** de **182 diplomas normativos das três esferas da federação brasileira** — **105 leis federais estruturantes** (CF/88 + ADCT, códigos e leis centrais), **todas as 27 Constituições Estaduais** (26 Estados + Lei Orgânica do DF), **13 leis consolidadas dos Top 5 Estados** (`SP`, `MG`, `DF`, `RS`, `RJ`) e **37 normas municipais cobrindo todas as 27 capitais** (Leis Orgânicas e Códigos Tributários via conector genérico REST SAPL/Interlegis e portais oficiais) — com camada de normas Hohfeldianas (`BrLaw.Rules`), análise formal da Brecha de Gödel na CF/88 (`ClausulasPetreas/`), linter de projetos de lei (`PlLint`) e leitura dupla semântica (`screen_logic.py`), em paridade arquitetural com [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law).
+Formalização em **Lean 4** de **182 leis e códigos das três esferas da federação brasileira** — **105 leis federais estruturantes** (CF/88 + ADCT, códigos e leis centrais), **todas as 27 Constituições Estaduais** (26 Estados + Lei Orgânica do DF), **13 leis consolidadas dos Top 5 Estados** (`SP`, `MG`, `DF`, `RS`, `RJ`) e **37 normas municipais cobrindo todas as 27 capitais** (Leis Orgânicas e Códigos Tributários via conector genérico REST SAPL/Interlegis e portais oficiais) — com camada de normas Hohfeldianas (`BrLaw.Rules`), análise formal da Brecha de Gödel na CF/88 (`ClausulasPetreas/`), linter de projetos de lei (`PlLint`) e leitura dupla semântica (`screen_logic.py`), em paridade arquitetural com [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law).
 
 **[Acessar o relatório interativo no GitHub Pages →](https://bruno-lambreht.github.io/lean-br-law/)**
 
@@ -14,7 +14,7 @@ Formalização em **Lean 4** de **182 diplomas normativos das três esferas da f
 
 | Métrica | Valor verificado |
 |---|---:|
-| **Diplomas formalizados em Lean 4 (3 esferas federativas)** | **182** (`105` União · `40` Estados/DF · `37` Capitais) |
+| **Leis e códigos formalizados em Lean 4 (3 esferas federativas)** | **182** (`105` União · `40` Estados/DF · `37` Capitais) |
 | **Dispositivos modelados (LC 95/1998)** | **160.818** (`40.455` artigos · `120.363` subdivisões) |
 | **Remissões íntegras provadas em Lean (`Ref.ok`)** | **14.743** (`2.899` cruzadas entre leis · `2.051` interfederativas) |
 | **Falhas estruturais provadas no kernel Lean (`Fault.ok` + `Evidence.proves`)** | **3.267** (incl. **75** quebras interfederativas) |
@@ -32,7 +32,7 @@ Formalização em **Lean 4** de **182 diplomas normativos das três esferas da f
 
 ## Cobertura Federativa (União, 27 Estados e 27 Capitais)
 
-| Esfera federativa | Escopo oficial consolidado | Diplomas | Artigos | Dispositivos | Falhas provadas (Lean 4) | Falhas totais |
+| Esfera federativa | Escopo oficial consolidado | Leis | Artigos | Dispositivos | Falhas provadas (Lean 4) | Falhas totais |
 |---|---|---:|---:|---:|---:|---:|
 | **União (Federal)** | CF/88 + ADCT, códigos, tributário, penal, administrativo, ambiental, financeiro e LC 214/2025 | 105 | 16.496 | 60.470 | 176 | 396 |
 | **Estados e DF** | 27/27 Constituições Estaduais (+ LODF) + 13 leis consolidadas de SP, MG, DF, RS e RJ | 40 | 11.465 | 51.065 | 1.511 | 1.832 |
@@ -43,7 +43,7 @@ Formalização em **Lean 4** de **182 diplomas normativos das três esferas da f
 
 ## Semântica — O que o texto diz não pode valer tudo ao mesmo tempo (`101` achados)
 
-Espelhando as 5 categorias semânticas da Lexifina (`Conflicting figures`, `Conflicting rules`, `Conflicting definitions`, `Circular definition` e `Vacuous condition`) em verificadores determinísticos nos 182 diplomas + leitura dupla adversarial (`--semantic-5`, `minimax-m3.1-flash` / `nemotron-3.5` → juiz cético `nemotron-3-ultra-550b` + triagem literal contra o texto oficial):
+Espelhando as 5 categorias semânticas da Lexifina (`Conflicting figures`, `Conflicting rules`, `Conflicting definitions`, `Circular definition` e `Vacuous condition`) em verificadores determinísticos nas 182 leis e códigos + leitura dupla adversarial (`--semantic-5`, `minimax-m3.1-flash` / `nemotron-3.5` → juiz cético `nemotron-3-ultra-550b` + triagem literal contra o texto oficial):
 
 | Categoria Semântica (Lexifina) | Subtipo (`FaultKind`) | Qtd. | Casos emblemáticos verificados |
 |---|---|---:|---|
@@ -55,7 +55,7 @@ Espelhando as 5 categorias semânticas da Lexifina (`Conflicting figures`, `Conf
 
 ### Animação Temporal de Origem das Falhas (`docs/media/br-law-error-origins.mp4`)
 
-Renderizada diretamente dos dados reais via [`tools/render_origins_video.py`](tools/render_origins_video.py) (`1920×1080`, `30fps`, `4.168` partículas individuais coloridas por família), animando o retorno de cada falha ao seu ano de entrada (1940–2026), efeito cascata de emendas, dispersão log-log por tamanho do diploma, barras por esfera/UF e distribuições beeswarm por família com medianas — incorporada ao vivo em [bruno-lambreht.github.io/lean-br-law/#origens](https://bruno-lambreht.github.io/lean-br-law/#origens).
+Renderizada diretamente dos dados reais via [`tools/render_origins_video.py`](tools/render_origins_video.py) (`1920×1080`, `30fps`, `4.168` partículas individuais coloridas por família), animando o retorno de cada falha ao seu ano de entrada (1940–2026), efeito cascata de emendas, dispersão log-log por tamanho da lei, barras por esfera/UF e distribuições beeswarm por família com medianas — incorporada ao vivo em [bruno-lambreht.github.io/lean-br-law/#origens](https://bruno-lambreht.github.io/lean-br-law/#origens).
 
 ### Quebras Interfederativas Provadas em Lean 4
 

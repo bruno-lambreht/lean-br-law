@@ -465,7 +465,7 @@ def _draw_overlay(
             0.0, 5.2,
             "NO TEMPO",
             "Cada erro volta ao ano em que entrou na lei",
-            f"{_fmt_br(n)} falhas em {acts_cnt} diplomas das três esferas · uma coluna por ano (1940–2026)",
+            f"{_fmt_br(n)} falhas em {acts_cnt} leis e códigos das três esferas · uma coluna por ano (1940–2026)",
         ),
         (
             5.2, 9.2,
@@ -481,15 +481,15 @@ def _draw_overlay(
         ),
         (
             14.8, 18.2,
-            "ESCALA DOS DIPLOMAS",
-            "Diplomas mais extensos acumulam mais falhas",
+            "TAMANHO DAS LEIS",
+            "Leis mais extensas acumulam mais falhas",
             f"{acts_cnt} leis federais, estaduais e municipais · dispositivos modelados (X) vs. falhas (Y)",
         ),
         (
             18.2, 21.5,
             "CONSTITUIÇÕES E REFORMAS",
             "Até Constituições Estaduais e códigos recentes carregam falhas",
-            "Diplomas em destaque (anéis laranja): CF/88, CLT, CPP, Reforma Tributária (LC 214) e Constituições Estaduais",
+            "Em destaque (anéis laranja): CF/88, CLT, CPP, Reforma Tributária (LC 214) e Constituições Estaduais",
         ),
         (
             21.5, 26.5,
@@ -572,7 +572,7 @@ def _draw_overlay(
             draw.text((px - tw / 2, sc_bot + 12), lbl, font=fonts["axis"], fill=(134, 148, 174, _a(0.75 * sc_al)))
         draw.text(
             ((sc_left + sc_right) / 2 - 140, sc_bot + 42),
-            "Dispositivos modelados no diploma (escala log)",
+            "Dispositivos modelados na lei (escala log)",
             font=fonts["axis"],
             fill=(152, 166, 190, _a(0.80 * sc_al)),
         )
