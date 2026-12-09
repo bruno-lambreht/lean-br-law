@@ -120,20 +120,26 @@
 
         <section class="prose-section">
           <p>
-            Inspirado na formalização do direito americano feita pela <a href="https://lexifina.com/blog/logical-errors-in-us-law" target="_blank" rel="noopener">Lexifina (<code>lean-us-law</code>)</a>, o projeto <code>lean-br-law</code> aplica verificação formal sobre textos oficiais consolidados da União (Portal do Planalto), dos 27 Estados e Distrito Federal (Assembleias Legislativas e SINJ-DF) e das 27 capitais brasileiras (conector genérico REST SAPL/Interlegis e portais municipais). O corpus reúne <span class="mono" id="inline-acts">182</span> leis e códigos, totalizando <span class="mono" id="inline-articles">40.455</span> artigos e <span class="mono" id="inline-provisions">160.818</span> dispositivos conforme a Lei Complementar nº 95/1998.
+            Inspirado na formalização do direito americano feita pela <a href="https://lexifina.com/blog/logical-errors-in-us-law" target="_blank" rel="noopener">Lexifina (<code>lean-us-law</code>)</a>, o projeto <code>lean-br-law</code> aplica verificação formal sobre textos oficiais consolidados da União (Portal do Planalto), dos 27 Estados e Distrito Federal (Assembleias Legislativas e SINJ-DF) e das 27 capitais brasileiras (conector genérico REST SAPL/Interlegis e portais municipais). O corpus reúne <span class="mono" id="inline-acts">182</span> leis e códigos, totalizando <span class="mono" id="inline-articles">40.455</span> artigos e <span class="mono" id="inline-provisions">160.818</span> dispositivos estruturados conforme a Lei Complementar nº 95/1998.
           </p>
           <p>
-            Cada artigo, parágrafo, inciso, alínea e item torna-se um valor tipado em Lean <span class="mono" id="inline-lean-ver">4.36.0</span> com seu estado de vigência (<code>vigente</code>, <code>revogado</code>, <code>vetado</code>, <code>renumerado</code>). Sem nenhum <code>sorry</code>, <code>native_decide</code>, <code>unsafe</code> ou axioma customizado, o compilador prova <span class="mono" id="inline-refs">14.743</span> remissões íntegras (<code>Ref.ok</code>) — das quais <span class="mono" id="inline-cross-refs">2.051</span> ligam normas estaduais e municipais diretamente a leis federais —, certifica <span class="mono" id="inline-proved">3.267</span> falhas estruturais (<code>Fault.ok</code> + <code>Evidence.proves</code>), verifica <span class="mono" id="inline-rules-norms">7.312</span> normas Hohfeldianas em <code>BrLaw.Rules</code> (<span class="mono" id="inline-rules-arts">4.149</span> artigos), formaliza a Brecha de Gödel na CF/88 em <code>ClausulasPetreas/</code> e rejeita <span class="mono" id="inline-mut-rate">24/24</span> mutações adversariais injetadas contra o próprio kernel.
+            Cada artigo, parágrafo, inciso, alínea e item torna-se um valor tipado em Lean <span class="mono" id="inline-lean-ver">4.36.0</span> com seu estado de vigência (<code>vigente</code>, <code>revogado</code>, <code>vetado</code>, <code>renumerado</code>). Sem nenhum <code>sorry</code>, <code>native_decide</code>, <code>unsafe</code> ou axioma customizado, o compilador prova <span class="mono" id="inline-refs">14.743</span> remissões íntegras (<code>Ref.ok</code>) — das quais <span class="mono" id="inline-cross-refs">2.051</span> ligam normas estaduais e municipais diretamente a leis federais.
           </p>
           <p>
-            Sobre 386 artigos federais de alta densidade normativa, executamos também a <strong>leitura dupla semântica</strong> por modelos independentes com triagem determinística contra o texto oficial (<code>screen_logic.py</code>) — revelando defeitos literais e omissões lógicas que escapam a verificadores sintáticos, como <code>"20% (vinco por cento)"</code> na CLT, <code>"§§ lo"</code> na Lei dos Crimes Hediondos, <code>"ode cujus"</code> na CF/88 (EC 132/2023), <code>CPC art. 1.037 § 6º</code> remetendo ao revogado <code>§ 5º</code> e <code>CLT art. 896 § 13</code> remetendo ao <code>§ 3º</code> revogado pela Reforma Trabalhista.
+            No mesmo kernel, o compilador certifica <span class="mono" id="inline-proved">3.267</span> falhas estruturais (<code>Fault.ok</code> + <code>Evidence.proves</code>), verifica <span class="mono" id="inline-rules-norms">7.312</span> normas Hohfeldianas em <code>BrLaw.Rules</code> (<span class="mono" id="inline-rules-arts">4.149</span> artigos), formaliza a Brecha de Gödel na CF/88 em <code>ClausulasPetreas/</code> e rejeita <span class="mono" id="inline-mut-rate">24/24</span> mutações adversariais injetadas contra o próprio verificador.
+          </p>
+          <p>
+            Em complemento às provas estruturais, combinamos detectores semânticos nas 182 leis e códigos com <strong>leitura dupla adversarial</strong> por modelos independentes e triagem determinística contra o texto oficial (<code>screen_logic.py</code>). Essa camada revela contradições normativas e corrupções literais que escapam a verificadores sintáticos, como <code>"20% (vinco por cento)"</code> na CLT, <code>"§§ lo"</code> na Lei dos Crimes Hediondos, <code>"ode cujus"</code> na CF/88 (EC 132/2023), <code>CPC art. 1.037 § 6º</code> remetendo ao revogado <code>§ 5º</code> e <code>CLT art. 896 § 13</code> remetendo ao <code>§ 3º</code> revogado pela Reforma Trabalhista.
           </p>
         </section>
 
         <h2 id="federacao">Escala federativa: União, 27 Estados e 27 Capitais</h2>
         <section class="prose-section">
           <p>
-            Diferente de corpora puramente federais, a modelagem simultânea das três esferas expõe a <strong>quebra interfederativa</strong>: quando uma Emenda Constitucional federal revoga ou renumera um artigo da CF/88, dezenas de Constituições Estaduais e Leis Orgânicas Municipais permanecem citando o dispositivo extinto por décadas. O kernel prova <span class="mono" id="inline-cross-refs-2">2.051</span> remissões interfederativas válidas e <strong>75 remissões interfederativas quebradas</strong> — além de divergências literais entre algarismo e extenso em leis estaduais e municipais.
+            Diferente de corpora puramente federais, a modelagem simultânea das três esferas expõe a <strong>quebra interfederativa</strong>: quando uma Emenda Constitucional federal revoga ou renumera um artigo da CF/88, dezenas de Constituições Estaduais e Leis Orgânicas Municipais permanecem citando o dispositivo extinto por décadas.
+          </p>
+          <p>
+            O kernel prova <span class="mono" id="inline-cross-refs-2">2.051</span> remissões interfederativas válidas e <strong>75 remissões interfederativas quebradas</strong> — além de conflitos diretos com normas constitucionais de reprodução obrigatória e divergências literais entre algarismo e extenso em leis estaduais e municipais.
           </p>
         </section>
 
@@ -156,7 +162,10 @@
         <h2 id="achados">Tipos de falha em cinco famílias</h2>
         <section class="prose-section">
           <p>
-            Separamos rigorosamente o <strong>tipo jurídico</strong> da falha (dividido em 5 famílias: <em>Referência</em>, <em>Obsolescência</em>, <em>Redação</em>, <em>Numeração</em> e <em>Lógica</em>) do <strong>grau de evidência</strong>. Falhas estruturais em vermelho são provadas diretamente no kernel do Lean 4; alertas em âmbar vêm de detectores mecânicos determinísticos (moedas extintas, prazos vencidos, órgãos extintos, definições conflitantes/circulares e palavras repetidas). Clique em qualquer subtipo abaixo para filtrar o explorador.
+            Separamos rigorosamente o <strong>tipo jurídico</strong> da falha — dividido em cinco famílias (<em>Referência</em>, <em>Obsolescência</em>, <em>Redação</em>, <em>Numeração</em> e <em>Lógica</em>) — do <strong>grau de evidência</strong>.
+          </p>
+          <p>
+            Falhas estruturais em vermelho são provadas diretamente no kernel do Lean 4; alertas em âmbar vêm de detectores mecânicos determinísticos (moedas extintas, prazos vencidos, órgãos extintos, definições conflitantes ou circulares e palavras repetidas). Clique em qualquer subtipo abaixo para filtrar o explorador.
           </p>
         </section>
 

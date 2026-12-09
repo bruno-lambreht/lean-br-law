@@ -304,9 +304,15 @@ pre,
 .hero-lead {
   font-family: var(--font-serif);
   font-size: 20px;
-  line-height: 1.52;
+  line-height: 1.55;
   color: var(--text-secondary);
   margin: 0 0 24px;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  orphans: 3;
+  widows: 3;
 }
 
 .hero-actions {
@@ -466,7 +472,18 @@ pre,
   font-size: 18px;
   line-height: 1.72;
   color: var(--text-primary);
-  margin: 0 0 16px;
+  margin: 0 0 14px;
+  text-align: justify;
+  text-justify: inter-word;
+  text-indent: 1.5em;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  orphans: 3;
+  widows: 3;
+}
+
+.prose-section p:last-child {
+  margin-bottom: 0;
 }
 
 .prose-section code,
@@ -655,8 +672,12 @@ table code {
 .case-summary {
   margin: 0;
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.58;
   color: var(--text-secondary);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 .case-quote {
