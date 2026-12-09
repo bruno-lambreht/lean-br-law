@@ -32,6 +32,9 @@ from brlaw.config import (
 logger = logging.getLogger(__name__)
 
 RETRYABLE_LLM_STATUS_CODES = frozenset({408, 429, 500, 502, 503, 504})
+MAX_RATE_LIMIT_RETRIES = 6
+NIM_MIN_REQUEST_INTERVAL_SECONDS = 1.65
+DEFAULT_MIN_REQUEST_INTERVAL_SECONDS = 0.25
 JSON_FENCE_RE = re.compile(r"```(?:json)?\s*(\{.*\})\s*```", re.DOTALL)
 THINK_BLOCK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
 
@@ -116,7 +119,25 @@ class OpenAICompatLLMClient:
     def __init__(self, config: LLMClientConfig | None = None) -> None:
         self.config = config or LLMClientConfig()
         self._semaphore = asyncio.Semaphore(self.config.max_concurrency)
+        self._pace_lock = asyncio.Lock()
+        self._next_allowed_at = 0.0
+        self._min_interval = (
+            NIM_MIN_REQUEST_INTERVAL_SECONDS
+            if self.config.is_nvidia_nim()
+            else DEFAULT_MIN_REQUEST_INTERVAL_SECONDS
+        )
         self._client: httpx.AsyncClient | None = None
+
+    async def _wait_rate_limit_slot(self) -> None:
+        """Enforce steady inter-request pacing so free-tier RPM limits (e.g. NIM 40 RPM) do not trigger 429 storms."""
+        loop = asyncio.get_running_loop()
+        async with self._pace_lock:
+            now = loop.time()
+            wait = self._next_allowed_at - now
+            if wait > 0:
+                await asyncio.sleep(wait)
+                now = loop.time()
+            self._next_allowed_at = now + self._min_interval
 
     async def __aenter__(self) -> OpenAICompatLLMClient:
         headers: dict[str, str] = {
@@ -170,12 +191,14 @@ class OpenAICompatLLMClient:
         async with self._semaphore:
             last_error: Exception | None = None
             use_response_format = True
+            max_attempts = max(MAX_HTTP_RETRIES, MAX_RATE_LIMIT_RETRIES)
 
-            for attempt in range(1, MAX_HTTP_RETRIES + 1):
+            for attempt in range(1, max_attempts + 1):
                 req_payload = payload if use_response_format else {
                     k: v for k, v in payload.items() if k != "response_format"
                 }
                 try:
+                    await self._wait_rate_limit_slot()
                     response = await self._client.post("/chat/completions", json=req_payload)
                     if response.status_code == 400 and use_response_format:
                         # Architectural note: Some local Ollama/OpenAI-compat models reject response_format;
@@ -204,13 +227,19 @@ class OpenAICompatLLMClient:
                             exc_info=True,
                         )
                         raise
-                    backoff = RETRY_BACKOFF_BASE_SECONDS * attempt
+                    retry_after_raw = exc.response.headers.get("retry-after")
+                    if retry_after_raw and retry_after_raw.isdigit():
+                        backoff = max(float(retry_after_raw), 2.0)
+                    elif exc.response.status_code == 429:
+                        backoff = min(25.0, 3.5 * attempt)
+                    else:
+                        backoff = RETRY_BACKOFF_BASE_SECONDS * attempt
                     logger.warning(
                         "Retryable LLM HTTP %d (model=%s) [attempt %d/%d] — sleeping %.1fs",
                         exc.response.status_code,
                         model,
                         attempt,
-                        MAX_HTTP_RETRIES,
+                        max_attempts,
                         backoff,
                     )
                     await asyncio.sleep(backoff)
@@ -221,7 +250,7 @@ class OpenAICompatLLMClient:
                         "LLM call/parse error (model=%s) [attempt %d/%d]: %s: %s — retrying in %.1fs",
                         model,
                         attempt,
-                        MAX_HTTP_RETRIES,
+                        max_attempts,
                         type(exc).__name__,
                         exc,
                         backoff,

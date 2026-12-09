@@ -129,7 +129,7 @@ def Evidence.compatibleWith (k : FaultKind) : Evidence → Bool
   | .mecanico _ =>
       k == .moedaExtinta || k == .prazoVencido || k == .orgaoExtinto ||
       k == .palavraRepetida || k == .valorDivergente || k == .autorreferencia ||
-      k == .definicaoCircular || k == .remissaoErrada
+      k == .definicaoCircular || k == .condicaoImpossivel || k == .contradicao || k == .remissaoErrada
   | .notaOficial _ => true
   | .leituraDupla _ _ => true
 

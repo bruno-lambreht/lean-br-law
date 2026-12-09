@@ -14,27 +14,44 @@ logger = logging.getLogger(__name__)
 
 MIN_TERM_LEN = 4
 MAX_TERM_LEN = 72
-MAX_TERM_WORDS = 8
+MAX_TERM_WORDS = 7
 MIN_BODY_LEN = 24
 CONFLICT_MAX_JACCARD = 0.25
 CIRCULAR_MIN_TERM_LEN = 6
+MULTIHOP_MIN_TERM_LEN = 7
 
 GLOSSARY_INTRO_RE = re.compile(
-    r"para\s+(?:os\s+)?(?:fins|efeitos)\s+(?:do\s+disposto\s+)?[dn]est[ae]\s+"
-    r"(?:Lei|C[óo]digo|Estatuto|Decreto-Lei|Cap[íi]tulo|Se[çc][ãa]o|Subse[çc][ãa]o|artigo)"
-    r"[^:]{0,60}(?:considera(?:-se|m-se)|entende(?:-se|m-se)\s+por|adotam-se\s+as\s+seguintes\s+defini[çc][õo]es)\s*:\s*$",
+    r"(?:para\s+(?:os\s+)?(?:fins|efeitos)\s+(?:do\s+disposto\s+)?[dn]est[ae]\s+"
+    r"(?:Lei|C[óo]digo|Estatuto|Decreto-Lei|Constitui[çc][ãa]o|Cap[íi]tulo|Se[çc][ãa]o|Subse[çc][ãa]o|artigo|par[áa]grafo)"
+    r"[^:]{0,80}(?:considera(?:-se|m-se)|entende(?:-se|m-se)\s+por|adotam-se\s+as\s+seguintes\s+defini[çc][õo]es|"
+    r"estabelecem-se\s+as\s+seguintes\s+defini[çc][õo]es|defini[çc][õo]es|conceitos?)|"
+    r"adotam-se\s+as\s+seguintes\s+defini[çc][õo]es)\s*:\s*$",
     re.IGNORECASE,
 )
 INCISO_GLOSSARY_DEF_RE = re.compile(
-    r"^[IVXLCDM]+(?:-[A-Z]{1,2})?\s*[-–—]\s*([^:;.–—-]{4,72}?)\s*(?::|\s+[-–—]\s+)\s*(.{20,})$",
+    r"^(?:[IVXLCDM]+(?:-[A-Z]{1,2})?|[a-z]\))\s*[-–—]?\s*([^:;.–—-]{4,72}?)\s*(?::|\s+[-–—]\s+)\s*(.{20,})$",
     re.DOTALL,
 )
 INLINE_DEF_RE = re.compile(
-    r"(?:para\s+(?:os\s+)?(?:fins|efeitos)\s+dest[ae]\s+(?:Lei|C[óo]digo|Estatuto|Cap[íi]tulo|Se[çc][ãa]o)\s*,?\s*)?"
-    r"(?:considera-se|entende-se\s+por)\s+"
-    r"([a-zà-úA-ZÀ-Ú][a-zà-úA-ZÀ-Ú\s\-]{3,65}?)"
+    r"(?:para\s+(?:os\s+)?(?:fins|efeitos)\s+dest[ae]\s+(?:Lei|C[óo]digo|Estatuto|Cap[íi]tulo|Se[çc][ãa]o|artigo)\s*,?\s*)?"
+    r"(?:considera-se|entende-se\s+por|define-se(?:\s+como)?|denomina-se)\s+"
+    r"[\"“]?([a-zà-úA-ZÀ-Ú][a-zà-úA-ZÀ-Ú\s\-]{3,65}?)[\"”]?"
     r"\s*(?:,?\s+para\s+(?:os\s+)?(?:fins|efeitos)\s+dest[ae]\s+\w+\s*,)?\s+"
-    r"(?:tod[oa]\s+|qualquer\s+|a\s+pessoa\s+|o\s+conjunto\s+|aquele\s+|aquela\s+|o\s+ato\s+|a\s+atividade\s+|o\s+servi[çc]o\s+|o\s+produto\s+|a\s+informa[çc][ãa]o\s+|o\s+sistema\s+|o\s+documento\s+|a\s+pr[áa]tica\s+|a\s+conduta\s+)(.{18,})",
+    r"(?:tod[oa]\s+|qualquer\s+|a\s+pessoa\s+|o\s+conjunto\s+|aquele\s+|aquela\s+|o\s+ato\s+|a\s+atividade\s+|"
+    r"o\s+servi[çc]o\s+|o\s+produto\s+|a\s+informa[çc][ãa]o\s+|o\s+sistema\s+|o\s+documento\s+|"
+    r"a\s+pr[áa]tica\s+|a\s+conduta\s+|o\s+procedimento\s+|o\s+processo\s+|o\s+contrato\s+|"
+    r"a\s+opera[çc][ãa]o\s+|a\s+entidade\s+|o\s+[óo]rg[ãa]o\s+|o\s+agente\s+|o\s+bem\s+|o\s+direito\s+)(.{18,})",
+    re.IGNORECASE,
+)
+# Lexifina defs.py NOSURE equivalent: skip scoped/hedged definitions that explicitly defer to another rule.
+HEDGED_SCOPE_RE = re.compile(
+    r"\b(?:salvo\s+disposi[çc][ãa]o\s+em\s+contr[áa]rio|ressalvad[oa]\s+o\s+disposto|"
+    r"para\s+(?:os\s+)?(?:fins|efeitos)\s+(?:exclusivos\s+)?deste\s+(?:inciso|par[áa]grafo|al[íi]nea|item))\b",
+    re.IGNORECASE,
+)
+# Proper-noun treaty/law references inside a definition body should not trigger false 1-hop circularity.
+PROPER_TITLE_PHRASE_RE = re.compile(
+    r"\b(?:Conven[çc][ãa]o|Tratado|Protocolo|Pol[íi]tica\s+Nacional|Programa\s+Nacional|Sistema\s+Nacional|Lei\s+d[aeo])\b[^.;]{0,120}",
     re.IGNORECASE,
 )
 
@@ -55,8 +72,19 @@ GENERIC_IGNORED_TERMS = frozenset(
         "area", "dia", "mes", "ano", "idade", "estado", "uniao", "municipio", "entidade", "orgao",
         "agente", "pessoa", "pessoas", "usuario", "usuarios", "terceiro", "terceiros", "publico",
         "privado", "atividade", "atividades", "processo", "procedimento", "recurso", "recursos",
+        # Adjectives / participles frequently captured by "considera-se <particípio> ..."
+        "caracterizada", "caracterizado", "consumado", "consumada", "praticado", "praticada",
+        "realizado", "realizada", "efetuado", "efetuada", "devido", "devida", "cumprido", "cumprida",
+        "encerrado", "encerrada", "extinto", "extinta", "nulo", "nula", "valido", "valida",
+        "invalido", "invalida", "regular", "irregular", "legal", "ilegal", "competente", "responsavel",
+        "obrigado", "obrigada", "isento", "isenta", "sujeito", "sujeita", "habilitado", "habilitada",
+        "impedido", "impedida", "proibido", "proibida", "vedado", "vedada", "permitido", "permitida",
+        "suspenso", "suspensa", "interrompido", "interrompida", "presumido", "presumida",
+        "efetivo", "efetiva", "definitivo", "definitiva", "provisorio", "provisoria",
+        "integral", "parcial", "essencial", "relevante", "grave", "gravissima", "leve",
     }
 )
+PARTICIPLE_SUFFIX_RE = re.compile(r"(?:ado|ada|ados|adas|ido|ida|idos|idas)$")
 
 
 @dataclass(frozen=True)
@@ -70,6 +98,7 @@ class StatutoryDefinition:
     body: str
     raw_text: str
     source_url: str
+    scope: str = "act"
 
 
 @dataclass
@@ -114,13 +143,67 @@ def _is_valid_defined_term(term_raw: str, term_norm: str) -> bool:
         return False
     if term_norm in GENERIC_IGNORED_TERMS:
         return False
+    if len(words) == 1 and PARTICIPLE_SUFFIX_RE.search(words[0]) and len(words[0]) >= 7:
+        return False
     if any(tok.isdigit() for tok in words):
+        return False
+    if words[0] in {"que", "quando", "onde", "como", "se", "nao", "nem", "mais", "menos", "muito", "pouco"}:
         return False
     return True
 
 
+def _detect_scope(intro_text: str) -> str:
+    lowered = intro_text.lower()
+    if "deste artigo" in lowered or "neste artigo" in lowered:
+        return "article"
+    if "deste parágrafo" in lowered or "deste paragrafo" in lowered:
+        return "paragraph"
+    if "deste capítulo" in lowered or "deste capitulo" in lowered or "desta seção" in lowered or "desta secao" in lowered:
+        return "chapter"
+    return "act"
+
+
+def _tarjan_scc_graph(nodes: list[str], adj: dict[str, set[str]]) -> list[list[str]]:
+    index_counter = 0
+    stack: list[str] = []
+    on_stack: set[str] = set()
+    indices: dict[str, int] = {}
+    lowlink: dict[str, int] = {}
+    sccs: list[list[str]] = []
+
+    def strongconnect(node: str) -> None:
+        nonlocal index_counter
+        indices[node] = index_counter
+        lowlink[node] = index_counter
+        index_counter += 1
+        stack.append(node)
+        on_stack.add(node)
+
+        for nxt in sorted(adj.get(node, ())):
+            if nxt not in indices:
+                strongconnect(nxt)
+                lowlink[node] = min(lowlink[node], lowlink[nxt])
+            elif nxt in on_stack:
+                lowlink[node] = min(lowlink[node], indices[nxt])
+
+        if lowlink[node] == indices[node]:
+            comp: list[str] = []
+            while True:
+                w = stack.pop()
+                on_stack.remove(w)
+                comp.append(w)
+                if w == node:
+                    break
+            sccs.append(comp)
+
+    for n in nodes:
+        if n not in indices:
+            strongconnect(n)
+    return sccs
+
+
 def extract_definitions(corpus: dict[str, ActDocument]) -> list[StatutoryDefinition]:
-    """Extract explicit statutory definitions from active glossary articles and 'considera-se' clauses."""
+    """Extract explicit statutory definitions from active glossary articles, glossary paragraphs, and inline clauses."""
     extracted: list[StatutoryDefinition] = []
     seen_keys: set[tuple[str, str, str, str]] = set()
 
@@ -131,15 +214,27 @@ def extract_definitions(corpus: dict[str, ActDocument]) -> list[StatutoryDefinit
 
             caput_clean = _strip_notes(article.text)
             if re.search(r"\bpassa(?:m)?\s+a\s+vigorar\b", caput_clean, re.IGNORECASE):
-                # Amending articles quote provisions inserted into another statute, not standalone definitions here.
                 continue
-            is_glossary_article = bool(GLOSSARY_INTRO_RE.search(caput_clean))
 
-            if is_glossary_article:
+            glossary_prefixes: dict[str, str] = {}
+            if GLOSSARY_INTRO_RE.search(caput_clean):
+                glossary_prefixes[""] = _detect_scope(caput_clean)
+            for sub in article.subdivisions:
+                if sub.status == Status.VIGENTE and sub.level == "paragrafo":
+                    sub_clean = _strip_notes(sub.text)
+                    if GLOSSARY_INTRO_RE.search(sub_clean):
+                        glossary_prefixes[sub.path] = _detect_scope(sub_clean)
+
+            if glossary_prefixes:
                 for sub in article.subdivisions:
-                    if sub.status != Status.VIGENTE or sub.level != "inciso":
+                    if sub.status != Status.VIGENTE or sub.level not in ("inciso", "alinea"):
+                        continue
+                    parent_prefix = sub.path.rsplit("/", 1)[0] if "/" in sub.path else ""
+                    if parent_prefix not in glossary_prefixes:
                         continue
                     sub_clean = _strip_notes(sub.text)
+                    if HEDGED_SCOPE_RE.search(sub_clean):
+                        continue
                     m = INCISO_GLOSSARY_DEF_RE.match(sub_clean)
                     if not m:
                         continue
@@ -163,15 +258,23 @@ def extract_definitions(corpus: dict[str, ActDocument]) -> list[StatutoryDefinit
                             body=body,
                             raw_text=sub.text,
                             source_url=doc.source_url,
+                            scope=glossary_prefixes[parent_prefix],
                         )
                     )
 
-            # Inline "Para os efeitos desta Lei, considera-se X ..." definitions
             units: list[tuple[str, str]] = [("", article.text)]
             units.extend((s.path, s.text) for s in article.subdivisions if s.status == Status.VIGENTE)
             for sub_path, raw_text in units:
                 clean = _strip_notes(raw_text)
-                if "considera-se" not in clean.lower() and "entende-se por" not in clean.lower():
+                lowered = clean.lower()
+                if (
+                    "considera-se" not in lowered
+                    and "entende-se por" not in lowered
+                    and "define-se" not in lowered
+                    and "denomina-se" not in lowered
+                ):
+                    continue
+                if HEDGED_SCOPE_RE.search(clean):
                     continue
                 m = INLINE_DEF_RE.search(clean)
                 if not m:
@@ -196,23 +299,32 @@ def extract_definitions(corpus: dict[str, ActDocument]) -> list[StatutoryDefinit
                         body=body,
                         raw_text=raw_text,
                         source_url=doc.source_url,
+                        scope=_detect_scope(clean),
                     )
                 )
 
     return extracted
 
 
+def _scopes_overlap(left: StatutoryDefinition, right: StatutoryDefinition) -> bool:
+    if left.scope in ("article", "paragraph") or right.scope in ("article", "paragraph"):
+        return left.act_id == right.act_id and left.art_num == right.art_num
+    return True
+
+
 def run_definition_checks(corpus: dict[str, ActDocument]) -> DefinitionAuditResult:
-    """Detect conflicting multi-act definitions (`sobreposicao`) and verbatim circular definitions."""
+    """Detect conflicting definitions (`sobreposicao`) and 1-hop or multi-hop circular definitions."""
     definitions = extract_definitions(corpus)
     faults: list[FaultRecord] = []
     seen_ids: set[str] = set()
 
     by_term: dict[str, list[StatutoryDefinition]] = defaultdict(list)
+    by_act: dict[str, list[StatutoryDefinition]] = defaultdict(list)
     for defn in definitions:
         by_term[defn.term_norm].append(defn)
+        by_act[defn.act_id].append(defn)
 
-    # 1. Conflicting definitions of the exact same normalized statutory term across different provisions.
+    # 1. Conflicting definitions of the exact same normalized legal term with overlapping scopes.
     multi_defined_terms: list[dict[str, object]] = []
     for term_norm, defs in sorted(by_term.items()):
         if len(defs) < 2:
@@ -226,10 +338,11 @@ def run_definition_checks(corpus: dict[str, ActDocument]) -> DefinitionAuditResu
                 "acts": unique_acts,
             }
         )
-        # Compare canonical first definition against divergent definitions in other provisions
         primary = defs[0]
         for other in defs[1:]:
             if primary.act_id == other.act_id and primary.art_num == other.art_num and primary.sub_path == other.sub_path:
+                continue
+            if not _scopes_overlap(primary, other):
                 continue
             sim = _jaccard_similarity(primary.body, other.body)
             if sim > CONFLICT_MAX_JACCARD:
@@ -276,7 +389,7 @@ def run_definition_checks(corpus: dict[str, ActDocument]) -> DefinitionAuditResu
                 )
             )
 
-    # 2. Verbatim circular definitions (body directly reuses the exact multi-word / long defined term).
+    # 2. 1-hop circular definitions (body directly reuses the exact multi-word / long defined term).
     for defn in definitions:
         if len(defn.term_norm) < CIRCULAR_MIN_TERM_LEN or len(defn.term_norm.split()) < 2:
             continue
@@ -312,6 +425,73 @@ def run_definition_checks(corpus: dict[str, ActDocument]) -> DefinitionAuditResu
             )
         )
 
+    # 3. Multi-hop circular definitions (Tarjan SCC over intra-act definition dependency graph A -> B -> A).
+    multihop_cycles = 0
+    for act_id, act_defs in sorted(by_act.items()):
+        if len(act_defs) < 2:
+            continue
+        term_to_def: dict[str, StatutoryDefinition] = {}
+        for d in act_defs:
+            if len(d.term_norm) >= MULTIHOP_MIN_TERM_LEN and d.term_norm not in term_to_def:
+                term_to_def[d.term_norm] = d
+        if len(term_to_def) < 2:
+            continue
+        term_regexes = {
+            t: re.compile(rf"\b{re.escape(t)}\b")
+            for t in term_to_def
+        }
+        adj: dict[str, set[str]] = defaultdict(set)
+        for src_term, src_def in term_to_def.items():
+            body_norm = normalize_term(PROPER_TITLE_PHRASE_RE.sub(" ", src_def.body))
+            for dst_term, dst_re in term_regexes.items():
+                if dst_term == src_term:
+                    continue
+                if dst_re.search(body_norm):
+                    adj[src_term].add(dst_term)
+
+        sccs = _tarjan_scc_graph(sorted(term_to_def.keys()), adj)
+        for comp in sccs:
+            if len(comp) < 2:
+                continue
+            multihop_cycles += 1
+            ordered = sorted(comp)
+            first_def = term_to_def[ordered[0]]
+            partner_def = term_to_def[ordered[1]]
+            cycle_str = " → ".join(term_to_def[t].term_raw for t in ordered) + f" → {first_def.term_raw}"
+            partner_loc = f"{partner_def.act_id}:{partner_def.art_num}" + (
+                f"/{partner_def.sub_path}" if partner_def.sub_path else ""
+            )
+            fid = stable_fault_id(
+                FaultKind.DEFINICAO_CIRCULAR,
+                first_def.act_id,
+                first_def.art_num,
+                first_def.sub_path,
+                f"circ-cycle:{'|'.join(ordered)}",
+            )
+            if fid in seen_ids:
+                continue
+            seen_ids.add(fid)
+            faults.append(
+                FaultRecord(
+                    fault_id=fid,
+                    act_id=first_def.act_id,
+                    art_num=first_def.art_num,
+                    sub_path=first_def.sub_path,
+                    kind=FaultKind.DEFINICAO_CIRCULAR,
+                    evidence_kind="mecanico",
+                    evidence_payload={
+                        "detalhe": f"Ciclo de definições mútuas no mesmo diploma: {cycle_str}."
+                    },
+                    words=clip_quote(first_def.raw_text),
+                    note=f"Ciclo indireto de definições no mesmo diploma: {cycle_str}.",
+                    proved_in_lean=False,
+                    source_url=first_def.source_url,
+                    basis="definition_check",
+                    target_citation=f"{partner_def.short_name} art. {partner_def.art_num}",
+                    target_id=partner_loc,
+                )
+            )
+
     summary = {
         "total_definitions_extracted": len(definitions),
         "unique_terms": len(by_term),
@@ -322,15 +502,17 @@ def run_definition_checks(corpus: dict[str, ActDocument]) -> DefinitionAuditResu
         "circular_definitions_flagged": sum(
             1 for f in faults if f.kind == FaultKind.DEFINICAO_CIRCULAR
         ),
+        "multihop_circular_cycles": multihop_cycles,
         "top_multi_defined_terms": sorted(
             multi_defined_terms, key=lambda r: (-int(r["count"]), str(r["term"]))
         )[:20],
     }
     logger.info(
-        "Definitions audit: %d extracted (%d unique), %d conflicts, %d circular",
+        "Definitions audit: %d extracted (%d unique), %d conflicts, %d circular (%d multi-hop)",
         len(definitions),
         len(by_term),
         summary["conflicting_definitions_flagged"],
         summary["circular_definitions_flagged"],
+        multihop_cycles,
     )
     return DefinitionAuditResult(definitions=definitions, faults=faults, summary=summary)

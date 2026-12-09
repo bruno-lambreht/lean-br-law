@@ -18,7 +18,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from brlaw.config import REPO_ROOT, RESULTS_DIR
-from brlaw.models import ActDocument, FaultFamily, FaultRecord, ResolvedRef, Status
+from brlaw.models import ActDocument, FaultFamily, FaultKind, FaultRecord, ResolvedRef, Status
 
 logger = logging.getLogger(__name__)
 
@@ -128,7 +128,11 @@ async def export_reports(
     proved_faults = [f for f in faults if f.proved_in_lean]
     mechanical_faults = [f for f in faults if not f.proved_in_lean]
     logical_faults = [
-        f for f in faults if f.family == FaultFamily.LOGICA.value or f.basis == "second_read"
+        f
+        for f in faults
+        if f.family == FaultFamily.LOGICA.value
+        or f.kind == FaultKind.VALOR_DIVERGENTE
+        or f.basis == "second_read"
     ]
 
     await _write_text(summary_path, json.dumps(summary, ensure_ascii=False, indent=2))
@@ -264,7 +268,7 @@ def _export_sqlite(path: Path, rows: list[dict[str, object]], summary: dict[str,
             )
 
             cur.execute("CREATE TABLE summary_meta (key TEXT PRIMARY KEY, json_value TEXT NOT NULL)")
-            for key in ("corpus", "references", "faults", "provenance", "definitions", "rules", "phase3"):
+            for key in ("corpus", "references", "faults", "semantic", "provenance", "definitions", "rules", "phase3"):
                 if key in summary:
                     cur.execute(
                         "INSERT INTO summary_meta VALUES (?, ?)",
@@ -469,6 +473,20 @@ def build_summary(
         and corpus[ref.src_act_id].federative_level != corpus[ref.dst_act_id].federative_level
     )
 
+    sem_figures = by_kind.get(FaultKind.VALOR_DIVERGENTE.value, 0)
+    sem_rules = by_kind.get(FaultKind.CONTRADICAO.value, 0) + by_kind.get(FaultKind.REGRA_INVERTIDA.value, 0)
+    sem_conf_defs = by_kind.get(FaultKind.DEFINICAO_CONFLITANTE.value, 0)
+    sem_circ_defs = by_kind.get(FaultKind.DEFINICAO_CIRCULAR.value, 0)
+    sem_vacuous = by_kind.get(FaultKind.CONDICAO_IMPOSSIVEL.value, 0)
+    semantic_summary = {
+        "total": sem_figures + sem_rules + sem_conf_defs + sem_circ_defs + sem_vacuous,
+        "conflicting_figures": sem_figures,
+        "conflicting_rules": sem_rules,
+        "conflicting_definitions": sem_conf_defs,
+        "circular_definition": sem_circ_defs,
+        "vacuous_condition": sem_vacuous,
+    }
+
     result: dict[str, object] = {
         "corpus": {
             "acts": len(corpus),
@@ -498,6 +516,7 @@ def build_summary(
             "by_basis": dict(by_basis.most_common()),
             "by_evidence": dict(by_evidence.most_common()),
         },
+        "semantic": semantic_summary,
         "per_act": per_act,
     }
     if provenance_summary is not None:

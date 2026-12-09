@@ -55,7 +55,6 @@ import BrLaw.Rules.AbusoAutoridade
 import BrLaw.Rules.Lei4320
 import BrLaw.Rules.ExecucaoFiscal
 import BrLaw.Rules.LeiKandir
-import BrLaw.Rules.LeiIss
 import BrLaw.Rules.SimplesNacional
 import BrLaw.Rules.TransacaoTributaria
 import BrLaw.Rules.ReformaTributariaLc214
@@ -171,6 +170,6 @@ import BrLaw.Rules.LomToPalmas
 import BrLaw.Rules.CtmToPalmas
 
 namespace BrLaw.Rules
-def totalCoveredArticles : Nat := 4156
-def totalNormsCount : Nat := 7272
+def totalCoveredArticles : Nat := 4149
+def totalNormsCount : Nat := 7312
 end BrLaw.Rules

@@ -23,11 +23,12 @@ def f_0b413e20208e : Fault := { id := "0b413e20208e", kind := .pontuacao, site :
 def f_a68ee24434f0 : Fault := { id := "a68ee24434f0", kind := .designacaoDuplicada, site := { art := BrLaw.Acts.RjDl1975_220.art_70, path := "p-1", idx := some 0 }, words := "§ 1º - Havendo 2 (dois) ou mais indiciados, o prazo será comum e de 20 (vinte) dias.", evidence := .duplicado BrLaw.Acts.RjDl1975_220.art_70 "p-1", note := "Subdivisão vigente 'p-1' aparece 2 vezes em rj-dl-1975-220:70." }
 def f_5a8bb6e5a904 : Fault := { id := "5a8bb6e5a904", kind := .designacaoDuplicada, site := { art := BrLaw.Acts.RjDl1975_220.art_70, path := "p-2", idx := some 1 }, words := "§ 2º - Estando o indiciado em lugar incerto, será citado por edital no órgão oficial de imprensa, 3 (três) vezes, no prazo de 15 (quinze) dias.", evidence := .duplicado BrLaw.Acts.RjDl1975_220.art_70 "p-2", note := "Subdivisão vigente 'p-2' aparece 2 vezes em rj-dl-1975-220:70." }
 def f_5bf9e32b42ee : Fault := { id := "5bf9e32b42ee", kind := .designacaoDuplicada, site := { art := BrLaw.Acts.RjDl1975_220.art_70, path := "p-3", idx := some 2 }, words := "§ 3º - O prazo de defesa poderá ser prorrogado pelo dobro, para diligências consideradas imprescindíveis. * Art. 70 - Ultimada a instrução será feita no prazo de 3 (três) dias a citação do indiciado para apresentação de defesa no prazo d...", evidence := .duplicado BrLaw.Acts.RjDl1975_220.art_70 "p-3", note := "Subdivisão vigente 'p-3' aparece 2 vezes em rj-dl-1975-220:70." }
+def f_d1de9c6c8953 : Fault := { id := "d1de9c6c8953", kind := .valorDivergente, site := { art := BrLaw.Acts.RjDl1975_220.art_26, path := "I", idx := some 0 }, words := "I - compulsoriamente, aos 70 (setenta) anos de idade;", evidence := .mecanico "Fixa aposentadoria compulsória aos 70 anos em conflito direto com CF/88 art. 40 § 1º II (75 anos, EC nº 88/2015 + LC nº 152/2015).", note := "Valor conflitante com norma constitucional obrigatória (CF/88 art. 40, § 1º, II): fixa aposentadoria compulsória aos 70 anos, contra os 75 anos vigentes (EC nº 88/2015)." }
 
 def faults_0 : List Fault := [f_dbf83d8509c1, f_d3c14f5a6e3c, f_b31b4b074e8f, f_8bf9b9c65a0f, f_dd17c828026e, f_b5e938108f75, f_b2ac20eb84aa, f_c985b1a78583, f_27eb023d91ba, f_0b413e20208e, f_a68ee24434f0, f_5a8bb6e5a904]
 theorem faults_0_ok : faults_0.all Fault.ok = true := by decide
 
-def faults_1 : List Fault := [f_5bf9e32b42ee]
+def faults_1 : List Fault := [f_5bf9e32b42ee, f_d1de9c6c8953]
 theorem faults_1_ok : faults_1.all Fault.ok = true := by decide
 
 def provedFaults : List Fault := [f_dbf83d8509c1, f_d3c14f5a6e3c, f_b31b4b074e8f, f_8bf9b9c65a0f, f_dd17c828026e, f_b5e938108f75, f_b2ac20eb84aa, f_c985b1a78583, f_27eb023d91ba, f_0b413e20208e, f_a68ee24434f0, f_5a8bb6e5a904, f_5bf9e32b42ee]

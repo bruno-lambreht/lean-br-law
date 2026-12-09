@@ -7,8 +7,8 @@
 - **Dispositivos totais modelados em Lean 4:** 160818
 - **Remissões íntegras provadas em Lean (`Ref.ok`):** 14743
 - **Remissões externas fora do escopo (ignoradas):** 1828
-- **Falhas detectadas:** 4083 (**3267 provadas no kernel Lean 4**; 816 mecânicas/definições/STF/LLM)
-- **Camada de Regras Hohfeldianas (`BrLaw.Rules`):** 7272 normas verificadas (`Coverage.ok && Coverage.complete`) em 4156 artigos
+- **Falhas detectadas:** 4168 (**3267 provadas no kernel Lean 4**; 901 mecânicas/definições/STF/LLM)
+- **Camada de Regras Hohfeldianas (`BrLaw.Rules`):** 7312 normas verificadas (`Coverage.ok && Coverage.complete`) em 4149 artigos
 
 ## Falhas por Família (`Family`)
 | Família | Quantidade |
@@ -16,8 +16,8 @@
 | `numeracao` | 2037 |
 | `referencia` | 1151 |
 | `obsolescencia` | 695 |
-| `redacao` | 190 |
-| `logica` | 10 |
+| `redacao` | 251 |
+| `logica` | 34 |
 
 ## Falhas por Tipo (`FaultKind`)
 | Tipo | Quantidade |
@@ -30,24 +30,26 @@
 | `remissaoInativa` | 157 |
 | `prazoVencido` | 122 |
 | `pontuacao` | 119 |
+| `valorDivergente` | 67 |
 | `remissaoErrada` | 59 |
 | `palavraRepetida` | 52 |
 | `autorreferencia` | 37 |
+| `contradicao` | 17 |
 | `palavraFaltante` | 13 |
 | `orgaoExtinto` | 12 |
 | `definicaoConflitante` | 7 |
-| `valorDivergente` | 6 |
-| `definicaoCircular` | 3 |
+| `definicaoCircular` | 7 |
+| `condicaoImpossivel` | 3 |
 
 ## Proveniência — De onde vieram os erros
-- **Quebraram em reforma/emenda posterior (`reforma`):** 585
-- **Presentes na redação originária (`original`):** 3283
+- **Quebraram em reforma/emenda posterior (`reforma`):** 595
+- **Presentes na redação originária (`original`):** 3358
 - **Atingidos por controle de constitucionalidade (`stf`):** 215
 
 ## Auditoria de Definições Legais
-- **Definições explícitas extraídas:** 384 (348 termos únicos)
+- **Definições explícitas extraídas:** 423 (398 termos únicos)
 - **Conflitos entre leis (`definicaoConflitante` / `.sobreposicao`):** 7
-- **Definições circulares (`definicaoCircular`):** 3
+- **Definições circulares (`definicaoCircular`):** 7
 
 ## Por Ato Normativo
 | Ato | Artigos | Subdivisões | Revogados | Vetados | Falhas | Provadas (Lean) |
@@ -57,31 +59,31 @@
 | CP (`dl-1940-2848`) | 434 | 933 | 27 | 4 | 7 | 2 |
 | CPC (`lei-2015-13105`) | 1074 | 2852 | 1 | 3 | 3 | 2 |
 | CPP (`dl-1941-3689`) | 846 | 1288 | 35 | 0 | 25 | 16 |
-| CTN (`lei-1966-5172`) | 245 | 573 | 22 | 1 | 13 | 12 |
+| CTN (`lei-1966-5172`) | 245 | 573 | 22 | 1 | 12 | 12 |
 | CLT (`dl-1943-5452`) | 1027 | 1918 | 182 | 4 | 40 | 10 |
 | CDC (`lei-1990-8078`) | 130 | 342 | 0 | 12 | 2 | 1 |
 | Lei 4.595/1964 (`lei-1964-4595`) | 65 | 203 | 13 | 0 | 9 | 6 |
 | Lei 13.506/2017 (`lei-2017-13506`) | 72 | 215 | 9 | 0 | 0 | 0 |
 | LINDB (`dl-1942-4657`) | 30 | 59 | 0 | 1 | 0 | 0 |
 | ECA (`lei-1990-8069`) | 329 | 921 | 2 | 0 | 15 | 2 |
-| Lei 8.112/1990 (`lei-1990-8112`) | 263 | 600 | 16 | 2 | 2 | 2 |
+| Lei 8.112/1990 (`lei-1990-8112`) | 263 | 600 | 16 | 2 | 3 | 2 |
 | LIA (8.429/1992) (`lei-1992-8429`) | 35 | 220 | 4 | 1 | 1 | 1 |
 | Lei 9.099/1995 (`lei-1995-9099`) | 99 | 143 | 0 | 1 | 2 | 1 |
 | CTB (`lei-1997-9503`) | 391 | 1272 | 3 | 24 | 16 | 13 |
 | Lei 9.784/1999 (`lei-1999-9784`) | 80 | 142 | 0 | 1 | 0 | 0 |
 | LRF (LC 101/2000) (`lc-2000-101`) | 83 | 459 | 0 | 4 | 10 | 10 |
 | Estatuto do Idoso (`lei-2003-10741`) | 118 | 200 | 0 | 1 | 1 | 1 |
-| Lei 11.101/2005 (`lei-2005-11101`) | 261 | 881 | 1 | 1 | 2 | 2 |
+| Lei 11.101/2005 (`lei-2005-11101`) | 261 | 881 | 1 | 1 | 3 | 2 |
 | Lei Maria da Penha (`lei-2006-11340`) | 57 | 143 | 0 | 1 | 0 | 0 |
 | Lei de Drogas (`lei-2006-11343`) | 100 | 296 | 0 | 16 | 0 | 0 |
 | Marco Civil (`lei-2014-12965`) | 37 | 168 | 5 | 0 | 0 | 0 |
 | LGPD (`lei-2018-13709`) | 80 | 375 | 1 | 6 | 1 | 1 |
-| Lei 14.133/2021 (`lei-2021-14133`) | 196 | 1240 | 0 | 2 | 4 | 1 |
+| Lei 14.133/2021 (`lei-2021-14133`) | 196 | 1240 | 0 | 2 | 5 | 1 |
 | LEP (7.210/1984) (`lei-1984-7210`) | 219 | 507 | 2 | 1 | 0 | 0 |
 | LRP (6.015/1973) (`lei-1973-6015`) | 321 | 628 | 10 | 0 | 5 | 1 |
 | Código Eleitoral (`lei-1965-4737`) | 388 | 923 | 20 | 0 | 8 | 2 |
 | Lei 8.072/1990 (`lei-1990-8072`) | 13 | 39 | 0 | 2 | 3 | 2 |
-| LDA (9.610/1998) (`lei-1998-9610`) | 124 | 259 | 2 | 1 | 2 | 0 |
+| LDA (9.610/1998) (`lei-1998-9610`) | 124 | 259 | 2 | 1 | 3 | 0 |
 | Lei das S.A. (6.404/1976) (`lei-1976-6404`) | 313 | 1188 | 8 | 0 | 3 | 1 |
 | Lei 6.385/1976 (CVM) (`lei-1976-6385`) | 44 | 228 | 2 | 3 | 0 | 0 |
 | Lei do Cheque (7.357/1985) (`lei-1985-7357`) | 71 | 105 | 0 | 2 | 1 | 0 |
@@ -134,7 +136,7 @@
 | Desapropriações (DL 3.365/1941) (`dl-1941-3365`) | 49 | 95 | 0 | 0 | 3 | 1 |
 | Concessões (8.987/1995) (`lei-1995-8987`) | 52 | 174 | 0 | 3 | 3 | 1 |
 | LGT (9.472/1997) (`lei-1997-9472`) | 221 | 459 | 11 | 0 | 1 | 1 |
-| Lei do Petróleo (9.478/1997) (`lei-1997-9478`) | 109 | 415 | 4 | 2 | 2 | 1 |
+| Lei do Petróleo (9.478/1997) (`lei-1997-9478`) | 109 | 415 | 4 | 2 | 3 | 1 |
 | Lei das PPPs (11.079/2004) (`lei-2004-11079`) | 32 | 168 | 0 | 0 | 5 | 3 |
 | Consórcios Públicos (11.107/2005) (`lei-2005-11107`) | 22 | 73 | 0 | 1 | 0 | 0 |
 | Saneamento (11.445/2007) (`lei-2007-11445`) | 83 | 411 | 3 | 10 | 4 | 1 |
@@ -150,90 +152,90 @@
 | Planos de Saúde (9.656/1998) (`lei-1998-9656`) | 58 | 295 | 7 | 0 | 0 | 0 |
 | Estatuto da Cidade (10.257/2001) (`lei-2001-10257`) | 61 | 235 | 0 | 6 | 3 | 2 |
 | Igualdade Racial (12.288/2010) (`lei-2010-12288`) | 65 | 109 | 0 | 0 | 0 | 0 |
-| Resíduos Sólidos (12.305/2010) (`lei-2010-12305`) | 57 | 297 | 0 | 0 | 6 | 1 |
+| Resíduos Sólidos (12.305/2010) (`lei-2010-12305`) | 57 | 297 | 0 | 0 | 7 | 1 |
 | Código Florestal (12.651/2012) (`lei-2012-12651`) | 89 | 467 | 0 | 5 | 5 | 2 |
 | LBI / PcD (13.146/2015) (`lei-2015-13146`) | 130 | 297 | 0 | 3 | 1 | 0 |
 | Lei de Migração (13.445/2017) (`lei-2017-13445`) | 125 | 351 | 0 | 4 | 2 | 1 |
 | LC 95/1998 (Técnica Leg.) (`lc-1998-95`) | 20 | 73 | 0 | 2 | 0 | 0 |
 | CBA (7.565/1986) (`lei-1986-7565`) | 348 | 675 | 71 | 0 | 10 | 5 |
 | Lei Geral do Esporte (14.597/2023) (`lei-2023-14597`) | 220 | 710 | 0 | 57 | 6 | 6 |
-| CE/AC (`ce-ac-1989`) | 275 | 878 | 7 | 0 | 15 | 6 |
-| CE/AL (`ce-al-1989`) | 337 | 1040 | 3 | 0 | 17 | 13 |
-| CE/AP (`ce-ap-1991`) | 508 | 1672 | 0 | 0 | 175 | 172 |
-| CE/AM (`ce-am-1989`) | 371 | 1789 | 13 | 0 | 19 | 8 |
-| CE/BA (`ce-ba-1989`) | 362 | 1099 | 7 | 0 | 26 | 20 |
-| CE/CE (`ce-ce-1989`) | 299 | 1274 | 17 | 0 | 175 | 173 |
+| CE/AC (`ce-ac-1989`) | 275 | 878 | 7 | 0 | 16 | 6 |
+| CE/AL (`ce-al-1989`) | 337 | 1040 | 3 | 0 | 19 | 13 |
+| CE/AP (`ce-ap-1991`) | 508 | 1672 | 0 | 0 | 179 | 172 |
+| CE/AM (`ce-am-1989`) | 371 | 1789 | 13 | 0 | 20 | 8 |
+| CE/BA (`ce-ba-1989`) | 362 | 1099 | 7 | 0 | 27 | 20 |
+| CE/CE (`ce-ce-1989`) | 299 | 1274 | 17 | 0 | 176 | 173 |
 | LODF (`ce-df-1993`) | 425 | 1441 | 1 | 0 | 26 | 18 |
-| CE/ES (`ce-es-1989`) | 353 | 1085 | 8 | 0 | 15 | 11 |
-| CE/GO (`ce-go-1989`) | 287 | 1059 | 1 | 0 | 100 | 94 |
-| CE/MA (`ce-ma-1989`) | 362 | 1041 | 15 | 0 | 20 | 12 |
-| CE/MT (`ce-mt-1989`) | 447 | 1335 | 1 | 0 | 77 | 61 |
-| CE/MS (`ce-ms-1989`) | 330 | 994 | 12 | 0 | 9 | 5 |
+| CE/ES (`ce-es-1989`) | 353 | 1085 | 8 | 0 | 17 | 11 |
+| CE/GO (`ce-go-1989`) | 287 | 1059 | 1 | 0 | 101 | 94 |
+| CE/MA (`ce-ma-1989`) | 362 | 1041 | 15 | 0 | 23 | 12 |
+| CE/MT (`ce-mt-1989`) | 447 | 1335 | 1 | 0 | 79 | 61 |
+| CE/MS (`ce-ms-1989`) | 330 | 994 | 12 | 0 | 10 | 5 |
 | CE/MG (`ce-mg-1989`) | 311 | 1547 | 7 | 0 | 6 | 4 |
-| CE/PA (`ce-pa-1989`) | 375 | 1522 | 10 | 0 | 188 | 176 |
-| CE/PB (`ce-pb-1989`) | 375 | 1284 | 7 | 0 | 9 | 6 |
-| CE/PR (`ce-pr-1989`) | 337 | 1145 | 9 | 0 | 6 | 3 |
-| CE/PE (`ce-pe-1989`) | 337 | 1248 | 69 | 0 | 17 | 3 |
-| CE/PI (`ce-pi-1989`) | 333 | 1030 | 9 | 0 | 133 | 127 |
-| CE/RJ (`ce-rj-1989`) | 462 | 1345 | 0 | 0 | 11 | 9 |
-| CE/RN (`ce-rn-1989`) | 199 | 1062 | 6 | 0 | 72 | 70 |
+| CE/PA (`ce-pa-1989`) | 375 | 1522 | 10 | 0 | 190 | 176 |
+| CE/PB (`ce-pb-1989`) | 375 | 1284 | 7 | 0 | 10 | 6 |
+| CE/PR (`ce-pr-1989`) | 337 | 1145 | 9 | 0 | 7 | 3 |
+| CE/PE (`ce-pe-1989`) | 337 | 1248 | 69 | 0 | 18 | 3 |
+| CE/PI (`ce-pi-1989`) | 333 | 1030 | 9 | 0 | 135 | 127 |
+| CE/RJ (`ce-rj-1989`) | 462 | 1345 | 0 | 0 | 15 | 9 |
+| CE/RN (`ce-rn-1989`) | 199 | 1062 | 6 | 0 | 73 | 70 |
 | CE/RS (`ce-rs-1989`) | 339 | 1101 | 0 | 0 | 62 | 2 |
-| CE/RO (`ce-ro-1989`) | 367 | 1384 | 1 | 0 | 68 | 49 |
-| CE/RR (`ce-rr-1991`) | 297 | 874 | 0 | 0 | 135 | 118 |
+| CE/RO (`ce-ro-1989`) | 367 | 1384 | 1 | 0 | 69 | 49 |
+| CE/RR (`ce-rr-1991`) | 297 | 874 | 0 | 0 | 136 | 118 |
 | CE/SC (`ce-sc-1989`) | 250 | 1359 | 9 | 0 | 103 | 97 |
 | CE/SP (`ce-sp-1989`) | 372 | 904 | 6 | 0 | 17 | 11 |
 | CE/SE (`ce-se-1989`) | 351 | 1143 | 8 | 0 | 32 | 31 |
-| CE/TO (`ce-to-1989`) | 153 | 845 | 0 | 0 | 67 | 60 |
-| Estatuto SP (`sp-lei-1968-10261`) | 351 | 578 | 14 | 2 | 7 | 7 |
+| CE/TO (`ce-to-1989`) | 153 | 845 | 0 | 0 | 68 | 60 |
+| Estatuto SP (`sp-lei-1968-10261`) | 351 | 578 | 14 | 2 | 8 | 7 |
 | PA SP (`sp-lei-1998-10177`) | 94 | 163 | 0 | 0 | 0 | 0 |
-| ICMS SP (`sp-lei-1989-6374`) | 151 | 1203 | 10 | 1 | 46 | 36 |
+| ICMS SP (`sp-lei-1989-6374`) | 151 | 1203 | 10 | 1 | 49 | 36 |
 | ITCMD SP (`sp-lei-2000-10705`) | 37 | 95 | 0 | 0 | 0 | 0 |
-| Estatuto MG (`mg-lei-1952-869`) | 295 | 444 | 29 | 3 | 1 | 0 |
+| Estatuto MG (`mg-lei-1952-869`) | 295 | 444 | 29 | 3 | 2 | 0 |
 | PA MG (`mg-lei-2002-14184`) | 75 | 112 | 0 | 0 | 1 | 0 |
 | CTE MG (`mg-lei-1975-6763`) | 315 | 1905 | 54 | 0 | 22 | 12 |
 | RJU DF (`df-lc-2011-840`) | 297 | 1105 | 0 | 1 | 3 | 3 |
 | PAF DF (`df-lei-2011-4567`) | 125 | 325 | 0 | 0 | 3 | 2 |
 | CTDF (`df-lc-1994-4`) | 74 | 225 | 0 | 0 | 0 | 0 |
-| Estatuto RS (`rs-lc-1994-10098`) | 324 | 695 | 0 | 0 | 34 | 26 |
+| Estatuto RS (`rs-lc-1994-10098`) | 324 | 695 | 0 | 0 | 41 | 26 |
 | PA RJ (`rj-lei-2009-5427`) | 26 | 33 | 0 | 0 | 55 | 53 |
-| Estatuto RJ (`rj-dl-1975-220`) | 87 | 217 | 0 | 0 | 13 | 13 |
-| LOM Rio Branco (`lom-ac-riobranco`) | 329 | 898 | 0 | 0 | 139 | 138 |
+| Estatuto RJ (`rj-dl-1975-220`) | 87 | 217 | 0 | 0 | 14 | 13 |
+| LOM Rio Branco (`lom-ac-riobranco`) | 329 | 898 | 0 | 0 | 142 | 138 |
 | LOM Maceió (`lom-al-maceio`) | 181 | 489 | 0 | 0 | 2 | 2 |
 | CTM Macapá (`ctm-ap-macapa`) | 556 | 1565 | 0 | 0 | 14 | 14 |
 | LOM Manaus (`lom-am-manaus`) | 546 | 1547 | 12 | 0 | 48 | 19 |
-| LOM Salvador (`lom-ba-salvador`) | 285 | 837 | 0 | 0 | 78 | 76 |
+| LOM Salvador (`lom-ba-salvador`) | 285 | 837 | 0 | 0 | 80 | 76 |
 | CTM Salvador (`ctm-ba-salvador`) | 470 | 1181 | 0 | 0 | 145 | 143 |
 | LOM Fortaleza (`lom-ce-fortaleza`) | 361 | 851 | 10 | 0 | 37 | 34 |
 | CTM Fortaleza (`ctm-ce-fortaleza`) | 457 | 1177 | 41 | 0 | 120 | 119 |
 | LOM Vitória (`lom-es-vitoria`) | 293 | 924 | 0 | 0 | 23 | 21 |
-| LOM Goiânia (`lom-go-goiania`) | 312 | 1031 | 9 | 0 | 30 | 9 |
+| LOM Goiânia (`lom-go-goiania`) | 312 | 1031 | 9 | 0 | 31 | 9 |
 | CTM Goiânia (`ctm-go-goiania`) | 280 | 828 | 7 | 0 | 93 | 20 |
 | CTM São Luís (`ctm-ma-saoluis`) | 350 | 1066 | 0 | 0 | 36 | 8 |
 | LOM Cuiabá (`lom-mt-cuiaba`) | 258 | 711 | 3 | 0 | 8 | 1 |
 | CTM Cuiabá (`ctm-mt-cuiaba`) | 445 | 1153 | 24 | 0 | 48 | 33 |
 | LOM Campo Grande (`lom-ms-campogrande`) | 233 | 789 | 5 | 0 | 3 | 3 |
 | CTM Campo Grande (`ctm-ms-campogrande`) | 249 | 329 | 71 | 0 | 23 | 17 |
-| LOM BH (`lom-mg-bh`) | 308 | 1169 | 0 | 0 | 35 | 33 |
+| LOM BH (`lom-mg-bh`) | 308 | 1169 | 0 | 0 | 36 | 33 |
 | LOM Belém (`lom-pa-belem`) | 213 | 757 | 0 | 0 | 149 | 147 |
 | LOM João Pessoa (`lom-pb-joaopessoa`) | 276 | 954 | 0 | 0 | 13 | 13 |
-| LOM Curitiba (`lom-pr-curitiba`) | 331 | 739 | 0 | 0 | 95 | 94 |
+| LOM Curitiba (`lom-pr-curitiba`) | 331 | 739 | 0 | 0 | 97 | 94 |
 | CTM Curitiba (`ctm-pr-curitiba`) | 177 | 648 | 0 | 0 | 60 | 60 |
 | LOM Recife (`lom-pe-recife`) | 211 | 767 | 1 | 0 | 6 | 4 |
-| LOM Teresina (`lom-pi-teresina`) | 1478 | 3219 | 0 | 5 | 70 | 47 |
+| LOM Teresina (`lom-pi-teresina`) | 1478 | 3219 | 0 | 5 | 73 | 47 |
 | PD Rio (LC 111) (`lc-rj-rio-111`) | 338 | 1767 | 0 | 0 | 44 | 35 |
 | LOTCM Rio (`lom-rj-tcm-289`) | 104 | 373 | 3 | 0 | 1 | 0 |
 | LOM Natal (`lom-rn-natal`) | 201 | 589 | 0 | 0 | 3 | 3 |
 | LOM Porto Alegre (`lom-rs-portoalegre`) | 289 | 812 | 0 | 0 | 15 | 2 |
-| LOM Porto Velho (`lom-ro-portovelho`) | 288 | 833 | 0 | 0 | 65 | 64 |
+| LOM Porto Velho (`lom-ro-portovelho`) | 288 | 833 | 0 | 0 | 66 | 64 |
 | CTM Porto Velho (`ctm-ro-portovelho`) | 704 | 1887 | 120 | 0 | 35 | 35 |
 | LOM Boa Vista (`lom-rr-boavista`) | 116 | 337 | 47 | 0 | 15 | 14 |
 | Org. Adm. Floripa (`lc-sc-florianopolis-770`) | 136 | 1300 | 0 | 0 | 17 | 16 |
 | LOM São Paulo (`lom-sp-saopaulo`) | 265 | 759 | 0 | 0 | 11 | 6 |
 | CTM São Paulo (`ctm-sp-saopaulo`) | 206 | 715 | 107 | 0 | 88 | 49 |
-| LOM Aracaju (`lom-se-aracaju`) | 410 | 1089 | 0 | 0 | 37 | 35 |
-| CTM Aracaju (`ctm-se-aracaju`) | 472 | 1467 | 0 | 0 | 273 | 242 |
-| LOM Palmas (`lom-to-palmas`) | 206 | 693 | 0 | 0 | 8 | 8 |
-| CTM Palmas (`ctm-to-palmas`) | 160 | 539 | 0 | 0 | 20 | 16 |
+| LOM Aracaju (`lom-se-aracaju`) | 410 | 1089 | 0 | 0 | 41 | 35 |
+| CTM Aracaju (`ctm-se-aracaju`) | 472 | 1467 | 0 | 0 | 281 | 242 |
+| LOM Palmas (`lom-to-palmas`) | 206 | 693 | 0 | 0 | 9 | 8 |
+| CTM Palmas (`ctm-to-palmas`) | 160 | 539 | 0 | 0 | 27 | 16 |
 
 ## Arquitetura de Verificação (Paridade com `lexifina/lean-us-law`)
 - **Escala federativa (3 esferas):** União (Portal do Planalto), 27 Constituições Estaduais + Top 5 UFs (Assembleias Legislativas / SINJ-DF) e 27 capitais (conector genérico REST SAPL/Interlegis e portais oficiais).

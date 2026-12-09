@@ -295,6 +295,80 @@
     });
   }
 
+  // 2b. Render Lexifina 5-Category Semantic Breakdown ("O que o texto diz não pode valer tudo ao mesmo tempo")
+  const semEl = document.getElementById("semantic-5-breakdown");
+  if (semEl) {
+    const byKind = faults.by_kind || {};
+    const semSummary = data.summary.semantic || {
+      conflicting_figures: byKind.valorDivergente || 0,
+      conflicting_rules: (byKind.contradicao || 0) + (byKind.regraInvertida || 0),
+      conflicting_definitions: byKind.definicaoConflitante || 0,
+      circular_definition: byKind.definicaoCircular || 0,
+      vacuous_condition: byKind.condicaoImpossivel || 0,
+    };
+    const semRows = [
+      {
+        label: "Valores conflitantes (Conflicting figures)",
+        kind: "valorDivergente",
+        count: semSummary.conflicting_figures || 0,
+        style: "is-warn",
+      },
+      {
+        label: "Regras conflitantes (Conflicting rules)",
+        kind: "contradicao",
+        count: semSummary.conflicting_rules || 0,
+        style: "is-fault",
+      },
+      {
+        label: "Definições conflitantes (Conflicting definitions)",
+        kind: "definicaoConflitante",
+        count: semSummary.conflicting_definitions || 0,
+        style: "is-warn",
+      },
+      {
+        label: "Definições circulares (Circular definition)",
+        kind: "definicaoCircular",
+        count: semSummary.circular_definition || 0,
+        style: "is-warn",
+      },
+      {
+        label: "Condições vazias / impossíveis (Vacuous condition)",
+        kind: "condicaoImpossivel",
+        count: semSummary.vacuous_condition || 0,
+        style: "is-fault",
+      },
+    ];
+    const semTotal = semRows.reduce((acc, r) => acc + r.count, 0);
+    const maxSem = Math.max(...semRows.map((r) => r.count), 1);
+    setText("inline-sem5-total", fmt.format(semTotal));
+    semEl.innerHTML = `
+      <div class="semantic-header">
+        <div>
+          <span class="semantic-title">Semântica</span>
+          <span class="semantic-subtitle">o que o texto diz não pode valer tudo ao mesmo tempo</span>
+        </div>
+        <span class="semantic-total">${fmt.format(semTotal)}</span>
+      </div>
+      ${semRows
+        .map((r) => {
+          const pct = r.count > 0 ? Math.max(3, Math.round((r.count / maxSem) * 100)) : 0;
+          return `
+            <button class="subtype-row" type="button" data-sem-kind="${escapeHtml(r.kind)}">
+              <span class="subtype-name">${escapeHtml(r.label)}</span>
+              <span class="bar-track" aria-hidden="true"><span class="bar-fill ${r.style}" style="display:block;width:${pct}%"></span></span>
+              <span class="subtype-count">${fmt.format(r.count)}</span>
+            </button>
+          `;
+        })
+        .join("")}
+    `;
+    semEl.querySelectorAll("[data-sem-kind]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        jumpToExplorerFilter({ kind: btn.getAttribute("data-sem-kind") || "all" });
+      });
+    });
+  }
+
   // 3. Render Provenance ("De onde vieram os erros")
   const prov = data.summary.provenance;
   if (prov) {

@@ -14,21 +14,21 @@
         "acts": 105,
         "articles": 16496,
         "provisions": 60470,
-        "faults": 391,
+        "faults": 396,
         "proved_faults": 176
       },
       "estadual": {
         "acts": 40,
         "articles": 11465,
         "provisions": 51065,
-        "faults": 1785,
+        "faults": 1832,
         "proved_faults": 1511
       },
       "municipal": {
         "acts": 37,
         "articles": 12494,
         "provisions": 49283,
-        "faults": 1907,
+        "faults": 1940,
         "proved_faults": 1580
       }
     },
@@ -37,49 +37,49 @@
         "acts": 2,
         "articles": 604,
         "provisions": 2380,
-        "faults": 154,
+        "faults": 158,
         "proved_faults": 144
       },
       "AL": {
         "acts": 2,
         "articles": 518,
         "provisions": 2047,
-        "faults": 19,
+        "faults": 21,
         "proved_faults": 15
       },
       "AM": {
         "acts": 2,
         "articles": 917,
         "provisions": 4253,
-        "faults": 67,
+        "faults": 68,
         "proved_faults": 27
       },
       "AP": {
         "acts": 2,
         "articles": 1064,
         "provisions": 4301,
-        "faults": 189,
+        "faults": 193,
         "proved_faults": 186
       },
       "BA": {
         "acts": 3,
         "articles": 1117,
         "provisions": 4234,
-        "faults": 249,
+        "faults": 252,
         "proved_faults": 239
       },
       "BR": {
         "acts": 105,
         "articles": 16496,
         "provisions": 60470,
-        "faults": 391,
+        "faults": 396,
         "proved_faults": 176
       },
       "CE": {
         "acts": 3,
         "articles": 1117,
         "provisions": 4419,
-        "faults": 332,
+        "faults": 333,
         "proved_faults": 326
       },
       "DF": {
@@ -93,112 +93,112 @@
         "acts": 2,
         "articles": 646,
         "provisions": 2655,
-        "faults": 38,
+        "faults": 40,
         "proved_faults": 32
       },
       "GO": {
         "acts": 3,
         "articles": 879,
         "provisions": 3797,
-        "faults": 223,
+        "faults": 225,
         "proved_faults": 123
       },
       "MA": {
         "acts": 2,
         "articles": 712,
         "provisions": 2819,
-        "faults": 56,
+        "faults": 59,
         "proved_faults": 20
       },
       "MG": {
         "acts": 5,
         "articles": 1304,
         "provisions": 6481,
-        "faults": 65,
+        "faults": 67,
         "proved_faults": 49
       },
       "MS": {
         "acts": 3,
         "articles": 812,
         "provisions": 2924,
-        "faults": 35,
+        "faults": 36,
         "proved_faults": 25
       },
       "MT": {
         "acts": 3,
         "articles": 1150,
         "provisions": 4349,
-        "faults": 133,
+        "faults": 135,
         "proved_faults": 95
       },
       "PA": {
         "acts": 2,
         "articles": 588,
         "provisions": 2867,
-        "faults": 337,
+        "faults": 339,
         "proved_faults": 323
       },
       "PB": {
         "acts": 2,
         "articles": 651,
         "provisions": 2889,
-        "faults": 22,
+        "faults": 23,
         "proved_faults": 19
       },
       "PE": {
         "acts": 2,
         "articles": 548,
         "provisions": 2563,
-        "faults": 23,
+        "faults": 24,
         "proved_faults": 7
       },
       "PI": {
         "acts": 2,
         "articles": 1811,
         "provisions": 6060,
-        "faults": 203,
+        "faults": 208,
         "proved_faults": 174
       },
       "PR": {
         "acts": 3,
         "articles": 845,
         "provisions": 3377,
-        "faults": 161,
+        "faults": 164,
         "proved_faults": 157
       },
       "RJ": {
         "acts": 5,
         "articles": 1017,
         "provisions": 4752,
-        "faults": 124,
+        "faults": 129,
         "proved_faults": 110
       },
       "RN": {
         "acts": 2,
         "articles": 400,
         "provisions": 2051,
-        "faults": 75,
+        "faults": 76,
         "proved_faults": 73
       },
       "RO": {
         "acts": 3,
         "articles": 1359,
         "provisions": 5463,
-        "faults": 168,
+        "faults": 170,
         "proved_faults": 148
       },
       "RR": {
         "acts": 2,
         "articles": 413,
         "provisions": 1624,
-        "faults": 150,
+        "faults": 151,
         "proved_faults": 132
       },
       "RS": {
         "acts": 3,
         "articles": 952,
         "provisions": 3560,
-        "faults": 111,
+        "faults": 118,
         "proved_faults": 30
       },
       "SC": {
@@ -212,21 +212,21 @@
         "acts": 3,
         "articles": 1233,
         "provisions": 4932,
-        "faults": 342,
+        "faults": 354,
         "proved_faults": 308
       },
       "SP": {
         "acts": 7,
         "articles": 1476,
         "provisions": 5893,
-        "faults": 169,
+        "faults": 173,
         "proved_faults": 109
       },
       "TO": {
         "acts": 3,
         "articles": 519,
         "provisions": 2596,
-        "faults": 95,
+        "faults": 104,
         "proved_faults": 84
       }
     },
@@ -238,9 +238,9 @@
     "external_out_of_mvp_skipped": 1828
   },
   "faults": {
-    "total": 4083,
+    "total": 4168,
     "proved_in_lean": 3267,
-    "mechanical_or_recorded": 816,
+    "mechanical_or_recorded": 901,
     "by_kind": {
       "designacaoDuplicada": 1783,
       "remissaoInexistente": 898,
@@ -250,32 +250,34 @@
       "remissaoInativa": 157,
       "prazoVencido": 122,
       "pontuacao": 119,
+      "valorDivergente": 67,
       "remissaoErrada": 59,
       "palavraRepetida": 52,
       "autorreferencia": 37,
+      "contradicao": 17,
       "palavraFaltante": 13,
       "orgaoExtinto": 12,
       "definicaoConflitante": 7,
-      "valorDivergente": 6,
-      "definicaoCircular": 3
+      "definicaoCircular": 7,
+      "condicaoImpossivel": 3
     },
     "by_family": {
       "numeracao": 2037,
       "referencia": 1151,
       "obsolescencia": 695,
-      "redacao": 190,
-      "logica": 10
+      "redacao": 251,
+      "logica": 34
     },
     "by_basis": {
       "proved_in_lean": 3267,
-      "mechanical": 573,
+      "mechanical": 653,
       "stf_note": 215,
-      "second_read": 18,
-      "definition_check": 10
+      "second_read": 19,
+      "definition_check": 14
     },
     "by_evidence": {
       "duplicado": 1783,
-      "mecanico": 576,
+      "mecanico": 660,
       "foraDoIndice": 470,
       "ausente": 428,
       "salto": 254,
@@ -283,9 +285,17 @@
       "inativo": 157,
       "parenteses": 119,
       "nivelErrado": 56,
-      "leituraDupla": 18,
+      "leituraDupla": 19,
       "sobreposicao": 7
     }
+  },
+  "semantic": {
+    "total": 101,
+    "conflicting_figures": 67,
+    "conflicting_rules": 17,
+    "conflicting_definitions": 7,
+    "circular_definition": 7,
+    "vacuous_condition": 3
   },
   "per_act": [
     {
@@ -363,7 +373,7 @@
       "subdivisions": 573,
       "revoked_articles": 22,
       "vetoed_articles": 1,
-      "faults": 13,
+      "faults": 12,
       "proved_faults": 12
     },
     {
@@ -454,7 +464,7 @@
       "subdivisions": 600,
       "revoked_articles": 16,
       "vetoed_articles": 2,
-      "faults": 2,
+      "faults": 3,
       "proved_faults": 2
     },
     {
@@ -545,7 +555,7 @@
       "subdivisions": 881,
       "revoked_articles": 1,
       "vetoed_articles": 1,
-      "faults": 2,
+      "faults": 3,
       "proved_faults": 2
     },
     {
@@ -610,7 +620,7 @@
       "subdivisions": 1240,
       "revoked_articles": 0,
       "vetoed_articles": 2,
-      "faults": 4,
+      "faults": 5,
       "proved_faults": 1
     },
     {
@@ -675,7 +685,7 @@
       "subdivisions": 259,
       "revoked_articles": 2,
       "vetoed_articles": 1,
-      "faults": 2,
+      "faults": 3,
       "proved_faults": 0
     },
     {
@@ -1364,7 +1374,7 @@
       "subdivisions": 415,
       "revoked_articles": 4,
       "vetoed_articles": 2,
-      "faults": 2,
+      "faults": 3,
       "proved_faults": 1
     },
     {
@@ -1572,7 +1582,7 @@
       "subdivisions": 297,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 6,
+      "faults": 7,
       "proved_faults": 1
     },
     {
@@ -1663,7 +1673,7 @@
       "subdivisions": 878,
       "revoked_articles": 7,
       "vetoed_articles": 0,
-      "faults": 15,
+      "faults": 16,
       "proved_faults": 6
     },
     {
@@ -1676,7 +1686,7 @@
       "subdivisions": 1040,
       "revoked_articles": 3,
       "vetoed_articles": 0,
-      "faults": 17,
+      "faults": 19,
       "proved_faults": 13
     },
     {
@@ -1689,7 +1699,7 @@
       "subdivisions": 1672,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 175,
+      "faults": 179,
       "proved_faults": 172
     },
     {
@@ -1702,7 +1712,7 @@
       "subdivisions": 1789,
       "revoked_articles": 13,
       "vetoed_articles": 0,
-      "faults": 19,
+      "faults": 20,
       "proved_faults": 8
     },
     {
@@ -1715,7 +1725,7 @@
       "subdivisions": 1099,
       "revoked_articles": 7,
       "vetoed_articles": 0,
-      "faults": 26,
+      "faults": 27,
       "proved_faults": 20
     },
     {
@@ -1728,7 +1738,7 @@
       "subdivisions": 1274,
       "revoked_articles": 17,
       "vetoed_articles": 0,
-      "faults": 175,
+      "faults": 176,
       "proved_faults": 173
     },
     {
@@ -1754,7 +1764,7 @@
       "subdivisions": 1085,
       "revoked_articles": 8,
       "vetoed_articles": 0,
-      "faults": 15,
+      "faults": 17,
       "proved_faults": 11
     },
     {
@@ -1767,7 +1777,7 @@
       "subdivisions": 1059,
       "revoked_articles": 1,
       "vetoed_articles": 0,
-      "faults": 100,
+      "faults": 101,
       "proved_faults": 94
     },
     {
@@ -1780,7 +1790,7 @@
       "subdivisions": 1041,
       "revoked_articles": 15,
       "vetoed_articles": 0,
-      "faults": 20,
+      "faults": 23,
       "proved_faults": 12
     },
     {
@@ -1793,7 +1803,7 @@
       "subdivisions": 1335,
       "revoked_articles": 1,
       "vetoed_articles": 0,
-      "faults": 77,
+      "faults": 79,
       "proved_faults": 61
     },
     {
@@ -1806,7 +1816,7 @@
       "subdivisions": 994,
       "revoked_articles": 12,
       "vetoed_articles": 0,
-      "faults": 9,
+      "faults": 10,
       "proved_faults": 5
     },
     {
@@ -1832,7 +1842,7 @@
       "subdivisions": 1522,
       "revoked_articles": 10,
       "vetoed_articles": 0,
-      "faults": 188,
+      "faults": 190,
       "proved_faults": 176
     },
     {
@@ -1845,7 +1855,7 @@
       "subdivisions": 1284,
       "revoked_articles": 7,
       "vetoed_articles": 0,
-      "faults": 9,
+      "faults": 10,
       "proved_faults": 6
     },
     {
@@ -1858,7 +1868,7 @@
       "subdivisions": 1145,
       "revoked_articles": 9,
       "vetoed_articles": 0,
-      "faults": 6,
+      "faults": 7,
       "proved_faults": 3
     },
     {
@@ -1871,7 +1881,7 @@
       "subdivisions": 1248,
       "revoked_articles": 69,
       "vetoed_articles": 0,
-      "faults": 17,
+      "faults": 18,
       "proved_faults": 3
     },
     {
@@ -1884,7 +1894,7 @@
       "subdivisions": 1030,
       "revoked_articles": 9,
       "vetoed_articles": 0,
-      "faults": 133,
+      "faults": 135,
       "proved_faults": 127
     },
     {
@@ -1897,7 +1907,7 @@
       "subdivisions": 1345,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 11,
+      "faults": 15,
       "proved_faults": 9
     },
     {
@@ -1910,7 +1920,7 @@
       "subdivisions": 1062,
       "revoked_articles": 6,
       "vetoed_articles": 0,
-      "faults": 72,
+      "faults": 73,
       "proved_faults": 70
     },
     {
@@ -1936,7 +1946,7 @@
       "subdivisions": 1384,
       "revoked_articles": 1,
       "vetoed_articles": 0,
-      "faults": 68,
+      "faults": 69,
       "proved_faults": 49
     },
     {
@@ -1949,7 +1959,7 @@
       "subdivisions": 874,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 135,
+      "faults": 136,
       "proved_faults": 118
     },
     {
@@ -2001,7 +2011,7 @@
       "subdivisions": 845,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 67,
+      "faults": 68,
       "proved_faults": 60
     },
     {
@@ -2014,7 +2024,7 @@
       "subdivisions": 578,
       "revoked_articles": 14,
       "vetoed_articles": 2,
-      "faults": 7,
+      "faults": 8,
       "proved_faults": 7
     },
     {
@@ -2040,7 +2050,7 @@
       "subdivisions": 1203,
       "revoked_articles": 10,
       "vetoed_articles": 1,
-      "faults": 46,
+      "faults": 49,
       "proved_faults": 36
     },
     {
@@ -2066,7 +2076,7 @@
       "subdivisions": 444,
       "revoked_articles": 29,
       "vetoed_articles": 3,
-      "faults": 1,
+      "faults": 2,
       "proved_faults": 0
     },
     {
@@ -2144,7 +2154,7 @@
       "subdivisions": 695,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 34,
+      "faults": 41,
       "proved_faults": 26
     },
     {
@@ -2170,7 +2180,7 @@
       "subdivisions": 217,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 13,
+      "faults": 14,
       "proved_faults": 13
     },
     {
@@ -2183,7 +2193,7 @@
       "subdivisions": 898,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 139,
+      "faults": 142,
       "proved_faults": 138
     },
     {
@@ -2235,7 +2245,7 @@
       "subdivisions": 837,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 78,
+      "faults": 80,
       "proved_faults": 76
     },
     {
@@ -2300,7 +2310,7 @@
       "subdivisions": 1031,
       "revoked_articles": 9,
       "vetoed_articles": 0,
-      "faults": 30,
+      "faults": 31,
       "proved_faults": 9
     },
     {
@@ -2391,7 +2401,7 @@
       "subdivisions": 1169,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 35,
+      "faults": 36,
       "proved_faults": 33
     },
     {
@@ -2430,7 +2440,7 @@
       "subdivisions": 739,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 95,
+      "faults": 97,
       "proved_faults": 94
     },
     {
@@ -2469,7 +2479,7 @@
       "subdivisions": 3219,
       "revoked_articles": 0,
       "vetoed_articles": 5,
-      "faults": 70,
+      "faults": 73,
       "proved_faults": 47
     },
     {
@@ -2534,7 +2544,7 @@
       "subdivisions": 833,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 65,
+      "faults": 66,
       "proved_faults": 64
     },
     {
@@ -2612,7 +2622,7 @@
       "subdivisions": 1089,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 37,
+      "faults": 41,
       "proved_faults": 35
     },
     {
@@ -2625,7 +2635,7 @@
       "subdivisions": 1467,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 273,
+      "faults": 281,
       "proved_faults": 242
     },
     {
@@ -2638,7 +2648,7 @@
       "subdivisions": 693,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 8,
+      "faults": 9,
       "proved_faults": 8
     },
     {
@@ -2651,14 +2661,14 @@
       "subdivisions": 539,
       "revoked_articles": 0,
       "vetoed_articles": 0,
-      "faults": 20,
+      "faults": 27,
       "proved_faults": 16
     }
   ],
   "provenance": {
     "by_category": {
-      "original": 3283,
-      "reforma": 585,
+      "original": 3358,
+      "reforma": 595,
       "stf": 215
     },
     "proved_by_category": {
@@ -2676,12 +2686,12 @@
         "faults": 26
       },
       {
-        "law": "Lei Complementar nº 48",
-        "faults": 25
+        "law": "Lei Complementar nº 86/2009",
+        "faults": 26
       },
       {
-        "law": "Lei Complementar nº 86/2009",
-        "faults": 23
+        "law": "Lei Complementar nº 48",
+        "faults": 25
       },
       {
         "law": "Emenda Constitucional n° 21/2008",
@@ -2720,11 +2730,11 @@
         "faults": 7
       },
       {
-        "law": "Emenda Constitucional n° 11/2001",
+        "law": "Emenda Constitucional nº 42, de 30.06.2009",
         "faults": 7
       },
       {
-        "law": "Lei nº 8.573/1977",
+        "law": "Emenda Constitucional n° 11/2001",
         "faults": 7
       }
     ],
@@ -2857,7 +2867,7 @@
       },
       {
         "decade": "1950s",
-        "faults": 2
+        "faults": 3
       },
       {
         "decade": "1960s",
@@ -2865,27 +2875,27 @@
       },
       {
         "decade": "1970s",
-        "faults": 184
+        "faults": 185
       },
       {
         "decade": "1980s",
-        "faults": 1356
+        "faults": 1391
       },
       {
         "decade": "1990s",
-        "faults": 1213
+        "faults": 1243
       },
       {
         "decade": "2000s",
-        "faults": 531
+        "faults": 536
       },
       {
         "decade": "2010s",
-        "faults": 329
+        "faults": 337
       },
       {
         "decade": "2020s",
-        "faults": 177
+        "faults": 180
       },
       {
         "decade": "2200s",
@@ -2894,40 +2904,13 @@
     ]
   },
   "definitions": {
-    "total_definitions_extracted": 384,
-    "unique_terms": 348,
-    "multi_defined_terms_count": 18,
+    "total_definitions_extracted": 423,
+    "unique_terms": 398,
+    "multi_defined_terms_count": 20,
     "conflicting_definitions_flagged": 7,
-    "circular_definitions_flagged": 3,
+    "circular_definitions_flagged": 7,
+    "multihop_circular_cycles": 4,
     "top_multi_defined_terms": [
-      {
-        "term": "caracterizada",
-        "term_norm": "caracterizada",
-        "count": 10,
-        "acts": [
-          "CTM Aracaju",
-          "CTM Fortaleza",
-          "CTM Macapá",
-          "CTM Palmas",
-          "CTM Porto Velho",
-          "CTM Salvador",
-          "CTM São Luís",
-          "CTN"
-        ]
-      },
-      {
-        "term": "estabelecimento prestador o local onde o contribuinte desenvolva",
-        "term_norm": "estabelecimento prestador o local onde o contribuinte desenvolva",
-        "count": 7,
-        "acts": [
-          "CTM Aracaju",
-          "CTM Cuiabá",
-          "CTM Fortaleza",
-          "CTM Goiânia",
-          "CTM São Luís",
-          "Lei do ISS (LC 116/2003)"
-        ]
-      },
       {
         "term": "estabelecimento",
         "term_norm": "estabelecimento",
@@ -2986,6 +2969,15 @@
         ]
       },
       {
+        "term": "autoridade",
+        "term_norm": "autoridade",
+        "count": 2,
+        "acts": [
+          "Lei 14.133/2021",
+          "Lei 9.784/1999"
+        ]
+      },
+      {
         "term": "companheira ou companheiro",
         "term_norm": "companheira ou companheiro",
         "count": 2,
@@ -3010,6 +3002,24 @@
         "acts": [
           "Resíduos Sólidos (12.305/2010)",
           "Saneamento (11.445/2007)"
+        ]
+      },
+      {
+        "term": "distribuição",
+        "term_norm": "distribuicao",
+        "count": 2,
+        "acts": [
+          "LDA (9.610/1998)",
+          "Lei do Petróleo (9.478/1997)"
+        ]
+      },
+      {
+        "term": "estrada de ferro",
+        "term_norm": "estrada de ferro",
+        "count": 2,
+        "acts": [
+          "CP",
+          "CPM (DL 1.001/1969)"
         ]
       },
       {
@@ -3046,6 +3056,15 @@
         "acts": [
           "CTM São Luís",
           "Incorporações (4.591/1964)"
+        ]
+      },
+      {
+        "term": "lixo",
+        "term_norm": "lixo",
+        "count": 2,
+        "acts": [
+          "CTM Cuiabá",
+          "LOM Teresina"
         ]
       },
       {
@@ -6238,25 +6257,25 @@
       ]
     },
     "integrity": {
-      "fault_sites_valid": 4083,
-      "fault_sites_total": 4083,
+      "fault_sites_valid": 4168,
+      "fault_sites_total": 4168,
       "parens_exact_match": 119,
       "parens_total": 119,
       "struck_revoked_stubs_preserved": 1438
     }
   },
   "rules": {
-    "rule_modules": 171,
-    "covered_articles": 4156,
-    "total_norms": 7272,
+    "rule_modules": 170,
+    "covered_articles": 4149,
+    "total_norms": 7312,
     "by_kind": {
       "proibicao": 1569,
       "sancao": 1147,
       "direito": 968,
       "procedimento": 900,
       "dever": 796,
-      "definicao": 735,
-      "competencia": 656,
+      "definicao": 774,
+      "competencia": 657,
       "isencao": 264,
       "permissao": 131,
       "outro": 77,
@@ -6281,6 +6300,23 @@
       "dropped_invalid_kind": 0,
       "dropped_editorial_or_artifact": 21,
       "dropped_unverified_repeat": 2
+    },
+    "semantic5": {
+      "targets_audited": 248,
+      "pass2_checked": 171,
+      "pass2_confirmed": 1,
+      "screened_accepted": 1,
+      "screening_stats": {
+        "total_checked": 171,
+        "confirmed_in": 1,
+        "accepted": 1,
+        "dropped_unconfirmed": 170,
+        "dropped_invalid_kind": 0,
+        "dropped_missing_or_inactive": 0,
+        "dropped_quote_mismatch": 0,
+        "dropped_target_mismatch": 0,
+        "dropped_editorial": 0
+      }
     }
   }
 }

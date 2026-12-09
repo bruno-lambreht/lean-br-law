@@ -6,7 +6,7 @@
   <title>Verificação formal das leis brasileiras em Lean 4 | lean-br-law</title>
   <meta
     name="description"
-    content="Formalizamos 182 diplomas das três esferas da federação brasileira em Lean 4 (105 leis federais, 27 Constituições Estaduais, Top 5 UFs e 27 capitais; 160.818 dispositivos, 7.272 normas Hohfeldianas em BrLaw.Rules), provando 14.743 remissões (2.051 interfederativas), a Brecha de Gödel na CF/88 e 24 mutações adversariais."
+    content="Formalizamos 182 diplomas das três esferas da federação brasileira em Lean 4 (105 leis federais, 27 Constituições Estaduais, Top 5 UFs e 27 capitais; 160.818 dispositivos, 7.312 normas Hohfeldianas em BrLaw.Rules), provando 14.743 remissões (2.051 interfederativas), 101 erros semânticos nas 5 categorias Lexifina, a Brecha de Gödel na CF/88 e 24 mutações adversariais."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,12 +28,12 @@
       <div class="header-controls">
         <nav class="site-nav" id="primary-nav" aria-label="Navegação principal">
           <a href="#federacao">Federação</a>
-          <a href="#achados">Achados</a>
+          <a href="#semantica">Semântica</a>
           <a href="#petreas">CF/88 &amp; Gödel</a>
+          <a href="#origens">Origens (vídeo)</a>
           <a href="#explorador">Explorar</a>
           <a href="#pllint">Linter de PLs</a>
-          <a href="#testes">Testes mecânicos</a>
-          <a href="#reproduzir">Reproduzir</a>
+          <a href="#testes">Testes</a>
           <a href="https://github.com/bruno-lambreht/lean-br-law" target="_blank" rel="noopener">GitHub</a>
         </nav>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema claro ou escuro">Escuro</button>
@@ -48,6 +48,7 @@
       <ul class="toc-list">
         <li><a href="#federacao">Escala federativa</a></li>
         <li><a href="#achados">Tipos de falha</a></li>
+        <li><a href="#semantica">Erros semânticos (5 tipos)</a></li>
         <li><a href="#paridade">Escopo vs. Lexifina</a></li>
         <li><a href="#petreas">Brecha de Gödel (CF/88)</a></li>
         <li><a href="#casos">Casos verificados</a></li>
@@ -75,7 +76,7 @@
             Convertemos 182 diplomas das três esferas da federação — 105 leis federais estruturantes, todas as 27 Constituições Estaduais, leis consolidadas de SP, MG, DF, RS e RJ, e normas orgânicas e tributárias das 27 capitais — em valores verificáveis no provador de teoremas Lean 4, provando remissões quebradas intra e interfederativas, conflitos de definição e defeitos em projetos de lei ativos na Câmara dos Deputados.
           </p>
           <div class="hero-actions">
-            <a class="btn-primary" href="#explorador">Explorar as <span id="cta-faults-total">4.083</span> falhas</a>
+            <a class="btn-primary" href="#explorador">Explorar as <span id="cta-faults-total">4.168</span> falhas</a>
             <a class="btn-secondary" href="https://github.com/bruno-lambreht/lean-br-law" target="_blank" rel="noopener">Ver provas no GitHub</a>
           </div>
         </header>
@@ -94,7 +95,7 @@
           <div class="kpi-item">
             <div class="kpi-value is-fault" id="kpi-faults-proved">3.267</div>
             <div class="kpi-label">Falhas provadas no kernel Lean</div>
-            <div class="kpi-sub" id="kpi-faults-sub">4.083 totais (798 mecânicas/STF · 18 leitura dupla)</div>
+            <div class="kpi-sub" id="kpi-faults-sub">4.168 totais (882 mecânicas/STF · 19 leitura dupla)</div>
           </div>
           <div class="kpi-item">
             <div class="kpi-value" id="kpi-pl-count">20</div>
@@ -122,7 +123,7 @@
             Inspirado na formalização do direito americano feita pela <a href="https://lexifina.com/blog/logical-errors-in-us-law" target="_blank" rel="noopener">Lexifina (<code>lean-us-law</code>)</a>, o projeto <code>lean-br-law</code> aplica verificação formal sobre textos oficiais consolidados da União (Portal do Planalto), dos 27 Estados e Distrito Federal (Assembleias Legislativas e SINJ-DF) e das 27 capitais brasileiras (conector genérico REST SAPL/Interlegis e portais municipais). O corpus reúne <span class="mono" id="inline-acts">182</span> diplomas, totalizando <span class="mono" id="inline-articles">40.455</span> artigos e <span class="mono" id="inline-provisions">160.818</span> dispositivos conforme a Lei Complementar nº 95/1998.
           </p>
           <p>
-            Cada artigo, parágrafo, inciso, alínea e item torna-se um valor tipado em Lean <span class="mono" id="inline-lean-ver">4.36.0</span> com seu estado de vigência (<code>vigente</code>, <code>revogado</code>, <code>vetado</code>, <code>renumerado</code>). Sem nenhum <code>sorry</code>, <code>native_decide</code>, <code>unsafe</code> ou axioma customizado, o compilador prova <span class="mono" id="inline-refs">14.743</span> remissões íntegras (<code>Ref.ok</code>) — das quais <span class="mono" id="inline-cross-refs">2.051</span> ligam normas estaduais e municipais diretamente a diplomas federais —, certifica <span class="mono" id="inline-proved">3.267</span> falhas estruturais (<code>Fault.ok</code> + <code>Evidence.proves</code>), verifica <span class="mono" id="inline-rules-norms">7.272</span> normas Hohfeldianas em <code>BrLaw.Rules</code> (<span class="mono" id="inline-rules-arts">4.156</span> artigos), formaliza a Brecha de Gödel na CF/88 em <code>ClausulasPetreas/</code> e rejeita <span class="mono" id="inline-mut-rate">24/24</span> mutações adversariais injetadas contra o próprio kernel.
+            Cada artigo, parágrafo, inciso, alínea e item torna-se um valor tipado em Lean <span class="mono" id="inline-lean-ver">4.36.0</span> com seu estado de vigência (<code>vigente</code>, <code>revogado</code>, <code>vetado</code>, <code>renumerado</code>). Sem nenhum <code>sorry</code>, <code>native_decide</code>, <code>unsafe</code> ou axioma customizado, o compilador prova <span class="mono" id="inline-refs">14.743</span> remissões íntegras (<code>Ref.ok</code>) — das quais <span class="mono" id="inline-cross-refs">2.051</span> ligam normas estaduais e municipais diretamente a diplomas federais —, certifica <span class="mono" id="inline-proved">3.267</span> falhas estruturais (<code>Fault.ok</code> + <code>Evidence.proves</code>), verifica <span class="mono" id="inline-rules-norms">7.312</span> normas Hohfeldianas em <code>BrLaw.Rules</code> (<span class="mono" id="inline-rules-arts">4.149</span> artigos), formaliza a Brecha de Gödel na CF/88 em <code>ClausulasPetreas/</code> e rejeita <span class="mono" id="inline-mut-rate">24/24</span> mutações adversariais injetadas contra o próprio kernel.
           </p>
           <p>
             Sobre 386 artigos federais de alta densidade normativa, executamos também a <strong>leitura dupla semântica</strong> por modelos independentes com triagem determinística contra o texto oficial (<code>screen_logic.py</code>) — revelando defeitos literais e omissões lógicas que escapam a verificadores sintáticos, como <code>"20% (vinco por cento)"</code> na CLT, <code>"§§ lo"</code> na Lei dos Crimes Hediondos, <code>"ode cujus"</code> na CF/88 (EC 132/2023), <code>CPC art. 1.037 § 6º</code> remetendo ao revogado <code>§ 5º</code> e <code>CLT art. 896 § 13</code> remetendo ao <code>§ 3º</code> revogado pela Reforma Trabalhista.
@@ -161,13 +162,27 @@
 
         <div class="figure-block" aria-label="Distribuição das falhas por família e subtipo">
           <div class="figure-head">
-            <h3 class="figure-title">Distribuição das <span id="inline-total-faults">4.083</span> falhas verificadas por família e subtipo</h3>
+            <h3 class="figure-title">Distribuição das <span id="inline-total-faults">4.168</span> falhas verificadas por família e subtipo</h3>
             <div class="legend-row">
               <span class="legend-swatch"><span class="swatch" style="background:var(--fault)"></span>Provado em Lean 4 / STF</span>
               <span class="legend-swatch"><span class="swatch" style="background:var(--warn)"></span>Mecânico / Definições</span>
             </div>
           </div>
           <div id="family-breakdown"></div>
+        </div>
+
+        <h2 id="semantica">Semântica: o que o texto diz não pode valer tudo ao mesmo tempo</h2>
+        <section class="prose-section">
+          <p>
+            Seguindo a taxonomia semântica da Lexifina, isolamos as cinco classes em que o próprio enunciado normativo vigente entra em colisão lógica — <strong>Valores conflitantes</strong> (<em>Conflicting figures</em>), <strong>Regras conflitantes</strong> (<em>Conflicting rules</em>), <strong>Definições conflitantes</strong> (<em>Conflicting definitions</em>), <strong>Definições circulares</strong> (<em>Circular definition</em>, incluindo ciclos indiretos multi-salto por Tarjan SCC) e <strong>Condições vazias / impossíveis</strong> (<em>Vacuous condition</em>).
+          </p>
+          <p>
+            Combinamos detecção determinística nos 182 diplomas com leitura dupla adversarial (<code>nemotron-3.5-super-vl-120b</code> → juiz cético independente <code>step-5-preview</code> + triagem literal contra o texto oficial) em três frentes: artigos de alta densidade lógica, pares de artigos do mesmo diploma e pares interfederativos entre Estados/Capitais e a legislação federal. Clique em qualquer linha abaixo para abrir os casos auditados no explorador.
+          </p>
+        </section>
+
+        <div class="figure-block" aria-label="Distribuição semântica em cinco categorias">
+          <div id="semantic-5-breakdown"></div>
         </div>
 
         <h2 id="paridade">Arquitetura comparada com <code>lexifina/lean-us-law</code></h2>
@@ -197,7 +212,7 @@
               <tr>
                 <td><strong>Camada de Regras (Hohfeld)</strong></td>
                 <td><code>UsLaw/Rules/*.lean</code> (<code>Coverage.ok &amp;&amp; complete</code>)</td>
-                <td><code>BrLaw/Rules/*.lean</code> (<span id="par-rules-mods">171</span> módulos, <span id="par-rules-arts">4.156</span> artigos, <span id="par-rules-norms">7.272</span> normas provadas)</td>
+                <td><code>BrLaw/Rules/*.lean</code> (<span id="par-rules-mods">170</span> módulos, <span id="par-rules-arts">4.149</span> artigos, <span id="par-rules-norms">7.312</span> normas provadas)</td>
                 <td><span class="tag is-ok"><span class="dot"></span>Equivalente</span></td>
               </tr>
               <tr>
@@ -221,7 +236,7 @@
               <tr>
                 <td><strong>Definições, grafo e exports</strong></td>
                 <td>Definições, Tarjan SCC, <code>sqlite</code>/<code>xlsx</code>/<code>parquet</code></td>
-                <td><span id="par-defs">384</span> definições, <span id="par-cycles">107</span> ciclos SCC, <code>faults.sqlite</code>, <code>.xlsx</code>, <code>.parquet</code>, <code>logical.csv</code></td>
+                <td><span id="par-defs">423</span> definições, <span id="par-cycles">107</span> ciclos SCC, <code>faults.sqlite</code>, <code>.xlsx</code>, <code>.parquet</code>, <code>logical.csv</code></td>
                 <td><span class="tag is-ok"><span class="dot"></span>Equivalente</span></td>
               </tr>
               <tr>
@@ -506,6 +521,40 @@
 
           <div class="case-entry is-fault">
             <div class="case-head">
+              <span class="case-law">Semântica · Conflitos diretos com a CF/88 (70 vs 75 anos · Reeleição · Licença prévia)</span>
+              <span class="case-id">lei-1990-8112:186/II · 10 CEs + 5 Capitais ↔ cf-1988:40, 41, 14, 53</span>
+            </div>
+            <p class="case-summary">
+              Mesmo após Emendas Constitucionais vinculantes (normas de reprodução obrigatória), a própria Lei Federal nº 8.112/1990 (art. 186 II), 10 Constituições Estaduais, 5 Leis Orgânicas de capitais e 3 Estatutos Estaduais ainda fixam aposentadoria compulsória aos <strong>70 anos</strong> (contra <strong>75 anos</strong> na EC 88/2015); 7 diplomas ainda gravam estabilidade em <strong>2 anos</strong> (contra <strong>3 anos</strong> na EC 19/1998); 7 proíbem a reeleição de Governador/Prefeito (EC 16/1997); e 10 Constituições Estaduais ainda exigem <em>“prévia licença da Assembleia”</em> para processar deputado (EC 35/2001, STF ADI 5824/5825).
+            </p>
+            <blockquote class="case-quote">
+              Lei 8.112/1990 art. 186 II: “compulsoriamente, aos setenta anos de idade” · CE/AP art. 118: “vedada a reeleição no período subsequente”
+            </blockquote>
+            <div class="case-foot">
+              <span class="tag is-fault"><span class="dot"></span>Semântica: 67 valores · 17 regras conflitantes</span>
+              <a href="https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm" target="_blank" rel="noopener">Lei 8.112/1990</a>
+            </div>
+          </div>
+
+          <div class="case-entry is-warn">
+            <div class="case-head">
+              <span class="case-law">Semântica · Definições circulares indiretas &amp; Condições vazias</span>
+              <span class="case-id">lei-2010-12305:3 · lei-2005-11101:167-B · lei-2021-14133:6 · lom-se-aracaju:162</span>
+            </div>
+            <p class="case-summary">
+              O algoritmo Tarjan SCC sobre o grafo de definições descobriu quatro ciclos indiretos em leis federais vigentes: <code>rejeitos ↔ disposição final ambientalmente adequada</code> (Resíduos Sólidos art. 3º), <code>processo estrangeiro ↔ autoridade estrangeira</code> (Falências art. 167-B), <code>Administração ↔ Administração Pública</code> (Licitações art. 6º) e <code>Biocombustível → Biodiesel / Biometano → Biocombustível</code> (Petróleo art. 6º). Na LOM de Aracaju (art. 162), a leitura dupla (<code>nemotron-3-ultra-550b</code>) confirmou dois <code>§ 8º</code> vigentes idênticos fixando limites incompatíveis de <strong>0,6% vs. 1%</strong> da RCL.
+            </p>
+            <blockquote class="case-quote">
+              Lei 12.305 art. 3º VIII/XV: “disposição final” define-se por “rejeitos”, que se define por “disposição final” · LOM Aracaju art. 162 § 8º: “0,6%” vs “1%”
+            </blockquote>
+            <div class="case-foot">
+              <span class="tag is-warn"><span class="dot"></span>Semântica: 7 circulares · 3 condições vazias</span>
+              <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm" target="_blank" rel="noopener">Lei 12.305/2010</a>
+            </div>
+          </div>
+
+          <div class="case-entry is-fault">
+            <div class="case-head">
               <span class="case-law">CLT Art. 896 § 13 &amp; CPC Art. 1.037 § 6º · Leitura Dupla</span>
               <span class="case-id">dl-1943-5452:896/p-13 · lei-2015-13105:1037/p-6</span>
             </div>
@@ -525,9 +574,30 @@
         <h2 id="origens">De onde vieram os erros</h2>
         <section class="prose-section">
           <p>
-            A partir das anotações legislativas oficiais do Planalto (<em>Revogado pela Lei...</em>, <em>Redação dada pela EC...</em>, <em>Incluído pela Lei...</em>), classificamos a origem de cada falha. Entre as falhas estruturais provadas no kernel do Lean 4, a grande maioria <strong>quebrou em reformas posteriores</strong> — um diploma altera ou revoga um dispositivo sem varrer os artigos dependentes.
+            A partir das anotações legislativas oficiais (<em>Revogado pela Lei...</em>, <em>Redação dada pela EC...</em>, <em>Incluído pela Lei...</em>), rastreamos cada falha até o ano e a norma que a introduziu. A visualização abaixo anima todas as falhas detectadas como partículas individuais — da linha do tempo 1940–2026 dividida entre União e Estados/Capitais até o efeito cascata de reformas e a idade mediana de cada família.
           </p>
         </section>
+
+        <div class="origins-video-wrap" aria-label="Animação da origem temporal das falhas no ordenamento brasileiro">
+          <div class="origins-video-frame">
+            <video
+              controls
+              muted
+              autoplay
+              loop
+              playsinline
+              preload="metadata"
+              poster="media/br-law-error-origins-poster.png"
+            >
+              <source src="media/br-law-error-origins.mp4" type="video/mp4" />
+              Seu navegador não suporta vídeo HTML5.
+            </video>
+          </div>
+          <div class="origins-video-meta">
+            <span>Cada ponto é uma falha verificada em Lean 4 ou leitura dupla · 1940–2026 (182 diplomas)</span>
+            <a href="media/br-law-error-origins.mp4" download>Baixar MP4 (1080p)</a>
+          </div>
+        </div>
 
         <div class="figure-block" aria-label="Proveniência dos erros">
           <div class="figure-head">
@@ -811,12 +881,12 @@ theorem pl6986_revisado_passa_limpo :
         <div class="figure-block" aria-label="Suíte de testes mecânicos">
           <div class="tabs-bar" role="tablist" aria-label="Abas de testes mecânicos">
             <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="overview">Integridade</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="rules">Regras Lean (<span id="tab-rules-badge">7.272</span>)</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="rules">Regras Lean (<span id="tab-rules-badge">7.312</span>)</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="mutations">Mutações Lean (<span id="tab-mut-badge">24/24</span>)</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="broken-rates">Taxa de quebra</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="cycles">Ciclos SCC (<span id="tab-cyc-badge">107</span>)</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="uncited">Não citados</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="definitions">Definições (<span id="tab-def-badge">384</span>)</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="definitions">Definições (<span id="tab-def-badge">423</span>)</button>
           </div>
 
           <div class="tab-panel is-active" id="tab-overview" role="tabpanel">

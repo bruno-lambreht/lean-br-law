@@ -12,6 +12,7 @@ from brlaw.checks.definitions import run_definition_checks
 from brlaw.checks.graph_metrics import compute_graph_and_integrity_metrics
 from brlaw.checks.mechanical import run_mechanical_checks
 from brlaw.checks.provenance import annotate_and_summarize_provenance
+from brlaw.checks.semantic_deterministic import run_deterministic_semantic_checks
 from brlaw.codegen.lean_gen import generate_lean_project
 from brlaw.codegen.rules_gen import generate_rules_modules
 from brlaw.config import (
@@ -52,6 +53,11 @@ from brlaw.semantic.double_read import (
 )
 from brlaw.semantic.llm_client import LLMClientConfig
 from brlaw.semantic.screen_logic import screen_confirmed_candidates
+from brlaw.semantic.semantic_audit import (
+    load_cached_semantic5,
+    run_lexifina_semantic_audit,
+    screen_semantic5_confirmations,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -177,6 +183,10 @@ async def run_pipeline(
     from_year: int = 1988,
     to_year: int = 2026,
     phase3_llm: bool = False,
+    semantic_5: bool = False,
+    sem5_intra: int = 320,
+    sem5_same_pairs: int = 240,
+    sem5_cross_pairs: int = 180,
     limit_articles: int | None = None,
     llm_base_url: str | None = None,
     llm_model_pass1: str | None = None,
@@ -200,6 +210,7 @@ async def run_pipeline(
 
     ref_result = extract_and_resolve_references(corpus, specs=specs_map)
     mech_faults = run_mechanical_checks(corpus)
+    det_sem_faults = run_deterministic_semantic_checks(corpus)
     def_result = run_definition_checks(corpus)
 
     llm_readings: list[Pass1ArticleReading] = []
@@ -242,9 +253,42 @@ async def run_pipeline(
             "screening_stats": screened.stats,
         }
 
+    sem5_faults = []
+    if semantic_5:
+        sem5_cfg = LLMClientConfig(
+            base_url=(llm_base_url or LLM_BASE_URL).strip().rstrip("/"),
+            api_key=LLM_API_KEY,
+            model_pass1=(llm_model_pass1 or LLM_MODEL_PASS1).strip(),
+            pass2_base_url=(llm_base_url or LLM_PASS2_BASE_URL).strip().rstrip("/"),
+            pass2_api_key=LLM_PASS2_API_KEY,
+            model_pass2_gate=LLM_MODEL_PASS2_GATE,
+            model_pass2=(llm_model_pass2 or LLM_MODEL_PASS2).strip(),
+        )
+        sem5_p1, sem5_p2 = await run_lexifina_semantic_audit(
+            corpus=corpus,
+            valid_refs=ref_result.valid_refs,
+            llm_config=sem5_cfg,
+            max_intra=sem5_intra,
+            max_same_act_pairs=sem5_same_pairs,
+            max_cross_fed_pairs=sem5_cross_pairs,
+        )
+    else:
+        sem5_p1, sem5_p2 = await load_cached_semantic5()
+
+    if sem5_p1 or sem5_p2:
+        sem5_screened = await screen_semantic5_confirmations(corpus, sem5_p2)
+        sem5_faults = sem5_screened.faults
+        phase3_summary["semantic5"] = {
+            "targets_audited": len(sem5_p1),
+            "pass2_checked": len(sem5_p2),
+            "pass2_confirmed": sum(1 for c in sem5_p2 if c.confirmed),
+            "screened_accepted": len(sem5_screened.faults),
+            "screening_stats": sem5_screened.stats,
+        }
+
     seen_ids = {f.fault_id for f in ref_result.faults}
     all_faults = list(ref_result.faults)
-    for fault in mech_faults + def_result.faults + phase3_faults:
+    for fault in mech_faults + det_sem_faults + def_result.faults + phase3_faults + sem5_faults:
         if fault.fault_id not in seen_ids:
             seen_ids.add(fault.fault_id)
             all_faults.append(fault)
@@ -303,7 +347,11 @@ def main() -> None:
     parser.add_argument("--lint-bills", action="store_true", help="Run live PlLint on active Camara bills")
     parser.add_argument("--bill-year", type=int, default=2025, help="Year of Camara bills to lint")
     parser.add_argument("--bills-per-keyword", type=int, default=5, help="Max bills per code keyword")
-    parser.add_argument("--phase3-llm", action="store_true", help="Run Phase 3 LLM double-reading (OpenRouter/Ollama)")
+    parser.add_argument("--phase3-llm", action="store_true", help="Run LLM double-reading (single-article general pass)")
+    parser.add_argument("--semantic-5", action="store_true", help="Run focused 5-category Lexifina semantic audit (intra + pairs)")
+    parser.add_argument("--sem5-intra", type=int, default=320, help="Max intra-article targets for --semantic-5")
+    parser.add_argument("--sem5-same-pairs", type=int, default=240, help="Max same-act pairs for --semantic-5")
+    parser.add_argument("--sem5-cross-pairs", type=int, default=180, help="Max cross-federative pairs for --semantic-5")
     parser.add_argument("--limit-articles", type=int, default=None, help="Cap new articles processed in Phase 3 Pass 1")
     parser.add_argument("--llm-base-url", type=str, default=None, help="Override LLM_BASE_URL for Phase 3")
     parser.add_argument("--llm-model-pass1", type=str, default=None, help="Override LLM_MODEL_PASS1")
@@ -324,6 +372,10 @@ def main() -> None:
             from_year=args.from_year,
             to_year=args.to_year,
             phase3_llm=args.phase3_llm,
+            semantic_5=args.semantic_5,
+            sem5_intra=args.sem5_intra,
+            sem5_same_pairs=args.sem5_same_pairs,
+            sem5_cross_pairs=args.sem5_cross_pairs,
             limit_articles=args.limit_articles,
             llm_base_url=args.llm_base_url,
             llm_model_pass1=args.llm_model_pass1,

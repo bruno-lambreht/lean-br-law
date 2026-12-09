@@ -3,7 +3,6 @@ import BrLaw.Kernel.Chars
 import BrLaw.Kernel.Index
 import BrLaw.Kernel.Fault
 import BrLaw.Acts.Cf1988
-import BrLaw.Acts.CtmCeFortaleza
 import BrLaw.Acts.CodigoTributarioNacional
 
 set_option maxRecDepth 8192
@@ -24,13 +23,9 @@ def f_aa71ef35e103 : Fault := { id := "aa71ef35e103", kind := .remissaoInativa, 
 def f_f4d199d4ab7a : Fault := { id := "f4d199d4ab7a", kind := .remissaoInativa, site := { art := BrLaw.Acts.CodigoTributarioNacional.art_213, path := "", idx := none }, words := "Art. 213. Os Estados pertencentes a uma mesma região geo-econômica celebrarão entre si convênios para o estabelecimento de alíquota uniforme para o imposto a que se refere o artigo 52.", evidence := .inativo BrLaw.Acts.CodigoTributarioNacional.art_52 "", note := "Cita 'artigo 52' (lei-1966-5172:52), mas o artigo alvo está com status 'revogado'." }
 def f_7c628e86e67c : Fault := { id := "7c628e86e67c", kind := .remissaoInativa, site := { art := BrLaw.Acts.CodigoTributarioNacional.art_213, path := "p-unico", idx := some 0 }, words := "Parágrafo único. Os Municípios de um mesmo Estado procederão igualmente, no que se refere à fixação da alíquota de que trata o artigo 60.", evidence := .inativo BrLaw.Acts.CodigoTributarioNacional.art_60 "", note := "Cita 'artigo 60' (lei-1966-5172:60), mas o artigo alvo está com status 'revogado'." }
 def f_8497009f6198 : Fault := { id := "8497009f6198", kind := .remissaoInativa, site := { art := BrLaw.Acts.CodigoTributarioNacional.art_215, path := "", idx := none }, words := "Art. 215. A lei estadual pode autorizar o Poder Executivo a reajustar, no exercício de 1967, a alíquota de imposto a que se refere o artigo 52, dentro de limites e segundo critérios por ela estabelecidos.", evidence := .inativo BrLaw.Acts.CodigoTributarioNacional.art_52 "", note := "Cita 'artigo 52' (lei-1966-5172:52), mas o artigo alvo está com status 'revogado'." }
-def f_f9ff5b60e8a2 : Fault := { id := "f9ff5b60e8a2", kind := .definicaoConflitante, site := { art := BrLaw.Acts.CodigoTributarioNacional.art_37, path := "p-1", idx := some 0 }, words := "§ 1º Considera-se caracterizada a atividade preponderante referida neste artigo quando mais de 50% (cinqüenta por cento) da receita operacional da pessoa jurídica adquirente, nos 2 (dois) anos anteriores e nos 2 (dois) anos subseqüentes ...", evidence := .sobreposicao { art := BrLaw.Acts.CtmCeFortaleza.art_298, path := "III", idx := some 2 } "caracterizada" "Termo 'caracterizada' recebe definição legal distinta em CTM Fortaleza art. 298 (III) (similaridade lexical 16%).", note := "Termo 'caracterizada' recebe definição legal distinta em CTM Fortaleza art. 298 (III) (similaridade lexical 16%)." }
 
 def faults_0 : List Fault := [f_59414923789b, f_d2d4e3036fe6, f_6fa2908fb931, f_ebbca0563a08, f_d14f70bd4088, f_e8b7cbd01940, f_81361fa94b9f, f_5b6ab7149279, f_aa71ef35e103, f_f4d199d4ab7a, f_7c628e86e67c, f_8497009f6198]
 theorem faults_0_ok : faults_0.all Fault.ok = true := by decide
-
-def faults_1 : List Fault := [f_f9ff5b60e8a2]
-theorem faults_1_ok : faults_1.all Fault.ok = true := by decide
 
 def provedFaults : List Fault := [f_59414923789b, f_d2d4e3036fe6, f_6fa2908fb931, f_ebbca0563a08, f_d14f70bd4088, f_e8b7cbd01940, f_81361fa94b9f, f_5b6ab7149279, f_aa71ef35e103, f_f4d199d4ab7a, f_7c628e86e67c, f_8497009f6198]
 theorem provedFaults_all_proved : provedFaults.all (fun f => f.evidence.proves) = true := by decide
